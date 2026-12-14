@@ -49,6 +49,12 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .results-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem; margin-top:1rem; }
 .results-head h3 { margin:0; }
 #resultCount { white-space:nowrap; color:var(--muted); }
+.sort-toggle { display:flex; gap:.3rem; }
+.sort-toggle .button { min-height:36px; padding:.3rem .55rem; font-size:.86rem; }
+.sort-toggle .button[aria-pressed='true'] { background:var(--green); border-color:var(--green); color:#fff; }
+.popularity-badge { align-self:start; padding:.24rem .52rem; border-radius:.45rem; background:#f3efe1; color:#66511d; font-size:.84rem; }
+.popularity-badge.hot { background:#f7ead4; color:#87491f; }
+.popularity-badge.niche { background:var(--soft); color:var(--green); }
 .cards { display:grid; gap:.75rem; }
 .route-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; margin-bottom:.9rem; }
 .route-card { display:flex; flex-direction:column; gap:.45rem; }

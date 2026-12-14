@@ -28,10 +28,14 @@
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const external = (url, text, css = '') => `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  const bloggerExternal = (url, text) => {
+    try { const target = new URL(url); target.searchParams.set('utm_source','easytogo'); target.searchParams.set('utm_medium','ranking'); return `<a href="${esc(target.href)}" target="_blank" rel="noopener">${esc(text)} ↗</a>`; }
+    catch { return ''; }
+  };
   const fmt = value => value.replace('T',' ');
   const form = $('#tripForm');
   let mainTag = '', secondaryTag = '', searchQuery = '', areaFilter = '';
-  let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer;
+  let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
 
   function toast(text) {
     $('#toast').textContent = text;
@@ -102,7 +106,26 @@
     if ($('#searchInput').value !== searchQuery) $('#searchInput').value = searchQuery;
   }
   function matchingPlaces() {
-    return T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
+    const found = T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
+    return rankingSort === 'popularity' ? found.slice().sort((a,b) => (bloggerRanking[b.id]?.score || 0) - (bloggerRanking[a.id]?.score || 0)) : found;
+  }
+  function popularityBadge(place) {
+    const rank = bloggerRanking[place.id];
+    if (rank?.recent_bloggers >= 3) return `<p class="popularity-badge hot">🔥 近一年 ${rank.recent_bloggers} 位台灣部落客推薦</p>`;
+    if (rank?.total_bloggers >= 3) return `<p class="popularity-badge">📌 ${rank.total_bloggers} 位台灣部落客收錄推薦</p>`;
+    return '<p class="popularity-badge niche">✨ 小眾口袋推薦</p>';
+  }
+  function bloggerSources(place) {
+    const posts = bloggerRanking[place.id]?.top_posts || [];
+    if (!posts.length) return '';
+    return posts.map(post => bloggerExternal(post.url, `${post.blog_name}（${String(post.updated_at || '').slice(0,7)} 更新）`)).join('');
+  }
+  function renderRankingAttribution() {
+    const line = $('#rankingAttribution');
+    if (!rankingMeta.source_count || !rankingMeta.synced_at) { line.hidden = true; return; }
+    const date = String(rankingMeta.synced_at).slice(0,10);
+    line.textContent = `已追蹤 ${rankingMeta.source_count} 位台灣獨立部落客（${rankingMeta.active_sources_hit || 0} 站同步成功 · 更新於 ${date}）`;
+    line.hidden = false;
   }
   function renderRoutes() {
     const active = !(mainTag || searchQuery || areaFilter);
@@ -135,7 +158,7 @@
       ? `${mainTag}｜${ranked()[mainTag]?.length ? 'Top 10 編輯推薦' : '全部地點'}`
       : (searchQuery || areaFilter)
         ? `${areaFilter ? `${areaFilter}｜` : ''}搜尋結果`
-        : `${browseCity}編輯精選`;
+      : `${browseCity}${rankingSort === 'popularity' ? '部落客熱度' : '編輯精選'}`;
     $('#resultTitle').textContent = heading;
     $('#resultCount').textContent = !found.length && dining.length
       ? `找到 ${dining.length} 個附近用餐建議`
@@ -147,10 +170,11 @@
       ${p.image?.pending_reason ? '<p class="fine">待補真實圖</p>' : ''}
       <div class="card-body"><p class="card-place">${esc(p.area)}</p><h4 tabindex="-1">${esc(p.name_zh_hant)}</h4><p>${esc(p.reason)}</p>
       <div class="tags">${p.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div></div>
+      ${popularityBadge(p)}
       <p class="fine">建議停留 ${p.stay_minutes} 分鐘</p>
       <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
       <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
-        <div class="source-links">${p.official_url ? external(p.official_url,'官方資訊') : ''}${p.source_urls.map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${p.image ? external(p.image.source_url, `圖片來源 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`圖片授權${p.image.license ? ' · '+p.image.license : ''}`) : ''}</div>${p.image?.kind==='real' ? `<p class="fine">${esc(p.image.license_note || '照片已裁切／縮放最佳化。')}</p>` : ''}</details>
+        <div class="source-links">${p.official_url ? external(p.official_url,'官方資訊') : ''}${p.source_urls.map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片來源 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`圖片授權${p.image.license ? ' · '+p.image.license : ''}`) : ''}</div>${p.image?.kind==='real' ? `<p class="fine">${esc(p.image.license_note || '照片已裁切／縮放最佳化。')}</p>` : ''}</details>
       <div class="card-add"><button type="button" class="button quiet" data-save="${p.id}">${state.saved.includes(p.id) ? '已收藏' : '＋ 收藏'}</button><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
       </article>`).join('');
     const diningHtml = !append && dining.length ? `<section class="nearby-dining"><h4>附近用餐建議</h4><p class="fine">這些是景點附近的用餐提示，不是餐廳清單。</p>${dining.slice(0,BATCH).map(p=>`<p><strong>${esc(p.name_zh_hant)}</strong>：${esc(p.dining_hint || '')}</p>`).join('')}</section>` : '';
@@ -525,6 +549,14 @@
       filterChanged();
     });
     $('#resetFilters').addEventListener('click', () => { mainTag = ''; secondaryTag = ''; searchQuery = ''; areaFilter = ''; filterChanged(); $('#filters button').focus(); });
+    document.querySelector('.sort-toggle').addEventListener('click', event => {
+      const mode = event.target.closest('[data-ranking-sort]')?.dataset.rankingSort;
+      if (!['editorial','popularity'].includes(mode)) return;
+      rankingSort = mode;
+      for (const button of document.querySelectorAll('[data-ranking-sort]')) button.setAttribute('aria-pressed', String(button.dataset.rankingSort === mode));
+      visibleLimit = (mainTag || searchQuery || areaFilter) ? BATCH : featured().length;
+      renderCards();
+    });
     $('#showMore').addEventListener('click', () => { visibleLimit += BATCH; renderCards(true); });
     $('.jump-plan').addEventListener('click', () => $('#planner').focus({preventScroll:true}));
     const showPrompt = box => {
@@ -741,11 +773,14 @@
       if (!response.ok) throw new Error(`Catalog ${file} HTTP ${response.status}`);
       return response.json();
     };
-    const [tokyo, archived, osaka, routeData] = await Promise.all([readCatalog('./tokyo-places.json'), readCatalog('./tokyo-archived-places.json'),readCatalog('./osaka-places.json'),readCatalog('./halfday-routes.json')]);
+    const readRanking = async () => { try { const response = await fetch('./blogger-rankings.json'); return response.ok ? response.json() : {}; } catch { return {}; } };
+    const [tokyo, archived, osaka, routeData, rankingData] = await Promise.all([readCatalog('./tokyo-places.json'), readCatalog('./tokyo-archived-places.json'),readCatalog('./osaka-places.json'),readCatalog('./halfday-routes.json'),readRanking()]);
     places = [...tokyo,...osaka];
     // The archive only restores old, manually saved entries; cards never read from it.
     catalog = [...places,...archived];
     byId = new Map(catalog.map(p => [p.id,p]));
+    bloggerRanking = rankingData && typeof rankingData.rankings === 'object' ? rankingData.rankings : {};
+    rankingMeta = rankingData && typeof rankingData === 'object' ? rankingData : {};
     routes = Array.isArray(routeData) ? routeData.filter(route => route && ['東京','大阪'].includes(route.city) && Array.isArray(route.stop_ids) && route.stop_ids.every(id => byId.get(id)?.city === route.city)) : [];
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('tabibiyori-v1')); }
@@ -776,7 +811,7 @@
     $('#osakaHotelArea').insertAdjacentHTML('beforeend',T.OSAKA_HOTEL_AREAS.map(area=>`<option>${esc(area)}</option>`).join(''));
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(T.AIRPORTS).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderCards();
+    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderCards();
     if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {

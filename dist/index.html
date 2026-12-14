@@ -101,8 +101,9 @@
         <button type="button" class="button quiet" id="resetFilters" hidden>清除篩選</button>
       </div>
       <section id="routesSection" aria-labelledby="routesTitle" hidden><div class="results-head"><h3 id="routesTitle">精選半日遊路線</h3></div><div id="routeCards" class="route-cards"></div></section>
-      <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span></div>
-      <p class="fine">依編輯推薦排序，不代表人氣排名。開放資訊與預約請以官方公告為準。</p>
+      <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span><div class="sort-toggle" role="group" aria-label="排序方式"><button type="button" class="button quiet" data-ranking-sort="editorial" aria-pressed="true">編輯精選</button><button type="button" class="button quiet" data-ranking-sort="popularity" aria-pressed="false">部落客熱度</button></div></div>
+      <p id="rankingAttribution" class="fine" hidden></p>
+      <p class="fine">編輯精選維持主題與區域多樣性；部落客熱度依近期獨立部落客更新整理。開放資訊與預約請以官方公告為準。</p>
       <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>
       <div id="cards" class="cards"></div>
       <button type="button" class="button quiet show-more" id="showMore" aria-controls="cards" hidden>查看更多</button>
