@@ -180,13 +180,13 @@
     const list = $('#cards');
     const start = append ? list.childElementCount : 0;
     const cards = found.slice(start,visible).map(p => `<article class="card" data-place="${p.id}">
-      <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='real' ? '地點實景' : '示意圖'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
+      <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='real' ? '地點實景' : '示意圖'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle${state.saved.includes(p.id) ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
       ${p.image?.pending_reason ? '<p class="fine">待補真實圖</p>' : ''}
       <div class="card-body"><p class="card-place">${esc(p.area)}</p><h4 tabindex="-1">${esc(p.name_zh_hant)}</h4><p>${esc(p.reason)}</p>
       <div class="tags">${p.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div></div>
       ${popularityBadge(p)}
       <p class="fine">建議停留 ${p.stay_minutes} 分鐘</p>
-      ${cityInfo(p.city).show_access_badge && p.access_mode ? `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${p.access_note ? ` · ${esc(p.access_note)}` : ''}</p>` : ''}
+      ${cityInfo(p.city).show_access_badge && p.access_mode ? (()=>{ const note = p.access_mode==='driving' ? (p.access_note || '').replace(/^建議自駕(?:前往)?[，、\s]*/, '') : (p.access_note || ''); return `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${note ? ` · ${esc(note)}` : ''}</p>`; })() : ''}
       <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
       <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
         <div class="source-links">${p.official_url ? external(p.official_url,'官方資訊') : ''}${p.source_urls.map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}</div></details>
@@ -378,6 +378,14 @@
     $('#navcount').textContent = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
     $('#savedCount').textContent=state.saved.length;
     $('#savedDockCount').textContent=state.saved.length;
+    for (const btn of document.querySelectorAll('.favorite-toggle[data-save]')) {
+      const saved = state.saved.includes(btn.dataset.save);
+      const place = byId.get(btn.dataset.save);
+      btn.textContent = saved ? '♥' : '♡';
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.classList.toggle('is-saved', saved);
+      if (place) btn.setAttribute('aria-label', `${saved ? '取消收藏' : '收藏'}：${place.name_zh_hant}`);
+    }
     $('#savedList').innerHTML=state.saved.length ? state.saved.map(id=>{ const place=byId.get(id); return `<li class="saved-item"><span>${esc(place?.name_zh_hant || id)}</span><span class="saved-city">[${esc(place?.city || '')}]</span><span class="saved-actions"><button type="button" class="button quiet" data-saved-add="${esc(id)}">＋ 加入行程</button><button type="button" class="button quiet" data-unsave="${esc(id)}">移除</button></span></li>`; }).join('') : '<li class="fine">還沒有收藏；先從上方探索城市，把想去的存起來。</li>';
     $('#tripSummary').textContent = `${hasDates() ? tr.start+' ～ '+tr.end : '未設定旅程日期'} · ${tr.people}`;
     $('#days').innerHTML = state.days.map((items,i) => {

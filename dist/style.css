@@ -73,7 +73,8 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .card-photo > span:not(.placeholder-city) { position:absolute; right:.35rem; bottom:.35rem; padding:.12rem .4rem; background:rgba(30,29,27,.8); color:#fff; font-size:.75rem; border-radius:999px; }
 .card-placeholder { display:grid; place-items:center; background:linear-gradient(135deg,#FCECEB,#F2EDE3); color:var(--accent-ink); font-weight:800; letter-spacing:.14em; }
 .placeholder-city { font-size:1.25rem; }
-.favorite-toggle { position:absolute; z-index:1; top:.5rem; right:.5rem; width:2.35rem; height:2.35rem; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--accent); font-size:1.45rem; line-height:1; box-shadow:0 2px 8px rgba(30,29,27,.15); }
+.favorite-toggle { position:absolute; z-index:1; top:.5rem; right:.5rem; width:2.35rem; height:2.35rem; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--accent); font-size:1.45rem; line-height:1; box-shadow:0 2px 8px rgba(30,29,27,.15); transition:background .15s,color .15s,border-color .15s; }
+.favorite-toggle.is-saved { background:var(--accent); color:#fff; border-color:var(--accent); }
 .button.show-more { display:flex; margin:1rem auto 0; width:min(100%,22rem); }
 .card p,.card h4 { margin:0; }
 .card h4 { color:var(--green); font-size:1.15rem; }
@@ -103,7 +104,7 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .trip-settings #start { width:100%; margin:0; padding:1rem 0 0; border:0; }
 .share-privacy { display:block; margin:.35rem 0; font-weight:500; }
 .share-privacy input { width:auto; min-height:0; }
-.planning-status { background:var(--accent); color:var(--green); border-radius:.55rem; padding:.35rem .52rem; font-size:.9rem; white-space:nowrap; }
+.planning-status { background:#F4EFE6; color:var(--green); border:1px solid var(--line); border-radius:999px; padding:.32rem .72rem; font-size:.88rem; white-space:nowrap; }
 .planning-tools { margin-block:.85rem; }
 .planning-controls,.filter-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; margin-bottom:.55rem; }
 .planning-controls label,.filter-controls label { flex:1 1 12rem; }
