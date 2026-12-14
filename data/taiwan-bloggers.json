@@ -1,0 +1,693 @@
+{
+  "updated_at": "2026-12-14",
+  "active_count": 47,
+  "sources": [
+    {
+      "id": "nicklee",
+      "name": "小氣少年的部落格",
+      "url": "https://nicklee.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-13",
+      "style": [
+        "深度交通",
+        "關西",
+        "東京",
+        "門票票券"
+      ],
+      "note": "台灣日旅交通教父，京阪神與關東鐵道、周遊券與退稅圖解詳盡。"
+    },
+    {
+      "id": "bobbytravel",
+      "name": "波比看世界",
+      "url": "https://bobbytravel.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-12",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "住宿飯店"
+      ],
+      "note": "更新極勤，東京大阪必去景點地圖、住宿評價與樂園攻略完整。"
+    },
+    {
+      "id": "bigfang",
+      "name": "樂活的大方",
+      "url": "https://bigfang.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-04-11",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "美食吃貨",
+        "住宿飯店"
+      ],
+      "note": "高產資深日旅，擅長東京大阪京都新飯店開箱與拉麵燒肉食記。"
+    },
+    {
+      "id": "mimigo",
+      "name": "Mimi韓の旅遊指南",
+      "url": "https://mimigo.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-13",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "京都",
+        "住宿飯店"
+      ],
+      "note": "累積上千篇日本攻略，涵蓋東京關西住宿與交通懶人包。"
+    },
+    {
+      "id": "kimiyo",
+      "name": "喵爸喵媽玩轉地球",
+      "url": "https://kimiyo.tw/",
+      "mode": "rss",
+      "latest_post": null,
+      "style": [
+        "大眾攻略",
+        "深度交通",
+        "東京",
+        "關西",
+        "小資"
+      ],
+      "note": "新手與小資視角，條理拆解東京與京阪神票券和一日遊路線。"
+    },
+    {
+      "id": "ksk",
+      "name": "凱子凱の日本旅行大補帖",
+      "url": "https://ksk.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-11",
+      "style": [
+        "深度交通",
+        "購物優惠",
+        "東京",
+        "關西"
+      ],
+      "note": "制霸47都道府縣，理工邏輯整理交通圖、廉航與藥妝優惠。"
+    },
+    {
+      "id": "gogojp",
+      "name": "福寶媽衝日本",
+      "url": "https://gogojp.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-11",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "購物美食"
+      ],
+      "note": "專注日本自由行，銀座上野京阪神飯店實住與購物清單實用。"
+    },
+    {
+      "id": "yukigo",
+      "name": "Yuki's Lazy Channel",
+      "url": "https://yukigo.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-11",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "京都",
+        "大阪",
+        "小資"
+      ],
+      "note": "人氣自由行部落格，東京與京阪神平價住宿與美食探店豐富。"
+    },
+    {
+      "id": "alinalife",
+      "name": "Alina 愛琳娜",
+      "url": "https://alinalife.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-13",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "京都",
+        "美食吃貨"
+      ],
+      "note": "實地走訪東京京都大阪行程表、環球影城與女生逛街推薦。"
+    },
+    {
+      "id": "boo2k",
+      "name": "小布少爺",
+      "url": "https://boo2k.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-02",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "地圖整理"
+      ],
+      "note": "主打看地圖玩日本，東京大阪景點與住宿位置整理清楚。"
+    },
+    {
+      "id": "itravelblog",
+      "name": "愛旅誌",
+      "url": "https://itravelblog.net/",
+      "mode": "rss",
+      "latest_post": null,
+      "style": [
+        "住宿飯店",
+        "東京",
+        "京都",
+        "大阪"
+      ],
+      "note": "聚焦日本新開幕飯店、公寓式酒店與設計旅店開箱。"
+    },
+    {
+      "id": "ajtravel",
+      "name": "AJ的旅行地圖",
+      "url": "https://ajtravel.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "大眾攻略",
+        "航空飛行",
+        "東京",
+        "大阪"
+      ],
+      "note": "高產自由行作家，涵蓋日本飯店、航空紀錄與市區交通。"
+    },
+    {
+      "id": "immay",
+      "name": "偽日本人May．食遊玩樂",
+      "url": "https://immay.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-10-14",
+      "style": [
+        "攝影絕景",
+        "京都",
+        "東京",
+        "深度小眾"
+      ],
+      "note": "旅日破百次攝影作家，京都咖啡抹茶、寺社與四季絕景。"
+    },
+    {
+      "id": "sakehero",
+      "name": "酒雄瘋日本",
+      "url": "https://www.sakehero.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-20",
+      "style": [
+        "深度自駕",
+        "美食清酒",
+        "小眾街區"
+      ],
+      "note": "自駕制霸47都道府縣，地方酒造風土與非典型文化微旅。"
+    },
+    {
+      "id": "aaaleopard",
+      "name": "三小a的隨手拍寫",
+      "url": "https://aaaleopard.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-23",
+      "style": [
+        "深度旅行",
+        "東京",
+        "關西",
+        "美食吃貨"
+      ],
+      "note": "多本京阪神與東京近郊旅遊書作者，東京下町與關西攻略。"
+    },
+    {
+      "id": "banbi",
+      "name": "Banbi 斑比美食旅遊",
+      "url": "https://banbi.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-09-04",
+      "style": [
+        "美食吃貨",
+        "文青咖啡",
+        "東京",
+        "關西",
+        "深度小眾"
+      ],
+      "note": "質感出眾，擅長發掘東京關西特色甜點咖啡館與古民家。"
+    },
+    {
+      "id": "travelerliv",
+      "name": "莉芙小姐愛旅遊",
+      "url": "https://travelerliv.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-08",
+      "style": [
+        "美食吃貨",
+        "東京",
+        "京都",
+        "甜點咖啡"
+      ],
+      "note": "細膩介紹東京賞銀杏賞楓名所、人氣甜點咖啡與旅宿。"
+    },
+    {
+      "id": "boniutravel",
+      "name": "壞波妞の旅行食踨",
+      "url": "https://boniutravel.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "親子自由行",
+        "住宿飯店",
+        "東京",
+        "大阪",
+        "京都"
+      ],
+      "note": "高頻率飯店開箱親子部落客，大阪難波與東京商圈新飯店。"
+    },
+    {
+      "id": "sainteat",
+      "name": "柒柒夫妻543",
+      "url": "https://sainteat.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-21",
+      "style": [
+        "親子自由行",
+        "東京",
+        "美食吃貨",
+        "樂園攻略"
+      ],
+      "note": "幼兒出國實戰視角，東京親子友善燒肉、推車動線與迪士尼。"
+    },
+    {
+      "id": "bobowin",
+      "name": "寶寶溫旅行親子生活",
+      "url": "https://bobowin.blog/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "親子自由行",
+        "東京",
+        "大阪",
+        "京都"
+      ],
+      "note": "家庭親子自由行，東京大阪家庭房飯店、環球影城與JR Pass。"
+    },
+    {
+      "id": "may1215",
+      "name": "小妞的生活旅程",
+      "url": "https://may1215.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "親子自由行",
+        "大阪",
+        "東京",
+        "京都"
+      ],
+      "note": "大型日旅社團管理員，大阪環球影城任天堂世界與星野開箱。"
+    },
+    {
+      "id": "cline1413",
+      "name": "野蠻王妃愛漂亮",
+      "url": "https://cline1413.com.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-05-03",
+      "style": [
+        "親子自由行",
+        "住宿飯店",
+        "日本旅遊"
+      ],
+      "note": "多寶家庭自助經驗，擅長日本星野度假村與溫泉親子飯店。"
+    },
+    {
+      "id": "smallchin",
+      "name": "陳小沁の吃喝玩樂",
+      "url": "https://smallchin.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-22",
+      "style": [
+        "大眾攻略",
+        "親子自由行",
+        "東京",
+        "大阪",
+        "美食吃貨"
+      ],
+      "note": "圖文影音分享東京大阪京都自由行、賞櫻與熱門餐廳實測。"
+    },
+    {
+      "id": "biteamap",
+      "name": "焦糖熱一點 Bite A Map",
+      "url": "https://www.biteamap.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-15",
+      "style": [
+        "文青咖啡",
+        "親子自由行",
+        "攝影美學",
+        "東京"
+      ],
+      "note": "重視美學攝影，分享東京與富士山河口湖風格咖啡館與慢遊。"
+    },
+    {
+      "id": "mens30slife",
+      "name": "男子的日常生活",
+      "url": "https://mens30slife.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-05",
+      "style": [
+        "文青咖啡",
+        "小眾街區",
+        "東京",
+        "京都",
+        "美食吃貨"
+      ],
+      "note": "質感生活誌，精選東京與京都設計咖啡廳、選物店與街區散步。"
+    },
+    {
+      "id": "aliciatseng",
+      "name": "愛莉西亞aLiCia 日本。私旅行",
+      "url": "https://aliciatseng.net/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-29",
+      "style": [
+        "文青藝術",
+        "深度小眾",
+        "建築美學"
+      ],
+      "note": "47都道府縣專欄作家，建築美學、現代藝術祭與非主流老街。"
+    },
+    {
+      "id": "aura",
+      "name": "歐拉。旅行不孤單",
+      "url": "https://aura.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-03",
+      "style": [
+        "小眾街區",
+        "獨旅",
+        "東京",
+        "關西"
+      ],
+      "note": "女子一人旅與冷門不踩雷路線，傳統居酒屋與在地祭典。"
+    },
+    {
+      "id": "nicolelee",
+      "name": "妮可魯的飛行日記",
+      "url": "https://nicolelee.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-01",
+      "style": [
+        "深度文化",
+        "頂級旅宿",
+        "東京",
+        "京都",
+        "文青咖啡"
+      ],
+      "note": "前旅遊雜誌總編，京都老派喫茶、頂級溫泉與設計旅店。"
+    },
+    {
+      "id": "journey",
+      "name": "許傑,旅行圖中",
+      "url": "https://journey.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-06",
+      "style": [
+        "攝影絕景",
+        "深度旅行",
+        "慢旅"
+      ],
+      "note": "攝影旅遊作家，深度呈現日本各地小鎮人文與鐵道風景。"
+    },
+    {
+      "id": "wisely",
+      "name": "WISELY's 拍拍照寫寫字",
+      "url": "https://wisely.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-09",
+      "style": [
+        "攝影旅遊",
+        "美食吃貨",
+        "東京",
+        "關東"
+      ],
+      "note": "訪日逾百次，東京新宿鎌倉景點、燒肉炸牛排與商務飯店。"
+    },
+    {
+      "id": "natasha-traveler",
+      "name": "娜塔蝦的滑雪食旅手記",
+      "url": "https://natasha-traveler.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-09",
+      "style": [
+        "滑雪專門",
+        "美食吃貨",
+        "東京",
+        "清酒"
+      ],
+      "note": "日本滑雪作家＋唎酒師，東京銀座甜點、生魚片與燒肉。"
+    },
+    {
+      "id": "blog",
+      "name": "這裡胡說 JL TALKS（傑西大叔）",
+      "url": "https://blog.jesselin.com/",
+      "mode": "rss",
+      "latest_post": null,
+      "style": [
+        "深度交通",
+        "航空機場",
+        "美食吃貨",
+        "東京",
+        "關西"
+      ],
+      "note": "理工數據拆解台日航線、機場動線與東京關西吃貨評分庫。"
+    },
+    {
+      "id": "kaikk",
+      "name": "凱的日本食尚日記",
+      "url": "https://kaikk.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-13",
+      "style": [
+        "美食吃貨",
+        "購物優惠",
+        "東京",
+        "大阪"
+      ],
+      "note": "大阪與東京必吃美食清單、退稅新制與藥妝電器優惠。"
+    },
+    {
+      "id": "flyblog",
+      "name": "飛天璇的口袋",
+      "url": "https://flyblog.cc/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-13",
+      "style": [
+        "美食吃貨",
+        "親子自由行",
+        "大阪",
+        "京都",
+        "東京"
+      ],
+      "note": "高產美食旅遊，大阪燒肉、京都宇治與東京美食規劃。"
+    },
+    {
+      "id": "blake",
+      "name": "布雷克的出走旅行視界",
+      "url": "https://blake.com.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "美食吃貨",
+        "東京",
+        "住宿飯店",
+        "居酒屋"
+      ],
+      "note": "直爽吃貨視角，東京新宿清酒、上野淺草和牛燒肉與山手線住宿。"
+    },
+    {
+      "id": "miha",
+      "name": "冰蹦拉 ICEBONLA",
+      "url": "https://miha.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "大阪",
+        "住宿飯店"
+      ],
+      "note": "東京大阪巨蛋住宿、行李寄放、迪士尼教學與近郊滑雪。"
+    },
+    {
+      "id": "baygolee",
+      "name": "貝哥照玩誌",
+      "url": "https://baygolee.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-14",
+      "style": [
+        "大眾攻略",
+        "文青街區",
+        "東京",
+        "新手指南"
+      ],
+      "note": "系統整理東京吉祥寺、中目黑、自由之丘散步地圖與新手攻略。"
+    },
+    {
+      "id": "lillian",
+      "name": "嗯嗯。莉莉嗯",
+      "url": "https://lillian.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-12",
+      "style": [
+        "獨旅",
+        "東京",
+        "京都",
+        "平價住宿"
+      ],
+      "note": "率真長天數旅居視角，東京赤坂、京都獨旅住宿與河口湖。"
+    },
+    {
+      "id": "ciaoz",
+      "name": "巧莉的世界流浪筆記",
+      "url": "https://ciaoz.tw/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-07",
+      "style": [
+        "大眾攻略",
+        "東京",
+        "季節賞花"
+      ],
+      "note": "東京賞櫻、冬季點燈祭典懶人包與自由行實用指南。"
+    },
+    {
+      "id": "tisshuang",
+      "name": "TISS玩味食尚",
+      "url": "https://tisshuang.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-13",
+      "style": [
+        "親子自由行",
+        "大阪",
+        "東京",
+        "美食吃貨"
+      ],
+      "note": "十萬人日旅社團版主，自費親子實錄、京阪神與臨空城攻略。"
+    },
+    {
+      "id": "ladymoko",
+      "name": "毛毛's 吃美食愛旅遊日誌",
+      "url": "https://ladymoko.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-17",
+      "style": [
+        "美食吃貨",
+        "文青咖啡",
+        "京都",
+        "抹茶專門"
+      ],
+      "note": "甜點師出身抹茶教主，京都宇治百年和菓子與復古喫茶。"
+    },
+    {
+      "id": "mtkomtko",
+      "name": "明太子小姐生活旅遊日記",
+      "url": "https://www.mtkomtko.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-11-26",
+      "style": [
+        "在日生活",
+        "駐日台灣人",
+        "東京",
+        "文青藝術"
+      ],
+      "note": "旅居東京前雜誌編輯，在地視角寫東京街區文化與藝文展。"
+    },
+    {
+      "id": "yunique",
+      "name": "瓶顆旅居日本中",
+      "url": "https://yunique.cc/",
+      "mode": "wp-json",
+      "latest_post": "2025-06-07",
+      "style": [
+        "在日生活",
+        "駐日台灣人",
+        "東京",
+        "鐵道旅行"
+      ],
+      "note": "現居東京，即時四季花況、觀光列車與東京迪士尼。"
+    },
+    {
+      "id": "missybonbon",
+      "name": "蹦蹦走跳東京的小日子",
+      "url": "https://missybonbon.me/",
+      "mode": "wp-json",
+      "latest_post": "2026-10-24",
+      "style": [
+        "在日生活",
+        "駐日台灣人",
+        "東京",
+        "小眾街區"
+      ],
+      "note": "移居東京在地筆記，巷弄食堂、週末市集與日常街區。"
+    },
+    {
+      "id": "liulifejp",
+      "name": "鹿過日本",
+      "url": "https://liulifejp.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-10-18",
+      "style": [
+        "在日生活",
+        "駐日台灣人",
+        "東京",
+        "美食購物"
+      ],
+      "note": "曾任飯店禮賓部旅居東京，東京與河口湖四季旅遊觀察。"
+    },
+    {
+      "id": "lifeinkyoto",
+      "name": "抹茶糰子 Machadango",
+      "url": "https://lifeinkyoto.wordpress.com/",
+      "mode": "rss",
+      "latest_post": null,
+      "style": [
+        "在日生活",
+        "駐日台灣人",
+        "京都",
+        "深度文化"
+      ],
+      "note": "旅居京都十餘年觀光大使，京都祭典、市集與裏京都。"
+    },
+    {
+      "id": "peikie",
+      "name": "Peikie in 福岡",
+      "url": "https://peikie.com/",
+      "mode": "wp-json",
+      "latest_post": "2026-12-08",
+      "style": [
+        "在日生活",
+        "駐日台灣人",
+        "九州福岡",
+        "京都"
+      ],
+      "note": "定居福岡設計師，深耕九州在地美食與京都特色旅宿。"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "林氏璧和美狐團三狐的小天地",
+      "url": "https://linshibi.com/",
+      "reason": "blocked_or_no_feed"
+    },
+    {
+      "name": "BringYou（飄兒）",
+      "url": "https://www.bring-you.info/",
+      "reason": "blocked_or_no_feed"
+    },
+    {
+      "name": "卡瓦納＠京都自由滯在。",
+      "url": "https://kavana.tw/",
+      "reason": "inactive_since_2022-03-11"
+    },
+    {
+      "name": "Choyce寫育兒，旅行與生活",
+      "url": "https://choyce.tw/",
+      "reason": "inactive_since_2024-12-06"
+    }
+  ]
+}
