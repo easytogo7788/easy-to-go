@@ -283,7 +283,8 @@
   }
   function syncFormFromState() {
     for (const [key,value] of Object.entries(state.trip)) if (form.elements[key]) form.elements[key].value = value;
-    $('#flightFields').open = Object.entries(state.trip).some(([key,value]) => value && !['start','end','people','tokyoDays','osakaDays'].includes(key));
+    $('#flightFields').open = Object.entries(state.trip).some(([key,value]) => value && !['start','end','people','tokyoDays','osakaDays','cityOrder'].includes(key));
+    syncTwoCityFields();
   }
   async function copyText(text, successMessage) {
     try {
@@ -387,17 +388,32 @@
       state.days.push([]); state.trip[key]=String(Number(state.trip[key])+1);
     }
   }
-  function syncSplitFields() { for (const key of ['tokyoDays','osakaDays']) form.elements[key].value=state.trip[key]; }
+  function syncTwoCityFields() {
+    const tokyo = Number($('#tokyoDays')?.value) || 0;
+    const osaka = Number($('#osakaDays')?.value) || 0;
+    const both = tokyo > 0 && osaka > 0;
+    const orderField = $('#cityOrderField'), transferField = $('#transferArrivalField');
+    if (orderField) orderField.hidden = !both;
+    if (transferField) transferField.hidden = !both;
+    const count = T.dateCount($('#startDate')?.value, $('#endDate')?.value);
+    const summary = $('#allocationSummary');
+    if (!summary) return;
+    if (both) {
+      const order = $('#cityOrder').value === 'osaka-first' ? '大阪在前，東京在後' : '東京在前，大阪在後';
+      summary.textContent = count > 0 ? `共 ${count} 天（東京 ${tokyo} 天＋大阪 ${osaka} 天；${order}）。` : `雙城行程（東京 ${tokyo} 天＋大阪 ${osaka} 天；${order}）。`;
+    } else if (osaka > 0) {
+      summary.textContent = count > 0 ? `共 ${count} 天（純大阪行程）。` : `目前為純大阪行程（${osaka} 天）。`;
+    } else {
+      summary.textContent = count > 0 ? `共 ${count} 天（純東京行程）。` : '先選日期或直接填兩城天數；兩城皆大於 0 天時才需選順序。';
+    }
+  }
+  function syncSplitFields() { for (const key of ['tokyoDays','osakaDays']) form.elements[key].value=state.trip[key]; syncTwoCityFields(); }
 
   function bind() {
     let pending = null;
     const dismiss = () => {pending=null; $('#splitConfirmation').hidden=true;};
     const readTotal = () => T.dateCount($('#startDate').value,$('#endDate').value);
-    const updateTotal = () => {
-      const count=readTotal();
-      const order=$('#cityOrder').value==='osaka-first' ? '大阪在前，東京在後' : '東京在前，大阪在後';
-      $('#allocationSummary').textContent = count>0 ? `共 ${count} 天；${order}。` : `先選日期；${order}。`;
-    };
+    const updateTotal = () => syncTwoCityFields();
     const save = (trip, next, count) => {
       dismiss();
       state.trip=trip;

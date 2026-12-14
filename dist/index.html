@@ -47,8 +47,8 @@
         <div class="form-grid city-allocation">
           <label>東京幾天<input type="number" id="tokyoDays" name="tokyoDays" min="0" max="14" step="1"></label>
           <label>大阪幾天<input type="number" id="osakaDays" name="osakaDays" min="0" max="14" step="1"></label>
-          <label>城市順序<select id="cityOrder" name="cityOrder"><option value="tokyo-first">東京 → 大阪</option><option value="osaka-first">大阪 → 東京</option></select></label>
-          <label>城市移動日預計抵達時間（選填）<input type="time" id="transferArrival" name="transferArrival"></label>
+          <label id="cityOrderField" hidden>城市順序<select id="cityOrder" name="cityOrder"><option value="tokyo-first">東京 → 大阪</option><option value="osaka-first">大阪 → 東京</option></select></label>
+          <label id="transferArrivalField" hidden>城市移動日預計抵達時間（選填）<input type="time" id="transferArrival" name="transferArrival"></label>
         </div>
         <p class="fine" id="allocationSummary">先選日期；東京在前，大阪在後。</p>
         <details class="flight" id="flightFields">
