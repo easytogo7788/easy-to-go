@@ -898,8 +898,6 @@
     }
     if (tip) {
       items.push(`<a class="text-link footer-tip" href="${esc(tip)}" target="_blank" rel="noopener">☕ 請我們喝杯咖啡</a>`);
-    } else {
-      items.push('<span class="footer-pill">☕ 打賞支持（即將開放）</span>');
     }
     box.innerHTML = items.join('');
   }

@@ -3,6 +3,6 @@
   'use strict';
   root.SiteConfig = Object.freeze({
     repoUrl: 'https://github.com/yilinc588-cmd/easy-to-go',
-    tipUrl: 'https://ko-fi.com/easytogo95007'
+    tipUrl: ''
   });
 })(globalThis);
