@@ -31,12 +31,16 @@
   </div></header>
   <main>
     <section class="hero wrap" aria-labelledby="title">
-      <div><p class="eyebrow">JAPAN, YOUR WAY</p>
-        <h1 id="title">把喜歡的日本，<br><em>排進旅程裡。</em></h1>
-        <p>先逛地點、收藏，再慢慢安排行程。</p>
-        <a class="button primary" href="#explore">探索目的地</a>
+      <div class="hero-copy"><p class="eyebrow">EASY TO GO · 個人旅行筆記</p>
+        <h1 id="title">想去哪裡，<br><em>自己排・跟著走。</em></h1>
+        <p>先逛地點、收藏，再慢慢安排行程。點右側機場登機章可直接切換目的地。</p>
+        <a class="button primary" href="#explore">開始排 <span id="heroCtaCity">東京</span> 行程 →</a>
       </div>
-      <div class="hero-mark" aria-hidden="true"><img src="assets/logo-192.png" width="56" height="56" alt=""><strong>個人旅行筆記</strong><small>EASY TO GO</small></div>
+      <div class="hero-route">
+        <img class="hero-banner" src="assets/hero-banner.webp" width="788" height="442" decoding="async" alt="Easy to Go 台灣出發飛往日本航線插畫">
+        <div id="heroStamps" class="hero-stamps" role="group" aria-label="選擇目的地機場"></div>
+        <p class="fine hero-roadmap">目的地城市正在陸續規劃中，請給我們一點時間，也歡迎<span data-submit-place>投稿你喜歡的目的地</span>。</p>
+      </div>
     </section>
     <section class="wrap section" id="start" aria-labelledby="trip-title" hidden>
       <p class="eyebrow">01 / YOUR TRIP</p><h2 id="trip-title">旅程設定</h2>
@@ -76,7 +80,7 @@
     <section class="wrap section" id="explore" aria-labelledby="explore-title">
       <p class="eyebrow">01 / EXPLORE JAPAN</p><h2 id="explore-title">這次，想怎麼玩？</h2>
       <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"></div>
-      <p class="fine city-roadmap-note">城市與目的地會按需要載入，支援多城市自由組合。</p>
+      <p class="fine city-roadmap-note">目的地城市正在陸續規劃中，請給我們一點時間，也歡迎<span data-submit-place>投稿你喜歡的目的地</span>。</p>
       <p id="browseCityNote" class="fine browse-city-note" role="status" hidden></p>
       <div class="panel planning-tools">
         <div class="planning-controls">

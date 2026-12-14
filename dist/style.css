@@ -24,10 +24,18 @@ main { padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px)); }
 .jump-plan #navcount,.plan-dock #savedDockCount { min-width:1.65rem; min-height:1.65rem; padding:0 .25rem; background:var(--accent); color:#fff; border-radius:999px; text-align:center; }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (prefers-reduced-motion: reduce) { .page-scroll { scroll-behavior:auto; } }
-.hero { display:grid; align-items:center; gap:1rem; padding-block:2.5rem; }
-.hero h1 { font-size:clamp(2.2rem,8vw,4.5rem); letter-spacing:-.04em; }
+.hero { display:grid; align-items:center; gap:1.1rem; padding-block:1.6rem 1.8rem; }
+.hero h1 { font-size:clamp(2.1rem,6.5vw,3.6rem); letter-spacing:-.04em; line-height:1.12; }
 .hero em { color:var(--accent); font-style:normal; }
-.hero-mark { display:none; }
+.hero-route { display:grid; gap:.65rem; min-width:0; }
+.hero-banner { width:100%; height:auto; display:block; mix-blend-mode:multiply; }
+.hero-stamps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; }
+.hero-stamp { display:flex; flex-direction:column; align-items:flex-start; gap:.08rem; padding:.5rem .7rem; border-radius:.8rem; border:1.5px dashed #D6CBB8; background:rgba(255,255,255,.82); color:var(--green); text-align:left; min-height:44px; cursor:pointer; transition:border-color .15s,background .15s,transform .15s; }
+.hero-stamp:hover { border-color:var(--accent); background:#fff; transform:translateY(-1px); }
+.hero-stamp.active { border-style:solid; border-color:var(--accent); background:#FDF3F1; }
+.hero-stamp-code { font-size:.7rem; font-weight:800; letter-spacing:.12em; color:var(--accent); line-height:1.2; }
+.hero-stamp-name { font-size:.98rem; font-weight:850; color:var(--green); line-height:1.25; }
+.hero-roadmap { margin:0; }
 .eyebrow { color:var(--green); font-size:.8rem; font-weight:800; letter-spacing:.16em; }
 .section { padding-block:1.5rem 2.3rem; border-top:1px solid var(--line); }
 section { scroll-margin-top:4.2rem; }

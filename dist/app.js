@@ -291,12 +291,19 @@
     if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
   function syncBrowseCityUI() {
-    for (const button of document.querySelectorAll('[data-browse-city]')) {
+    for (const button of document.querySelectorAll('#citySwitcher [data-browse-city]')) {
       const active = button.dataset.browseCity === browseCity;
       button.setAttribute('aria-pressed', String(active));
       button.classList.toggle('primary', active);
       button.classList.toggle('quiet', !active);
     }
+    for (const stamp of document.querySelectorAll('#heroStamps [data-hero-city]')) {
+      const active = stamp.dataset.heroCity === browseCity;
+      stamp.setAttribute('aria-pressed', String(active));
+      stamp.classList.toggle('active', active);
+    }
+    const heroCtaCity = $('#heroCtaCity');
+    if (heroCtaCity) heroCtaCity.textContent = browseCity;
     const note = $('#browseCityNote');
     if (note && state) {
       const mismatch = browseCity !== currentCity();
@@ -685,6 +692,12 @@
       requestPlaceAdd(p);
     });
     $('#citySwitcher').addEventListener('click',e=>setBrowseCity(e.target.closest('[data-browse-city]')?.dataset.browseCity));
+    $('#heroStamps')?.addEventListener('click', async e => {
+      const city = e.target.closest('[data-hero-city]')?.dataset.heroCity;
+      if (!city) return;
+      await setBrowseCity(city);
+      $('#explore')?.scrollIntoView({behavior:'smooth', block:'start'});
+    });
     $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave || e.target.closest('[data-saved-add]')?.dataset.savedAdd; if(!id)return; if(e.target.closest('[data-unsave]')){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} else requestPlaceAdd(byId.get(id)); });
     $('#routeCards').addEventListener('click', e => { const id=e.target.closest('[data-route-save]')?.dataset.routeSave || e.target.closest('[data-route-add]')?.dataset.routeAdd; const route=routes.find(item=>item.id===id); if(!route)return; if(e.target.closest('[data-route-save]')) savePlaces(route.stop_ids); else if(route.city===currentCity()) addRoute(route,state.day); else showRouteMismatch(route); });
     $('#cityMismatch').addEventListener('click',e=>{ const routeId=e.target.closest('[data-city-route-add]')?.dataset.cityRouteAdd || e.target.closest('[data-city-route-new-day]')?.dataset.cityRouteNewDay || e.target.closest('[data-city-route-save]')?.dataset.cityRouteSave; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-city-route-save]')) {$('#cityMismatch').hidden=true; return savePlaces(route.stop_ids);} let day=Number(e.target.closest('[data-city-route-add]')?.dataset.cityDay); if(e.target.closest('[data-city-route-new-day]')) day=addCityDay(route.city); if(day>=0){$('#cityMismatch').hidden=true; state.day=day; browseCity=currentCity(); addRoute(route,day);} return;} const newDayId=e.target.closest('[data-city-new-day]')?.dataset.cityNewDay; if(newDayId){const p=byId.get(newDayId); const idx=addCityDay(p?.city || browseCity); if(idx>=0){$('#cityMismatch').hidden=true; state.day=idx; browseCity=currentCity(); addPlace(p,idx,true);} return;} const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; $('#cityMismatch').hidden=true; savePlaces([saved],'已加入收藏。');} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
@@ -877,6 +890,9 @@
     if (repo) {
       items.push(external(repo, 'GitHub 專案', 'text-link'));
       items.push(external(`${repo}/issues/new/choose`, '合作聯絡・回報更新', 'text-link'));
+      for (const slot of document.querySelectorAll('[data-submit-place]')) {
+        slot.innerHTML = external(`${repo}/issues/new?template=suggest-place.yml`, '投稿你喜歡的目的地', 'text-link');
+      }
     } else {
       items.push('<span class="footer-pill">GitHub 專案・合作聯絡（上線後開啟）</span>');
     }
@@ -959,6 +975,13 @@
       }
     }
     $('#citySwitcher').innerHTML = cities.map(city=>`<button type="button" class="button quiet" data-browse-city="${esc(city.name_zh_hant)}" aria-pressed="false">${esc(city.name_zh_hant)}</button>`).join('');
+    const heroStamps = $('#heroStamps');
+    if (heroStamps) {
+      heroStamps.innerHTML = cities.map(city => {
+        const code = city.airports?.[0]?.code || city.id.toUpperCase().slice(0, 3);
+        return `<button type="button" class="hero-stamp" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><span class="hero-stamp-code">✈ ${esc(code)}</span><span class="hero-stamp-name">${esc(city.name_zh_hant)}</span></button>`;
+      }).join('');
+    }
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
     bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderCards();
