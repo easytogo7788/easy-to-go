@@ -8,12 +8,15 @@ ALLOWED = {"CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY
 
 def main():
     all_ids, all_urls, total = set(), set(), 0
-    for city in ("tokyo", "osaka"):
+    with open(os.path.join(ROOT, "dist", "cities.json"), encoding="utf-8") as f: cities = json.load(f)["cities"]
+    for city_data in cities:
+        city = city_data["id"]
         with open(os.path.join(ROOT, "dist", f"{city}-places.json"), encoding="utf-8") as f: places = json.load(f)
         with open(os.path.join(ROOT, "data", f"{city}-image-ledger.json"), encoding="utf-8") as f: ledger = json.load(f).get("entries", {})
-        assert len(places) == len(ledger) == 80, f"{city}: expected 80 places and ledger entries"
+        assert len(places) == len(ledger), f"{city}: catalog and ledger counts differ"
         for p in places:
             pid = p["id"]; assert pid not in all_ids, f"Duplicate ID: {pid}"; all_ids.add(pid)
+            assert p.get("city_id") == city, f"{pid}: mismatched city_id"
             for field in ("name_zh_hant", "area", "planning_area", "tags", "stay_minutes", "reason", "map_query", "image"):
                 assert p.get(field), f"{pid} missing required field {field}"
             img = p["image"]
@@ -28,12 +31,7 @@ def main():
             total += 1
     with open(os.path.join(ROOT, "dist", "tokyo-archived-places.json"), encoding="utf-8") as f: archived = json.load(f)
     assert not any(p["id"] in all_ids for p in archived), "Archived ID overlaps active catalog"
-    for city, expected in (("fukuoka", 50), ("okinawa", 50)):
-        with open(os.path.join(ROOT, "dist", f"{city}-places.json"), encoding="utf-8") as f: extra = json.load(f)
-        assert len(extra) == expected, f"{city}: expected {expected} places"
-        assert all(p.get("city_id") == city and p.get("checked_at") == "2026-12-14" and isinstance(p.get("source_urls"), list) for p in extra)
-        assert not any(p["id"] in all_ids for p in extra), f"{city}: duplicate ID"
-        all_ids.update(p["id"] for p in extra)
-    print(f"Data validation passed: {len(all_ids)} active (160 real + 100 pending local images), {len(archived)} archived.")
+    assert len(all_ids) == total == len(all_urls), "active image/ID count mismatch"
+    print(f"Data validation passed: {total} active real-image places across {len(cities)} cities, {len(archived)} archived.")
 
 if __name__ == "__main__": main()

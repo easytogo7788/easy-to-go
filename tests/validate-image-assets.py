@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Ensure every active Tokyo/Osaka card has one compact, audited local WebP."""
+"""Ensure every active city card has one compact, audited local WebP."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -23,12 +24,15 @@ def webp_dimensions(raw):
 
 def main():
     places, ledgers = [], {}
-    for city in ("tokyo", "osaka"):
+    cities = json.loads((ROOT / "dist" / "cities.json").read_text(encoding="utf-8"))["cities"]
+    for city_data in cities:
+        city = city_data["id"]
         catalog = json.loads((ROOT / "dist" / f"{city}-places.json").read_text(encoding="utf-8"))
         ledger = json.loads((ROOT / "data" / f"{city}-image-ledger.json").read_text(encoding="utf-8"))["entries"]
-        assert len(catalog) == len(ledger) == 80, f"{city}: expected 80 places and ledger entries"
+        assert len(catalog) == len(ledger), f"{city}: catalog and ledger counts differ"
+        assert all(p.get("city_id") == city for p in catalog), f"{city}: mismatched city_id"
         places.extend(catalog); ledgers.update(ledger)
-    seen = set()
+    seen, hashes = set(), set()
     for place in places:
         pid, image = place["id"], place["image"]
         assert image == ledgers[pid], f"{pid}: catalog and ledger image differ"
@@ -38,11 +42,13 @@ def main():
         assert image["url"] not in seen, f"{pid}: duplicate asset path"; seen.add(image["url"])
         asset = ROOT / "dist" / image["url"]; assert asset.is_file(), f"{pid}: missing local asset"
         raw = asset.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest not in hashes, f"{pid}: duplicate file bytes"; hashes.add(digest)
         assert len(raw) == image["bytes"] <= 160_000, f"{pid}: incorrect or oversized asset"
         assert webp_dimensions(raw) == (640, 360), f"{pid}: file dimensions are not 640x360"
         assert image["width"] == 640 and image["height"] == 360, f"{pid}: ledger dimensions invalid"
         for field in ("source_url", "original_url", "credit", "subject", "risk"): assert image.get(field), f"{pid}: missing {field}"
-    assert len(seen) == 160
-    print("Image assets validated: 160 unique local 640x360 WebP files for 160 active places.")
+    assert len(seen) == len(places) == len(hashes)
+    print(f"Image assets validated: {len(seen)} unique local 640x360 WebP files for {len(places)} active places.")
 
 if __name__ == "__main__": main()
