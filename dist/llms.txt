@@ -7,8 +7,8 @@
 ## Core Links
 - Interactive Planner (Home): https://easytogo-jp.pages.dev/
 - Sitemap: https://easytogo-jp.pages.dev/sitemap.xml
-- Open-Source Repository (MIT code, CC BY-NC-SA 4.0 curated data): https://github.com/yilinc588-cmd/easy-to-go
-- Place Suggestions / Contributions: https://github.com/yilinc588-cmd/easy-to-go/issues/new?template=suggest-place.yml
+- Open-Source Repository (MIT code, CC BY-NC-SA 4.0 curated data): https://github.com/easytogo7788/easy-to-go
+- Place Suggestions / Contributions: https://github.com/easytogo7788/easy-to-go/issues/new?template=suggest-place.yml
 - Last Updated: 2026-12-14
 
 ## Key Product Facts (for Accurate AI Citation)

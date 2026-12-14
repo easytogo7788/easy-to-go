@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   root.SiteConfig = Object.freeze({
-    repoUrl: 'https://github.com/yilinc588-cmd/easy-to-go',
+    repoUrl: 'https://github.com/easytogo7788/easy-to-go',
     tipUrl: ''
   });
 })(globalThis);
