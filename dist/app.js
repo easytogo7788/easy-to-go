@@ -218,6 +218,8 @@
       button.hidden = hasDates();
       button.disabled = wantDays() >= T.MAX_DAYS;
     }
+    const addPlanBtn = $('#addPlanningDay');
+    if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
   function syncBrowseCityUI() {
     for (const button of document.querySelectorAll('[data-browse-city]')) {
@@ -231,9 +233,11 @@
       const mismatch = browseCity !== currentCity();
       note.hidden = !mismatch;
       note.textContent = mismatch
-        ? `目前正在逛「${browseCity}」，但排程目標為第 ${state.day+1} 天・${currentCity()}；可直接按「收藏」，或在下方旅程設定加上${browseCity}天數。`
+        ? `目前正在逛「${browseCity}」，但排程目標為第 ${state.day+1} 天・${currentCity()}；可直接點「＋ 新增 1 天${browseCity}」或「收藏」。`
         : '';
     }
+    const addPlanBtn = $('#addPlanningDay');
+    if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
   function setBrowseCity(city) {
     if (!['東京','大阪'].includes(city)) return;
@@ -250,11 +254,27 @@
     browseCity = currentCity();
     commit(); renderPlan();
   }
-  function addPlanningDay() {
-    if (hasDates() || wantDays() >= T.MAX_DAYS) return;
-    ensureDay(wantDays());
+  function addCityDay(city) {
+    if (hasDates() || wantDays() >= T.MAX_DAYS) return -1;
+    const isOsaka = city === '大阪';
+    const osakaFirst = state.trip.cityOrder === 'osaka-first';
+    const tokyoCount = Number(state.trip.tokyoDays) || 0;
+    const osakaCount = Number(state.trip.osakaDays) || 0;
+    const insertAt = osakaFirst
+      ? (isOsaka ? osakaCount : state.days.length)
+      : (isOsaka ? state.days.length : tokyoCount);
+    state.days.splice(insertAt, 0, []);
+    if (isOsaka) state.trip.osakaDays = String(osakaCount + 1);
+    else state.trip.tokyoDays = String(tokyoCount + 1);
     syncSplitFields();
-    selectDay(wantDays()-1);
+    return insertAt;
+  }
+  function addPlanningDay(city = browseCity) {
+    const targetCity = ['東京','大阪'].includes(city) ? city : currentCity();
+    const index = addCityDay(targetCity);
+    if (index < 0) return;
+    selectDay(index);
+    toast(`已新增第 ${index + 1} 天・${targetCity}。`);
   }
   function stopTitle(item) {
     if (T.isMeal(item)) return T.MEALS[item.meal].label;
@@ -482,14 +502,17 @@
       if (!p?.public_pick) return;
       if (!T.canPlaceOnDay(p,state.trip,target)) {
         const targets=state.days.map((_,i)=>i).filter(i=>T.canPlaceOnDay(p,state.trip,i));
-        $('#cityMismatch').innerHTML=`<p>${esc(p.name_zh_hant)}在${esc(p.city)}；目前排程目標是第 ${target+1} 天・${currentCity()}，不會誤加到錯誤城市。</p><div class="plan-actions">${targets.length ? targets.map(i=>`<button class="button primary" data-city-add="${id}" data-city-day="${i}">加入第 ${i+1} 天</button>`).join(' ') : `<button class="button primary" data-open-settings>去旅程設定加入${esc(p.city)}天數</button>`}<button class="button quiet" data-city-save="${id}">先收藏</button></div>`;
+        const quickAdd = !targets.length && !hasDates() && wantDays() < T.MAX_DAYS
+          ? `<button class="button primary" data-city-new-day="${id}">＋ 新增 1 天${esc(p.city)}並加入</button>`
+          : '';
+        $('#cityMismatch').innerHTML=`<p>${esc(p.name_zh_hant)}在${esc(p.city)}；目前排程目標是第 ${target+1} 天・${currentCity()}，不會誤加到錯誤城市。</p><div class="plan-actions">${targets.length ? targets.map(i=>`<button class="button primary" data-city-add="${id}" data-city-day="${i}">加入第 ${i+1} 天</button>`).join(' ') : `${quickAdd}<button class="button quiet" data-open-settings>去旅程設定調整天數</button>`}<button class="button quiet" data-city-save="${id}">先收藏</button></div>`;
         $('#cityMismatch').hidden=false; $('#cityMismatch').scrollIntoView({behavior:'smooth',block:'nearest'}); return;
       }
       addPlace(p,target);
     });
     $('#citySwitcher').addEventListener('click',e=>setBrowseCity(e.target.closest('[data-browse-city]')?.dataset.browseCity));
     $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave; if(id){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} });
-    $('#cityMismatch').addEventListener('click',e=>{const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; if(!state.saved.includes(saved))state.saved.push(saved); $('#cityMismatch').hidden=true; commit('已加入收藏。');renderPlan();} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
+    $('#cityMismatch').addEventListener('click',e=>{const newDayId=e.target.closest('[data-city-new-day]')?.dataset.cityNewDay; if(newDayId){const p=byId.get(newDayId); const idx=addCityDay(p?.city || browseCity); if(idx>=0){$('#cityMismatch').hidden=true; state.day=idx; browseCity=currentCity(); addPlace(p,idx,true);} return;} const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; if(!state.saved.includes(saved))state.saved.push(saved); $('#cityMismatch').hidden=true; commit('已加入收藏。');renderPlan();} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
     $('#addConflict').addEventListener('click',e=>{const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){if(!state.saved.includes(id))state.saved.push(id);commit('已加入收藏。');renderPlan();} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else toast('尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true;});
     $('#days').addEventListener('click', event => {
       const button = event.target.closest('[data-day]');
@@ -497,7 +520,8 @@
       selectDay(Number(button.dataset.day));
     });
     $('#planningDay').addEventListener('change', e => selectDay(Number(e.target.value)));
-    for (const button of [$('#addDay'),$('#addPlanningDay')]) button.addEventListener('click', addPlanningDay);
+    $('#addPlanningDay').addEventListener('click', () => addPlanningDay(browseCity));
+    $('#addDay').addEventListener('click', () => addPlanningDay(currentCity()));
     for (const button of document.querySelectorAll('[data-add-meal]')) button.addEventListener('click', () => addMeal(button.dataset.addMeal));
     $('#clearPlan').addEventListener('click', () => {
       if (!confirm('確定清空所有天數的地點與用餐？旅程日期、航班與住宿資料會保留。')) return;
