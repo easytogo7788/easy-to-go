@@ -10,6 +10,7 @@
   const LEGACY_IDS = {t1:'tokyo-01', t2:'tokyo-34', t4:'tokyo-16', t5:'tokyo-17', t6:'tokyo-18'};
   const AIRPORTS = {NRT:{label:'成田國際機場 NRT', query:'成田国際空港'}, HND:{label:'羽田機場 HND', query:'東京国際空港 羽田空港'}, KIX:{label:'關西國際機場 KIX',query:'関西国際空港'}, ITM:{label:'大阪國際機場 ITM',query:'大阪国際空港 伊丹空港'}};
   const isCustom = item => Boolean(item && item.custom === true && typeof item.name === 'string' && item.name.trim());
+  const validTime = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || '') ? value : '';
   const isHttpUrl = value => /^https?:\/\//i.test((value || '').trim());
   const stopQuery = (item, byId, city = '東京') => {
     if (isCustom(item)) {
@@ -80,19 +81,38 @@
   function search(query) {
     return `https://www.google.com/maps/search/?${new URLSearchParams({api:'1', query})}`;
   }
+  const SEARCH_ALIASES = Object.freeze({
+    '涉谷':'澀谷','道顿堀':'道頓堀','拉面':'拉麵','浅草':'淺草','东京':'東京','环球':'環球','心斋桥':'心齋橋','难波':'難波','银座':'銀座','秋叶原':'秋葉原','台场':'台場','药妆':'藥妝','烧肉':'燒肉','寿司':'壽司','甜点':'甜點','黑门':'黑門','通天阁':'通天閣','海游馆':'海遊館','铁塔':'鐵塔','晴空塔':'晴空塔','美术馆':'美術館','展望台':'展望台','渋谷':'澀谷'
+  });
+  function normalizeSearch(value) {
+    let text = String(value || '').toLowerCase().replace(/\s+/g,'');
+    for (const [from,to] of Object.entries(SEARCH_ALIASES)) text = text.replaceAll(from,to.toLowerCase());
+    return text;
+  }
+  function placeMatches(place, query, includeDining = false) {
+    const needle = normalizeSearch(query);
+    if (!needle) return true;
+    const primary = [place.name_zh_hant,place.area,place.planning_area,place.reason,place.map_query,...(place.tags||[])].join(' ');
+    const dining = place.dining_hint || '';
+    return normalizeSearch(includeDining ? dining : primary).includes(needle);
+  }
   function rankPlaces(places, main, secondary, editorial, query = '', area = '') {
     const priority = new Map(editorial.map((id,index) => [id,index]));
     const rank = id => priority.get(id) ?? editorial.length;
     const overlap = p => secondary ? Number(p.tags.includes(secondary)) : 0;
-    const needle = (query || '').trim().toLowerCase();
+    const needle = normalizeSearch(query);
     const areaFilter = (area || '').trim();
     return places.filter(p => {
       if (main && !p.tags.includes(main)) return false;
       if (areaFilter && p.planning_area !== areaFilter) return false;
       if (!needle) return true;
-      const haystack = [p.name_zh_hant, p.area, p.planning_area, p.reason, p.map_query, ...(p.tags || [])].join(' ').toLowerCase();
-      return haystack.includes(needle);
+      return placeMatches(p,needle);
     }).sort((a,b) => overlap(b) - overlap(a) || rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
+  }
+  function nearbyDiningMatches(places, main, secondary, editorial, query = '', area = '') {
+    if (!normalizeSearch(query)) return [];
+    const primary = new Set(rankPlaces(places,main,secondary,editorial,query,area).map(p=>p.id));
+    return rankPlaces(places,main,secondary,editorial,'',area).filter(p=>!primary.has(p.id) && placeMatches(p,query,true));
   }
   function durations(items) {
     return items.reduce((sum,item) => {
@@ -120,7 +140,12 @@
     const integer = v => /^(0|[1-9]\d*)$/.test(String(v));
     return Number.isInteger(total) && total>=1 && total<=MAX_DAYS && integer(tokyo) && integer(osaka) && Number(tokyo)+Number(osaka)===total;
   }
-  function dayCity(trip, index) { return Number(trip.osakaDays)>0 && index>=Number(trip.tokyoDays) ? '大阪' : '東京'; }
+  function dayCity(trip, index) {
+    const tokyo = Number(trip.tokyoDays) || 0, osaka = Number(trip.osakaDays) || 0;
+    if (!osaka) return '東京';
+    if (!tokyo) return '大阪';
+    return trip.cityOrder === 'osaka-first' ? (index < osaka ? '大阪' : '東京') : (index < tokyo ? '東京' : '大阪');
+  }
   function canPlaceOnDay(place, trip, index) { return Boolean(place && (place.city || '東京')===dayCity(trip,index)); }
   function changedOccupiedDays(days, before, after) {
     return days.flatMap((items,i)=>items.length && dayCity(before,i)!==dayCity(after,i) ? [i] : []);
@@ -132,7 +157,9 @@
   }
   function transferLink(trip) {
     if (!(Number(trip.tokyoDays)>0 && Number(trip.osakaDays)>0)) return '';
-    return directions(hotelDestination(cityHotel(trip,'東京')),hotelDestination(cityHotel(trip,'大阪')));
+    const from = trip.cityOrder === 'osaka-first' ? '大阪' : '東京';
+    const to = from === '東京' ? '大阪' : '東京';
+    return directions(hotelDestination(cityHotel(trip,from)),hotelDestination(cityHotel(trip,to)));
   }
   function hotelDestination(trip) {
     return trip.hotelAddress?.trim() || (trip.hotelName?.trim() ? `${trip.hotelName.trim()} ${trip.city || '東京'}` : '');
@@ -147,19 +174,25 @@
     if (!hasNightSuggestion && !hasNight) return null;
     return {area:trip.hotelArea, url:directions(stops.length ? stopQuery(stops.at(-1), byId, trip.city) : '', hotelDestination(trip))};
   }
-  function daySchedule(items, flights) {
+  function daySchedule(items, flights, options = {}) {
     const arrival = flights.find(f=>f.type==='arrival' && f.clearance);
     const clearance = arrival?.clearance;
-    const clock = value => Number(value.slice(11,13))*60 + Number(value.slice(14,16));
+    const clock = value => {
+      const match = /(?:T|^)(\d\d):(\d\d)$/.exec(value || '');
+      return match ? Number(match[1]) * 60 + Number(match[2]) : 0;
+    };
     const overnight = clearance && clearance.slice(0,10)!==arrival.time.slice(0,10);
-    const start = clearance ? clock(clearance) + (overnight ? 1440 : 0) : 540;
+    const transferStart = validTime(options.transferArrival);
+    const start = clearance ? clock(clearance) + (overnight ? 1440 : 0) : transferStart ? clock(transferStart) : 540;
     const suggestions = [];
     const warnings = dayWarnings(flights,0);
-    if (overnight || warnings.includes('early-departure')) return {start,suggestions};
+    if (overnight || warnings.includes('early-departure') || (clearance && clock(clearance) >= 1200)) return {start,suggestions};
     const pending = new Set(['lunch','dinner'].filter(kind=>!items.some(item=>item.meal===kind)));
+    if (clearance && clock(clearance) >= 900) pending.delete('lunch');
     let minutes = start, dinnerFinished = false, nightSuggested = false;
+    const conflicts = [];
     for (let index=0; index<=items.length && minutes<1440; index++) {
-      // Offer lunch before the dinner window, even when arrivals start after 11:30.
+      // Only offer meals at their natural boundary; late arrivals never get an auto lunch.
       if (minutes>=690 && minutes<1080 && pending.delete('lunch')) suggestions.push({kind:'lunch',index,minutes});
       if (minutes>=1080 && pending.delete('dinner')) suggestions.push({kind:'dinner',index,minutes});
       if (dinnerFinished && minutes>=1170 && !nightSuggested && !warnings.includes('rest')) {
@@ -167,10 +200,16 @@
         nightSuggested = true;
       }
       if (index===items.length) break;
+      const fixed = validTime(items[index].fixedTime);
+      if (fixed) {
+        const target = clock(fixed);
+        if (minutes > target) conflicts.push({id:items[index].id || '',name:items[index].name || '',fixedTime:fixed,lateBy:minutes-target});
+        else minutes = target;
+      }
       minutes += items[index].mins;
       if (items[index].meal==='dinner') dinnerFinished = true;
     }
-    return {start,suggestions};
+    return conflicts.length ? {start,suggestions,conflicts} : {start,suggestions};
   }
   function sanitizeCustomStop(item, fallbackIndex) {
     const name = typeof item?.name === 'string' ? item.name.trim().slice(0, 80) : '';
@@ -179,7 +218,8 @@
     const area = typeof item?.area === 'string' ? item.area.trim().slice(0, 60) : '';
     const note = typeof item?.note === 'string' ? item.note.trim().slice(0, 200) : '';
     const mapQuery = typeof item?.map_query === 'string' ? item.map_query.trim().slice(0, 240) : '';
-    return {custom:true, id:rawId, name, area, note, map_query:mapQuery, mins:validMinutes(item?.mins, 60)};
+    const fixedTime = validTime(item?.fixedTime);
+    return {custom:true, id:rawId, name, area, note, map_query:mapQuery, ...(fixedTime ? {fixedTime} : {}), mins:validMinutes(item?.mins, 60)};
   }
   function restoreState(raw, places) {
     const valid = new Map(places.map(p => [p.id, p]));
@@ -193,7 +233,8 @@
       flightOut:value('flightOut'), flightBack:value('flightBack'), hotelName:value('hotelName'), hotelAddress:value('hotelAddress'),
       hotelArea:HOTEL_AREAS.includes(value('hotelArea')) ? value('hotelArea') : '',
       tokyoDays:value('tokyoDays'),osakaDays:value('osakaDays'),osakaHotelName:value('osakaHotelName'),osakaHotelAddress:value('osakaHotelAddress'),
-      osakaHotelArea:OSAKA_HOTEL_AREAS.includes(value('osakaHotelArea')) ? value('osakaHotelArea') : ''
+      osakaHotelArea:OSAKA_HOTEL_AREAS.includes(value('osakaHotelArea')) ? value('osakaHotelArea') : '',
+      cityOrder:value('cityOrder') === 'osaka-first' ? 'osaka-first' : 'tokyo-first', transferArrival:validTime(value('transferArrival'))
     };
     let customSeq = 1;
     let days = (Array.isArray(raw?.days) ? raw.days : []).slice(0, MAX_DAYS).map(day => {
@@ -220,7 +261,8 @@
         const p = valid.get(item?.id) || valid.get(LEGACY_IDS[item?.id]);
         if (!p || seen.has(p.id)) return [];
         seen.add(p.id);
-        return [{id:p.id, mins:validMinutes(item.mins,p.stay_minutes)}];
+        const fixedTime=validTime(item?.fixedTime);
+        return [{id:p.id, mins:validMinutes(item.mins,p.stay_minutes), ...(fixedTime ? {fixedTime} : {})}];
       });
     });
     if (!days.length) days = [[]];
@@ -230,28 +272,35 @@
       trip.tokyoDays=String(days.length); trip.osakaDays='0';
     }
     days = days.map((items,i)=>items.filter(item=>isMeal(item)||isCustom(item)||canPlaceOnDay(valid.get(item.id),trip,i)));
-    return {trip, days, day:Math.max(0, Math.min(days.length - 1, Number.isInteger(raw?.day) ? raw.day : 0))};
+    const saved = [...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id=>typeof id==='string' && valid.has(id)))];
+    return {trip, days, saved, day:Math.max(0, Math.min(days.length - 1, Number.isInteger(raw?.day) ? raw.day : 0))};
   }
-  function compactState(state) {
+  function compactState(state, options = {}) {
+    const includeFlights = Boolean(options.includeFlights || options.includeFlightInfo);
+    const includeHotels = Boolean(options.includeHotels || options.includeHotelInfo);
+    const includeNotes = Boolean(options.includeNotes || options.includeCustomNotes);
     const trip = {};
     for (const [k, v] of Object.entries(state?.trip || {})) {
-      if (typeof v === 'string' && v.trim() && !(k === 'people' && v === '2 位旅人')) trip[k] = v.trim();
+      const flight = ['arrivalAirport','departureAirport','landing','departure','flightOut','flightBack'].includes(k);
+      const hotel = ['hotelName','hotelAddress','hotelArea','osakaHotelName','osakaHotelAddress','osakaHotelArea'].includes(k);
+      if (typeof v === 'string' && v.trim() && !(k === 'people' && v === '2 位旅人') && (!flight || includeFlights) && (!hotel || includeHotels)) trip[k] = v.trim();
     }
     const days = (state?.days || [[]]).map(day => day.map(item => {
       if (isMeal(item)) return {meal:item.meal, mins:item.mins};
       if (isCustom(item)) {
         const out = {custom:true, id:item.id, name:item.name, mins:item.mins};
         if (item.area) out.area = item.area;
-        if (item.note) out.note = item.note;
+        if (item.note && includeNotes) out.note = item.note;
         if (item.map_query) out.map_query = item.map_query;
+        if (item.fixedTime) out.fixedTime = item.fixedTime;
         return out;
       }
-      return {id:item.id, mins:item.mins};
+      return {id:item.id, mins:item.mins, ...(item.fixedTime ? {fixedTime:item.fixedTime} : {})};
     }));
-    return {v:1, trip, days, day:state?.day || 0};
+    return {v:1, trip, days, saved:Array.isArray(state?.saved) ? state.saved : [], day:state?.day || 0};
   }
-  function encodeShare(state) {
-    const json = JSON.stringify(compactState(state));
+  function encodeShare(state, options) {
+    const json = JSON.stringify(compactState(state,options));
     const bytes = new TextEncoder().encode(json);
     let binary = '';
     for (let i = 0; i < bytes.length; i += 0x8000) {
@@ -288,21 +337,25 @@
     const summary = summarizeState(state);
     if (summary.stops > 0 || summary.meals > 0) return true;
     const trip = state?.trip || {};
-    return Object.entries(trip).some(([k, v]) => !['tokyoDays','osakaDays'].includes(k) && Boolean(v) && !(k === 'people' && v === '2 位旅人'));
+    return Object.entries(trip).some(([k, v]) => !['tokyoDays','osakaDays','cityOrder'].includes(k) && Boolean(v) && !(k === 'people' && v === '2 位旅人'));
   }
-  function formatItineraryText(state, byId) {
+  function formatItineraryText(state, byId, options = {}) {
+    const includeFlights = Boolean(options.includeFlights || options.includeFlightInfo);
+    const includeHotels = Boolean(options.includeHotels || options.includeHotelInfo);
+    const includeNotes = Boolean(options.includeNotes || options.includeCustomNotes);
     const tr = state?.trip || {};
     const lines = ['【Easy to Go｜日本自由行行程】'];
     const count = dateCount(tr.start, tr.end);
     if (count) lines.push(`日期：${tr.start} ～ ${tr.end}（${count} 天） · ${tr.people || '2 位旅人'}`);
     else lines.push(`天數：共 ${state.days.length} 天 · ${tr.people || '2 位旅人'}`);
-    if (tr.flightOut || tr.landing) {
+    if (includeFlights && (tr.flightOut || tr.landing)) {
       lines.push(`去程：${[AIRPORTS[tr.arrivalAirport]?.label, tr.flightOut, tr.landing ? tr.landing.replace('T', ' ') : ''].filter(Boolean).join(' · ')}`);
     }
-    if (tr.flightBack || tr.departure) {
+    if (includeFlights && (tr.flightBack || tr.departure)) {
       lines.push(`回程：${[AIRPORTS[tr.departureAirport]?.label, tr.flightBack, tr.departure ? tr.departure.replace('T', ' ') : ''].filter(Boolean).join(' · ')}`);
     }
     for (const city of ['東京','大阪']) {
+      if (!includeHotels) continue;
       const h=cityHotel(tr,city), fields=[h.hotelName,h.hotelArea,h.hotelAddress].filter(Boolean);
       if(fields.length) lines.push(`${city}住宿：${fields.join(' · ')}`);
     }
@@ -321,7 +374,7 @@
           return;
         }
         if (isCustom(item)) {
-          const extra = [item.area, item.note].filter(Boolean).join(' · ');
+          const extra = [item.area, includeNotes ? item.note : ''].filter(Boolean).join(' · ');
           lines.push(`  ${idx + 1}. [自訂] ${item.name}（${item.mins} 分）${extra ? ` - ${extra}` : ''}`);
           return;
         }
@@ -331,5 +384,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, addMinutes, flightForDay, dayWarnings, directions, search, rankPlaces, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

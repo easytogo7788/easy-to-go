@@ -18,7 +18,7 @@ for (const {entries, hint} of dining.areas) {
 }
 const {images, license_url, license_note} = require('../data/editorial-images.json');
 function photoFor(tags) {
-  const rules = [['美食必吃','food'], ['夜景・展望台','night'], ['美術館・展覽','architecture'], ['文青散步','garden'], ['經典景點','classic'], ['逛街購物','architecture'], ['動漫・遊戲','architecture'], ['親子景點','garden']];
+  const rules = [['美食街區','food'], ['夜景・展望台','night'], ['美術館・展覽','architecture'], ['文青散步','garden'], ['經典景點','classic'], ['逛街購物','architecture'], ['動漫・遊戲','architecture'], ['親子景點','garden']];
   const picked = images[rules.find(([tag]) => tags.includes(tag))[1]];
   return {...picked, license_url, license_note};
 }
@@ -70,7 +70,7 @@ const publicPlaces = reviewed.map((line,i) => {
   if (status !== '新增候選（未上架）' || !extra || extra.area!==area || extra.tags!==rawTags || extra.booking!==booking || extra.official!==official || extra.source!==sources || !['是','否'].includes(booking) || !https(official)) {
     throw new Error(`Review CSV and research disagree on ${name}`);
   }
-  const hint = extra.dining_hint || places.find(p=>p.area===area)?.dining_hint || (tags.includes('美食必吃')
+  const hint = extra.dining_hint || places.find(p=>p.area===area)?.dining_hint || (tags.includes('美食街區')
     ? '可沿街看餐飲選擇與門口價目，再決定是否停留；不指定店家。'
     : `可在${area.split('・').at(-1)}一帶找定食、簡餐或小吃；想縮短步行，先看往下一站方向的選項。`);
   return {id:extra.id, name_zh_hant:name, city:'東京', area, tags, stay_minutes:extra.stay_minutes, reason:extra.reason, source_urls,

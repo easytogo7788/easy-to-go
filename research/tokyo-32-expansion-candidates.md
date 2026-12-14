@@ -10,10 +10,10 @@
 | 4 | 高圓寺純情商店街 | 杉並・高圓寺北口 | 文青散步、逛街購物 | 75 | 先逛北口商店街看日常小店，想翻古著再延伸到車站南側，不和下北澤排成同一站。 | 否 | https://www.kouenji.or.jp/ | https://www.gotokyo.org/jp/destinations/western-tokyo/koenji/index.html | 高圓寺—中野半日 |
 | 5 | 中野百老匯 | 中野・中野站北口 | 動漫・遊戲、逛街購物 | 100 | 想找絕版模型、二手漫畫和老玩具，可在同一棟慢慢比，比起只逛新品商場更適合尋寶。 | 否 | https://nakano-broadway.com/aboutus/ | https://fellmarlin.com/nakano-broadway | 中野—高圓寺半日 |
 | 6 | 代官山蔦屋書店 | 澀谷・代官山 | 文青散步、逛街購物 | 65 | 逛設計、攝影與生活類書架，也能把這站當成從代官山步行前往中目黑的起點。 | 否 | https://store.tsite.jp/daikanyama/ | https://kimiyo.tw/daikanyama | 代官山—中目黑半日 |
-| 7 | 柴又帝釋天與參道 | 葛飾・柴又 | 經典景點、文青散步、美食必吃 | 90 | 從車站沿參道逛老舖，再進題經寺看木雕；草糰子可當沿途小吃，不另指定店家。 | 否 | https://www.taishakuten.com/en/visit-info | https://jessy.tw/tokyo3 | 柴又半日；接山本亭 |
+| 7 | 柴又帝釋天與參道 | 葛飾・柴又 | 經典景點、文青散步、美食街區 | 90 | 從車站沿參道逛老舖，再進題經寺看木雕；草糰子可當沿途小吃，不另指定店家。 | 否 | https://www.taishakuten.com/en/visit-info | https://jessy.tw/tokyo3 | 柴又半日；接山本亭 |
 | 8 | 山本亭 | 葛飾・柴又 | 文青散步 | 50 | 帝釋天後換個步調，在老宅的榻榻米空間看庭園；不必另安排茶席才值得來。 | 否 | https://www.katsushika-kanko.com/yamamoto/y3-information/index.html | https://jessy.tw/tokyo3 | 柴又半日；接帝釋天 |
 | 9 | 龜戶天神社 | 江東・龜戶 | 經典景點、文青散步 | 45 | 走過太鼓橋看池景和遠處晴空塔；春季碰上紫藤開花可多留一些時間。 | 否 | https://kameidotenjin-sha.jp/ | https://kimiyo.tw/wisteria-flowers/ | 龜戶—錦糸町半日 |
-| 10 | 巢鴨地藏通商店街 | 豐島・巢鴨 | 文青散步、逛街購物、美食必吃 | 75 | 日常用品、小吃與高岩寺都可沿街順遊；想逛東京的生活型商店街，可選這一站。 | 否 | https://sugamo.or.jp/ | https://banbi.tw/sugamo-tokyo | 巢鴨—駒込半日 |
+| 10 | 巢鴨地藏通商店街 | 豐島・巢鴨 | 文青散步、逛街購物、美食街區 | 75 | 日常用品、小吃與高岩寺都可沿街順遊；想逛東京的生活型商店街，可選這一站。 | 否 | https://sugamo.or.jp/ | https://banbi.tw/sugamo-tokyo | 巢鴨—駒込半日 |
 | 11 | 小石川後樂園 | 文京・後樂 | 文青散步、經典景點 | 75 | 繞池看橋與假山，給水道橋行程留一段安靜的散步時間。 | 否 | https://www.tokyo-park.or.jp/park/koishikawakorakuen/index.html | https://gototravel.tw/koishikawa-korakuen-garden | 飯田橋—後樂園半日 |
 | 12 | 六義園 | 文京・本駒込 | 文青散步、經典景點 | 75 | 沿池走一圈，從不同角度看築山與倒影；此卡指日間參觀，不含另售票的夜間活動。 | 否 | https://www.tokyo-park.or.jp/park/rikugien/index.html | https://gototravel.tw/rikugien-gardens/ | 駒込—巢鴨半日 |
 | 13 | 濱離宮恩賜庭園 | 中央・濱離宮庭園 | 文青散步、經典景點 | 90 | 沿潮入之池走到水邊茶屋，看傳統庭園與汐留高樓同框；可從築地接著走。 | 否 | https://www.gotokyo.org/tc/spot/20/index.html | https://gototravel.tw/hama-rikyu-gardens | 築地—汐留半日 |
@@ -33,7 +33,7 @@
 | 27 | KITTE 丸之內屋頂花園 | 千代田・丸之內 | 夜景・展望台 | 35 | 從六樓往下看東京站紅磚站房和鐵道，適合把原先的車站外觀行程延伸到傍晚。 | 否 | https://marunouchi.jp-kitte.jp/guide/facilities.jsp | https://journey.tw/jptower-kitte | 東京站—丸之內傍晚 |
 | 28 | 惠比壽花園廣場 SKY LOUNGE | 澀谷・惠比壽 | 夜景・展望台 | 35 | 在高樓公共展望區短停看東京鐵塔，不必預訂同層餐廳；可用來收尾代官山散步。 | 否 | https://gardenplace.jp/special_topic/detail/topofyebisu | https://gototravel.tw/yebisu-garden-place-night-view | 代官山—惠比壽傍晚 |
 | 29 | 晴海碼頭公園 | 中央・晴海 | 夜景・展望台、文青散步、親子景點 | 60 | 白天可走草地與遊具區，傍晚到水邊看彩虹大橋；和台場是不同的觀景側。 | 否 | https://www.tptc.co.jp/park/02_01 | https://tokyo-trip.org/spot/visiting/tk1212/ | 勝鬨—晴海灣岸傍晚 |
-| 30 | 新宿黃金街 | 新宿・歌舞伎町 | 美食必吃、文青散步 | 75 | 放在晚餐後，沿狹窄巷弄感受昭和酒吧文化；多數店晚間才營業，請選門口有價格或歡迎旅客標示的店。 | 否 | https://www.gotokyo.org/tc/spot/62/index.html | https://www.gltjp.com/zh-hant/directory/item/11027/ | 新宿夜晚；接東京都廳或歌舞伎町 |
+| 30 | 新宿黃金街 | 新宿・歌舞伎町 | 美食街區、文青散步 | 75 | 放在晚餐後，沿狹窄巷弄感受昭和酒吧文化；多數店晚間才營業，請選門口有價格或歡迎旅客標示的店。 | 否 | https://www.gotokyo.org/tc/spot/62/index.html | https://www.gltjp.com/zh-hant/directory/item/11027/ | 新宿夜晚；接東京都廳或歌舞伎町 |
 | 31 | 荒川遊園 | 荒川・西尾久 | 親子景點 | 135 | 搭都電到公園，挑摩天輪、小型遊具或動物區；適合不想把一整天留給大型樂園的家庭。 | 否 | https://www.city.arakawa.tokyo.jp/a038/yuuen/news/yoyaku_cyuuijikou.html | https://kids.rurubu.jp/article/92871/ | 都電荒川線—西尾久半日 |
 | 32 | 高尾山（高尾山口至山頂） | 八王子・高尾町 | 經典景點、文青散步 | 210 | 以高尾山口為導航起點，可搭纜車後再步行到藥王院和山頂，留半天並按體力調整。 | 否 | https://www.takaotozan.co.jp/ | https://shinblog.com.tw/takao | 高尾山獨立半日至一日 |
 
@@ -41,9 +41,9 @@
 
 | 序號 | 地點 | 區域 | 固定標籤 | 建議停留（分鐘） | 短推薦理由 | 需預約 | 官方連結 | 攻略來源 URL | 建議規劃區域 | Google Maps 搜尋詞 | 用餐提示 |
 |---:|---|---|---|---:|---|---|---|---|---|---|---|
-| 33 | 月島文字燒街 | 中央・月島 | 美食必吃 | 75 | 沿西仲通挑一段散步，想體驗鐵板文字燒再找位子，適合當灣岸行程的晚餐區。 | 否 | https://visit.monja.gr.jp/ja/ | https://www.gotokyo.org/tc/spot/85/index.html | 月島—佃島；可接築地或豐洲 | 月島もんじゃストリート 月島西仲通り | 沿西仲通比較文字燒與大阪燒的配料和價位，再決定在哪裡坐下。 |
-| 34 | 新宿回憶橫丁 | 新宿・西新宿／新宿站西口 | 美食必吃 | 60 | 從新宿站西口走進窄巷看串燒攤與老招牌，適合傍晚短停；和歌舞伎町的黃金街分開排。 | 否 | https://shinjuku-omoide.com/ | https://gototravel.tw/shinjuku-omoide-yokocho/ | 新宿西口傍晚；可接東京都廳 | 新宿西口 思い出横丁 | 巷內可找串燒、居酒屋或拉麵；座位較少，同行人多可先看店外座位資訊。 |
-| 35 | 吉祥寺口琴橫丁 | 武藏野・吉祥寺本町／吉祥寺站北口 | 美食必吃、逛街購物 | 60 | 從吉祥寺站北口鑽進小巷，邊逛小店邊找小吃，適合在井之頭公園散步後收尾。 | 否 | https://musashino-kanko.com/area/kichijouji/harmonica_street/ | https://bobbytravel.tw/kichijoji/ | 吉祥寺半日；可接井之頭公園或吉卜力美術館 | 吉祥寺 ハーモニカ横丁 北口 | 可以先找小點心或外帶；晚上再按巷內居酒屋的價目與座位挑選。 |
+| 33 | 月島文字燒街 | 中央・月島 | 美食街區 | 75 | 沿西仲通挑一段散步，想體驗鐵板文字燒再找位子，適合當灣岸行程的晚餐區。 | 否 | https://visit.monja.gr.jp/ja/ | https://www.gotokyo.org/tc/spot/85/index.html | 月島—佃島；可接築地或豐洲 | 月島もんじゃストリート 月島西仲通り | 沿西仲通比較文字燒與大阪燒的配料和價位，再決定在哪裡坐下。 |
+| 34 | 新宿回憶橫丁 | 新宿・西新宿／新宿站西口 | 美食街區 | 60 | 從新宿站西口走進窄巷看串燒攤與老招牌，適合傍晚短停；和歌舞伎町的黃金街分開排。 | 否 | https://shinjuku-omoide.com/ | https://gototravel.tw/shinjuku-omoide-yokocho/ | 新宿西口傍晚；可接東京都廳 | 新宿西口 思い出横丁 | 巷內可找串燒、居酒屋或拉麵；座位較少，同行人多可先看店外座位資訊。 |
+| 35 | 吉祥寺口琴橫丁 | 武藏野・吉祥寺本町／吉祥寺站北口 | 美食街區、逛街購物 | 60 | 從吉祥寺站北口鑽進小巷，邊逛小店邊找小吃，適合在井之頭公園散步後收尾。 | 否 | https://musashino-kanko.com/area/kichijouji/harmonica_street/ | https://bobbytravel.tw/kichijoji/ | 吉祥寺半日；可接井之頭公園或吉卜力美術館 | 吉祥寺 ハーモニカ横丁 北口 | 可以先找小點心或外帶；晚上再按巷內居酒屋的價目與座位挑選。 |
 | 36 | Animate 池袋總店 | 豐島・東池袋 | 動漫・遊戲、逛街購物 | 75 | 按喜歡的作品挑樓層逛漫畫、角色周邊，還可和 Sunshine City 放在同一個下午。 | 否 | https://www.animate.co.jp/shop/ikebukuro/access/ | https://www.animate.co.jp/shop/ikebukuro/floor/ | 池袋東口半日；可接陽光水族館 | アニメイト池袋本店 東池袋 | 池袋東口有拉麵、定食與商場餐飲；準備去陽光水族館也可往 Sunshine City 找吃的。 |
 | 37 | 杉並動畫博物館 | 杉並・上荻 | 動漫・遊戲、美術館・展覽 | 80 | 想了解動畫怎麼做，可先看製作流程與歷史展示，再按時段決定要不要看放映。 | 否 | https://sam.or.jp/english_access | https://www.gotokyo.org/tc/spot/173/index.html | 荻窪—西荻窪半日 | 東京工芸大学 杉並アニメーションミュージアム 杉並会館 | 可在參觀前後到荻窪站附近找定食或簡餐，不用為了找餐廳繞路。 |
 | 38 | 東京動漫中心 in DNP PLAZA SHIBUYA | 澀谷・神南／澀谷 MODI 2 樓 | 動漫・遊戲、美術館・展覽 | 75 | 適合配合喜歡的作品看輪替企劃展，再接澀谷 PARCO；展覽可能採指定時段，先查當期票務。 | 否 | https://tokyoanimecenter.jp/access/ | https://tokyoanimecenter.jp/ | 澀谷神南半日；可接澀谷 PARCO | 東京アニメセンター in DNP PLAZA SHIBUYA 渋谷モディ 2階 | 可往神南或公園通找咖啡、簡餐，或在澀谷站周邊商場挑餐廳。 |

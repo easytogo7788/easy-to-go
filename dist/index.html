@@ -26,12 +26,12 @@
     <section class="hero wrap" aria-labelledby="title">
       <div><p class="eyebrow">TOKYO & OSAKA, YOUR WAY</p>
         <h1 id="title">把喜歡的東京與大阪，<br><em>排進旅程裡。</em></h1>
-        <p>從東京與大阪的編輯推薦裡，挑出你想去的那幾站。</p>
-        <a class="button primary" href="#start">開始規劃</a> <a class="button quiet" href="#explore">探索目的地</a>
+        <p>先逛地點、收藏，再慢慢安排行程。</p>
+        <a class="button primary" href="#explore">探索目的地</a>
       </div>
       <div class="hero-mark" aria-hidden="true"><span>東</span><span>京</span><small>旅 行 筆 記</small></div>
     </section>
-    <section class="wrap section" id="start" aria-labelledby="trip-title">
+    <section class="wrap section" id="start" aria-labelledby="trip-title" hidden>
       <p class="eyebrow">01 / YOUR TRIP</p><h2 id="trip-title">旅程設定</h2>
       <p>選好日期並儲存，就會建立每日行程（最多 14 天）。航班與住宿可晚點填。</p>
       <form id="tripForm" class="panel">
@@ -43,6 +43,8 @@
         <div class="form-grid city-allocation">
           <label>東京幾天<input type="number" id="tokyoDays" name="tokyoDays" min="0" max="14" step="1"></label>
           <label>大阪幾天<input type="number" id="osakaDays" name="osakaDays" min="0" max="14" step="1"></label>
+          <label>城市順序<select id="cityOrder" name="cityOrder"><option value="tokyo-first">東京 → 大阪</option><option value="osaka-first">大阪 → 東京</option></select></label>
+          <label>城市移動日預計抵達時間（選填）<input type="time" id="transferArrival" name="transferArrival"></label>
         </div>
         <p class="fine" id="allocationSummary">先選日期；東京在前，大阪在後。</p>
         <details class="flight" id="flightFields">
@@ -76,7 +78,8 @@
       </form>
     </section>
     <section class="wrap section" id="explore" aria-labelledby="explore-title">
-      <p class="eyebrow">02 / EXPLORE JAPAN</p><h2 id="explore-title">這次，想怎麼玩？</h2>
+      <p class="eyebrow">01 / EXPLORE JAPAN</p><h2 id="explore-title">這次，想怎麼玩？</h2>
+      <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"><button type="button" class="button primary" data-browse-city="東京" aria-pressed="true">東京</button><button type="button" class="button quiet" data-browse-city="大阪" aria-pressed="false">大阪</button></div>
       <div class="panel planning-tools">
         <div class="planning-controls">
           <label>先選要規劃的天數<select id="planningDay" disabled></select></label>
@@ -88,7 +91,7 @@
       <p class="filter-label" id="mainTagLabel">主標籤（單選）</p>
       <div class="filters" id="filters" role="group" aria-labelledby="mainTagLabel"></div>
       <div class="filter-controls">
-        <label>關鍵字搜尋<input type="search" id="searchInput" placeholder="搜尋當天城市的地點或區域" maxlength="50"></label>
+        <label>關鍵字搜尋<input type="search" id="searchInput" placeholder="搜尋地點、區域或別名（如道顿堀、拉面）" maxlength="50"></label>
         <label>區域篩選（選填）<select id="areaFilter"><option value="">全部區域</option></select></label>
         <label>輔助標籤（選填）<select id="secondaryTag" disabled><option value="">不加輔助標籤</option></select></label>
         <button type="button" class="button quiet" id="resetFilters" hidden>清除篩選</button>
@@ -99,8 +102,11 @@
       <button type="button" class="button quiet show-more" id="showMore" aria-controls="cards" hidden>查看更多</button>
     </section>
     <section class="planner section" id="planner" aria-labelledby="plan-title" tabindex="-1"><div class="wrap">
-      <p class="eyebrow">03 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
+      <p class="eyebrow">02 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
       <p>相鄰兩站之間可跳轉 Google Maps 查路線；本站不提供即時交通或路程時間。</p>
+      <details id="tripSettings" class="panel trip-settings"><summary>旅程設定（日期、城市、航班與住宿）</summary></details>
+      <section class="panel saved-panel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
+      <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>
       <div class="panel share-banner" id="shareBanner" role="region" aria-label="匯入分享行程" hidden>
         <p id="shareBannerText"></p>
         <div class="plan-actions">
@@ -131,6 +137,7 @@
               <label>區域（選填）<input type="text" id="customArea" name="area" maxlength="60" placeholder="例如：新宿西口"></label>
               <label>停留分鐘<input type="number" id="customMins" name="mins" min="5" max="1440" step="1" value="60"></label>
               <label>備註（選填）<input type="text" id="customNote" name="note" maxlength="200" placeholder="例如：已訂位 18:30／訂位代號"></label>
+              <label>固定時間（選填）<input type="time" id="customFixedTime" name="fixedTime"></label>
               <label class="span-2">Google Maps 關鍵字或網址（選填）<input type="text" id="customMapQuery" name="map_query" maxlength="240" placeholder="留空會自動用「名稱＋當天城市」搜尋；也可貼 Google Maps 連結"></label>
             </div>
             <button type="submit" class="button primary">加入目前這一天</button>
@@ -140,6 +147,9 @@
         <div class="plan-actions"><button type="button" class="button quiet" id="addDay" hidden>＋ 新增一天</button><button type="button" class="button quiet" id="clearPlan" disabled>清空地點與用餐</button></div>
         <div class="share-box" role="group" aria-label="分享與備份行程">
           <p class="filter-label">分享與備份</p>
+          <label class="share-privacy"><input type="checkbox" id="shareFlights"> 包含航班資訊（航班號／時間／機場）</label>
+          <label class="share-privacy"><input type="checkbox" id="shareHotels"> 包含住宿資訊（名稱／地址／區域）</label>
+          <label class="share-privacy"><input type="checkbox" id="shareNotes"> 包含自訂地點備註（例如訂位代號）</label>
           <div class="plan-actions share-actions">
             <button type="button" class="button primary" id="shareLink">複製分享連結</button>
             <button type="button" class="button quiet" id="copyText">複製文字行程（貼 LINE）</button>

@@ -5,9 +5,9 @@
 | 序號 | 地點 | 區域 | 固定標籤 | 建議停留（分鐘） | 短推薦理由 | 來源 URL |
 |---:|---|---|---|---:|---|---|
 | 1 | 淺草寺 | 台東・淺草 | 經典景點 | 45 | 從雷門走到本堂參拜，適合作為淺草半日遊的主站。 | https://boo2k.com/tokyo-asakusa/ |
-| 2 | 仲見世通 | 台東・淺草 | 美食必吃、逛街購物、經典景點 | 35 | 參拜前後順路買小吃和伴手禮，不購物可與淺草寺合排。 | https://boo2k.com/tokyo-asakusa/ |
+| 2 | 仲見世通 | 台東・淺草 | 美食街區、逛街購物、經典景點 | 35 | 參拜前後順路買小吃和伴手禮，不購物可與淺草寺合排。 | https://boo2k.com/tokyo-asakusa/ |
 | 3 | 合羽橋道具街 | 台東・西淺草 | 逛街購物、文青散步 | 75 | 在同一條街比較碗盤、刀具和食品模型。 | https://decolifetw.com/asakusa-half-day/ · https://www.gotokyo.org/tc/spot/59/index.html |
-| 4 | 淺草牛かつ | 台東・雷門 | 美食必吃 | 45 | 逛完淺草可接一餐炸牛排，用桌上鐵板調整熟度；候位時間待核。 | https://sainteat.tw/%E6%B7%BA%E8%8D%89%E7%82%B8%E7%89%9B%E6%8E%92/ · https://boo2k.com/asakusa-gyu-katsu/ |
+| 4 | 淺草牛かつ | 台東・雷門 | 美食街區 | 45 | 逛完淺草可接一餐炸牛排，用桌上鐵板調整熟度；候位時間待核。 | https://sainteat.tw/%E6%B7%BA%E8%8D%89%E7%82%B8%E7%89%9B%E6%8E%92/ · https://boo2k.com/asakusa-gyu-katsu/ |
 | 5 | 隅田公園（淺草側） | 台東・花川戶 | 文青散步、夜景・展望台 | 40 | 不必登塔也能從河岸拍到晴空塔，適合接在淺草寺後。 | https://decolifetw.com/asakusa-half-day/ |
 | 6 | 東京晴空塔 | 墨田・押上 | 經典景點、夜景・展望台 | 90 | 登高看東京東側天際線，停留時間不含樓下商場。 | https://alinalife.tw/tokyo-skytree/ |
 | 7 | 墨田水族館 | 墨田・押上 | 親子景點 | 75 | 在晴空塔城看企鵝和水母，下雨也能排。 | https://boo2k.com/tokyo-asakusa/ · https://www.gotokyo.org/jp/spot/67/index.html |
@@ -15,8 +15,8 @@
 | 9 | 上野動物園 | 台東・上野 | 親子景點 | 150 | 可以讓孩子先挑想看的動物，再留一個上午慢慢走。 | https://bobbytravel.tw/ueno/ |
 | 10 | 東京國立博物館 | 台東・上野 | 美術館・展覽 | 120 | 想看日本文物可以選一兩館細逛，不必一次走完。 | https://bobbytravel.tw/ueno/ · https://www.japan.travel/tw/itineraries/shrines-museums-and-parks-in-tokyo/ |
 | 11 | 國立科學博物館 | 台東・上野 | 親子景點、美術館・展覽 | 120 | 從恐龍和自然史展區切入，帶小朋友也能按興趣挑展。 | https://bobbytravel.tw/ueno/ · https://www.japan.travel/tw/spot/664/ |
-| 12 | 阿美橫丁 | 台東・上野／御徒町 | 美食必吃、逛街購物 | 75 | 逛完上野順路採買零食、藥妝，餓了再找小吃。 | https://bobbytravel.tw/ameya-yokocho/ |
-| 13 | 谷中銀座商店街 | 台東・谷中 | 美食必吃、逛街購物、文青散步 | 60 | 從夕陽階梯走進老商店街，買份小吃再慢慢逛。 | https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html |
+| 12 | 阿美橫丁 | 台東・上野／御徒町 | 美食街區、逛街購物 | 75 | 逛完上野順路採買零食、藥妝，餓了再找小吃。 | https://bobbytravel.tw/ameya-yokocho/ |
+| 13 | 谷中銀座商店街 | 台東・谷中 | 美食街區、逛街購物、文青散步 | 60 | 從夕陽階梯走進老商店街，買份小吃再慢慢逛。 | https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html |
 | 14 | 根津神社 | 文京・根津 | 文青散步 | 45 | 可安排短停看朱紅鳥居，再把時間留給谷根千巷弄。 | https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html |
 | 15 | 明治神宮 | 澀谷・原宿 | 經典景點 | 75 | 從原宿商圈轉入林間參道，步行到本殿參拜。 | https://bobbytravel.tw/tokyo-attractions/ |
 | 16 | 竹下通 | 澀谷・原宿 | 逛街購物 | 45 | 想看看原宿街頭服飾和配件，安排一站短逛即可。 | https://www.japan.travel/tw/destinations/kanto/tokyo/harajuku-and-omotesando/ |
@@ -34,7 +34,7 @@
 | 28 | 皇居東御苑 | 千代田・大手町／皇居東側 | 經典景點 | 90 | 同一站能看江戶城遺跡和庭園，可把大手門當作導航入口。 | https://www.kunaicho.go.jp/visit/higashigyoen/index.html · https://www.japan.travel/tw/spot/1726/ |
 | 29 | GINZA SIX | 中央・銀座 | 逛街購物 | 90 | 精品、藝術書店和餐飲都在同一棟，可按同行者的興趣分開逛。 | https://bobbytravel.tw/ginza/ |
 | 30 | 歌舞伎座 | 中央・東銀座 | 經典景點 | 30 | 預設只看外觀、逛周邊商店；想觀劇須按場次另估時間。 | https://bobbytravel.tw/ginza/ · https://www.gotokyo.org/tc/destinations/central-tokyo/ginza/index.html |
-| 31 | 築地場外市場 | 中央・築地 | 美食必吃、經典景點 | 90 | 適合早餐或午餐，海鮮丼、玉子燒等可以分著吃。 | https://bobbytravel.tw/tsukiji-market/ |
+| 31 | 築地場外市場 | 中央・築地 | 美食街區、經典景點 | 90 | 適合早餐或午餐，海鮮丼、玉子燒等可以分著吃。 | https://bobbytravel.tw/tsukiji-market/ |
 | 32 | 秋葉原電器街 | 千代田・外神田 | 逛街購物、動漫・遊戲 | 120 | 適合找公仔、模型和電玩；街區預設導航入口待核。 | https://bobbytravel.tw/akihabara/ |
 | 33 | 東京動漫人物街 | 千代田・東京站八重洲側 | 逛街購物、動漫・遊戲 | 60 | 想找角色周邊又不想另跑商圈，可以利用搭車前後的空檔。 | https://bobbytravel.tw/tokyo-station/ · https://www.gotokyo.org/tc/spot/660/index.html |
 | 34 | 東京鐵塔 | 港區・芝公園／赤羽橋 | 經典景點、夜景・展望台 | 75 | 可以拍經典紅白塔身，也可以登塔；只拍外觀不必排滿。 | https://bobbytravel.tw/tokyo-attractions/ · https://www.gotokyo.org/tc/destinations/southern-tokyo/tokyo-tower-and-around/index.html |
@@ -46,8 +46,8 @@
 | 40 | 台場海濱公園 | 港區・台場 | 文青散步、經典景點、夜景・展望台、親子景點 | 60 | 沿海走一段就能看東京灣和彩虹大橋，不必排滿整個台場。 | https://bobbytravel.tw/odaiba/ · https://www.gotokyo.org/tc/destinations/southern-tokyo/odaiba/index.html |
 | 41 | TOKYO JOYPOLIS | 港區・台場 DECKS | 動漫・遊戲、親子景點 | 150 | 灣岸行程遇雨，可以改到室內玩互動遊戲和遊樂設施。 | https://bobbytravel.tw/odaiba/ · https://www.gotokyo.org/tc/spot/243/index.html |
 | 42 | teamLab Planets TOKYO | 江東・新豐洲 | 親子景點、美術館・展覽 | 120 | 可赤腳走進水與光影裝置，和麻布台館的玩法不同。 | https://may1215.tw/teamlab/ · https://art.team-lab.cn/zh-hant/faq/planets/ |
-| 43 | 豐洲千客萬來 | 江東・市場前 | 美食必吃、逛街購物 | 90 | 逛完豐洲展館後可在這裡吃飯、挑伴手禮；不含泡湯時間。 | https://alinalife.tw/tokyo-travel/ |
-| 44 | 壽司大（豐洲市場店） | 江東・豐洲市場 | 美食必吃 | 60 | 想把海鮮早餐當成行程，可以獨立排一站；候位與受理方式待核。 | https://sainteat.tw/%E5%A3%BD%E5%8F%B8%E5%A4%A7/ |
+| 43 | 豐洲千客萬來 | 江東・市場前 | 美食街區、逛街購物 | 90 | 逛完豐洲展館後可在這裡吃飯、挑伴手禮；不含泡湯時間。 | https://alinalife.tw/tokyo-travel/ |
+| 44 | 壽司大（豐洲市場店） | 江東・豐洲市場 | 美食街區 | 60 | 想把海鮮早餐當成行程，可以獨立排一站；候位與受理方式待核。 | https://sainteat.tw/%E5%A3%BD%E5%8F%B8%E5%A4%A7/ |
 | 45 | 清澄庭園 | 江東・清澄白河 | 文青散步 | 60 | 繞池看造景與名石，逛完還可留時間到附近喝咖啡。 | https://shinblog.com.tw/kiyosumi-shirakawa/ · https://www.tokyo-park.or.jp/park/kiyosumi/assets/files/kiyosumi_tw.pdf |
 | 46 | 下北澤站周邊 | 世田谷・下北澤 | 逛街購物、文青散步 | 120 | 不必照固定路線，沿巷弄翻古著、逛唱片行，中途可停下喝杯咖啡。 | https://www.bring-you.info/zh-tw/shimo-kitazawa · https://www.gotokyo.org/tc/destinations/western-tokyo/shimokitazawa/index.html |
 | 47 | 目黑川（中目黑段） | 目黑・中目黑 | 文青散步 | 60 | 花季沿河看櫻花，平日也能散步、逛河岸小店；地圖起點待核。 | https://cjscene.com/tokyo-hidden-gems.html · https://www.gotokyo.org/tc/destinations/southern-tokyo/nakameguro/index.html |

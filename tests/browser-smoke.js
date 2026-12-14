@@ -10,7 +10,7 @@
   const set = (s,v,event='input') => { const f = $(s); f.value = v; f.dispatchEvent(new Event(event,{bubbles:true})); };
   const click = s => $(s).click();
   const add = id => click(`[data-add="${id}"]`);
-  const tags = ['美食必吃','逛街購物','文青散步','經典景點','夜景・展望台','動漫・遊戲','親子景點','美術館・展覽'];
+  const tags = ['美食街區','逛街購物','文青散步','經典景點','夜景・展望台','動漫・遊戲','親子景點','美術館・展覽'];
   for (let i=0;i<30 && !all('.card').length;i++) await new Promise(resolve=>setTimeout(resolve,100));
   const expand = () => { while (!$('#showMore').hidden) $('#showMore').click(); };
   expand();

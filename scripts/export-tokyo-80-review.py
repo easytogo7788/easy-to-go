@@ -16,7 +16,7 @@ OUT_CSV = ROOT / "docs" / "東京80個目的地審閱清單.csv"
 OUT_AUDIT = ROOT / "docs" / "東京80個目的地審核結果.json"
 EXCLUDED_IDS = {"tokyo-04", "tokyo-44"}
 ALLOWED_TAGS = {
-    "美食必吃", "逛街購物", "文青散步", "經典景點",
+    "美食街區", "逛街購物", "文青散步", "經典景點",
     "夜景・展望台", "動漫・遊戲", "親子景點", "美術館・展覽",
 }
 
@@ -79,7 +79,7 @@ def main() -> None:
 
     tag_counts = Counter(all_tags)
     review_notes = []
-    for tag in ("美食必吃", "動漫・遊戲"):
+    for tag in ("美食街區", "動漫・遊戲"):
         if tag_counts[tag] < 10:
             review_notes.append(
                 f"「{tag}」目前只有{tag_counts[tag]}個地點；若產品承諾每個標籤都能固定顯示 Top 10，應補足或調整標籤。"

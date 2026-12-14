@@ -25,7 +25,7 @@
     "tags": {
       "type": "array",
       "minItems": 1,
-      "items": {"enum": ["美食必吃", "逛街購物", "文青散步", "經典景點", "夜景・展望台", "動漫・遊戲", "親子景點", "美術館・展覽"]}
+      "items": {"enum": ["美食街區", "逛街購物", "文青散步", "經典景點", "夜景・展望台", "動漫・遊戲", "親子景點", "美術館・展覽"]}
     },
     "stay_minutes": {"type": "integer", "minimum": 15},
     "reason": {"type": "string", "maxLength": 80},

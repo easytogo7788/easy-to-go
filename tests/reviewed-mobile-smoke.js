@@ -18,7 +18,7 @@
     inspect('initial');
     set('#startDate','2026-12-10');set('#endDate','2026-12-12');click('#saveTrip');set('#planningDay','1');
     check($('#planningStatus').textContent==='正在規劃：第 2 天','day 2 selected');inspect('day selection');
-    click('#filters [data-tag="美食必吃"]');inspect('tag filter');
+    click('#filters [data-tag="美食街區"]');inspect('tag filter');
     const card=all('.card').find(c=>c.querySelector('h4')?.textContent==='新宿黃金街');
     check(Boolean(card),'approved Golden Gai is reachable in food filter');
     card.querySelector('summary').click();

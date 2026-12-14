@@ -24,11 +24,19 @@ test('city-locked places; affected days detected before changing allocation',()=
  a.equal(T.canPlaceOnDay(sample[0],trip,1),false);a.equal(T.canPlaceOnDay(sample[1],trip,1),true);
  a.deepEqual(T.changedOccupiedDays([[{id:'tokyo-01'}],[{meal:'lunch'}]],trip,{tokyoDays:'2',osakaDays:'0'}),[1]);
 });
+test('Osaka-first order, saved list and aliases survive backward-compatible restore',()=>{
+ const s=T.restoreState({trip:{tokyoDays:'1',osakaDays:'2',cityOrder:'osaka-first',transferArrival:'14:00'},days:[[{id:'osaka-01'}],[{id:'osaka-01'}],[{id:'tokyo-01'}]],saved:['osaka-01','tokyo-01']},sample);
+ a.deepEqual([0,1,2].map(i=>T.dayCity(s.trip,i)),['大阪','大阪','東京']);
+ a.deepEqual(s.saved,['osaka-01','tokyo-01']);a.equal(s.trip.transferArrival,'14:00');
+ a.equal(T.rankPlaces([{...sample[0],name_zh_hant:'淺草寺'}],'','',[],'浅草','').length,1);
+ a.equal(T.rankPlaces([{...sample[1],dining_hint:'拉麵街'}],'','',[],'拉面','').length,0);
+ a.equal(T.nearbyDiningMatches([{...sample[1],dining_hint:'拉麵街'}],'','',[],'拉面','').length,1);
+});
 test('old Tokyo state migrates without dropping saved content and share restores the two-city split',()=>{
  let s=T.restoreState({trip:{hotelName:'Tokyo Hotel'},days:[[{id:'tokyo-01',mins:99},{meal:'lunch',mins:60}],[]],day:1},sample);
  a.equal(s.trip.tokyoDays,'2');a.equal(s.trip.osakaDays,'0');a.equal(s.trip.hotelName,'Tokyo Hotel');a.equal(s.days[0][0].mins,99);a.equal(s.days[0][1].meal,'lunch');
  s=T.restoreState({trip:{tokyoDays:'1',osakaDays:'1',osakaHotelArea:'梅田・大阪站'},days:[[{id:'tokyo-01'},{id:'osaka-01'}],[{id:'osaka-01'}]]},sample);
- const round=T.restoreState(T.decodeShare(T.encodeShare(s)),sample);
+ const round=T.restoreState(T.decodeShare(T.encodeShare(s,{includeHotels:true,includeFlights:true,includeNotes:true})),sample);
  a.deepEqual(s,round);a.deepEqual(s.days.map(d=>d.map(x=>x.id)),[['tokyo-01'],['osaka-01']]);
  a.match(T.formatItineraryText(s,new Map(sample.map(p=>[p.id,p]))),/第 2 天.*大阪/);
 });

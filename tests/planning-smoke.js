@@ -11,10 +11,10 @@
   check($('#planningStatus')?.textContent==='正在規劃：第 1 天','active day visible before filters');
   check(!$('.card select'),'no day dropdown on cards');
   check($('#secondaryTag').disabled,'secondary disabled without main');
-  tag('美食必吃');tag('文青散步');expand();
+  tag('美食街區');tag('文青散步');expand();
   check(all('#filters [aria-pressed="true"]').length===1 && all('.card').every(c=>[...c.querySelectorAll('.tag')].some(t=>t.textContent==='文青散步')),'single main tag and mandatory match');
   const initial=ids();
-  change('#secondaryTag','美食必吃');expand();
+  change('#secondaryTag','美食街區');expand();
   check(ids().length===initial.length&&ids().every(id=>initial.includes(id))&&ids()[0]==='tokyo-13','secondary promotes overlap only');
   change('#secondaryTag','動漫・遊戲');expand();
   check(ids().join()===initial.join(),'secondary with no overlap keeps results and ranking');

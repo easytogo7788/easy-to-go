@@ -4,7 +4,7 @@ const rows=require('../dist/tokyo-places.json');
 const archive=require('../dist/tokyo-archived-places.json');
 const removed=['龜戶天神社','小石川後樂園','六義園','富岡八幡宮','晴海碼頭公園','KITTE 丸之內屋頂花園'];
 const additions={
-  '月島文字燒街':['美食必吃'], '新宿回憶橫丁':['美食必吃'], '吉祥寺口琴橫丁':['美食必吃','逛街購物'],
+  '月島文字燒街':['美食街區'], '新宿回憶橫丁':['美食街區'], '吉祥寺口琴橫丁':['美食街區','逛街購物'],
   'Animate 池袋總店':['動漫・遊戲','逛街購物'], '杉並動畫博物館':['動漫・遊戲','美術館・展覽'],
   '東京動漫中心 in DNP PLAZA SHIBUYA':['動漫・遊戲','美術館・展覽']
 };
@@ -29,7 +29,7 @@ test('v2 publishes all six replacements with exactly the approved tags and compl
     assert.match(p.image.url,/^assets\/(?:locations\/tokyo-\d+|[a-z-]+)\.webp$/);
     assert.ok(p.image.license_url.startsWith('https://'));
   }
-  for(const [tag,count] of [['美食必吃',11],['動漫・遊戲',10],['文青散步',32]]) assert.equal(rows.filter(p=>p.tags.includes(tag)).length,count,tag);
+  for(const [tag,count] of [['美食街區',11],['動漫・遊戲',10],['文青散步',32]]) assert.equal(rows.filter(p=>p.tags.includes(tag)).length,count,tag);
 });
 
 test('retired destinations retain their original saved itinerary IDs and are not reassigned',()=>{

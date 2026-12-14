@@ -2,13 +2,23 @@
   'use strict';
   const T = globalThis.TripUtils;
   const KEY = 'easy-to-go-v1';
-  const TAGS = ['美食必吃','逛街購物','文青散步','經典景點','夜景・展望台','動漫・遊戲','親子景點','美術館・展覽'];
-  // Editorial picks go first within each tag; remaining candidates follow research order.
-  const picks = [[31,43,12],[12,17,29],[46,45,13],[1,19,34],[18,6,23],[32,20,49],[9,7,11],[37,42,39]];
-  const FEATURED = [1,31,46,18,20,37].map(n => `tokyo-${String(n).padStart(2,'0')}`);
+  const TAGS = ['美食街區','逛街購物','文青散步','經典景點','夜景・展望台','動漫・遊戲','親子景點','美術館・展覽'];
+  // Curated lists are intentionally city-specific; IDs are stable catalog IDs.
+  const FEATURED_BY_CITY = Object.freeze({
+    '東京':[1,31,46,18,20,37].map(n => `tokyo-${String(n).padStart(2,'0')}`),
+    '大阪':['osaka-11','osaka-32','osaka-01','osaka-53','osaka-21','osaka-51']
+  });
+  const RANKED_BY_CITY = Object.freeze({
+    '東京':Object.fromEntries(TAGS.map((tag,i)=>[tag,[[31,43,12],[12,17,29],[46,45,13],[1,19,34],[18,6,23],[32,20,49],[9,7,11],[37,42,39]][i].map(n=>`tokyo-${String(n).padStart(2,'0')}`)])),
+    '大阪':{
+      '美食街區':['osaka-11','osaka-13','osaka-14'], '逛街購物':['osaka-12','osaka-06','osaka-04'],
+      '文青散步':['osaka-09','osaka-14','osaka-05'], '經典景點':['osaka-11','osaka-32','osaka-15'],
+      '夜景・展望台':['osaka-01','osaka-21','osaka-22'], '動漫・遊戲':['osaka-51','osaka-08','osaka-17'],
+      '親子景點':['osaka-53','osaka-23','osaka-60'], '美術館・展覽':['osaka-32','osaka-26','osaka-34']
+    }
+  });
   const BATCH = 10;
-  let visibleLimit = FEATURED.length;
-  const ranked = new Map(TAGS.map((tag,i) => [tag, picks[i].map(n => `tokyo-${String(n).padStart(2,'0')}`)]));
+  let visibleLimit = 6;
   const messages = {
     nearby:'預計出關時間已達 15:00，建議先安排住宿附近的景點或晚餐。',
     rest:'預計出關時間已達 20:00 或跨日，建議先到住宿休息。',
@@ -52,7 +62,10 @@
   }
   function tripCount() { return T.dateCount(state.trip.start, state.trip.end); }
   const currentCity = () => T.dayCity(state.trip,state.day);
-  const currentPlaces = () => places.filter(p=>p.city===currentCity());
+  let browseCity = '東京';
+  const currentPlaces = () => places.filter(p=>p.city===browseCity);
+  const featured = () => FEATURED_BY_CITY[browseCity] || [];
+  const ranked = () => RANKED_BY_CITY[browseCity] || {};
   let shownCity = '';
   function wantDays() { return state.days.length; }
   function hasDates() { return tripCount() >= 1 && tripCount() <= T.MAX_DAYS; }
@@ -89,40 +102,44 @@
     if ($('#searchInput').value !== searchQuery) $('#searchInput').value = searchQuery;
   }
   function matchingPlaces() {
-    return T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked.get(mainTag) || FEATURED,searchQuery,areaFilter);
+    return T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
   }
   function renderCards(append = false) {
     const found = matchingPlaces();
+    const dining = T.nearbyDiningMatches(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
+    const otherCity = browseCity === '東京' ? '大阪' : '東京';
+    const other = T.rankPlaces(places.filter(p=>p.city===otherCity),mainTag,secondaryTag,RANKED_BY_CITY[otherCity]?.[mainTag] || FEATURED_BY_CITY[otherCity],searchQuery,'');
     const visible = Math.min(visibleLimit,found.length);
     const more = $('#showMore');
     const heading = mainTag
-      ? `${mainTag}｜${found.length >= BATCH ? 'Top 10 編輯推薦' : '編輯推薦'}`
+      ? `${mainTag}｜${ranked()[mainTag]?.length ? 'Top 10 編輯推薦' : '全部地點'}`
       : (searchQuery || areaFilter)
         ? `${areaFilter ? `${areaFilter}｜` : ''}搜尋結果`
-        : `${currentCity()}編輯精選`;
+        : `${browseCity}編輯精選`;
     $('#resultTitle').textContent = heading;
     $('#resultCount').textContent = `已顯示 ${visible} / ${found.length} 個地點`;
     const list = $('#cards');
     const start = append ? list.childElementCount : 0;
     const cards = found.slice(start,visible).map(p => `<article class="card" data-place="${p.id}">
-      ${p.image ? `<div class="card-photo"><img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='real' ? '地點實景' : '示意圖'}</span></div>` : '<p class="osaka-card-label">大阪</p>'}
+      ${p.image ? `<div class="card-photo"><img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='real' ? '地點實景' : '示意圖'}</span></div>` : `<p class="osaka-card-label">${esc(p.city || '')}</p>`}
       ${p.image?.pending_reason ? '<p class="fine">待補真實圖</p>' : ''}
       <div class="card-body"><p class="card-place">${esc(p.area)}</p><h4 tabindex="-1">${esc(p.name_zh_hant)}</h4><p>${esc(p.reason)}</p>
       <div class="tags">${p.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div></div>
       <p class="fine">建議停留 ${p.stay_minutes} 分鐘</p>
+      <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
       <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
-        ${p.planning_note ? `<p class="fine">建議規劃：${esc(p.planning_note)}</p>` : ''}
-        ${p.reservation_note ? `<p class="fine">預約：${esc(p.reservation_note)}；請以官方公告為準。</p>` : typeof p.requires_reservation === 'boolean' ? `<p class="fine">${p.requires_reservation ? '一般入場須預約' : '一般入場無須預約'}；請以官方公告為準。</p>` : ''}
         <div class="source-links">${p.official_url ? external(p.official_url,'官方資訊') : ''}${p.source_urls.map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${p.image ? external(p.image.source_url, `圖片來源 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`圖片授權${p.image.license ? ' · '+p.image.license : ''}`) : ''}</div>${p.image?.kind==='real' ? `<p class="fine">${esc(p.image.license_note || '照片已裁切／縮放最佳化。')}</p>` : ''}</details>
-      <div class="card-add"><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
+      <div class="card-add"><button type="button" class="button quiet" data-save="${p.id}">${state.saved.includes(p.id) ? '已收藏' : '＋ 收藏'}</button><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
       </article>`).join('');
+    const diningHtml = !append && dining.length ? `<section class="nearby-dining"><h4>附近用餐建議</h4><p class="fine">這些是景點附近的用餐提示，不是餐廳清單。</p>${dining.slice(0,BATCH).map(p=>`<p><strong>${esc(p.name_zh_hant)}</strong>：${esc(p.dining_hint || '')}</p>`).join('')}</section>` : '';
+    const cityHint = !append && searchQuery && other.length && (found.length < other.length || !found.length) ? `<p class="city-search-hint">${esc(otherCity)}有 ${other.length} 個相關地點 <button type="button" class="button quiet" data-switch-city="${otherCity}">切換查看</button></p>` : '';
     if (append) list.insertAdjacentHTML('beforeend', cards);
-    else list.innerHTML = cards || '<p class="empty">找不到符合這些標籤的地點。</p>';
+    else list.innerHTML = cityHint + (cards || '<p class="empty">找不到符合這些標籤的地點。</p>') + diningHtml;
     more.hidden = visible >= found.length;
     if (append) list.children[start]?.querySelector('h4')?.focus({preventScroll:true});
   }
   function filterChanged() {
-    visibleLimit = (mainTag || searchQuery || areaFilter) ? BATCH : FEATURED.length;
+    visibleLimit = (mainTag || searchQuery || areaFilter) ? BATCH : featured().length;
     renderFilters(); renderCards();
   }
   function renderFlight(flights) {
@@ -163,9 +180,12 @@
     const warning = $('#areaWarning');
     warning.hidden = areaCount <= 2;
     warning.textContent = areaCount > 2 ? `今天跨了 ${areaCount} 個區域，可能較趕` : '';
-    const {start,suggestions} = T.daySchedule(items,flights);
+    const transition = state.day>0 && currentCity()!==T.dayCity(state.trip,state.day-1);
+    const schedule = T.daySchedule(items,flights,{transferArrival:transition ? state.trip.transferArrival : ''});
+    const {start,suggestions} = schedule;
     const arrival = flights.some(f=>f.type==='arrival' && f.clearance);
-    $('#scheduleEstimate').textContent = `粗略時段：從${arrival?'預計出關時間 ':''}${clockLabel(start)} 起算，只加總地點停留與已加入的用餐時間，不含交通、排隊與候位。`;
+    $('#scheduleEstimate').textContent = transition && !state.trip.transferArrival ? '交通待確認：城市移動日尚未設定抵達時間；以下僅作粗略估算。' : `粗略時段：從${arrival?'預計出關時間 ':''}${clockLabel(start)} 起算，只加總地點停留與已加入的用餐時間，不含交通、排隊與候位。`;
+    if (schedule.conflicts?.length) $('#areaWarning').textContent=`固定時間衝突：${schedule.conflicts.map(c=>`${c.name || '行程'}晚 ${c.lateBy} 分`).join('；')}`;
     const late = T.lateReturn(items,byId,T.cityHotel(state.trip,currentCity()),suggestions.some(s=>s.kind==='night'));
     const info = $('#lateReturn');
     info.hidden = !late;
@@ -196,6 +216,14 @@
       button.hidden = hasDates();
       button.disabled = wantDays() >= T.MAX_DAYS;
     }
+  }
+  function setBrowseCity(city) {
+    if (!['東京','大阪'].includes(city)) return;
+    browseCity=city; shownCity=''; areaFilter='';
+    const areas=[...new Set(currentPlaces().map(p=>p.planning_area))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+    $('#areaFilter').innerHTML='<option value="">全部區域</option>'+areas.map(area=>`<option value="${esc(area)}">${esc(area)}</option>`).join('');
+    for (const button of document.querySelectorAll('[data-browse-city]')) button.setAttribute('aria-pressed',String(button.dataset.browseCity===city));
+    filterChanged();
   }
   function selectDay(day) {
     if (!Number.isInteger(day) || day < 0 || day >= wantDays()) return;
@@ -244,16 +272,13 @@
   function renderPlan() {
     renderPlanningDay();
     const city = currentCity();
-    if (shownCity!==city) {
-      shownCity=city; areaFilter=''; searchQuery='';
-      const areas=[...new Set(currentPlaces().map(p=>p.planning_area))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
-      $('#areaFilter').innerHTML='<option value="">全部區域</option>'+areas.map(area=>`<option value="${esc(area)}">${esc(area)}</option>`).join('');
-      filterChanged();
-    }
+    if (shownCity!==browseCity) { shownCity=browseCity; setBrowseCity(browseCity); }
     const tr = state.trip;
     const items = state.days[state.day];
     const hadFocus = $('#days').contains(document.activeElement);
     $('#navcount').textContent = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
+    $('#savedCount').textContent=state.saved.length;
+    $('#savedList').innerHTML=state.saved.length ? state.saved.map(id=>`<li>${esc(byId.get(id)?.name_zh_hant || id)} <button type="button" class="button quiet" data-unsave="${esc(id)}">移除</button></li>`).join('') : '<li class="fine">還沒有收藏；先逛東京或大阪，把想去的存起來。</li>';
     $('#tripSummary').textContent = `${hasDates() ? tr.start+' ～ '+tr.end : '未設定旅程日期'} · ${tr.people}`;
     $('#days').innerHTML = state.days.map((items,i) => {
       const day = i < (tripCount() || 0) ? T.dateAt(tr.start,i) : '';
@@ -273,7 +298,8 @@
     const transfer = $('#cityTransfer');
     transfer.hidden = !(state.day>0 && city!==T.dayCity(tr,state.day-1));
     const route = transfer.hidden ? '' : T.transferLink(tr);
-    transfer.innerHTML = transfer.hidden ? '' : `<p><strong>城市移動日：東京 → 大阪</strong></p>${route ? external(route,'在 Google Maps 查詢東京住宿 → 大阪住宿','text-link') : '<p class="fine">填寫兩城市的住宿名稱或地址，即可查詢路線。</p>'}`;
+    const from = tr.cityOrder==='osaka-first' ? '大阪' : '東京', to=from==='東京'?'大阪':'東京';
+    transfer.innerHTML = transfer.hidden ? '' : `<p><strong>城市移動日：${from} → ${to}</strong></p>${tr.transferArrival ? `<p>預計抵達${to}：${esc(tr.transferArrival)}</p>` : '<p class="feedback">交通待確認：未設定預計抵達時間。</p>'}${route ? external(route,`在 Google Maps 查詢${from}住宿 → ${to}住宿`,'text-link') : '<p class="fine">填寫兩城市的住宿名稱或地址，即可查詢路線。</p>'}`;
     renderTotals(items, flights);
     const max = hasDates() ? wantDays() : T.MAX_DAYS;
     const options = dayOptions(state.day,max);
@@ -302,7 +328,7 @@
       const stopAttr = meal ? `data-meal="${item.meal}"` : `data-stop="${esc(item.id)}"`;
       const mapHref = !meal ? T.stopLink(item, byId, city) : '';
       return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" ${stopAttr}><h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}</h4>${details}
-        <label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>
+        <label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>${!meal ? `<label class="stop-fixed">固定時間（選填）<input data-fixed-time="${i}" type="time" value="${esc(item.fixedTime || '')}"></label>` : ''}
         <div class="stop-actions"><button type="button" class="button quiet" data-up="${i}" aria-label="將${name}往上移" ${i===0?'disabled':''}>↑</button>
         <button type="button" class="button quiet" data-down="${i}" aria-label="將${name}往下移" ${i===items.length-1?'disabled':''}>↓</button>
         <select data-move-day="${i}" aria-label="將${name}移至其他天" ${(meal || custom ? max===1 : !canMoveLocally)?'disabled':''}>${meal || custom ? options : localOptions}</select>
@@ -315,8 +341,10 @@
     return Number.isInteger(target) && target >= 0 && target < (hasDates() ? wantDays() : T.MAX_DAYS);
   }
   function ensureDay(target) {
-    const key = Number(state.trip.osakaDays)>0 ? 'osakaDays' : 'tokyoDays';
-    while (target >= wantDays()) {state.days.push([]); state.trip[key]=String(Number(state.trip[key])+1);}
+    while (target >= wantDays()) {
+      const key=T.dayCity(state.trip,state.days.length)==='大阪' ? 'osakaDays' : 'tokyoDays';
+      state.days.push([]); state.trip[key]=String(Number(state.trip[key])+1);
+    }
   }
   function syncSplitFields() { for (const key of ['tokyoDays','osakaDays']) form.elements[key].value=state.trip[key]; }
 
@@ -326,7 +354,8 @@
     const readTotal = () => T.dateCount($('#startDate').value,$('#endDate').value);
     const updateTotal = () => {
       const count=readTotal();
-      $('#allocationSummary').textContent = count>0 ? `共 ${count} 天；東京在前，大阪在後。` : '先選日期；東京在前，大阪在後。';
+      const order=$('#cityOrder').value==='osaka-first' ? '大阪在前，東京在後' : '東京在前，大阪在後';
+      $('#allocationSummary').textContent = count>0 ? `共 ${count} 天；${order}。` : `先選日期；${order}。`;
     };
     const save = (trip, next, count) => {
       dismiss();
@@ -361,6 +390,8 @@
       if (JSON.stringify(state.days)!==original) {dismiss();return feedback('行程已有變更，請重新儲存並確認影響。');}
       const next=T.reconcileDays(state.days,count);
       if(!next){dismiss();return feedback('超出新日期的行程仍有項目，請先移動或移除。');}
+      const displaced=next.flatMap((items,i)=>items.filter(item=>!T.isMeal(item)&&!T.isCustom(item)&&!T.canPlaceOnDay(byId.get(item.id),trip,i)).map(item=>item.id));
+      state.saved=[...new Set([...state.saved,...displaced])];
       save(trip,next.map((items,i)=>items.filter(item=>T.isMeal(item)||T.isCustom(item)||T.canPlaceOnDay(byId.get(item.id),trip,i))),count);
     });
     form.addEventListener('submit', event => {
@@ -378,7 +409,8 @@
       if(impacted.length){
         pending={trip,count:next.length,original:JSON.stringify(state.days)};
         const details=impacted.map(i=>`第 ${i+1} 天（${T.dayCity(state.trip,i)} → ${T.dayCity(trip,i)}）`).join('、');
-        $('#splitConfirmationText').textContent=`將調整 ${details}。確認後會移除這些天不符新城市的目錄地點，手動用餐與自訂項目保留。可取消並先移動原地點。`;
+        const displaced=next.flatMap((items,i)=>items.filter(item=>!T.isMeal(item)&&!T.isCustom(item)&&!T.canPlaceOnDay(byId.get(item.id),trip,i)).map(item=>byId.get(item.id)?.name_zh_hant).filter(Boolean));
+        $('#splitConfirmationText').textContent=`將調整 ${details}。受影響地點：${displaced.join('、')}。確認後會移入我的收藏，手動用餐與自訂項目保留。`;
         $('#splitConfirmation').hidden=false;
         return;
       }
@@ -409,17 +441,35 @@
     $('#resetFilters').addEventListener('click', () => { mainTag = ''; secondaryTag = ''; searchQuery = ''; areaFilter = ''; filterChanged(); $('#filters button').focus(); });
     $('#showMore').addEventListener('click', () => { visibleLimit += BATCH; renderCards(true); });
     $('.jump-plan').addEventListener('click', () => $('#planner').focus({preventScroll:true}));
-    $('#cards').addEventListener('click', event => {
-      const btn = event.target.closest('[data-add]');
-      if (!btn) return;
-      const p = byId.get(btn.dataset.add);
-      const target = state.day;
+    const addPlace = (p,target,force=false) => {
       if (!p?.public_pick || !T.canPlaceOnDay(p,state.trip,target)) return;
-      if (state.days[target].some(item => item.id === p.id)) return toast(`這個地點已在第 ${target+1} 天。`);
-      state.days[target].push({id:p.id,mins:p.stay_minutes});
-      commit(`已加入第 ${target+1} 天。`);
-      renderPlan();
+      if (state.days[target].some(item=>item.id===p.id)) return toast(`這個地點已在第 ${target+1} 天。`);
+      const flights=T.flightForDay(state.trip,target);
+      if (!force && T.dayWarnings(flights,0).includes('early-departure')) {
+        $('#addConflict').innerHTML=`<p><strong>回程航班衝突</strong>：第 ${target+1} 天有 12:00 前航班，${esc(p.name_zh_hant)}約需 ${p.stay_minutes} 分鐘。</p><button class="button quiet" data-conflict-save="${p.id}">先收藏</button><button class="button quiet" data-conflict-other="${p.id}">改排其他天</button><button class="button primary" data-conflict-add="${p.id}" data-conflict-day="${target}">仍加入這一天</button>`;
+        $('#addConflict').hidden=false; return;
+      }
+      state.days[target].push({id:p.id,mins:p.stay_minutes}); commit(`已加入第 ${target+1} 天。`); renderPlan();
+    };
+    $('#cards').addEventListener('click', event => {
+      const switchCity=event.target.closest('[data-switch-city]')?.dataset.switchCity;
+      if(switchCity) return setBrowseCity(switchCity);
+      const save=event.target.closest('[data-save]')?.dataset.save;
+      if(save) { state.saved=state.saved.includes(save) ? state.saved.filter(id=>id!==save) : [...state.saved,save]; commit(state.saved.includes(save)?'已加入收藏。':'已移出收藏。'); renderPlan(); return; }
+      const id=event.target.closest('[data-add]')?.dataset.add; if(!id) return;
+      const p=byId.get(id), target=state.day;
+      if (!p?.public_pick) return;
+      if (!T.canPlaceOnDay(p,state.trip,target)) {
+        const targets=state.days.map((_,i)=>i).filter(i=>T.canPlaceOnDay(p,state.trip,i));
+        $('#cityMismatch').innerHTML=`<p>${esc(p.name_zh_hant)}在${esc(p.city)}；目前是第 ${target+1} 天・${currentCity()}，不會加入錯誤城市。</p>${targets.length ? targets.map(i=>`<button class="button primary" data-city-add="${id}" data-city-day="${i}">加入第 ${i+1} 天</button>`).join(' ') : '<button class="button quiet" data-open-settings>開啟旅程設定加入大阪天數</button>'}<button class="button quiet" data-city-save="${id}">先收藏</button>`;
+        $('#cityMismatch').hidden=false; return;
+      }
+      addPlace(p,target);
     });
+    $('#citySwitcher').addEventListener('click',e=>setBrowseCity(e.target.closest('[data-browse-city]')?.dataset.browseCity));
+    $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave; if(id){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} });
+    $('#cityMismatch').addEventListener('click',e=>{const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; if(!state.saved.includes(saved))state.saved.push(saved);commit('已加入收藏。');renderPlan();} if(e.target.closest('[data-open-settings]')) $('#tripSettings').open=true;});
+    $('#addConflict').addEventListener('click',e=>{const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){if(!state.saved.includes(id))state.saved.push(id);commit('已加入收藏。');renderPlan();} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else toast('尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true;});
     $('#days').addEventListener('click', event => {
       const button = event.target.closest('[data-day]');
       if (!button) return;
@@ -445,6 +495,7 @@
         area: (data.area || '').slice(0, 60),
         note: (data.note || '').slice(0, 200),
         map_query: (data.map_query || '').slice(0, 240),
+        ...( /^([01]\d|2[0-3]):[0-5]\d$/.test(data.fixedTime || '') ? {fixedTime:data.fixedTime} : {}),
         mins
       };
       state.days[state.day].push(stop);
@@ -456,12 +507,12 @@
     $('#shareLink').addEventListener('click', () => {
       if (!T.hasUserData(state)) return toast('目前還沒有行程內容，先加入地點或設定日期再分享。');
       const baseUrl = location.href.split('#')[0].split('?')[0];
-      const shareUrl = `${baseUrl}#share=${T.encodeShare(state)}`;
+      const shareUrl = `${baseUrl}#share=${T.encodeShare(state,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked})}`;
       copyText(shareUrl, '已複製分享連結！傳給手機或旅伴即可開啟。');
     });
     $('#copyText').addEventListener('click', () => {
       if (!T.hasUserData(state)) return toast('目前還沒有行程內容可複製。');
-      copyText(T.formatItineraryText(state, byId), '已複製文字行程，可以直接貼到 LINE！');
+      copyText(T.formatItineraryText(state, byId,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked}), '已複製文字行程，可以直接貼到 LINE！');
     });
     $('#exportJson').addEventListener('click', () => {
       const payload = JSON.stringify({v:1, exportedAt:new Date().toISOString(), ...state}, null, 2);
@@ -542,6 +593,10 @@
         const flights = T.flightForDay(state.trip,state.day);
         renderTotals(items,flights);
         renderSchedule(items,flights);
+      } else if (field.dataset.fixedTime !== undefined) {
+        const item=items[+field.dataset.fixedTime]; if(!item) return;
+        item.fixedTime=/^([01]\d|2[0-3]):[0-5]\d$/.test(field.value) ? field.value : '';
+        commit(); renderPlan();
       } else if (field.dataset.moveDay !== undefined) {
         const from = state.day, target = Number(field.value), index = Number(field.dataset.moveDay);
         if (target === from || !validTarget(target) || !items[index]) return;
@@ -574,6 +629,9 @@
     try { saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('tabibiyori-v1')); }
     catch { storageWarning('未能讀取先前的行程；本次會從空白行程開始。'); }
     state = T.restoreState(saved,catalog);
+    // Discovery comes first on mobile; keep the complete setup form inside My Itinerary.
+    $('#tripSettings').append($('#start'));
+    $('#start').hidden=false;
     const hashToken = location.hash.startsWith('#share=') ? location.hash.slice(7) : '';
     const queryToken = new URLSearchParams(location.search).get('plan') || '';
     const incomingToken = hashToken || queryToken;

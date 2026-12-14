@@ -45,4 +45,13 @@ test('clearance anchors the first day and overnight, resting and early-departure
   assert.deepEqual(T.daySchedule([meal('dinner')],landing('19:00','2026-12-02T20:00')).suggestions,[]);
   assert.deepEqual(T.daySchedule([stop('01')],landing('23:45','2026-12-03T00:45')),{start:1485,suggestions:[]});
   assert.deepEqual(T.daySchedule([stop('01',600)],[{type:'departure',time:'2026-12-02T11:59'}]).suggestions,[]);
+  assert.ok(T.daySchedule([stop('01')],landing('16:00','2026-12-02T17:00')).suggestions.every(s=>s.kind!=='lunch'));
+  assert.ok(T.daySchedule([meal('lunch'),stop('01')],landing('16:00','2026-12-02T17:00')).suggestions.every(s=>s.kind!=='lunch'));
+});
+
+test('fixed appointments and transfer arrivals anchor the estimate without guessing transport',()=>{
+  const conflict=T.daySchedule([{id:'tokyo-01',mins:90},{id:'tokyo-02',mins:30,fixedTime:'10:00'}],[],{});
+  assert.deepEqual(conflict.conflicts,[{id:'tokyo-02',name:'',fixedTime:'10:00',lateBy:30}]);
+  assert.equal(T.daySchedule([],[],{transferArrival:'14:00'}).start,840);
+  assert.equal(T.daySchedule([],[]).start,540);
 });
