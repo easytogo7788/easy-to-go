@@ -31,7 +31,7 @@
   const fmt = value => value.replace('T',' ');
   const form = $('#tripForm');
   let mainTag = '', secondaryTag = '', searchQuery = '', areaFilter = '';
-  let places = [], catalog = [], byId = new Map(), state, pendingShare = null, timer;
+  let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer;
 
   function toast(text) {
     $('#toast').textContent = text;
@@ -104,7 +104,27 @@
   function matchingPlaces() {
     return T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
   }
+  function renderRoutes() {
+    const active = !(mainTag || searchQuery || areaFilter);
+    const section = $('#routesSection');
+    section.hidden = !active;
+    if (!active) return;
+    $('#routeCards').innerHTML = routes.filter(route => route.city === browseCity).map(route => {
+      const first = byId.get(route.stop_ids[0]);
+      const chain = route.stop_ids.map(id => byId.get(id)?.name_zh_hant || id).join(' → ');
+      return `<article class="route-card panel" data-route="${esc(route.id)}">
+        ${first?.image ? `<div class="card-photo"><img src="${esc(first.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""></div>` : ''}
+        <h4>${esc(route.title)}</h4><p class="fine">${esc(route.subtitle)}</p>
+        <p class="route-meta">最佳時段：${esc(route.best_time)}<br>適合：${esc(route.fit_for)}</p>
+        <p class="route-chain">${esc(chain)}</p>
+        <p class="route-meta">${route.stop_ids.length} 站 · 停留共 ${route.total_stay_minutes} 分鐘（${esc(route.excluded_note)}）</p>
+        <p class="route-tip">小提醒：${esc(route.tip)}</p>
+        <div class="route-actions"><button type="button" class="button quiet" data-route-save="${esc(route.id)}">＋ 收藏這條路線</button><button type="button" class="button primary" data-route-add="${esc(route.id)}">＋ 整條加入行程</button></div>
+      </article>`;
+    }).join('');
+  }
   function renderCards(append = false) {
+    if (!append) renderRoutes();
     const found = matchingPlaces();
     const dining = T.nearbyDiningMatches(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
     const otherCity = browseCity === '東京' ? '大阪' : '東京';
@@ -320,7 +340,7 @@
     const hadFocus = $('#days').contains(document.activeElement);
     $('#navcount').textContent = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
     $('#savedCount').textContent=state.saved.length;
-    $('#savedList').innerHTML=state.saved.length ? state.saved.map(id=>`<li>${esc(byId.get(id)?.name_zh_hant || id)} <button type="button" class="button quiet" data-unsave="${esc(id)}">移除</button></li>`).join('') : '<li class="fine">還沒有收藏；先逛東京或大阪，把想去的存起來。</li>';
+    $('#savedList').innerHTML=state.saved.length ? state.saved.map(id=>{ const place=byId.get(id); return `<li class="saved-item"><span>${esc(place?.name_zh_hant || id)}</span><span class="saved-city">[${esc(place?.city || '東京')}]</span><span class="saved-actions"><button type="button" class="button quiet" data-saved-add="${esc(id)}">＋ 加入行程</button><button type="button" class="button quiet" data-unsave="${esc(id)}">移除</button></span></li>`; }).join('') : '<li class="fine">還沒有收藏；先逛東京或大阪，把想去的存起來。</li>';
     $('#tripSummary').textContent = `${hasDates() ? tr.start+' ～ '+tr.end : '未設定旅程日期'} · ${tr.people}`;
     $('#days').innerHTML = state.days.map((items,i) => {
       const day = i < (tripCount() || 0) ? T.dateAt(tr.start,i) : '';
@@ -343,7 +363,7 @@
     const from = tr.cityOrder==='osaka-first' ? '大阪' : '東京', to=from==='東京'?'大阪':'東京';
     transfer.innerHTML = transfer.hidden ? '' : `<p><strong>城市移動日：${from} → ${to}</strong></p>${tr.transferArrival ? `<p>預計抵達${to}：${esc(tr.transferArrival)}</p>` : '<p class="feedback">交通待確認：未設定預計抵達時間。</p>'}${route ? external(route,`在 Google Maps 查詢${from}住宿 → ${to}住宿`,'text-link') : '<p class="fine">填寫兩城市的住宿名稱或地址，即可查詢路線。</p>'}`;
     renderTotals(items, flights);
-    const max = hasDates() ? wantDays() : T.MAX_DAYS;
+    const max = wantDays();
     const options = dayOptions(state.day,max);
     const localOptions = dayOptions(state.day,max,city);
     const canMoveLocally = Array.from({length:max},(_,i)=>i).some(i=>i!==state.day && T.dayCity(tr,i)===city);
@@ -369,7 +389,7 @@
         : (custom ? customDetails : `<p class="fine">${esc(p.area)}</p>`);
       const stopAttr = meal ? `data-meal="${item.meal}"` : `data-stop="${esc(item.id)}"`;
       const mapHref = !meal ? T.stopLink(item, byId, city) : '';
-      return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" ${stopAttr}><h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}</h4>${details}
+      return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" ${stopAttr}><h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}${item.fixedTime ? `<span class="fixed-time-badge">固定 ${esc(item.fixedTime)}</span>` : ''}</h4>${details}
         <label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>${!meal ? `<label class="stop-fixed">固定時間（選填）<input data-fixed-time="${i}" type="time" value="${esc(item.fixedTime || '')}"></label>` : ''}
         <div class="stop-actions"><button type="button" class="button quiet" data-up="${i}" aria-label="將${name}往上移" ${i===0?'disabled':''}>↑</button>
         <button type="button" class="button quiet" data-down="${i}" aria-label="將${name}往下移" ${i===items.length-1?'disabled':''}>↓</button>
@@ -380,13 +400,7 @@
     renderSchedule(items,flights);
   }
   function validTarget(target) {
-    return Number.isInteger(target) && target >= 0 && target < (hasDates() ? wantDays() : T.MAX_DAYS);
-  }
-  function ensureDay(target) {
-    while (target >= wantDays()) {
-      const key=T.dayCity(state.trip,state.days.length)==='大阪' ? 'osakaDays' : 'tokyoDays';
-      state.days.push([]); state.trip[key]=String(Number(state.trip[key])+1);
-    }
+    return Number.isInteger(target) && target >= 0 && target < wantDays();
   }
   function syncTwoCityFields() {
     const tokyo = Number($('#tokyoDays')?.value) || 0;
@@ -445,9 +459,10 @@
       if(!pending) return;
       const {trip,count,original}=pending;
       if (JSON.stringify(state.days)!==original) {dismiss();return feedback('行程已有變更，請重新儲存並確認影響。');}
-      const next=T.reconcileDays(state.days,count);
-      if(!next){dismiss();return feedback('超出新日期的行程仍有項目，請先移動或移除。');}
-      const displaced=next.flatMap((items,i)=>items.filter(item=>!T.isMeal(item)&&!T.isCustom(item)&&!T.canPlaceOnDay(byId.get(item.id),trip,i)).map(item=>item.id));
+      const resized=T.resizeDays(state.days,count);
+      if(!resized){dismiss();return feedback('無法調整行程天數，請重新確認設定。');}
+      const next=resized.days;
+      const displaced=[...resized.displaced,...next.flatMap((items,i)=>items.filter(item=>!T.isMeal(item)&&!T.isCustom(item)&&!T.canPlaceOnDay(byId.get(item.id),trip,i)))].filter(item=>!T.isMeal(item)&&!T.isCustom(item)).map(item=>item.id);
       state.saved=[...new Set([...state.saved,...displaced])];
       save(trip,next.map((items,i)=>items.filter(item=>T.isMeal(item)||T.isCustom(item)||T.canPlaceOnDay(byId.get(item.id),trip,i))),count);
     });
@@ -458,20 +473,34 @@
       if ((trip.start || trip.end) && count === null) return feedback('請完整填寫出發日期與回程日期。');
       if (count !== null && count < 1) return feedback('回程日期不可早於出發日期。');
       if (count > T.MAX_DAYS) return feedback(`最多支援 ${T.MAX_DAYS} 天，請調整日期。`);
-      const next = count === null ? state.days : T.reconcileDays(state.days,count);
-      if (!next) return feedback(`第 ${count+1} 天之後仍有地點或用餐時段。請先移動或移除，再縮短旅程。`);
+      const requested = count === null ? Number(trip.tokyoDays) + Number(trip.osakaDays) : count;
+      if (!Number.isInteger(requested) || requested < 1 || requested > T.MAX_DAYS) return feedback(`東京與大阪的天數合計必須是 1 到 ${T.MAX_DAYS} 天。`);
+      const resized = T.resizeDays(state.days,requested);
+      if (!resized) return feedback('無法調整行程天數，請重新確認設定。');
+      const next = resized.days;
       dismiss();
       if (!T.validSplit(trip.tokyoDays,trip.osakaDays,next.length)) return feedback(`東京與大阪的天數合計必須是 ${next.length} 天。`);
       const impacted=T.changedOccupiedDays(next,state.trip,trip);
-      if(impacted.length){
+      if(impacted.length || resized.displaced.length){
         pending={trip,count:next.length,original:JSON.stringify(state.days)};
         const details=impacted.map(i=>`第 ${i+1} 天（${T.dayCity(state.trip,i)} → ${T.dayCity(trip,i)}）`).join('、');
-        const displaced=next.flatMap((items,i)=>items.filter(item=>!T.isMeal(item)&&!T.isCustom(item)&&!T.canPlaceOnDay(byId.get(item.id),trip,i)).map(item=>byId.get(item.id)?.name_zh_hant).filter(Boolean));
-        $('#splitConfirmationText').textContent=`將調整 ${details}。受影響地點：${displaced.join('、')}。確認後會移入我的收藏，手動用餐與自訂項目保留。`;
+        const displaced=[...resized.displaced,...next.flatMap((items,i)=>items.filter(item=>!T.isMeal(item)&&!T.isCustom(item)&&!T.canPlaceOnDay(byId.get(item.id),trip,i)))];
+        const names=displaced.filter(item=>!T.isMeal(item)&&!T.isCustom(item)).map(item=>byId.get(item.id)?.name_zh_hant).filter(Boolean);
+        const truncation=resized.displaced.length ? `將縮減為 ${next.length} 天。` : '';
+        $('#splitConfirmationText').textContent=`${truncation}${details ? `將調整 ${details}。` : ''}${names.length ? `受影響地點：${names.join('、')}，確認後會移入我的收藏。` : ''}${resized.displaced.some(item=>T.isMeal(item)||T.isCustom(item)) ? '被截除天數中的用餐與自訂項目不會保留。' : ''}`;
         $('#splitConfirmation').hidden=false;
         return;
       }
-      save(trip,next,count);
+      save(trip,next,count ?? requested);
+    });
+    $('#clearDatesFlights').addEventListener('click', () => {
+      for (const id of ['startDate','endDate','landing','departure','flightOut','flightBack','arrivalAirport','departureAirport','transferArrival']) $('#'+id).value='';
+      for (const key of ['start','end','landing','departure','flightOut','flightBack','arrivalAirport','departureAirport','transferArrival']) state.trip[key]='';
+      autoAllocation=false;
+      dismiss();
+      commit('已清除日期與航班資訊。');
+      feedback('已清除日期與航班資訊；城市天數與行程內容會保留。');
+      syncFormFromState(); updateTripPreview(); renderPlan();
     });
     $('#filters').innerHTML = TAGS.map(tag => `<button type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`).join('');
     $('#filters').addEventListener('click', event => {
@@ -498,15 +527,54 @@
     $('#resetFilters').addEventListener('click', () => { mainTag = ''; secondaryTag = ''; searchQuery = ''; areaFilter = ''; filterChanged(); $('#filters button').focus(); });
     $('#showMore').addEventListener('click', () => { visibleLimit += BATCH; renderCards(true); });
     $('.jump-plan').addEventListener('click', () => $('#planner').focus({preventScroll:true}));
+    const showPrompt = box => {
+      box.tabIndex = -1;
+      box.hidden = false;
+      box.scrollIntoView({behavior:'smooth',block:'center'});
+      box.focus({preventScroll:true});
+    };
+    const savePlaces = (ids, message) => {
+      const before = state.saved.length;
+      state.saved = [...new Set([...state.saved,...ids.filter(id => byId.get(id)?.public_pick)])];
+      commit(message || `已加入收藏 ${state.saved.length - before} 個地點。`);
+      renderPlan();
+      return state.saved.length - before;
+    };
     const addPlace = (p,target,force=false) => {
       if (!p?.public_pick || !T.canPlaceOnDay(p,state.trip,target)) return;
       if (state.days[target].some(item=>item.id===p.id)) return toast(`這個地點已在第 ${target+1} 天。`);
       const flights=T.flightForDay(state.trip,target);
       if (!force && T.dayWarnings(flights,0).includes('early-departure')) {
         $('#addConflict').innerHTML=`<p><strong>回程航班衝突</strong>：第 ${target+1} 天有 12:00 前航班，${esc(p.name_zh_hant)}約需 ${p.stay_minutes} 分鐘。</p><div class="plan-actions"><button class="button quiet" data-conflict-save="${p.id}">先收藏</button><button class="button quiet" data-conflict-other="${p.id}">改排其他天</button><button class="button primary" data-conflict-add="${p.id}" data-conflict-day="${target}">仍加入這一天</button></div>`;
-        $('#addConflict').hidden=false; $('#addConflict').scrollIntoView({behavior:'smooth',block:'nearest'}); return;
+        showPrompt($('#addConflict')); return;
       }
       state.days[target].push({id:p.id,mins:p.stay_minutes}); commit(`已加入第 ${target+1} 天。`); renderPlan();
+    };
+    const showCityMismatch = p => {
+      const target=state.day, targets=state.days.map((_,i)=>i).filter(i=>T.canPlaceOnDay(p,state.trip,i));
+      const quickAdd = !targets.length && !hasDates() && wantDays() < T.MAX_DAYS
+        ? `<button class="button primary" data-city-new-day="${p.id}">＋ 新增 1 天${esc(p.city)}並加入</button>` : '';
+      $('#cityMismatch').innerHTML=`<p>${esc(p.name_zh_hant)}在${esc(p.city)}；目前排程目標是第 ${target+1} 天・${currentCity()}，不會誤加到錯誤城市。</p><div class="plan-actions">${targets.length ? targets.map(i=>`<button class="button primary" data-city-add="${p.id}" data-city-day="${i}">加入第 ${i+1} 天</button>`).join(' ') : `${quickAdd}<button class="button quiet" data-open-settings>去旅程設定調整天數</button>`}<button class="button quiet" data-city-save="${p.id}">先收藏</button></div>`;
+      showPrompt($('#cityMismatch'));
+    };
+    const requestPlaceAdd = p => T.canPlaceOnDay(p,state.trip,state.day) ? addPlace(p,state.day) : showCityMismatch(p);
+    const addRoute = (route,target,force=false) => {
+      if (!route || route.city !== T.dayCity(state.trip,target)) return;
+      const pending = route.stop_ids.map(id=>byId.get(id)).filter(p=>p?.public_pick && !state.days[target].some(item=>item.id===p.id));
+      if (!pending.length) return toast('這條路線的地點已都在這一天。');
+      if (!force && T.dayWarnings(T.flightForDay(state.trip,target),0).includes('early-departure')) {
+        $('#addConflict').innerHTML=`<p><strong>回程航班衝突</strong>：第 ${target+1} 天有 12:00 前航班；這條路線有 ${pending.length} 個待加入地點。</p><div class="plan-actions"><button class="button quiet" data-conflict-route-save="${esc(route.id)}">先收藏整條路線</button><button class="button quiet" data-conflict-route-other="${esc(route.id)}">改排其他天</button><button class="button primary" data-conflict-route-add="${esc(route.id)}" data-conflict-day="${target}">仍整條加入</button></div>`;
+        showPrompt($('#addConflict')); return;
+      }
+      state.days[target].push(...pending.map(p=>({id:p.id,mins:p.stay_minutes})));
+      commit(`已將「${route.title}」的 ${pending.length} 個地點加入第 ${target+1} 天。`); renderPlan();
+    };
+    const showRouteMismatch = route => {
+      const targets=state.days.map((_,i)=>i).filter(i=>T.dayCity(state.trip,i)===route.city);
+      const quickAdd = !targets.length && !hasDates() && wantDays() < T.MAX_DAYS
+        ? `<button class="button primary" data-city-route-new-day="${esc(route.id)}">＋ 新增 1 天${esc(route.city)}並加入整條路線</button>` : '';
+      $('#cityMismatch').innerHTML=`<p>「${esc(route.title)}」在${esc(route.city)}；請選擇同城市的行程天數。</p><div class="plan-actions">${targets.map(i=>`<button class="button primary" data-city-route-add="${esc(route.id)}" data-city-day="${i}">加入第 ${i+1} 天</button>`).join(' ') || `${quickAdd}<button class="button quiet" data-open-settings>去旅程設定調整天數</button>`}<button class="button quiet" data-city-route-save="${esc(route.id)}">先收藏整條路線</button></div>`;
+      showPrompt($('#cityMismatch'));
     };
     $('#cards').addEventListener('click', event => {
       const switchCity=event.target.closest('[data-switch-city]')?.dataset.switchCity;
@@ -514,22 +582,15 @@
       const save=event.target.closest('[data-save]')?.dataset.save;
       if(save) { state.saved=state.saved.includes(save) ? state.saved.filter(id=>id!==save) : [...state.saved,save]; commit(state.saved.includes(save)?'已加入收藏。':'已移出收藏。'); renderPlan(); return; }
       const id=event.target.closest('[data-add]')?.dataset.add; if(!id) return;
-      const p=byId.get(id), target=state.day;
+      const p=byId.get(id);
       if (!p?.public_pick) return;
-      if (!T.canPlaceOnDay(p,state.trip,target)) {
-        const targets=state.days.map((_,i)=>i).filter(i=>T.canPlaceOnDay(p,state.trip,i));
-        const quickAdd = !targets.length && !hasDates() && wantDays() < T.MAX_DAYS
-          ? `<button class="button primary" data-city-new-day="${id}">＋ 新增 1 天${esc(p.city)}並加入</button>`
-          : '';
-        $('#cityMismatch').innerHTML=`<p>${esc(p.name_zh_hant)}在${esc(p.city)}；目前排程目標是第 ${target+1} 天・${currentCity()}，不會誤加到錯誤城市。</p><div class="plan-actions">${targets.length ? targets.map(i=>`<button class="button primary" data-city-add="${id}" data-city-day="${i}">加入第 ${i+1} 天</button>`).join(' ') : `${quickAdd}<button class="button quiet" data-open-settings>去旅程設定調整天數</button>`}<button class="button quiet" data-city-save="${id}">先收藏</button></div>`;
-        $('#cityMismatch').hidden=false; $('#cityMismatch').scrollIntoView({behavior:'smooth',block:'nearest'}); return;
-      }
-      addPlace(p,target);
+      requestPlaceAdd(p);
     });
     $('#citySwitcher').addEventListener('click',e=>setBrowseCity(e.target.closest('[data-browse-city]')?.dataset.browseCity));
-    $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave; if(id){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} });
-    $('#cityMismatch').addEventListener('click',e=>{const newDayId=e.target.closest('[data-city-new-day]')?.dataset.cityNewDay; if(newDayId){const p=byId.get(newDayId); const idx=addCityDay(p?.city || browseCity); if(idx>=0){$('#cityMismatch').hidden=true; state.day=idx; browseCity=currentCity(); addPlace(p,idx,true);} return;} const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; if(!state.saved.includes(saved))state.saved.push(saved); $('#cityMismatch').hidden=true; commit('已加入收藏。');renderPlan();} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
-    $('#addConflict').addEventListener('click',e=>{const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){if(!state.saved.includes(id))state.saved.push(id);commit('已加入收藏。');renderPlan();} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else toast('尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true;});
+    $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave || e.target.closest('[data-saved-add]')?.dataset.savedAdd; if(!id)return; if(e.target.closest('[data-unsave]')){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} else requestPlaceAdd(byId.get(id)); });
+    $('#routeCards').addEventListener('click', e => { const id=e.target.closest('[data-route-save]')?.dataset.routeSave || e.target.closest('[data-route-add]')?.dataset.routeAdd; const route=routes.find(item=>item.id===id); if(!route)return; if(e.target.closest('[data-route-save]')) savePlaces(route.stop_ids); else if(route.city===currentCity()) addRoute(route,state.day); else showRouteMismatch(route); });
+    $('#cityMismatch').addEventListener('click',e=>{ const routeId=e.target.closest('[data-city-route-add]')?.dataset.cityRouteAdd || e.target.closest('[data-city-route-new-day]')?.dataset.cityRouteNewDay || e.target.closest('[data-city-route-save]')?.dataset.cityRouteSave; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-city-route-save]')) {$('#cityMismatch').hidden=true; return savePlaces(route.stop_ids);} let day=Number(e.target.closest('[data-city-route-add]')?.dataset.cityDay); if(e.target.closest('[data-city-route-new-day]')) day=addCityDay(route.city); if(day>=0){$('#cityMismatch').hidden=true; state.day=day; browseCity=currentCity(); addRoute(route,day);} return;} const newDayId=e.target.closest('[data-city-new-day]')?.dataset.cityNewDay; if(newDayId){const p=byId.get(newDayId); const idx=addCityDay(p?.city || browseCity); if(idx>=0){$('#cityMismatch').hidden=true; state.day=idx; browseCity=currentCity(); addPlace(p,idx,true);} return;} const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; $('#cityMismatch').hidden=true; savePlaces([saved],'已加入收藏。');} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
+    $('#addConflict').addEventListener('click',e=>{const routeId=e.target.closest('[data-conflict-route-save]')?.dataset.conflictRouteSave || e.target.closest('[data-conflict-route-other]')?.dataset.conflictRouteOther || e.target.closest('[data-conflict-route-add]')?.dataset.conflictRouteAdd; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-conflict-route-save]')) savePlaces(route.stop_ids); else if(e.target.closest('[data-conflict-route-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.dayCity(state.trip,i)===route.city); if(day>=0)addRoute(route,day,true); else savePlaces(route.stop_ids,'尚未有其他同城市天數，已收藏整條路線。');} else addRoute(route,Number(e.target.closest('[data-conflict-route-add]').dataset.conflictDay),true); $('#addConflict').hidden=true; return;} const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){savePlaces([id],'已加入收藏。');} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else savePlaces([id],'尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true;});
     $('#days').addEventListener('click', event => {
       const button = event.target.closest('[data-day]');
       if (!button) return;
@@ -663,7 +724,6 @@
         if (target === from || !validTarget(target) || !items[index]) return;
         const moving = items[index];
         if (!T.isCustom(moving) && !T.isMeal(moving) && !T.canPlaceOnDay(byId.get(moving.id),state.trip,target)) { field.value=from; return; }
-        if (target >= wantDays()) {ensureDay(target); syncSplitFields();}
         if (state.days[target].some(item => T.isMeal(moving) ? item.meal === moving.meal : item.id === moving.id)) {
           field.value = from;
           const name = T.isMeal(moving) ? T.MEALS[moving.meal].label : '這個地點';
@@ -681,11 +741,12 @@
       if (!response.ok) throw new Error(`Catalog ${file} HTTP ${response.status}`);
       return response.json();
     };
-    const [tokyo, archived, osaka] = await Promise.all([readCatalog('./tokyo-places.json'), readCatalog('./tokyo-archived-places.json'),readCatalog('./osaka-places.json')]);
+    const [tokyo, archived, osaka, routeData] = await Promise.all([readCatalog('./tokyo-places.json'), readCatalog('./tokyo-archived-places.json'),readCatalog('./osaka-places.json'),readCatalog('./halfday-routes.json')]);
     places = [...tokyo,...osaka];
     // The archive only restores old, manually saved entries; cards never read from it.
     catalog = [...places,...archived];
     byId = new Map(catalog.map(p => [p.id,p]));
+    routes = Array.isArray(routeData) ? routeData.filter(route => route && ['東京','大阪'].includes(route.city) && Array.isArray(route.stop_ids) && route.stop_ids.every(id => byId.get(id)?.city === route.city)) : [];
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('tabibiyori-v1')); }
     catch { storageWarning('未能讀取先前的行程；本次會從空白行程開始。'); }

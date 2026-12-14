@@ -44,6 +44,10 @@
     if (days.slice(count).some(day => day.length)) return null;
     return Array.from({length:count}, (_, i) => days[i] || []);
   }
+  function resizeDays(days, count) {
+    if (!Number.isInteger(count) || count < 1 || count > MAX_DAYS) return null;
+    return {days:Array.from({length:count}, (_, i) => days[i] || []), displaced:days.slice(count).flat()};
+  }
   // Treat the input as a Japanese wall-clock time, independent of device timezone.
   function addMinutes(value, minutes) {
     const [, day, hh, mm] = /^(\d{4}-\d{2}-\d{2})T(\d\d):(\d\d)$/.exec(value || '') || [];
@@ -384,5 +388,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

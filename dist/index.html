@@ -73,7 +73,7 @@
           <p id="clearancePreview" class="fine" role="status" hidden></p>
           <a id="hotelRoute" class="text-link" target="_blank" rel="noopener noreferrer" hidden>在 Google Maps 查詢機場 → 住宿</a>
         </details>
-        <button class="button primary" id="saveTrip" type="submit">儲存旅程</button>
+        <div class="plan-actions"><button class="button quiet" id="clearDatesFlights" type="button">清除日期與航班</button><button class="button primary" id="saveTrip" type="submit">儲存旅程</button></div>
         <p class="feedback" id="feedback" role="status" hidden></p>
         <section class="feedback" id="splitConfirmation" hidden>
           <p id="splitConfirmationText"></p>
@@ -100,6 +100,7 @@
         <label>輔助標籤（選填）<select id="secondaryTag" disabled><option value="">不加輔助標籤</option></select></label>
         <button type="button" class="button quiet" id="resetFilters" hidden>清除篩選</button>
       </div>
+      <section id="routesSection" aria-labelledby="routesTitle" hidden><div class="results-head"><h3 id="routesTitle">精選半日遊路線</h3></div><div id="routeCards" class="route-cards"></div></section>
       <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span></div>
       <p class="fine">依編輯推薦排序，不代表人氣排名。開放資訊與預約請以官方公告為準。</p>
       <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>

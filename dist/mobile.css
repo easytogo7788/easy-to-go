@@ -1,19 +1,21 @@
 /* Start at one column; progressively use space when it is available. */
 @media (max-width: 33.99rem) {
   .header-inner { min-height:3.1rem; }
-  .hero { padding-block:.85rem; }
+  .hero { padding-block:.65rem; }
   .hero h1 { font-size:2rem; }
   .hero .eyebrow { margin-bottom:.2rem; }
   .hero p { margin-bottom:.45rem; }
-  .section { padding-block:.8rem 1.2rem; }
+  .section { padding-block:.65rem 1rem; }
   .section h2 { font-size:1.45rem; margin-bottom:.35rem; }
   .planning-tools { margin-block:.45rem; padding:.7rem; }
   #filterHint,.filter-label { margin-bottom:.35rem; }
-  .filters { gap:.3rem; }
-  .filters button { min-height:36px; padding:.3rem .45rem; font-size:.86rem; }
+  .filters { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:.3rem; padding-bottom:.2rem; }
+  .filters button { flex:0 0 auto; min-height:36px; padding:.3rem .45rem; font-size:.86rem; white-space:nowrap; }
   .filter-controls { margin-top:.4rem; }
   .filter-controls label:not(:first-child) { display:none; }
   .results-head { margin-top:.55rem; }
+  .route-cards { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-1rem; padding:0 1rem .35rem; }
+  .route-card { flex:0 0 min(82vw,20rem); scroll-snap-align:start; }
 }
 @media (min-width: 34rem) {
   .form-grid,.cards { grid-template-columns:repeat(2,minmax(0,1fr)); }

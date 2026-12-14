@@ -82,6 +82,12 @@
   assert(T.rankPlaces(samplePlaces, '', '', ['tokyo-01'], '', '澀谷・原宿・惠比壽')[0].id === 'tokyo-18', 'area filter matches 澀谷');
   assert(T.rankPlaces(samplePlaces, '美食街區', '', [], '築地', '東京站・銀座・築地').length === 1, 'combined tag + search + area works');
 
+  // 1b. Dateless day resizing keeps retained days and reports truncated items.
+  const resized = T.resizeDays([[{id:'tokyo-01',mins:45}],[{id:'tokyo-18',mins:90}],[{id:'tokyo-31',mins:75}]], 1);
+  assert(resized.days.length === 1 && resized.days[0][0].id === 'tokyo-01', 'resizeDays retains requested dateless days');
+  assert(resized.displaced.length === 2 && resized.displaced[0].id === 'tokyo-18', 'resizeDays reports stops displaced by shrinking');
+  assert(T.resizeDays([[]], 0) === null, 'resizeDays rejects invalid day counts');
+
   // 2. Custom stops restore & query/link safety
   const raw = {
     trip: { start: '2026-12-10', end: '2026-12-11', people: '2 位旅人', hotelArea: '新宿', hotelName: 'Blossom 新宿' },
