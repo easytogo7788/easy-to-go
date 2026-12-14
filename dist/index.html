@@ -80,23 +80,29 @@
       <p id="browseCityNote" class="fine browse-city-note" role="status" hidden></p>
       <div class="panel planning-tools">
         <div class="planning-controls">
-          <label>目前排程目標<select id="planningDay" disabled></select></label>
+          <label>要加入哪一天<select id="planningDay" disabled></select></label>
           <button type="button" class="button quiet" id="addPlanningDay" hidden>＋ 新增一天</button>
         </div>
       </div>
-      <p id="filterHint">選一個主標籤，或先瀏覽編輯精選。輔助標籤只調整排序，不會排除符合主標籤的地點。</p>
-      <p class="filter-label" id="mainTagLabel">主標籤（單選）</p>
+      <p id="filterHint">選一個想玩的主題，或先瀏覽編輯精選。偏好加分只調整排序，不會排除符合主題的地點。</p>
+      <p class="filter-label" id="mainTagLabel">想玩什麼（單選）</p>
       <div class="filters" id="filters" role="group" aria-labelledby="mainTagLabel"></div>
       <div class="filter-controls">
         <label>關鍵字搜尋<input type="search" id="searchInput" placeholder="搜尋地點、區域或別名（如道顿堀、拉面）" maxlength="50"></label>
-        <label>區域篩選（選填）<select id="areaFilter"><option value="">全部區域</option></select></label>
-        <label>輔助標籤（選填）<select id="secondaryTag" disabled><option value="">不加輔助標籤</option></select></label>
-        <button type="button" class="button quiet" id="resetFilters" hidden>清除篩選</button>
       </div>
-      <div id="accessFilters" class="filters" role="group" aria-label="交通方式篩選" hidden><button type="button" data-access="" aria-pressed="true">全部交通</button><button type="button" data-access="transit" aria-pressed="false">🚝 不自駕可達</button><button type="button" data-access="driving" aria-pressed="false">🚗 自駕推薦</button></div>
+      <details class="more-filters" id="moreFilters">
+        <summary id="toggleMoreFilters">更多篩選<span id="moreFiltersCount"></span></summary>
+        <div class="filter-controls more-filter-controls">
+        <label>區域篩選（選填）<select id="areaFilter"><option value="">全部區域</option></select></label>
+        <label>偏好加分（選填）<select id="secondaryTag" disabled><option value="">不加偏好加分</option></select></label>
+        <button type="button" class="button quiet" id="resetFilters" hidden>清除篩選</button>
+        </div>
+        <div id="accessFilters" class="filters" role="group" aria-label="交通方式篩選" hidden><button type="button" data-access="" aria-pressed="true">全部交通</button><button type="button" data-access="transit" aria-pressed="false">🚝 不自駕可達</button><button type="button" data-access="driving" aria-pressed="false">🚗 自駕推薦</button></div>
+      </details>
       <section id="routesSection" aria-labelledby="routesTitle" hidden><div class="results-head"><h3 id="routesTitle">精選半日遊路線</h3></div><div id="routeCards" class="route-cards"></div></section>
       <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span><div class="sort-toggle" role="group" aria-label="排序方式"><button type="button" class="button quiet" data-ranking-sort="editorial" aria-pressed="true">編輯精選</button><button type="button" class="button quiet" data-ranking-sort="popularity" aria-pressed="false">部落客熱度</button></div></div>
       <p id="rankingAttribution" class="fine" hidden></p>
+      <details class="ranking-explainer"><summary>熱度怎麼算？</summary><p>每週自動掃描台灣自由行部落客公開文章，以近一年權重加權計算；每位部落客對同一地點最多計 1 票，僅統計公開提及次數，不含商業業配。</p></details>
       <p class="fine">編輯精選維持主題與區域多樣性；部落客熱度依近期獨立部落客更新整理。開放資訊與預約請以官方公告為準。</p>
       <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>
       <div id="cards" class="cards"></div>
@@ -150,15 +156,18 @@
           <label class="share-privacy"><input type="checkbox" id="shareFlights"> 包含航班資訊（航班號／時間／機場）</label>
           <label class="share-privacy"><input type="checkbox" id="shareHotels"> 包含住宿資訊（名稱／地址／區域）</label>
           <label class="share-privacy"><input type="checkbox" id="shareNotes"> 包含自訂地點備註（例如訂位代號）</label>
+          <p class="fine share-disclosure">分享連結是將行程編碼在網址中（並非加密），任何持有連結的人都能看到內容且無法撤回；自訂地點的名稱、區域與地圖關鍵字會一併分享。</p>
+          <p id="sharePreview" class="fine" aria-live="polite"></p>
           <div class="plan-actions share-actions">
             <button type="button" class="button primary" id="shareLink">複製分享連結</button>
             <button type="button" class="button quiet" id="copyText">複製文字行程（貼 LINE）</button>
             <button type="button" class="button quiet" id="exportJson">匯出備份檔</button>
             <button type="button" class="button quiet" id="importJsonBtn">匯入備份檔</button>
             <input type="file" id="importJsonFile" accept="application/json,.json" hidden>
+            <button type="button" class="button quiet" id="restorePrevPlan" hidden>還原上一次行程</button>
             <button type="button" class="button quiet" id="printPlan">列印 / 存成 PDF</button>
           </div>
-          <p class="fine">行程預設只儲存在此瀏覽器；可用「複製分享連結」傳給手機或旅伴，或匯出備份檔保存。</p>
+          <p class="fine">行程預設只儲存在此瀏覽器；可用「複製分享連結」傳給手機或旅伴，或匯出備份檔保存。完整 JSON 備份內含航班、住宿與備註，請妥善保管。</p>
           <p id="tipAfterShare" class="fine tip-after-share" hidden></p>
         </div>
         <p class="feedback" id="storageWarning" role="alert" hidden></p>
@@ -167,6 +176,8 @@
   </main>
   <footer class="wrap site-footer">
     <p>Easy to Go · 日本自由行筆記｜零廣告、零業配、免登入的免費開源工具</p>
+    <p>本站免登入、無廣告追蹤；行程與收藏預設只存在這台瀏覽器。</p>
+    <button type="button" class="button quiet" id="clearAllSiteData">清除本站全部資料</button>
     <div id="footerLinks" class="footer-links"></div>
   </footer>
   </div>

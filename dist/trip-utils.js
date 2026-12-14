@@ -2,6 +2,9 @@
   'use strict';
   const DAY = 86_400_000;
   const MAX_DAYS = 14;
+  const MAX_SHARE_LEN = 32_768;
+  const MAX_STOPS_PER_DAY = 30;
+  const MAX_SAVED = 200;
   const HOTEL_AREAS = Object.freeze(['上野・淺草','新宿','澀谷・原宿','東京站・銀座','池袋','台場・舞濱','其他']);
   const OSAKA_HOTEL_AREAS = Object.freeze(['梅田・大阪站','難波・心齋橋','天王寺・新世界','大阪城・中之島','USJ・大阪灣','北大阪・府內近郊','其他']);
   const MEALS = Object.freeze({lunch:{label:'午餐', mins:60}, dinner:{label:'晚餐', mins:90}});
@@ -14,6 +17,16 @@
   const isCustom = item => Boolean(item && item.custom === true && typeof item.name === 'string' && item.name.trim());
   const validTime = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || '') ? value : '';
   const isHttpUrl = value => /^https?:\/\//i.test((value || '').trim());
+  const isGoogleMapsUrl = value => {
+    try {
+      const url = new URL(String(value || '').trim());
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
+      const host = url.hostname.toLowerCase();
+      return host === 'maps.google.com' || host === 'maps.app.goo.gl'
+        || (host === 'goo.gl' && url.pathname.startsWith('/maps'))
+        || (/^(www\.)?google\.(com|co\.jp|com\.tw|com\.hk)$/.test(host) && url.pathname.startsWith('/maps'));
+    } catch { return false; }
+  };
   const stopQuery = (item, byId, city = '東京') => {
     if (isCustom(item)) {
       const q = (item.map_query || '').trim();
@@ -24,7 +37,7 @@
     return byId?.get(item?.id)?.map_query || '';
   };
   const stopLink = (item, byId, city = '東京') => {
-    if (isCustom(item) && isHttpUrl(item.map_query)) return item.map_query.trim();
+    if (isCustom(item) && isGoogleMapsUrl(item.map_query)) return item.map_query.trim();
     const q = stopQuery(item, byId, city);
     return q ? search(q) : '';
   };
@@ -240,24 +253,41 @@
     const fixedTime = validTime(item?.fixedTime);
     return {custom:true, id:rawId, name, area, note, map_query:mapQuery, ...(fixedTime ? {fixedTime} : {}), mins:validMinutes(item?.mins, 60)};
   }
+  const isPlainObject = value => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  };
   function restoreState(raw, places) {
     const valid = new Map(places.map(p => [p.id, p]));
-    const source = raw?.trip || {};
-    const value = k => typeof source[k] === 'string' ? source[k] : '';
+    const source = isPlainObject(raw?.trip) ? raw.trip : {};
+    const value = (k, max = Infinity) => typeof source[k] === 'string' ? source[k].trim().slice(0, max) : '';
     const airport = k => value(k).match(/\b[A-Z]{3}\b/)?.[0] || '';
     const trip = {
-      start:value('start'), end:value('end'), people:value('people') || '2 位旅人',
+      start:value('start'), end:value('end'), people:value('people',40) || '2 位旅人',
       arrivalAirport:airport('arrivalAirport'), departureAirport:airport('departureAirport'),
       landing:addMinutes(value('landing') || value('arrival'), 0), departure:addMinutes(value('departure'), 0),
-      flightOut:value('flightOut'), flightBack:value('flightBack'), hotelName:value('hotelName'), hotelAddress:value('hotelAddress'),
-      hotelArea:HOTEL_AREAS.includes(value('hotelArea')) ? value('hotelArea') : '',
-      tokyoDays:value('tokyoDays'),osakaDays:value('osakaDays'),osakaHotelName:value('osakaHotelName'),osakaHotelAddress:value('osakaHotelAddress'),
-      osakaHotelArea:OSAKA_HOTEL_AREAS.includes(value('osakaHotelArea')) ? value('osakaHotelArea') : '',
+      flightOut:value('flightOut',32), flightBack:value('flightBack',32), hotelName:value('hotelName',80), hotelAddress:value('hotelAddress',160),
+      hotelArea:HOTEL_AREAS.includes(value('hotelArea',40)) ? value('hotelArea',40) : '',
+      tokyoDays:value('tokyoDays'),osakaDays:value('osakaDays'),osakaHotelName:value('osakaHotelName',80),osakaHotelAddress:value('osakaHotelAddress',160),
+      osakaHotelArea:OSAKA_HOTEL_AREAS.includes(value('osakaHotelArea',40)) ? value('osakaHotelArea',40) : '',
       cityOrder:value('cityOrder') === 'osaka-first' ? 'osaka-first' : 'tokyo-first', transferArrival:validTime(value('transferArrival')),
-      cityPlan: [], hotels: typeof source.hotels === 'object' && source.hotels ? source.hotels : {}
+      cityPlan: [], hotels: Object.create(null)
     };
     const rawPlan = Array.isArray(source.cityPlan) ? source.cityPlan : [];
-    const allowedCities = new Set(places.map(p => p.city).filter(Boolean));
+    const allowedCities = new Set([...places.map(p => p.city).filter(Boolean), '東京', '大阪', '福岡', '沖繩']);
+    if (isPlainObject(source.hotels)) {
+      for (const city of Object.keys(source.hotels)) {
+        if (!allowedCities.has(city) || ['__proto__','constructor','prototype'].includes(city)) continue;
+        const hotel = source.hotels[city];
+        if (!isPlainObject(hotel)) continue;
+        const cleaned = Object.create(null);
+        if (typeof hotel.hotelName === 'string') cleaned.hotelName = hotel.hotelName.trim().slice(0,80);
+        if (typeof hotel.hotelAddress === 'string') cleaned.hotelAddress = hotel.hotelAddress.trim().slice(0,160);
+        if (typeof hotel.hotelArea === 'string') cleaned.hotelArea = hotel.hotelArea.trim().slice(0,40);
+        if (Object.keys(cleaned).length) trip.hotels[city] = cleaned;
+      }
+    }
     trip.cityPlan = rawPlan.flatMap(row => {
       const city = typeof row?.city === 'string' ? row.city.trim() : '';
       const days = Number(row?.days);
@@ -290,7 +320,7 @@
         seen.add(p.id);
         const fixedTime=validTime(item?.fixedTime);
         return [{id:p.id, mins:validMinutes(item.mins,p.stay_minutes), ...(fixedTime ? {fixedTime} : {})}];
-      });
+      }).slice(0, MAX_STOPS_PER_DAY);
     });
     if (!days.length) days = [[]];
     const count = dateCount(trip.start, trip.end);
@@ -303,7 +333,7 @@
     }
     if (!trip.cityPlan.length) trip.cityPlan = cityPlan(trip);
     days = days.map((items,i)=>items.filter(item=>isMeal(item)||isCustom(item)||canPlaceOnDay(valid.get(item.id),trip,i)));
-    const saved = [...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id=>typeof id==='string' && valid.has(id)))];
+    const saved = [...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id=>typeof id==='string' && valid.has(id)))].slice(0, MAX_SAVED);
     return {trip, days, saved, day:Math.max(0, Math.min(days.length - 1, Number.isInteger(raw?.day) ? raw.day : 0))};
   }
   function compactState(state, options = {}) {
@@ -342,7 +372,7 @@
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function decodeShare(token) {
-    if (typeof token !== 'string' || !token.trim() || token.length > 32_768) return null;
+    if (typeof token !== 'string' || !token.trim() || token.length > MAX_SHARE_LEN) return null;
     try {
       const normalized = token.trim().replace(/-/g, '+').replace(/_/g, '/');
       const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
@@ -417,5 +447,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

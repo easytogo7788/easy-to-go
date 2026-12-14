@@ -67,6 +67,8 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .route-meta { color:var(--muted); font-size:.88rem; }
 .route-tip { padding:.5rem; border-radius:.45rem; background:var(--soft); color:var(--green); font-size:.88rem; }
 .route-actions { display:grid; gap:.4rem; margin-top:auto; }
+.route-details { display:contents; }
+.route-details summary { display:none; }
 .card { display:flex; flex-direction:column; gap:.35rem; }
 .card-photo { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:var(--soft); margin-bottom:.25rem; }
 .card-photo img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -111,6 +113,11 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .planning-tools .fine { margin-bottom:0; }
 .filter-label { font-weight:750; }
 .filter-controls { margin-top:.7rem; }
+.more-filters { margin-top:.45rem; }
+.more-filters summary,.ranking-explainer summary,.route-details summary { cursor:pointer; color:var(--green); font-weight:700; min-height:44px; display:flex; align-items:center; }
+.more-filter-controls { margin-top:.35rem; }
+.ranking-explainer { margin:.35rem 0 .65rem; color:var(--muted); font-size:.9rem; }
+.ranking-explainer p { margin:.1rem 0 .5rem; }
 .meal-stop { margin:.4rem 0; padding:.7rem; border:1px solid var(--line); border-radius:.6rem; background:#f3f6ec; }
 .meal-context { margin-bottom:.55rem; }
 .meal-context p { margin-bottom:0; }
@@ -145,6 +152,7 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .share-box { margin-top:1rem; padding-top:.85rem; border-top:1px solid var(--line); }
 .share-box .filter-label { margin-bottom:.35rem; }
 .share-box .fine { margin-bottom:0; }
+.share-disclosure { padding:.55rem .7rem; border-radius:.55rem; background:#fff7e8; color:#5a3914; }
 .empty { margin:.75rem 0; color:var(--muted); }
 footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
 .site-footer p { margin:0 0 .4rem; font-size:.9rem; }
@@ -159,6 +167,11 @@ footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
   .page-scroll { height:auto; overflow:visible; }
   .planner, .panel { background:#fff !important; border:0; padding:0; }
   .stop-minutes input { border:0; padding:0; width:auto; }
+}
+
+@media (min-width: 34rem) {
+  .more-filters { display:contents; }
+  .more-filters summary { display:none; }
 }
 
 .city-allocation { margin-top:.8rem; }

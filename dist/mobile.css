@@ -12,10 +12,18 @@
   .filters { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:.3rem; padding-bottom:.2rem; }
   .filters button { flex:0 0 auto; min-height:36px; padding:.3rem .45rem; font-size:.86rem; white-space:nowrap; }
   .filter-controls { margin-top:.4rem; }
-  .filter-controls label:not(:first-child) { display:none; }
   .results-head { margin-top:.55rem; }
   .route-cards { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-1rem; padding:0 1rem .35rem; }
-  .route-card { flex:0 0 min(82vw,20rem); scroll-snap-align:start; }
+  .route-card { flex:0 0 min(82vw,20rem); scroll-snap-align:start; grid-template-columns:5.4rem 1fr; column-gap:.55rem; padding:.7rem; }
+  .route-card .card-photo { grid-row:1 / span 4; border-radius:.55rem; }
+  .route-card h4 { font-size:1rem; }
+  .route-card .fine,.route-card .route-meta { font-size:.8rem; }
+  .route-card .route-details { display:block; grid-column:1 / -1; }
+  .route-card .route-details summary { display:flex; font-size:.85rem; min-height:32px; }
+  .route-card .route-details[open] { margin-top:.1rem; }
+  .route-card .route-chain,.route-card .route-tip { font-size:.8rem; }
+  .route-card .route-actions { grid-column:1 / -1; grid-template-columns:1fr 1fr; gap:.35rem; }
+  .route-card .route-actions .button { min-height:38px; padding:.35rem .3rem; font-size:.78rem; }
 }
 @media (min-width: 34rem) {
   .form-grid,.cards { grid-template-columns:repeat(2,minmax(0,1fr)); }

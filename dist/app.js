@@ -2,6 +2,7 @@
   'use strict';
   const T = globalThis.TripUtils;
   const KEY = 'easy-to-go-v1';
+  const MAX_IMPORT_BYTES = 1024 * 1024;
   const TAGS = ['美食街區','逛街購物','文青散步','經典景點','夜景・展望台','動漫・遊戲','親子景點','美術館・展覽'];
   const BATCH = 10;
   let visibleLimit = 6;
@@ -15,7 +16,12 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const external = (url, text, css = '') => `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
   const bloggerExternal = (url, text) => {
-    try { const target = new URL(url); target.searchParams.set('utm_source','easytogo'); target.searchParams.set('utm_medium','ranking'); return `<a href="${esc(target.href)}" target="_blank" rel="noopener">${esc(text)} ↗</a>`; }
+    try {
+      const target = new URL(url);
+      if (target.protocol !== 'https:' && target.protocol !== 'http:') return '';
+      target.searchParams.set('utm_source','easytogo'); target.searchParams.set('utm_medium','ranking');
+      return `<a href="${esc(target.href)}" target="_blank" rel="noopener" referrerpolicy="origin">${esc(text)} ↗</a>`;
+    }
     catch { return ''; }
   };
   const fmt = value => value.replace('T',' ');
@@ -118,6 +124,11 @@
     if ($('#searchInput').value !== searchQuery) $('#searchInput').value = searchQuery;
     const access = $('#accessFilters');
     if (access) { access.hidden = !cityInfo(browseCity).show_access_badge; for (const button of access.children) button.setAttribute('aria-pressed', String(button.dataset.access === accessFilter)); }
+    const activeCount = [areaFilter, accessFilter, secondaryTag].filter(Boolean).length;
+    const count = $('#moreFiltersCount');
+    if (count) count.textContent = activeCount ? `（已選 ${activeCount}）` : '';
+    const more = $('#moreFilters');
+    if (more) more.open = matchMedia('(min-width: 34rem)').matches || activeCount > 0;
   }
   function matchingPlaces() {
     const found = T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter).filter(p => !accessFilter || p.access_mode === accessFilter);
@@ -125,7 +136,7 @@
   }
   function popularityBadge(place) {
     const rank = bloggerRanking[place.id];
-    if (rank?.recent_bloggers >= 3) return `<p class="popularity-badge hot">🔥 近一年 ${rank.recent_bloggers} 位台灣部落客推薦</p>`;
+    if (rank?.recent_bloggers >= 3) return `<p class="popularity-badge hot">🔥 近一年 ${rank.recent_bloggers} 位台灣部落客提及</p>`;
     if (rank?.total_bloggers >= 3) return `<p class="popularity-badge">📌 ${rank.total_bloggers} 位台灣部落客收錄推薦</p>`;
     return '<p class="popularity-badge niche">✨ 小眾口袋推薦</p>';
   }
@@ -149,13 +160,12 @@
     $('#routeCards').innerHTML = routes.filter(route => route.city === browseCity).map(route => {
       const first = byId.get(route.stop_ids[0]);
       const chain = route.stop_ids.map(id => byId.get(id)?.name_zh_hant || id).join(' → ');
+      const detailsOpen = matchMedia('(min-width: 34rem)').matches ? ' open' : '';
       return `<article class="route-card panel" data-route="${esc(route.id)}">
         ${first?.image ? `<div class="card-photo"><img src="${esc(first.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""></div>` : ''}
         <h4>${esc(route.title)}</h4><p class="fine">${esc(route.subtitle)}</p>
-        <p class="route-meta">最佳時段：${esc(route.best_time)}<br>適合：${esc(route.fit_for)}</p>
-        <p class="route-chain">${esc(chain)}</p>
         <p class="route-meta">${route.stop_ids.length} 站 · 停留共 ${route.total_stay_minutes} 分鐘（${esc(route.excluded_note)}）</p>
-        <p class="route-tip">小提醒：${esc(route.tip)}</p>
+        <details class="route-details"${detailsOpen}><summary>路線說明與站點</summary><p class="route-meta">最佳時段：${esc(route.best_time)}<br>適合：${esc(route.fit_for)}</p><p class="route-chain">${esc(chain)}</p><p class="route-tip">小提醒：${esc(route.tip)}</p></details>
         <div class="route-actions"><button type="button" class="button quiet" data-route-save="${esc(route.id)}">＋ 收藏這條路線</button><button type="button" class="button primary" data-route-add="${esc(route.id)}">＋ 整條加入行程</button></div>
       </article>`;
     }).join('');
@@ -367,6 +377,34 @@
     $('#shareBannerText').textContent = `偵測到分享的行程（共 ${summary.dayCount} 天 · ${summary.stops} 個地點${customNote}）。要匯入並取代目前瀏覽器內的行程嗎？`;
     $('#shareBanner').hidden = false;
   }
+  function updateSharePreview() {
+    const line = $('#sharePreview');
+    if (!line) return;
+    const summary = T.summarizeState(state);
+    const fields = [
+      ['航班', $('#shareFlights').checked],
+      ['住宿', $('#shareHotels').checked],
+      ['自訂地點備註', $('#shareNotes').checked]
+    ];
+    const included = fields.filter(([, checked]) => checked).map(([name]) => name);
+    const excluded = fields.filter(([, checked]) => !checked).map(([name]) => name);
+    line.textContent = `分享預覽：${summary.dayCount} 天、${summary.stops} 個地點（自訂 ${summary.customStops} 個）、收藏 ${state.saved.length} 個；包含${included.length ? `：${included.join('、')}` : '：不含選填敏感欄位'}；不包含${excluded.length ? `：${excluded.join('、')}` : '：無'}。`;
+  }
+  function savePreviousState() {
+    try { localStorage.setItem(`${KEY}-prev`, JSON.stringify(state)); return true; }
+    catch { toast('無法建立上一次行程備份；已取消取代。'); return false; }
+  }
+  function readPreviousState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(`${KEY}-prev`) || 'null');
+      if (!raw || typeof raw !== 'object' || (!Array.isArray(raw.days) && !raw.trip)) return null;
+      return T.restoreState(raw, catalog);
+    } catch { return null; }
+  }
+  function updateRestoreButton() {
+    const button = $('#restorePrevPlan');
+    if (button) button.hidden = !readPreviousState();
+  }
   function renderPlan() {
     renderPlanningDay();
     const city = currentCity();
@@ -444,6 +482,8 @@
         ${mapHref ? external(mapHref,'查看地點','text-link') : ''}</div></article>${leg}`;
     }).join('') + slot(items.length) + (items.length ? '' : '<p class="empty">這天還沒有安排。到 <a href="#explore">探索目的地</a> 加入地點，或先加入用餐／自訂地點。</p>');
     renderSchedule(items,flights);
+    updateSharePreview();
+    updateRestoreButton();
   }
   function validTarget(target) {
     return Number.isInteger(target) && target >= 0 && target < wantDays();
@@ -478,6 +518,10 @@
     };
     form.addEventListener('input',onTripInput);
     form.addEventListener('change',onTripInput);
+    window.addEventListener('resize', () => {
+      const more = $('#moreFilters');
+      if (more && matchMedia('(min-width: 34rem)').matches) more.open = true;
+    });
     $('#addCityRow').addEventListener('click', () => {
       const plan = readForm().cityPlan;
       const next = cities.find(city=>!plan.some(row=>row.city===city.name_zh_hant)) || cities[0];
@@ -683,7 +727,9 @@
     $('#shareLink').addEventListener('click', () => {
       if (!T.hasUserData(state)) return toast('目前還沒有行程內容，先加入地點或設定日期再分享。');
       const baseUrl = location.href.split('#')[0].split('?')[0];
-      const shareUrl = `${baseUrl}#share=${T.encodeShare(state,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked})}`;
+      const token = T.encodeShare(state,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked});
+      if (token.length > T.MAX_SHARE_LEN) return toast('這份行程內容太長，超過分享連結上限，請改用「匯出 JSON 備份」傳給旅伴。');
+      const shareUrl = `${baseUrl}#share=${token}`;
       copyText(shareUrl, '已複製分享連結！傳給手機或旅伴即可開啟。');
       showTipAfterShare();
     });
@@ -703,19 +749,26 @@
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('已下載備份檔案。');
+      toast('已下載完整 JSON 備份（內含航班、住宿與備註，請妥善保管）。');
     });
     $('#importJsonBtn').addEventListener('click', () => $('#importJsonFile').click());
     $('#importJsonFile').addEventListener('change', async event => {
       const file = event.target.files?.[0];
       event.target.value = '';
       if (!file) return;
+      if (file.size > MAX_IMPORT_BYTES) return toast('備份檔超過 1 MB 上限，已取消匯入。');
       try {
         const parsed = JSON.parse(await file.text());
         if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.days) && !parsed.trip)) {
           return toast('這個檔案不是有效的 Easy to Go 行程備份。');
         }
-        state = T.restoreState(parsed, catalog);
+        const candidate = T.restoreState(parsed, catalog);
+        if (T.hasUserData(state)) {
+          const summary = T.summarizeState(candidate);
+          if (!confirm(`匯入行程共有 ${summary.dayCount} 天、${summary.stops} 個地點、收藏 ${candidate.saved.length} 個；將取代目前行程，並保留 1 步備份。是否繼續？`)) return;
+        }
+        if (!savePreviousState()) return;
+        state = candidate;
         syncFormFromState();
         commit('已成功匯入備份行程！');
         renderPlan();
@@ -727,6 +780,7 @@
     $('#printPlan').addEventListener('click', () => window.print());
     $('#acceptShare').addEventListener('click', () => {
       if (!pendingShare) return;
+      if (!savePreviousState()) return;
       state = pendingShare;
       pendingShare = null;
       $('#shareBanner').hidden = true;
@@ -734,6 +788,28 @@
       commit('已匯入分享的行程！');
       renderPlan();
       updateTripPreview();
+    });
+    for (const id of ['shareFlights','shareHotels','shareNotes']) $('#'+id).addEventListener('change', updateSharePreview);
+    $('#restorePrevPlan').addEventListener('click', () => {
+      const previous = readPreviousState();
+      if (!previous) return toast('沒有可還原的上一次行程。');
+      if (T.hasUserData(state) && !confirm('還原上一次行程會取代目前行程；目前行程會成為可再還原的備份。是否繼續？')) return;
+      if (!savePreviousState()) return;
+      state = previous;
+      syncFormFromState();
+      commit('已還原上一次行程。');
+      renderPlan();
+      updateTripPreview();
+    });
+    $('#clearAllSiteData').addEventListener('click', () => {
+      if (!confirm('確定要清除本站在這台瀏覽器的所有行程、收藏與備份嗎？此動作無法復原。')) return;
+      try { localStorage.removeItem(KEY); localStorage.removeItem(`${KEY}-prev`); localStorage.removeItem('tabibiyori-v1'); }
+      catch { return toast('無法清除瀏覽器資料。'); }
+      state = T.restoreState(null, catalog);
+      syncFormFromState();
+      renderPlan();
+      updateTripPreview();
+      toast('已清除本站全部資料。');
     });
     $('#dismissShare').addEventListener('click', () => {
       pendingShare = null;
@@ -867,7 +943,10 @@
     $('#start').hidden=false;
     const sharedState = decodedShare ? T.restoreState(decodedShare, catalog) : null;
     if (incomingToken) {
-      if (hashToken) history.replaceState(null, '', location.pathname + location.search);
+      const clean = new URL(location.href);
+      if (hashToken) clean.hash = '';
+      clean.searchParams.delete('plan');
+      history.replaceState(null, '', `${clean.pathname}${clean.search}${clean.hash}`);
       if (sharedState && T.hasUserData(sharedState)) {
         if (!T.hasUserData(state)) {
           state = sharedState;
