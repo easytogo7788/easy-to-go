@@ -1,0 +1,11 @@
+{
+  "license_url": "https://unsplash.com/license",
+  "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。",
+  "images": {
+    "night": {"url":"assets/tokyo-night.webp","source_url":"https://unsplash.com/photos/tokyo-cityscape-at-dusk-with-illuminated-tokyo-tower-P4PaGY1Oe3c","credit":"Night Owl / Unsplash"},
+    "classic": {"url":"assets/tokyo-tower.webp","source_url":"https://unsplash.com/photos/tokyo-tower-viewed-from-below-through-trees-j8Wo7cmoieY","credit":"Sarmat Batagov / Unsplash"},
+    "garden": {"url":"assets/tokyo-garden.webp","source_url":"https://unsplash.com/photos/tranquil-japanese-garden-with-a-stone-bridge-and-pond-2xWtjatUGwk","credit":"Muhammad Irfan / Unsplash"},
+    "architecture": {"url":"assets/tokyo-architecture.webp","source_url":"https://unsplash.com/photos/a-very-large-building-with-a-very-long-ceiling-3b7rWX3TLew","credit":"Fumiaki Hayashi / Unsplash"},
+    "food": {"url":"assets/japanese-food.webp","source_url":"https://unsplash.com/photos/sushi-on-plate-7BQC4h7wd9Y","credit":"Marta Filipczyk / Unsplash"}
+  }
+}

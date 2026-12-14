@@ -1,0 +1,235 @@
+[
+  {
+    "id": "tokyo-04",
+    "name_zh_hant": "淺草牛かつ",
+    "city": "東京",
+    "area": "台東・雷門",
+    "tags": [
+      "美食必吃"
+    ],
+    "stay_minutes": 45,
+    "reason": "逛完淺草可接一餐炸牛排，用桌上鐵板調整熟度；候位時間待核。",
+    "source_urls": [
+      "https://sainteat.tw/%E6%B7%BA%E8%8D%89%E7%82%B8%E7%89%9B%E6%8E%92/",
+      "https://boo2k.com/asakusa-gyu-katsu/"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "浅草牛かつ 雷門",
+    "image": {
+      "url": "assets/japanese-food.webp",
+      "source_url": "https://unsplash.com/photos/sushi-on-plate-7BQC4h7wd9Y",
+      "credit": "Marta Filipczyk / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可從仲見世周邊找小吃；想坐下吃正餐，可往雷門或合羽橋一帶找蕎麥麵、定食。",
+    "planning_area": "上野・淺草・兩國"
+  },
+  {
+    "id": "tokyo-44",
+    "name_zh_hant": "壽司大（豐洲市場店）",
+    "city": "東京",
+    "area": "江東・豐洲市場",
+    "tags": [
+      "美食必吃"
+    ],
+    "stay_minutes": 60,
+    "reason": "想把海鮮早餐當成行程，可以獨立排一站；候位與受理方式待核。",
+    "source_urls": [
+      "https://sainteat.tw/%E5%A3%BD%E5%8F%B8%E5%A4%A7/"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "寿司大 豊洲市場",
+    "image": {
+      "url": "assets/japanese-food.webp",
+      "source_url": "https://unsplash.com/photos/sushi-on-plate-7BQC4h7wd9Y",
+      "credit": "Marta Filipczyk / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "市場前一帶可找壽司、海鮮丼或商場餐飲；若從新豐洲出發，先看步行距離與營業時間。",
+    "planning_area": "台場・豐洲・月島"
+  },
+  {
+    "id": "tokyo-59",
+    "name_zh_hant": "龜戶天神社",
+    "city": "東京",
+    "area": "江東・龜戶",
+    "tags": [
+      "經典景點",
+      "文青散步"
+    ],
+    "stay_minutes": 45,
+    "reason": "走過太鼓橋看池景和遠處晴空塔；春季碰上紫藤開花可多留一些時間。",
+    "source_urls": [
+      "https://kimiyo.tw/wisteria-flowers/"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "亀戸天神社",
+    "image": {
+      "url": "assets/tokyo-garden.webp",
+      "source_url": "https://unsplash.com/photos/tranquil-japanese-garden-with-a-stone-bridge-and-pond-2xWtjatUGwk",
+      "credit": "Muhammad Irfan / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可在龜戶附近找餐點。",
+    "requires_reservation": false,
+    "official_url": "https://kameidotenjin-sha.jp/",
+    "planning_area": "上野・淺草・兩國",
+    "planning_note": "龜戶—錦糸町半日"
+  },
+  {
+    "id": "tokyo-61",
+    "name_zh_hant": "小石川後樂園",
+    "city": "東京",
+    "area": "文京・後樂",
+    "tags": [
+      "文青散步",
+      "經典景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "繞池看橋與假山，給水道橋行程留一段安靜的散步時間。",
+    "source_urls": [
+      "https://gototravel.tw/koishikawa-korakuen-garden"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "小石川後楽園",
+    "image": {
+      "url": "assets/tokyo-garden.webp",
+      "source_url": "https://unsplash.com/photos/tranquil-japanese-garden-with-a-stone-bridge-and-pond-2xWtjatUGwk",
+      "credit": "Muhammad Irfan / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可在後樂附近找餐點。",
+    "requires_reservation": false,
+    "official_url": "https://www.tokyo-park.or.jp/park/koishikawakorakuen/index.html",
+    "planning_area": "飯田橋・水道橋",
+    "planning_note": "飯田橋—後樂園半日"
+  },
+  {
+    "id": "tokyo-62",
+    "name_zh_hant": "六義園",
+    "city": "東京",
+    "area": "文京・本駒込",
+    "tags": [
+      "文青散步",
+      "經典景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "沿池走一圈，從不同角度看築山與倒影；此卡指日間參觀，不含另售票的夜間活動。",
+    "source_urls": [
+      "https://gototravel.tw/rikugien-gardens/"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "六義園 正門",
+    "image": {
+      "url": "assets/tokyo-garden.webp",
+      "source_url": "https://unsplash.com/photos/tranquil-japanese-garden-with-a-stone-bridge-and-pond-2xWtjatUGwk",
+      "credit": "Muhammad Irfan / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可在本駒込附近找餐點。",
+    "requires_reservation": false,
+    "official_url": "https://www.tokyo-park.or.jp/park/rikugien/index.html",
+    "planning_area": "池袋・巢鴨・練馬",
+    "planning_note": "駒込—巢鴨半日"
+  },
+  {
+    "id": "tokyo-64",
+    "name_zh_hant": "富岡八幡宮",
+    "city": "東京",
+    "area": "江東・門前仲町",
+    "tags": [
+      "經典景點",
+      "文青散步"
+    ],
+    "stay_minutes": 40,
+    "reason": "在門前仲町先留一站看社殿與神轎，再往深川街區散步；不必等祭典才來。",
+    "source_urls": [
+      "https://matcha-jp.com/tw/11377"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "富岡八幡宮 深川",
+    "image": {
+      "url": "assets/tokyo-garden.webp",
+      "source_url": "https://unsplash.com/photos/tranquil-japanese-garden-with-a-stone-bridge-and-pond-2xWtjatUGwk",
+      "credit": "Muhammad Irfan / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可在門前仲町附近找餐點。",
+    "requires_reservation": false,
+    "official_url": "https://www.gotokyo.org/tc/destinations/eastern-tokyo/fukagawa/index.html",
+    "planning_area": "清澄白河・門前仲町",
+    "planning_note": "門前仲町—清澄白河半日"
+  },
+  {
+    "id": "tokyo-77",
+    "name_zh_hant": "KITTE 丸之內屋頂花園",
+    "city": "東京",
+    "area": "千代田・丸之內",
+    "tags": [
+      "夜景・展望台"
+    ],
+    "stay_minutes": 35,
+    "reason": "從六樓往下看東京站紅磚站房和鐵道，適合把原先的車站外觀行程延伸到傍晚。",
+    "source_urls": [
+      "https://journey.tw/jptower-kitte"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "KITTEガーデン 丸の内",
+    "image": {
+      "url": "assets/tokyo-night.webp",
+      "source_url": "https://unsplash.com/photos/tokyo-cityscape-at-dusk-with-illuminated-tokyo-tower-P4PaGY1Oe3c",
+      "credit": "Night Owl / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可在丸之內附近找餐點。",
+    "requires_reservation": false,
+    "official_url": "https://marunouchi.jp-kitte.jp/guide/facilities.jsp",
+    "planning_area": "東京站・銀座・築地",
+    "planning_note": "東京站—丸之內傍晚"
+  },
+  {
+    "id": "tokyo-79",
+    "name_zh_hant": "晴海碼頭公園",
+    "city": "東京",
+    "area": "中央・晴海",
+    "tags": [
+      "夜景・展望台",
+      "文青散步",
+      "親子景點"
+    ],
+    "stay_minutes": 60,
+    "reason": "白天可走草地與遊具區，傍晚到水邊看彩虹大橋；和台場是不同的觀景側。",
+    "source_urls": [
+      "https://tokyo-trip.org/spot/visiting/tk1212/"
+    ],
+    "checked_at": "2026-12-01",
+    "map_query": "晴海ふ頭公園",
+    "image": {
+      "url": "assets/tokyo-night.webp",
+      "source_url": "https://unsplash.com/photos/tokyo-cityscape-at-dusk-with-illuminated-tokyo-tower-P4PaGY1Oe3c",
+      "credit": "Night Owl / Unsplash",
+      "license_url": "https://unsplash.com/license",
+      "license_note": "Unsplash License（免費圖庫，允許商用；不可原樣轉售。本圖僅為主題示意，非該地點實景保證）。"
+    },
+    "public_pick": false,
+    "dining_hint": "可在晴海附近找餐點。",
+    "requires_reservation": false,
+    "official_url": "https://www.tptc.co.jp/park/02_01",
+    "planning_area": "台場・豐洲・月島",
+    "planning_note": "勝鬨—晴海灣岸傍晚"
+  }
+]

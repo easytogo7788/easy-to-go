@@ -1,0 +1,1810 @@
+[
+  {
+    "id": "osaka-01",
+    "name_zh_hant": "梅田藍天大廈空中庭園展望台",
+    "city": "大阪",
+    "area": "大阪市北區・大淀中",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "夜景・展望台",
+      "經典景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "沿空中手扶梯登上屋頂，把大阪站周邊與河岸夜景一起看。",
+    "map_query": "梅田スカイビル 空中庭園展望台",
+    "reservation_note": "否（展望台；愛心鎖另查）",
+    "requires_reservation": false,
+    "official_url": "https://www.skybldg.co.jp/observatory/",
+    "source_urls": [
+      "https://bobbytravel.tw/umeda-sky-building"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-02",
+    "name_zh_hant": "HEP FIVE 摩天輪",
+    "city": "大阪",
+    "area": "大阪市北區・角田町",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "夜景・展望台",
+      "親子景點"
+    ],
+    "stay_minutes": 35,
+    "reason": "在梅田逛街中途搭一圈紅色摩天輪，適合不想另跑遠處看景的人。",
+    "map_query": "HEP FIVE 観覧車",
+    "reservation_note": "否（留意停駛公告）",
+    "requires_reservation": false,
+    "official_url": "https://www.hepfive.jp/ferriswheel/",
+    "source_urls": [
+      "https://bobbytravel.tw/hep-five"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-03",
+    "name_zh_hant": "大阪站時空廣場",
+    "city": "大阪",
+    "area": "大阪市北區・梅田",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 25,
+    "reason": "轉車前走到月台上方看列車與車站大屋頂，不用把整個站城逛一遍。",
+    "map_query": "大阪ステーションシティ 時空の広場",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.osakastationcity.com/green/toki/",
+    "source_urls": [
+      "https://japan-travel8888.net/feature/osaka-station-ground"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-04",
+    "name_zh_hant": "Grand Front Osaka",
+    "city": "大阪",
+    "area": "大阪市北區・大深町",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "逛街購物"
+    ],
+    "stay_minutes": 90,
+    "reason": "雨天可從大阪站接室內商場，同行者也能分開逛不同樓層。",
+    "map_query": "グランフロント大阪 ショップ&レストラン",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.gfo-sc.jp/",
+    "source_urls": [
+      "https://www.paine0602.com/grand-front-osaka/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-05",
+    "name_zh_hant": "Grand Green Osaka 梅北公園",
+    "city": "大阪",
+    "area": "大阪市北區・大深町",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 45,
+    "reason": "走出車站就能在草坪與步道歇腳，適合把大型商場之間的空檔留給戶外。",
+    "map_query": "グラングリーン大阪 うめきた公園",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://umekita.com/midori/",
+    "source_urls": [
+      "https://zanzan.tw/archives/73860"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-06",
+    "name_zh_hant": "阪急百貨梅田總店",
+    "city": "大阪",
+    "area": "大阪市北區・角田町",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "逛街購物",
+      "美食必吃"
+    ],
+    "stay_minutes": 75,
+    "reason": "把地下一樓伴手禮和樓上百貨排成一站，方便集中採買。",
+    "map_query": "阪急うめだ本店",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.hankyu-dept.co.jp/honten/",
+    "source_urls": [
+      "https://mimigo.tw/umeda-osaka"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-07",
+    "name_zh_hant": "LUCUA Osaka",
+    "city": "大阪",
+    "area": "大阪市北區・梅田",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "逛街購物",
+      "美食必吃"
+    ],
+    "stay_minutes": 75,
+    "reason": "想逛流行服飾又不想離開車站太遠，可以順便把餐飲樓層排進去。",
+    "map_query": "ルクア大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.lucua.jp/",
+    "source_urls": [
+      "https://tw.japan-travel-note.com/posts/512"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-08",
+    "name_zh_hant": "Nintendo OSAKA",
+    "city": "大阪",
+    "area": "大阪市北區・梅田 大丸梅田店",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "動漫・遊戲",
+      "逛街購物"
+    ],
+    "stay_minutes": 55,
+    "reason": "任天堂角色商品集中在一層，適合把找周邊獨立排進梅田半日。",
+    "map_query": "Nintendo OSAKA 大丸梅田店 13F",
+    "reservation_note": "通常否；整理券依當日公告",
+    "requires_reservation": false,
+    "official_url": "https://www.nintendo.com/jp/officialstore/",
+    "source_urls": [
+      "https://www.bigfang.tw/blog/post/nintendo-osaka"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-09",
+    "name_zh_hant": "中崎町街區",
+    "city": "大阪",
+    "area": "大阪市北區・中崎西",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 75,
+    "reason": "從梅田商場轉進老屋巷子，照當天開門的小店與咖啡館慢慢走。",
+    "map_query": "中崎町駅 大阪 中崎西",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/experience/ja/osaka/spot/203",
+    "source_urls": [
+      "https://mimigo.tw/osaka-nakazakicho-guide"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-10",
+    "name_zh_hant": "露天神社（初天神）",
+    "city": "大阪",
+    "area": "大阪市北區・曾根崎",
+    "planning_area": "梅田／大阪站",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 25,
+    "reason": "在阪急東側快逛之間留一站，看看藏在市中心的神社。",
+    "map_query": "露 天神社 お初天神 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://tuyutenjin.com/",
+    "source_urls": [
+      "https://smilevivi.com/tsuyuten-shrine"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-11",
+    "name_zh_hant": "道頓堀戎橋與河岸",
+    "city": "大阪",
+    "area": "大阪市中央區・道頓堀",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "經典景點",
+      "美食必吃",
+      "夜景・展望台"
+    ],
+    "stay_minutes": 60,
+    "reason": "先從戎橋看招牌與河景，再沿河找想吃的，無須為同一段拆兩站。",
+    "map_query": "戎橋 道頓堀 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/spot/dotonbori",
+    "source_urls": [
+      "https://j-eps.net/spot/zh-hant-dotonbori"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-12",
+    "name_zh_hant": "心齋橋筋商店街",
+    "city": "大阪",
+    "area": "大阪市中央區・心齋橋筋",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "逛街購物"
+    ],
+    "stay_minutes": 90,
+    "reason": "藥妝、衣物與伴手禮可沿有頂拱廊一次找齊。",
+    "map_query": "心斎橋筋商店街",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.shinsaibashi.or.jp/",
+    "source_urls": [
+      "https://gototravel.tw/shinsaibashi-shopping-street/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-13",
+    "name_zh_hant": "黑門市場",
+    "city": "大阪",
+    "area": "大阪市中央區・日本橋",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "美食必吃"
+    ],
+    "stay_minutes": 60,
+    "reason": "用分食小份小吃的方式逛市場，不必為一個攤位把整段行程卡死。",
+    "map_query": "黒門市場 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/spot/kuromon-market/",
+    "source_urls": [
+      "https://bobbytravel.tw/kuromon-market"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-14",
+    "name_zh_hant": "法善寺與法善寺橫丁",
+    "city": "大阪",
+    "area": "大阪市中央區・難波",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "文青散步",
+      "美食必吃"
+    ],
+    "stay_minutes": 40,
+    "reason": "從道頓堀轉進石板小巷，先看水掛不動，再按店門外資訊挑晚餐。",
+    "map_query": "法善寺横丁 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://houzenji.jp/",
+    "source_urls": [
+      "https://the-frequent-traveler.com.tw/osaka-namba-shinsaibashi-dotonbori-kuromon-bunraku-walk"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-15",
+    "name_zh_hant": "難波八阪神社",
+    "city": "大阪",
+    "area": "大阪市浪速區・元町",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 30,
+    "reason": "獅子頭舞台辨識度高，適合從南海難波站方向走去短停。",
+    "map_query": "難波八阪神社",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://nambayasaka.jp/",
+    "source_urls": [
+      "https://nicklee.tw/2311/namba-yasaka-jinja"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-16",
+    "name_zh_hant": "難波 Parks",
+    "city": "大阪",
+    "area": "大阪市浪速區・難波中",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "逛街購物",
+      "文青散步"
+    ],
+    "stay_minutes": 75,
+    "reason": "購物後上屋頂走階梯花園，想休息也不用另搭車。",
+    "map_query": "なんばパークス パークスガーデン",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/spot/namba-parks/",
+    "source_urls": [
+      "https://livejapan.com/zh-tw/in-kansai/in-pref-osaka/in-namba_dotonbori_shinsaibashi/article-a2000432/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-17",
+    "name_zh_hant": "日本橋電電城",
+    "city": "大阪",
+    "area": "大阪市浪速區・日本橋",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "動漫・遊戲",
+      "逛街購物"
+    ],
+    "stay_minutes": 100,
+    "reason": "把電玩、模型、二手周邊一起逛，從堺筋一帶選一段慢慢比。",
+    "map_query": "日本橋でんでんタウン 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/experience/ja/osaka/spot/229",
+    "source_urls": [
+      "https://gototravel.tw/nipponbashi-denden-town"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-18",
+    "name_zh_hant": "美國村三角公園周邊",
+    "city": "大阪",
+    "area": "大阪市中央區・西心齋橋",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "逛街購物",
+      "文青散步"
+    ],
+    "stay_minutes": 60,
+    "reason": "以三角公園為會合點，分頭逛街頭服飾和古著再集合。",
+    "map_query": "御津公園 三角公園 アメリカ村",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/spot/america-mura-american-village",
+    "source_urls": [
+      "https://jamesdiscover.tw/blog/14180"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-19",
+    "name_zh_hant": "寶可夢中心 Osaka DX",
+    "city": "大阪",
+    "area": "大阪市中央區・心齋橋筋 大丸心齋橋店",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "動漫・遊戲",
+      "逛街購物"
+    ],
+    "stay_minutes": 55,
+    "reason": "想找寶可夢周邊可獨立排一站；本候選只逛商店，不包含旁邊需另訂位的咖啡廳。",
+    "map_query": "ポケモンセンターオーサカDX 大丸心斎橋店",
+    "reservation_note": "通常否；新品活動另查",
+    "requires_reservation": false,
+    "official_url": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osakadx",
+    "source_urls": [
+      "https://sainteat.tw/pokemon-osaka-dx/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-20",
+    "name_zh_hant": "難波豪華花月",
+    "city": "大阪",
+    "area": "大阪市中央區・難波千日前",
+    "planning_area": "難波／心齋橋",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 115,
+    "reason": "把漫才或吉本新喜劇當成一段定點表演，而不是只逛難波商店。",
+    "map_query": "なんばグランド花月",
+    "reservation_note": "否（有餘位可購當日券，建議先買）",
+    "requires_reservation": false,
+    "official_url": "https://ngk.yoshimoto.co.jp/ticket",
+    "source_urls": [
+      "https://i7tou.com/osaka-namba-grand-kagetsu/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-21",
+    "name_zh_hant": "通天閣",
+    "city": "大阪",
+    "area": "大阪市浪速區・惠美須東",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "經典景點",
+      "夜景・展望台"
+    ],
+    "stay_minutes": 65,
+    "reason": "從塔上找新世界的街廓；滑梯不是本候選的預設玩法。",
+    "map_query": "通天閣 展望台",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.tsutenkaku.co.jp/",
+    "source_urls": [
+      "https://bobbytravel.tw/tsutenkaku"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-22",
+    "name_zh_hant": "HARUKAS 300 展望台",
+    "city": "大阪",
+    "area": "大阪市阿倍野區・阿倍野筋",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "夜景・展望台",
+      "經典景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "把天王寺安排在傍晚，從高處看白天街景轉為點燈。",
+    "map_query": "ハルカス300 展望台",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.abenoharukas-300.jp/observatory/",
+    "source_urls": [
+      "https://zanzan.tw/archives/73868"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-23",
+    "name_zh_hant": "天王寺動物園",
+    "city": "大阪",
+    "area": "大阪市天王寺區・茶臼山町",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "親子景點",
+      "經典景點"
+    ],
+    "stay_minutes": 135,
+    "reason": "親子預留半天按想看的動物選區，搭配天芝休息較從容。",
+    "map_query": "天王寺動物園 てんしばゲート",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.tennojizoo.jp/",
+    "source_urls": [
+      "https://twobunnytravel.tw/tennojizoo"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-24",
+    "name_zh_hant": "天芝廣場",
+    "city": "大阪",
+    "area": "大阪市天王寺區・茶臼山町",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "親子景點"
+    ],
+    "stay_minutes": 40,
+    "reason": "在車站與動物園之間留一段草地放風時間，無須把整座天王寺公園重複排入。",
+    "map_query": "てんしば 天王寺公園",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.tennoji-park.jp/",
+    "source_urls": [
+      "https://osaka-info.jp/experience/ja/osaka/spot/490"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-25",
+    "name_zh_hant": "慶澤園",
+    "city": "大阪",
+    "area": "大阪市天王寺區・茶臼山町",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 45,
+    "reason": "沿池繞一段庭園步道，和隔壁美術館搭配成安靜的短行程。",
+    "map_query": "慶沢園 天王寺公園",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.keitakuen-garden.jp/",
+    "source_urls": [
+      "https://the-frequent-traveler.com.tw/osaka-tennoji-shitennoji-shinsekai-tsutenkaku-walk"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-26",
+    "name_zh_hant": "大阪市立美術館",
+    "city": "大阪",
+    "area": "大阪市天王寺區・茶臼山町",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 100,
+    "reason": "散步後可改看一檔展覽；行程時間按觀展，不納入公園。",
+    "map_query": "大阪市立美術館 天王寺",
+    "reservation_note": "否（一般）；當期展規則優先",
+    "requires_reservation": false,
+    "official_url": "https://www.osaka-art-museum.jp/",
+    "source_urls": [
+      "https://jamesdiscover.tw/blog/561289"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-27",
+    "name_zh_hant": "四天王寺",
+    "city": "大阪",
+    "area": "大阪市天王寺區・四天王寺",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 65,
+    "reason": "想看寺院格局，可留時間走到中心伽藍，不只路過山門。",
+    "map_query": "四天王寺 中心伽藍",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.shitennoji.or.jp/",
+    "source_urls": [
+      "https://the-frequent-traveler.com.tw/osaka-tennoji-shitennoji-shinsekai-tsutenkaku-walk"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-28",
+    "name_zh_hant": "一心寺",
+    "city": "大阪",
+    "area": "大阪市天王寺區・逢阪",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "經典景點",
+      "文青散步"
+    ],
+    "stay_minutes": 35,
+    "reason": "想看現代山門與寺院建築的反差，可在四天王寺往公園途中停留。",
+    "map_query": "一心寺 大阪 天王寺",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.isshinji.or.jp/",
+    "source_urls": [
+      "https://margaret.tw/post-38983979/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-29",
+    "name_zh_hant": "新世界將將橫丁",
+    "city": "大阪",
+    "area": "大阪市浪速區・惠美須東",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "美食必吃",
+      "逛街購物"
+    ],
+    "stay_minutes": 60,
+    "reason": "以狹長拱廊作為串炸與老店散步的起點，不指定單店。",
+    "map_query": "ジャンジャン横丁 南陽通商店街",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/spot/janjan-yokocho-alley",
+    "source_urls": [
+      "https://bobbytravel.tw/shinsekai"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-30",
+    "name_zh_hant": "SPAWORLD 世界大溫泉",
+    "city": "大阪",
+    "area": "大阪市浪速區・惠美須東",
+    "planning_area": "天王寺／新世界",
+    "tags": [
+      "親子景點"
+    ],
+    "stay_minutes": 150,
+    "reason": "逛完新世界可安排日歸泡湯；泳池與浴場規定各自確認，住宿不列入。",
+    "map_query": "SPAWORLD HOTEL&RESORT スパワールド",
+    "reservation_note": "否（日歸入館；住宿不在本卡）",
+    "requires_reservation": false,
+    "official_url": "https://spaworld.co.jp/event/enter-daytrip",
+    "source_urls": [
+      "https://kimiyo.tw/spa-world"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-31",
+    "name_zh_hant": "大阪城公園外苑",
+    "city": "大阪",
+    "area": "大阪市中央區・大阪城",
+    "planning_area": "大阪城・森之宮",
+    "tags": [
+      "經典景點",
+      "親子景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "沿護城河、城門和公園步道走一段，不把天守閣入館時間算進來。",
+    "map_query": "大阪城公園 森ノ宮噴水",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.osakacastlepark.jp/",
+    "source_urls": [
+      "https://twobunny.tw/osaka-castle"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-32",
+    "name_zh_hant": "大阪城天守閣",
+    "city": "大阪",
+    "area": "大阪市中央區・大阪城",
+    "planning_area": "大阪城・森之宮",
+    "tags": [
+      "經典景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 100,
+    "reason": "以登樓、看城史展為主，和只在護城河外散步的玩法不同。",
+    "map_query": "大阪城天守閣",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.osakacastle.net/",
+    "source_urls": [
+      "https://gototravel.tw/osaka-castle/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-33",
+    "name_zh_hant": "Kids Plaza Osaka 大阪兒童樂園",
+    "city": "大阪",
+    "area": "大阪市北區・扇町",
+    "planning_area": "天滿・扇町",
+    "tags": [
+      "親子景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 150,
+    "reason": "把攀爬、角色扮演與互動展示留給孩子自己挑，適合作為天滿雨天的半日主站。",
+    "map_query": "キッズプラザ大阪 扇町",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://kidsplaza.or.jp/faq",
+    "source_urls": [
+      "https://boo2k.com/kids-plaza-osaka"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-34",
+    "name_zh_hant": "大阪歷史博物館",
+    "city": "大阪",
+    "area": "大阪市中央區・大手前",
+    "planning_area": "大阪城・森之宮",
+    "tags": [
+      "美術館・展覽",
+      "親子景點"
+    ],
+    "stay_minutes": 100,
+    "reason": "登高看城市尺度，再循樓層了解大阪從古代到近代的生活變化。",
+    "map_query": "大阪歴史博物館",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.osakamushis.jp/",
+    "source_urls": [
+      "https://zanzan.tw/archives/73822"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-35",
+    "name_zh_hant": "和平大阪（大阪國際和平中心）",
+    "city": "大阪",
+    "area": "大阪市中央區・大阪城",
+    "planning_area": "大阪城・森之宮",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 80,
+    "reason": "想理解大阪空襲與市民日常，可安排一站安靜閱讀的歷史展。",
+    "map_query": "ピースおおさか 大阪国際平和センター",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://peace-osaka.or.jp/userguide/time",
+    "source_urls": [
+      "https://tw.japan-travel-note.com/posts/334"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-36",
+    "name_zh_hant": "造幣博物館",
+    "city": "大阪",
+    "area": "大阪市北區・天滿",
+    "planning_area": "天滿・扇町",
+    "tags": [
+      "美術館・展覽",
+      "親子景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "用硬幣與鑄造展品認識製幣，不把季節限定的櫻花通道視為常設。",
+    "map_query": "造幣博物館 大阪",
+    "reservation_note": "否（個人博物館；不含工廠）",
+    "requires_reservation": false,
+    "official_url": "https://www.mint.go.jp/enjoy/plant/plant-osaka/plant_visit_museum_h.html",
+    "source_urls": [
+      "https://zanzan.tw/archives/a00030"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-37",
+    "name_zh_hant": "大阪天滿宮",
+    "city": "大阪",
+    "area": "大阪市北區・天神橋",
+    "planning_area": "天滿・扇町",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 35,
+    "reason": "在逛商店街前先看表大門與境內，適合把熱鬧街景和參拜分開。",
+    "map_query": "大阪天満宮 表大門",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osakatemmangu.or.jp/",
+    "source_urls": [
+      "https://gototravel.tw/osaka-tenmangu-shrine"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-38",
+    "name_zh_hant": "天神橋筋商店街",
+    "city": "大阪",
+    "area": "大阪市北區・天神橋",
+    "planning_area": "天滿・扇町",
+    "tags": [
+      "美食必吃",
+      "逛街購物"
+    ],
+    "stay_minutes": 90,
+    "reason": "從天滿站附近挑幾個街段找小吃和日用品，不要求走完全程。",
+    "map_query": "天神橋筋商店街 JR天満駅",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.tenjin123.com/",
+    "source_urls": [
+      "https://bobbytravel.tw/tenjinbashisuji"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-39",
+    "name_zh_hant": "大阪生活今昔館",
+    "city": "大阪",
+    "area": "大阪市北區・天神橋六丁目",
+    "planning_area": "天滿・扇町",
+    "tags": [
+      "美術館・展覽",
+      "親子景點"
+    ],
+    "stay_minutes": 90,
+    "reason": "走進重建的大阪町屋街景，比只看城市年代文字更能想像當年的生活。",
+    "map_query": "大阪くらしの今昔館",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.osaka-angenet.jp/konjyakukan/",
+    "source_urls": [
+      "https://gototravel.tw/osaka-museum-housing-living"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-40",
+    "name_zh_hant": "八軒家濱河岸",
+    "city": "大阪",
+    "area": "大阪市中央區・天滿橋",
+    "planning_area": "北濱・中之島東",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 35,
+    "reason": "從天滿橋往河邊走，給大阪城與北濱之間留一站短暫休息。",
+    "map_query": "八軒家浜 船着場 天満橋",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.suito-osaka.jp/info/news/3284/",
+    "source_urls": [
+      "https://1817box.tw/banpr/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-41",
+    "name_zh_hant": "中之島公園玫瑰園",
+    "city": "大阪",
+    "area": "大阪市北區・中之島東端",
+    "planning_area": "北濱・中之島東",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 45,
+    "reason": "順兩道河流之間的步道慢走，非花季也能當作北濱散步的延伸。",
+    "map_query": "中之島公園 バラ園",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-info.jp/spot/nakanoshima-park",
+    "source_urls": [
+      "https://minako.tw/nakanoshima_osaka"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-42",
+    "name_zh_hant": "大阪市中央公會堂",
+    "city": "大阪",
+    "area": "大阪市北區・中之島",
+    "planning_area": "北濱・中之島東",
+    "tags": [
+      "經典景點",
+      "文青散步"
+    ],
+    "stay_minutes": 40,
+    "reason": "外觀與開放展示區已值得短停；不把可預約導覽算作一般參觀。",
+    "map_query": "大阪市中央公会堂",
+    "reservation_note": "否（一般開放區；導覽另查）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-chuokokaido.com/ja/about",
+    "source_urls": [
+      "https://the-frequent-traveler.com.tw/osaka-nakanoshima-tekijuku-library-hall-museums-walk"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-43",
+    "name_zh_hant": "大阪府立中之島圖書館",
+    "city": "大阪",
+    "area": "大阪市北區・中之島",
+    "planning_area": "北濱・中之島東",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 35,
+    "reason": "看石造外觀與中央樓梯，作為河岸歷史建築路線的一站。",
+    "map_query": "大阪府立中之島図書館",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.library.pref.osaka.jp/site/nakato/",
+    "source_urls": [
+      "https://the-frequent-traveler.com.tw/osaka-nakanoshima-tekijuku-library-hall-museums-walk"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-44",
+    "name_zh_hant": "大阪市立東洋陶磁美術館",
+    "city": "大阪",
+    "area": "大阪市北區・中之島",
+    "planning_area": "北濱・中之島東",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 85,
+    "reason": "在觀展密集的一天只選一館時，適合對東亞陶瓷器形與釉色有興趣的人。",
+    "map_query": "大阪市立東洋陶磁美術館",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.moco.or.jp/",
+    "source_urls": [
+      "https://i7tou.com/osaka-osaka-municipal-museum-of-oriental-ceramics/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-45",
+    "name_zh_hant": "大阪中之島美術館",
+    "city": "大阪",
+    "area": "大阪市北區・中之島",
+    "planning_area": "中之島西・福島",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 110,
+    "reason": "可挑當期一檔展覽細看，再留一點時間看館舍的大尺度公共空間。",
+    "map_query": "大阪中之島美術館",
+    "reservation_note": "否（一般）；當期展規則優先",
+    "requires_reservation": false,
+    "official_url": "https://nakka-art.jp/",
+    "source_urls": [
+      "https://jamesdiscover.tw/blog/11794"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-46",
+    "name_zh_hant": "國立國際美術館",
+    "city": "大阪",
+    "area": "大阪市北區・中之島",
+    "planning_area": "中之島西・福島",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 105,
+    "reason": "適合想看當代藝術的人；地上入口與地下展廳構成另一種逛館體驗。",
+    "map_query": "国立国際美術館 大阪",
+    "reservation_note": "否（一般）；當期展規則優先",
+    "requires_reservation": false,
+    "official_url": "https://www.nmao.go.jp/",
+    "source_urls": [
+      "https://the-frequent-traveler.com.tw/osaka-nakanoshima-tekijuku-library-hall-museums-walk"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-47",
+    "name_zh_hant": "大阪市立科學館",
+    "city": "大阪",
+    "area": "大阪市北區・中之島",
+    "planning_area": "中之島西・福島",
+    "tags": [
+      "親子景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 110,
+    "reason": "先玩科學展示，若想看天象館再按場次另留時間。",
+    "map_query": "大阪市立科学館",
+    "reservation_note": "否（展示場）；天象館另購場次票",
+    "requires_reservation": false,
+    "official_url": "https://www.sci-museum.jp/info/guide/",
+    "source_urls": [
+      "https://boo2k.com/osaka-science-museum"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-48",
+    "name_zh_hant": "福島聖天通商店街",
+    "city": "大阪",
+    "area": "大阪市福島區・福島／鷺洲",
+    "planning_area": "中之島西・福島",
+    "tags": [
+      "美食必吃",
+      "逛街購物"
+    ],
+    "stay_minutes": 65,
+    "reason": "從福島站往西逛生活型小店，把晚餐留給沿街比較後再決定。",
+    "map_query": "福島聖天通商店街 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://osaka-shotengai-info.com/ss/fukushima_shoutendori/",
+    "source_urls": [
+      "https://osakadeep.info/fukushima-shotendori/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-49",
+    "name_zh_hant": "螢火蟲町堂島川河岸",
+    "city": "大阪",
+    "area": "大阪市福島區・福島",
+    "planning_area": "中之島西・福島",
+    "tags": [
+      "文青散步"
+    ],
+    "stay_minutes": 35,
+    "reason": "看對岸中之島的城市景觀，適合看完展覽後過橋散步，不進私人區域。",
+    "map_query": "ほたるまち 堂島川 福島",
+    "reservation_note": "否（公共岸段）",
+    "requires_reservation": false,
+    "official_url": "https://suito-osaka.jp/history/history_11/history_11-2",
+    "source_urls": [
+      "https://maido-bob.osaka/2022/07/12/walk-around-osaka-hotarumachi/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-50",
+    "name_zh_hant": "靱公園",
+    "city": "大阪",
+    "area": "大阪市西區・靱本町",
+    "planning_area": "本町・靱公園",
+    "tags": [
+      "文青散步",
+      "親子景點"
+    ],
+    "stay_minutes": 55,
+    "reason": "在本町吃飯或看展前後留一段樹蔭步道，孩子和大人都能歇腳。",
+    "map_query": "靱公園 東園 大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://parksgreenery.city.osaka.lg.jp/article/expo_park1",
+    "source_urls": [
+      "https://i7tou.com/osaka-utsubo-park"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在本町・靱公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-51",
+    "name_zh_hant": "日本環球影城",
+    "city": "大阪",
+    "area": "大阪市此花區・櫻島",
+    "planning_area": "此花・USJ",
+    "tags": [
+      "親子景點",
+      "動漫・遊戲",
+      "經典景點"
+    ],
+    "stay_minutes": 540,
+    "reason": "把整天留給園區與遊樂設施，熱門分區入場方式先從官方核對。",
+    "map_query": "ユニバーサル・スタジオ・ジャパン 正面ゲート",
+    "reservation_note": "需日期指定入園票；熱門區另查",
+    "requires_reservation": true,
+    "official_url": "https://www.usj.co.jp/web/ja/jp",
+    "source_urls": [
+      "https://alinalife.tw/usj-guide"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-52",
+    "name_zh_hant": "環球影城步行街大阪",
+    "city": "大阪",
+    "area": "大阪市此花區・島屋",
+    "planning_area": "此花・USJ",
+    "tags": [
+      "美食必吃",
+      "逛街購物"
+    ],
+    "stay_minutes": 60,
+    "reason": "入園前後可在站與園門之間集中吃飯和買周邊，無須進樂園。",
+    "map_query": "ユニバーサル・シティウォーク大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://ucw.jp/",
+    "source_urls": [
+      "https://twobunnytravel.tw/universal-citywalk/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-53",
+    "name_zh_hant": "海遊館",
+    "city": "大阪",
+    "area": "大阪市港區・海岸通",
+    "planning_area": "大阪港・天保山",
+    "tags": [
+      "親子景點",
+      "經典景點"
+    ],
+    "stay_minutes": 135,
+    "reason": "循館內路線看大型水槽與不同海域的生物，適合做灣岸半日主站。",
+    "map_query": "海遊館 大阪 正面入口",
+    "reservation_note": "否（建議先買日時指定票）",
+    "requires_reservation": false,
+    "official_url": "https://www.kaiyukan.com/about/news/20582.html",
+    "source_urls": [
+      "https://gototravel.tw/osaka-aquarium-kaiyukan"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-54",
+    "name_zh_hant": "天保山大摩天輪",
+    "city": "大阪",
+    "area": "大阪市港區・海岸通",
+    "planning_area": "大阪港・天保山",
+    "tags": [
+      "夜景・展望台",
+      "親子景點"
+    ],
+    "stay_minutes": 45,
+    "reason": "傍晚搭一圈能從空中看港灣，和水族館是兩個不同體驗。",
+    "map_query": "天保山大観覧車",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://senyo.co.jp/tempozan",
+    "source_urls": [
+      "https://bobbytravel.tw/tempozan-ferris-wheel"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-55",
+    "name_zh_hant": "天保山市場街",
+    "city": "大阪",
+    "area": "大阪市港區・海岸通",
+    "planning_area": "大阪港・天保山",
+    "tags": [
+      "美食必吃",
+      "逛街購物"
+    ],
+    "stay_minutes": 65,
+    "reason": "逛完海遊館可接室內美食街與採買；浪速美食橫丁併在這張卡。",
+    "map_query": "天保山マーケットプレース",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.kaiyukan.com/thv/marketplace/",
+    "source_urls": [
+      "https://bigfang.tw/blog/post/45139755"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-56",
+    "name_zh_hant": "GLION MUSEUM 大阪紅磚倉庫",
+    "city": "大阪",
+    "area": "大阪市港區・海岸通",
+    "planning_area": "大阪港・天保山",
+    "tags": [
+      "美術館・展覽",
+      "親子景點"
+    ],
+    "stay_minutes": 75,
+    "reason": "在紅磚空間看老車，與海遊館形成不同主題的港區半日。",
+    "map_query": "GLION MUSEUM 大阪赤レンガ倉庫",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://glion-museum.jp/operating-time-cost/",
+    "source_urls": [
+      "https://gototravel.tw/osaka-glion-museum/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-57",
+    "name_zh_hant": "咲洲宇宙塔展望台",
+    "city": "大阪",
+    "area": "大阪市住之江區・南港北",
+    "planning_area": "咲洲・大阪南港",
+    "tags": [
+      "夜景・展望台"
+    ],
+    "stay_minutes": 65,
+    "reason": "想從比市中心更靠海的角度看開闊港景，可以留一站給咲洲。",
+    "map_query": "さきしまコスモタワー展望台",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://sakishima-observatory.com/",
+    "source_urls": [
+      "https://bobbytravel.tw/sakishima-observatory"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-58",
+    "name_zh_hant": "大阪南港 ATC 海濱廣場",
+    "city": "大阪",
+    "area": "大阪市住之江區・南港北",
+    "planning_area": "咲洲・大阪南港",
+    "tags": [
+      "逛街購物",
+      "親子景點"
+    ],
+    "stay_minutes": 60,
+    "reason": "逛過商場後到外側看水岸，適合搭配附近展望台但不重複計入。",
+    "map_query": "大阪南港ATC ウミエール広場",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.atc-co.com/",
+    "source_urls": [
+      "https://bigfang.tw/blog/post/44461930"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-59",
+    "name_zh_hant": "大阪南港野鳥園",
+    "city": "大阪",
+    "area": "大阪市住之江區・南港北",
+    "planning_area": "咲洲・大阪南港",
+    "tags": [
+      "親子景點"
+    ],
+    "stay_minutes": 65,
+    "reason": "從觀察區看濕地與鳥類，想避開港灣商場人潮時可另排一站。",
+    "map_query": "大阪南港野鳥園 展望塔",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.city.osaka.lg.jp/kensetsu/page/0000460774.html",
+    "source_urls": [
+      "https://linfannie.blogspot.com/2026/09/0930.html"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-60",
+    "name_zh_hant": "大阪樂高探索中心",
+    "city": "大阪",
+    "area": "大阪市港區・海岸通 天保山市場街內",
+    "planning_area": "大阪港・天保山",
+    "tags": [
+      "親子景點",
+      "動漫・遊戲"
+    ],
+    "stay_minutes": 120,
+    "reason": "把積木遊玩當成雨天親子主站；與市場街購物時間分開算。",
+    "map_query": "レゴランド・ディスカバリー・センター大阪",
+    "reservation_note": "建議先訂日時；周遊券等票種須先預約",
+    "requires_reservation": false,
+    "official_url": "https://legolanddiscoverycenter.com/osaka/plan/information/faqs/tickets",
+    "source_urls": [
+      "https://bobbytravel.tw/osaka-legoland/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-61",
+    "name_zh_hant": "箕面大瀑布與瀧道",
+    "city": "大阪",
+    "area": "箕面市・箕面公園",
+    "planning_area": "箕面",
+    "tags": [
+      "經典景點",
+      "親子景點"
+    ],
+    "stay_minutes": 150,
+    "reason": "從箕面站沿溪走到瀑布，把往返步行留在同一個候選。",
+    "map_query": "箕面大滝 箕面公園 滝道",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.mino-park.jp/",
+    "source_urls": [
+      "https://nicklee.tw/2558/minoh-1day-trip"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-62",
+    "name_zh_hant": "瀧安寺",
+    "city": "大阪",
+    "area": "箕面市・箕面公園",
+    "planning_area": "箕面",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 30,
+    "reason": "沿瀧道走時停看寺院和橋景；路過不特別參觀可和瀑布合排。",
+    "map_query": "箕面山 瀧安寺",
+    "reservation_note": "否（一般開放區；法會另查）",
+    "requires_reservation": false,
+    "official_url": "https://www.ryuanji.org/",
+    "source_urls": [
+      "https://cmeyy.tw/blog/post/20251125"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-63",
+    "name_zh_hant": "勝尾寺",
+    "city": "大阪",
+    "area": "箕面市・粟生間谷",
+    "planning_area": "箕面",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 100,
+    "reason": "沿坡道找達摩和不同角度的寺景；和箕面瀑布並非同一個入口。",
+    "map_query": "勝尾寺 大阪 箕面",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://katsuo-ji-temple.or.jp/",
+    "source_urls": [
+      "https://alinalife.tw/katsuo"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-64",
+    "name_zh_hant": "萬博紀念公園自然文化園",
+    "city": "大阪",
+    "area": "吹田市・千里萬博公園",
+    "planning_area": "吹田・萬博公園",
+    "tags": [
+      "經典景點",
+      "親子景點"
+    ],
+    "stay_minutes": 135,
+    "reason": "在草坪與步道排半天，太陽之塔外觀可順看，塔內參觀獨立計時。",
+    "map_query": "万博記念公園 中央口 自然文化園",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.expo70-park.jp/",
+    "source_urls": [
+      "https://lizzzstyle.tw/expo70-park/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-65",
+    "name_zh_hant": "太陽之塔內部",
+    "city": "大阪",
+    "area": "吹田市・千里萬博公園",
+    "planning_area": "吹田・萬博公園",
+    "tags": [
+      "美術館・展覽",
+      "經典景點"
+    ],
+    "stay_minutes": 55,
+    "reason": "不只拍塔外，想看塔內的生命之樹可把指定場次放進行程。",
+    "map_query": "太陽の塔 内部観覧 受付",
+    "reservation_note": "是（塔內日時預約；有餘位才售當日票）",
+    "requires_reservation": true,
+    "official_url": "https://taiyounotou-expo70.jp/reserve",
+    "source_urls": [
+      "https://ourtravel.tw/bampaku"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-66",
+    "name_zh_hant": "國立民族學博物館",
+    "city": "大阪",
+    "area": "吹田市・千里萬博公園",
+    "planning_area": "吹田・萬博公園",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 120,
+    "reason": "從衣物、樂器及生活用品認識不同文化，適合和公園搭成一整天。",
+    "map_query": "国立民族学博物館 吹田",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.minpaku.ac.jp/",
+    "source_urls": [
+      "https://i7tou.com/osaka-national-museum-of-ethnology"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-67",
+    "name_zh_hant": "NIFREL 生物感性博物館",
+    "city": "大阪",
+    "area": "吹田市・千里萬博公園 EXPOCITY 旁",
+    "planning_area": "吹田・萬博公園",
+    "tags": [
+      "親子景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 100,
+    "reason": "想看生物又不想逛傳統大型水族館，可用這站安排親子半日。",
+    "map_query": "NIFREL ニフレル EXPOCITY",
+    "reservation_note": "否（建議先購票；依當日餘位）",
+    "requires_reservation": false,
+    "official_url": "https://www.nifrel.jp/",
+    "source_urls": [
+      "https://twobunnytravel.tw/nifrel-osaka"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-68",
+    "name_zh_hant": "LaLaport EXPOCITY",
+    "city": "大阪",
+    "area": "吹田市・千里萬博公園",
+    "planning_area": "吹田・萬博公園",
+    "tags": [
+      "逛街購物",
+      "美食必吃"
+    ],
+    "stay_minutes": 120,
+    "reason": "在萬博公園旁找家庭餐飲、服飾和日用品，步行銜接較省力。",
+    "map_query": "ららぽーとEXPOCITY",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://mitsui-shopping-park.com/lalaport/expocity/",
+    "source_urls": [
+      "https://twobunnytravel.tw/osaka-expocity/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-69",
+    "name_zh_hant": "日清杯麵博物館 大阪池田",
+    "city": "大阪",
+    "area": "池田市・滿壽美町",
+    "planning_area": "池田",
+    "tags": [
+      "親子景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 95,
+    "reason": "先看泡麵發明史；動手做杯麵和需預約的製麵體驗分開確認。",
+    "map_query": "カップヌードルミュージアム 大阪池田",
+    "reservation_note": "否（展覽）；製麵體驗須預約，自製杯麵另查整理券",
+    "requires_reservation": false,
+    "official_url": "https://www.cupnoodles-museum.jp/ja/osaka_ikeda/",
+    "source_urls": [
+      "https://curly.com.tw/cupnoodles-museum"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-70",
+    "name_zh_hant": "五月山公園",
+    "city": "大阪",
+    "area": "池田市・綾羽／五月丘",
+    "planning_area": "池田",
+    "tags": [
+      "親子景點"
+    ],
+    "stay_minutes": 65,
+    "reason": "想讓孩子戶外活動，可用山腳公園接池田市區；本卡不包動物園。",
+    "map_query": "五月山公園 池田",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.ikedashi-kanko.jp/spot/recommend-spot01",
+    "source_urls": [
+      "https://travel-kansai.com/traditionalc/ikeda-satsukiyama"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-71",
+    "name_zh_hant": "住吉大社",
+    "city": "大阪",
+    "area": "大阪市住吉區・住吉",
+    "planning_area": "住吉・長居",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 65,
+    "reason": "走過反橋到本殿，適合把大阪南側的參拜和路面電車串起來。",
+    "map_query": "住吉大社 反橋",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.sumiyoshitaisha.net/",
+    "source_urls": [
+      "https://mimigo.tw/osaka-sumiyoshi-taisha"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-72",
+    "name_zh_hant": "teamLab 植物園大阪",
+    "city": "大阪",
+    "area": "大阪市東住吉區・長居公園",
+    "planning_area": "住吉・長居",
+    "tags": [
+      "美術館・展覽",
+      "夜景・展望台"
+    ],
+    "stay_minutes": 90,
+    "reason": "把夜間戶外光影展當作長居行程主站；雨天與末班車先確認。",
+    "map_query": "チームラボ ボタニカルガーデン 大阪 長居植物園",
+    "reservation_note": "否（有餘票可購當日票，建議先買）",
+    "requires_reservation": false,
+    "official_url": "https://www.teamlab.art/faq/botanicalgarden/",
+    "source_urls": [
+      "https://mimigo.tw/teamlab-botanical-garden-osaka/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-73",
+    "name_zh_hant": "大阪市立自然史博物館",
+    "city": "大阪",
+    "area": "大阪市東住吉區・長居公園",
+    "planning_area": "住吉・長居",
+    "tags": [
+      "親子景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 95,
+    "reason": "用骨骼與自然史展示填一個親子午段，和夜間植物園不是同一張票。",
+    "map_query": "大阪市立自然史博物館 長居",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.omnh.jp/",
+    "source_urls": [
+      "https://i7tou.com/osaka-osaka-museum-of-natural-history/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-74",
+    "name_zh_hant": "大仙公園",
+    "city": "大阪",
+    "area": "堺市堺區・百舌鳥夕雲町",
+    "planning_area": "堺・百舌鳥",
+    "tags": [
+      "親子景點",
+      "文青散步"
+    ],
+    "stay_minutes": 75,
+    "reason": "先排公園草地與步道；和另有動線的古墳遊客中心搭配時，不重複計算園內步行。",
+    "map_query": "大仙公園 大芝生広場 堺市",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.city.sakai.lg.jp/kurashi/koen/shokai/daisenkouen.html",
+    "source_urls": [
+      "https://i7tou.com/osaka-daxian-park"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-75",
+    "name_zh_hant": "百舌鳥古墳群遊客中心與大仙陵古墳外圍",
+    "city": "大阪",
+    "area": "堺市堺區・百舌鳥",
+    "planning_area": "堺・百舌鳥",
+    "tags": [
+      "經典景點",
+      "美術館・展覽"
+    ],
+    "stay_minutes": 90,
+    "reason": "先在遊客中心看古墳形狀，再走到陵墓外圍；不把封閉陵域列為可入內。",
+    "map_query": "百舌鳥古墳群ビジターセンター",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.city.sakai.lg.jp/kanko/rekishi/sei/kohun_otozureru/mozukofungun_visitorcenter.html",
+    "source_urls": [
+      "https://akeru.com.tw/prepare/sakai-guide"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-76",
+    "name_zh_hant": "堺利晶之杜",
+    "city": "大阪",
+    "area": "堺市堺區・宿院西",
+    "planning_area": "堺・百舌鳥",
+    "tags": [
+      "美術館・展覽"
+    ],
+    "stay_minutes": 85,
+    "reason": "把千利休與與謝野晶子的故事合成一站；茶道體驗不是一般展覽預設。",
+    "map_query": "さかい利晶の杜",
+    "reservation_note": "否（一般展覽；茶道另查）",
+    "requires_reservation": false,
+    "official_url": "https://www.sakai-rishonomori.com/",
+    "source_urls": [
+      "https://smilevivi.com/rishonomori/"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-77",
+    "name_zh_hant": "岸和田城",
+    "city": "大阪",
+    "area": "岸和田市・岸城町",
+    "planning_area": "泉州",
+    "tags": [
+      "經典景點"
+    ],
+    "stay_minutes": 70,
+    "reason": "在城堡與石庭之間留一段步行，作為泉州半日的文化站。",
+    "map_query": "岸和田城 八陣の庭",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.city.kishiwada.lg.jp/page/36-kishiwadajyo.html",
+    "source_urls": [
+      "https://kavana.tw/kishiwada-castle"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-78",
+    "name_zh_hant": "臨空城 Premium Outlets",
+    "city": "大阪",
+    "area": "泉佐野市・臨空往來南",
+    "planning_area": "泉州",
+    "tags": [
+      "逛街購物"
+    ],
+    "stay_minutes": 150,
+    "reason": "以採買為主、海邊為休息點，若接機場須另外留轉乘與報到時間。",
+    "map_query": "りんくうプレミアム・アウトレット",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.premiumoutlets.co.jp/rinku/",
+    "source_urls": [
+      "https://bobbytravel.tw/rinku-premium-outlets"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-79",
+    "name_zh_hant": "枚方公園遊樂園",
+    "city": "大阪",
+    "area": "枚方市・枚方公園町",
+    "planning_area": "枚方",
+    "tags": [
+      "親子景點"
+    ],
+    "stay_minutes": 240,
+    "reason": "家中有人想玩遊樂設施但不排 USJ，可把這裡當獨立半日。",
+    "map_query": "ひらかたパーク",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.hirakatapark.co.jp/",
+    "source_urls": [
+      "https://bigfang.tw/blog/post/hirakatapark-osaka"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在枚方一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  },
+  {
+    "id": "osaka-80",
+    "name_zh_hant": "司馬遼太郎紀念館",
+    "city": "大阪",
+    "area": "東大阪市・下小阪",
+    "planning_area": "東大阪",
+    "tags": [
+      "美術館・展覽",
+      "文青散步"
+    ],
+    "stay_minutes": 75,
+    "reason": "以高書牆、館舍和作家生平展為主，適合不想只逛市中心的人。",
+    "map_query": "司馬遼太郎記念館 東大阪",
+    "reservation_note": "否（一般參觀）",
+    "requires_reservation": false,
+    "official_url": "https://www.shibazaidan.or.jp/",
+    "source_urls": [
+      "https://www.tokyo.taipei/2016/07/shiba-ryotaro-memorial-museum.html"
+    ],
+    "checked_at": "2026-12-10",
+    "public_pick": true,
+    "dining_hint": "可在東大阪一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+  }
+]

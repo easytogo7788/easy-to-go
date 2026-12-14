@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Easy to Go place",
+  "type": "object",
+  "required": ["id", "name_zh_hant", "city", "area", "tags", "stay_minutes", "reason", "source_urls", "checked_at", "map_query", "public_pick", "dining_hint", "planning_area"],
+  "allOf": [
+    {"if":{"properties":{"city":{"const":"東京"}}},"then":{"required":["image"]}},
+    {"if":{"properties":{"city":{"const":"大阪"}}},"then":{"required":["official_url","reservation_note","requires_reservation"],"not":{"required":["image"]}}}
+  ],
+  "properties": {
+    "id": {"type": "string"},
+    "name_zh_hant": {"type": "string"},
+    "name_ja": {"type": "string"},
+    "city": {"enum": ["東京", "大阪"]},
+    "area": {"type": "string"},
+    "map_query": {"type": "string", "minLength": 3},
+    "public_pick": {"type": "boolean"},
+    "reservation_note": {"type":"string", "minLength":1},
+    "requires_reservation": {"type": "boolean"},
+    "official_url": {"type": "string", "format": "uri"},
+    "planning_area": {"type": "string", "minLength": 1},
+    "planning_note": {"type": "string", "minLength": 1},
+    "evening_activity": {"type": "boolean"},
+    "dining_hint": {"type": "string", "minLength": 1},
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["美食必吃", "逛街購物", "文青散步", "經典景點", "夜景・展望台", "動漫・遊戲", "親子景點", "美術館・展覽"]}
+    },
+    "stay_minutes": {"type": "integer", "minimum": 15},
+    "reason": {"type": "string", "maxLength": 80},
+    "source_urls": {"type": "array", "minItems": 1, "items": {"type": "string", "format": "uri"}},
+    "checked_at": {"type": "string", "format": "date"},
+    "image": {
+      "type": "object",
+      "required": ["url", "source_url", "credit", "license_url", "license_note"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^assets/(?:locations/tokyo-[0-9]+|[a-z-]+)\\.webp$"},
+        "source_url": {"type": "string", "format": "uri"},
+        "credit": {"type": "string", "minLength": 1},
+        "license_url": {"type": "string", "format": "uri"},
+        "license_note": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

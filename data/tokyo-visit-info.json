@@ -1,0 +1,242 @@
+{
+  "tokyo-01": {
+    "official_url": "https://www.senso-ji.jp/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-02": {
+    "official_url": "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-03": {
+    "official_url": "https://www.gotokyo.org/tc/spot/59/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-05": {
+    "official_url": "https://www.gotokyo.org/en/spot/506/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-06": {
+    "official_url": "https://official-ticket.tokyo-skytree.jp/en/faq",
+    "reservation_note": "展望台需購票，建議先查日期票券。",
+    "requires_reservation": false
+  },
+  "tokyo-07": {
+    "official_url": "https://www.gotokyo.org/jp/spot/67/index.html",
+    "reservation_note": "入館需購票，特殊活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-08": {
+    "official_url": "https://www.gotokyo.org/tc/story/walks-and-tours/ueno/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-09": {
+    "official_url": "https://www.tokyo-zoo.net/zoo/ueno/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-10": {
+    "official_url": "https://www.tnm.jp/?lang=en",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-11": {
+    "official_url": "https://www.kahaku.go.jp/english/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-12": {
+    "official_url": "https://www.ameyoko.net/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-13": {
+    "official_url": "https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-14": {
+    "official_url": "https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-15": {
+    "official_url": "https://www.meijijingu.or.jp/en/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-16": {
+    "official_url": "https://www.japan.travel/tw/destinations/kanto/tokyo/harajuku-and-omotesando/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-17": {
+    "official_url": "https://www.gotokyo.org/tc/destinations/western-tokyo/aoyama-and-omotesando/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-18": {
+    "official_url": "https://www.shibuya-scramble-square.com/sky/faq/",
+    "reservation_note": "依日期與時段售票，建議先買指定時段票。",
+    "requires_reservation": false
+  },
+  "tokyo-19": {
+    "official_url": "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-20": {
+    "official_url": "https://en.shibuya.parco.jp/info/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-21": {
+    "official_url": "https://www.tokyo-park.or.jp/park/yoyogi/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-22": {
+    "official_url": "https://www.env.go.jp/garden/shinjukugyoen/english/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-23": {
+    "official_url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-24": {
+    "official_url": "https://www.kanko-shinjuku.jp/spot/c001-c006/article_369.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-25": {
+    "official_url": "https://www.wbstudiotour.jp/en/tickets/",
+    "reservation_note": "需購買指定日期時段的入場票，建議事前完成。",
+    "requires_reservation": true
+  },
+  "tokyo-26": {
+    "official_url": "https://sunshinecity.jp/aquarium/",
+    "reservation_note": "入館需購票，繁忙日與特別活動依官方公告。",
+    "requires_reservation": false
+  },
+  "tokyo-27": {
+    "official_url": "https://www.tokyostationcity.com/en/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-28": {
+    "official_url": "https://www.kunaicho.go.jp/visit/higashigyoen/index.html",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-29": {
+    "official_url": "https://ginza6.tokyo/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-30": {
+    "official_url": "https://www.kabukiweb.net/theatres/kabukiza/",
+    "reservation_note": "若只看外觀可直接前往；觀劇請查當期場次與票券。",
+    "requires_reservation": false
+  },
+  "tokyo-31": {
+    "official_url": "https://www.tsukiji.or.jp/english/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-32": {
+    "official_url": "https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-33": {
+    "official_url": "https://www.gotokyo.org/tc/spot/660/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-34": {
+    "official_url": "https://www.tokyotower.co.jp/en/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-35": {
+    "official_url": "https://www.zojoji.or.jp/route/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-36": {
+    "official_url": "https://www.azabudai-hills.com/en/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-37": {
+    "official_url": "https://www.teamlab.art/e/tokyo/",
+    "reservation_note": "需指定日期及時段票；當日有餘票才可購買。",
+    "requires_reservation": true
+  },
+  "tokyo-38": {
+    "official_url": "https://tcv.roppongihills.com/en/",
+    "reservation_note": "展望台需購票，入場時段或活動依官網。",
+    "requires_reservation": false
+  },
+  "tokyo-39": {
+    "official_url": "https://www.nact.jp/english/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-40": {
+    "official_url": "https://www.gotokyo.org/tc/destinations/southern-tokyo/odaiba/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-41": {
+    "official_url": "https://tokyo-joypolis.com/language/english/",
+    "reservation_note": "樂園需購票，個別活動依公告。",
+    "requires_reservation": false
+  },
+  "tokyo-42": {
+    "official_url": "https://www.teamlab.art/e/planets/",
+    "reservation_note": "先查指定日期與時段票券。",
+    "requires_reservation": true
+  },
+  "tokyo-43": {
+    "official_url": "https://www.toyosu-senkyakubanrai.jp/",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-45": {
+    "official_url": "https://www.tokyo-park.or.jp/park/kiyosumi/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  },
+  "tokyo-46": {
+    "official_url": "https://www.gotokyo.org/tc/destinations/western-tokyo/shimokitazawa/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-47": {
+    "official_url": "https://www.gotokyo.org/tc/destinations/southern-tokyo/nakameguro/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-48": {
+    "official_url": "https://www.tokyo-park.or.jp/park/inokashira/index.html",
+    "reservation_note": "一般散步或參觀不需預約；活動另查。",
+    "requires_reservation": false
+  },
+  "tokyo-49": {
+    "official_url": "https://www.ghibli-museum.jp/en/tickets/",
+    "reservation_note": "須事前預約指定日期時段，館方現場不售票。",
+    "requires_reservation": true
+  },
+  "tokyo-50": {
+    "official_url": "https://www.showakinen-koen.jp/access/",
+    "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
+    "requires_reservation": false
+  }
+}
