@@ -1,25 +1,26 @@
-# Easy to Go｜東京・大阪自由行
+# Easy to Go｜日本自由行筆記（東京・大阪・福岡・沖繩）
+
+> 線上直接用：**https://easytogo-jp.pages.dev/**
 
 為台灣旅人設計的手機優先自由行筆記：**零廣告、零業配、零返佣、免登入**。
 純靜態網站，直接部署 `dist/` 即可上線，不需要後端、帳號、API 金鑰或安裝任何 npm 套件。
 
-## 核心特色（v0.3）
+## 核心特色（v0.4）
 
-- **160 個精選地點（東京 80 ＋ 大阪 80）**：全數附本地 `640 × 360` 免版權實景 WebP（Wikimedia Commons `CC0 / Public Domain / CC BY`，完整來源與授權台帳見 `data/`）。
-- **8 條精選半日遊路線**：東京 4 條＋大阪 4 條，支援整條收藏、整條加入、單站刪改。
-- **台灣部落客客觀熱度排行**：定期以合規增量方式追蹤 47 位台灣獨立旅遊部落客（`scripts/sync-blogger-rankings.py`），記憶體匹配完即丟棄內文，只保留公開元資料與原文導流，透明顯示「近一年 X 位台灣部落客推薦」。
-- **先逛收藏、再排日期**：不填表即可直接切換東京／大阪、支援簡繁與「拉麵」周邊用餐搜尋、雙城順序可調、固定預約時間、跨城移動時段、分享連結與 LINE 文字預設脫敏（不外洩航班號、住宿地址與訂位代號）。
+- **4 城市 260 個實景地點（東京 80 ＋ 大阪 80 ＋ 福岡 50 ＋ 沖繩 50）**：全數附本地 `640 × 360` 免版權實景 WebP（Wikimedia Commons `CC0 / Public Domain / CC BY`，完整來源與授權台帳見 `data/`）。
+- **16 條精選半日遊路線**：每城各 4 條，支援整條收藏、整條加入、單站刪改。
+- **沖繩／福岡自駕與不自駕分類**：一鍵篩選「不自駕可達」與「自駕推薦」，並支援 Google Maps 開車路線。
+- **台灣部落客客觀熱度排行**：每週合規增量追蹤 47 位台灣獨立旅遊部落客（`scripts/sync-blogger-rankings.py`），記憶體匹配完即丟棄內文，只保留公開元資料與原文導流，透明顯示「近一年 X 位台灣部落客提及」。
+- **先逛收藏、再排日期**：不填表即可切換城市、支援簡繁與周邊用餐搜尋、固定預約時間、跨城移動時段、分享連結與 LINE 文字預設脫敏（不外洩航班號、住宿地址與備註）。
 
-## 上線前 10 秒設定（GitHub 與打賞入口）
+## 支持我們（☕ 請我們喝杯咖啡）
 
-打開 `dist/site-config.js`，填入你的公開連結即可同時啟用頁尾與分享後的提示位（留空不會出現失效連結）：
+Easy to Go 堅持**完全免費、免登入、無廣告、不接商業業配**。
+如果這個小工具幫你省下排行程的時間，歡迎請我們喝一杯咖啡（$2 USD 起），支持網站持續維護與擴充更多城市：
 
-```js
-repoUrl: 'https://github.com/你的帳號/easy-to-go',
-tipUrl: 'https://ko-fi.com/你的打賞帳號'
-```
+👉 **[到 Ko-fi 請 Easy to Go 喝杯咖啡（ko-fi.com/easytogo95007）](https://ko-fi.com/easytogo95007)**
 
-同時可取消註解 `.github/FUNDING.yml`，讓 GitHub 倉庫頂部顯示官方 Sponsor / 打賞按鈕。
+（也可以直接點本頁右上角的 **Sponsor** 按鈕支持！）
 
 ## 本地預覽與測試
 
@@ -57,4 +58,4 @@ python3 scripts/sync-blogger-rankings.py
 
 - **前端與工具程式碼**：`MIT License`（詳見 [LICENSE](LICENSE)）
 - **地點目錄、路線與編目資料**：`CC BY-NC-SA 4.0` 非商業使用（詳見 [DATA-LICENSE.md](DATA-LICENSE.md)）
-- **實景圖片**：保留原作者之 `CC0 / Public Domain / CC BY` 授權，詳見 `data/tokyo-image-ledger.json` 與 `data/osaka-image-ledger.json`。
+- **實景圖片**：保留原作者之 `CC0 / Public Domain / CC BY` 授權，詳見 `data/*-image-ledger.json`。
