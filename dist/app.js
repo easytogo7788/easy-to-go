@@ -663,10 +663,12 @@
       const baseUrl = location.href.split('#')[0].split('?')[0];
       const shareUrl = `${baseUrl}#share=${T.encodeShare(state,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked})}`;
       copyText(shareUrl, '已複製分享連結！傳給手機或旅伴即可開啟。');
+      showTipAfterShare();
     });
     $('#copyText').addEventListener('click', () => {
       if (!T.hasUserData(state)) return toast('目前還沒有行程內容可複製。');
       copyText(T.formatItineraryText(state, byId,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked}), '已複製文字行程，可以直接貼到 LINE！');
+      showTipAfterShare();
     });
     $('#exportJson').addEventListener('click', () => {
       const payload = JSON.stringify({v:1, exportedAt:new Date().toISOString(), ...state}, null, 2);
@@ -767,6 +769,36 @@
       }
     });
   }
+  function renderFooterLinks() {
+    const box = $('#footerLinks');
+    if (!box) return;
+    const cfg = globalThis.SiteConfig || {};
+    const repo = T.isHttpUrl(cfg.repoUrl) ? cfg.repoUrl.trim().replace(/\/+$/, '') : '';
+    const tip = T.isHttpUrl(cfg.tipUrl) ? cfg.tipUrl.trim() : '';
+    const items = [];
+    if (repo) {
+      items.push(external(repo, 'GitHub 專案', 'text-link'));
+      items.push(external(`${repo}/issues/new/choose`, '合作聯絡・回報更新', 'text-link'));
+    } else {
+      items.push('<span class="footer-pill">GitHub 專案・合作聯絡（上線後開啟）</span>');
+    }
+    if (tip) {
+      items.push(`<a class="text-link footer-tip" href="${esc(tip)}" target="_blank" rel="noopener">☕ 請我們喝杯咖啡</a>`);
+    } else {
+      items.push('<span class="footer-pill">☕ 打賞支持（即將開放）</span>');
+    }
+    box.innerHTML = items.join('');
+  }
+  function showTipAfterShare() {
+    const el = $('#tipAfterShare');
+    if (!el) return;
+    const cfg = globalThis.SiteConfig || {};
+    const tip = T.isHttpUrl(cfg.tipUrl) ? cfg.tipUrl.trim() : '';
+    el.innerHTML = tip
+      ? `排完這趟省了幾小時嗎？本站零廣告、零業配，歡迎 <a class="text-link" href="${esc(tip)}" target="_blank" rel="noopener">請我們喝杯咖啡維持運作 ☕</a>`
+      : '排完這趟省了幾小時嗎？本站零廣告、零業配、免費開源；打賞入口即將開放，也歡迎直接分享給同行的旅伴。';
+    el.hidden = false;
+  }
   async function init() {
     const readCatalog = async file => {
       const response = await fetch(file);
@@ -811,7 +843,7 @@
     $('#osakaHotelArea').insertAdjacentHTML('beforeend',T.OSAKA_HOTEL_AREAS.map(area=>`<option>${esc(area)}</option>`).join(''));
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(T.AIRPORTS).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderCards();
+    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderCards();
     if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {

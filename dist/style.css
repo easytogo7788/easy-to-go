@@ -137,6 +137,11 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .share-box .fine { margin-bottom:0; }
 .empty { margin:.75rem 0; color:var(--muted); }
 footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
+.site-footer p { margin:0 0 .4rem; font-size:.9rem; }
+.footer-links { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .85rem; }
+.footer-pill { display:inline-flex; align-items:center; padding:.22rem .55rem; border-radius:999px; background:var(--soft); color:var(--muted); font-size:.82rem; font-weight:600; }
+.footer-tip { color:var(--green); font-weight:750; }
+.tip-after-share { margin-top:.65rem; padding:.55rem .7rem; border-radius:.55rem; background:#fff7e8; color:#5a3914; }
 #toast { position:fixed; z-index:3; inset:auto 1rem calc(var(--dock-height) + .4rem) auto; max-width:calc(100% - 2rem); pointer-events:none; }
 #toast:not(:empty) { color:white; background:var(--green); padding:.6rem .8rem; border-radius:.5rem; }
 @media print {

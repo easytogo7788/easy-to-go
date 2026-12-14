@@ -1,0 +1,29 @@
+name: 團隊合作與聯絡
+description: 開源協作、資料授權詢問、部落客合作或媒體聯絡（本站不公開個人信箱，統一透過 GitHub 窗口對接）
+title: "[合作聯絡] "
+labels: ["contact"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 聯絡主題
+      options:
+        - 開發／開源協作
+        - 城市共建／在地維護者加入
+        - 部落客自薦收錄或調整來源
+        - 其他合作與建議
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: 你的稱呼或團隊／部落格名稱
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: 說明內容
+      placeholder: 請簡單說明你想討論的事項，我會在這裡回覆你。
+    validations:
+      required: true

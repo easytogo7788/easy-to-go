@@ -16,6 +16,7 @@
   <title>Easy to Go｜東京・大阪自由行</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mobile.css">
+  <script defer src="site-config.js"></script>
   <script defer src="trip-utils.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -166,12 +167,16 @@
             <button type="button" class="button quiet" id="printPlan">列印 / 存成 PDF</button>
           </div>
           <p class="fine">行程預設只儲存在此瀏覽器；可用「複製分享連結」傳給手機或旅伴，或匯出備份檔保存。</p>
+          <p id="tipAfterShare" class="fine tip-after-share" hidden></p>
         </div>
         <p class="feedback" id="storageWarning" role="alert" hidden></p>
       </div>
     </div></section>
   </main>
-  <footer class="wrap">Easy to Go · 東京・大阪自由行</footer>
+  <footer class="wrap site-footer">
+    <p>Easy to Go · 東京・大阪自由行｜零廣告、零業配、免登入的免費開源工具</p>
+    <div id="footerLinks" class="footer-links"></div>
+  </footer>
   </div>
   <div class="plan-dock"><div class="wrap dock-inner"><a class="button primary jump-plan" href="#planner">我的行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a></div></div>
   <div id="toast" role="status" aria-live="polite"></div>

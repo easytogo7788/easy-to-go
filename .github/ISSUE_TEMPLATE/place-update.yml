@@ -1,0 +1,34 @@
+name: 回報景點歇業／資訊更新
+description: 發現地點歇業、搬家、預約規則改變、照片有誤或部落客希望退出收錄
+title: "[資訊更新] "
+labels: ["data-update"]
+body:
+  - type: dropdown
+    id: city
+    attributes:
+      label: 城市
+      options:
+        - 東京
+        - 大阪
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: 地點名稱（或編號）
+      placeholder: 例如：築地場外市場 / tokyo-31
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 需要更正的內容
+      placeholder: 例如：已歇業／改為全預約制／Google Maps 入口偏掉／部落客申請退出收錄
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: 參考連結（官網或公告，選填）
+      placeholder: https://...

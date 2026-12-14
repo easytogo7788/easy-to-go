@@ -1,0 +1,45 @@
+name: 推薦新地點／在地土著補充
+description: 推薦值得收錄的東京、大阪或其他日本城市地點
+title: "[推薦地點] "
+labels: ["place-suggestion"]
+body:
+  - type: input
+    id: city
+    attributes:
+      label: 城市與區域
+      placeholder: 例如：大阪・中崎町，或 京都・嵐山
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 地點名稱
+      placeholder: 請填台灣旅人常用中文名稱
+    validations:
+      required: true
+  - type: input
+    id: maps
+    attributes:
+      label: Google Maps 連結或日文地名
+      placeholder: https://maps.app.goo.gl/...
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 一句話推薦理由
+      placeholder: 為什麼值得排進行程？建議停留多久？
+    validations:
+      required: true
+  - type: textarea
+    id: caveat
+    attributes:
+      label: 誠實勸退點／注意事項（必填，防業配）
+      placeholder: 例如：假日排隊 40 分鐘以上／只收現金／下午 4 點後容易賣完
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: 署名暱稱（選填，採納後可標註「在地校對：你的暱稱」）
+      placeholder: 例如：大阪留學生阿哲

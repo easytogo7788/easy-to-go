@@ -1,39 +1,60 @@
 # Easy to Go｜東京・大阪自由行
 
-手機優先的靜態網頁。發布時直接部署 `dist/`；不需要帳號、後端、API 金鑰或安裝 npm 套件。行程使用瀏覽器 localStorage，不會同步到其他裝置。
+為台灣旅人設計的手機優先自由行筆記：**零廣告、零業配、零返佣、免登入**。
+純靜態網站，直接部署 `dist/` 即可上線，不需要後端、帳號、API 金鑰或安裝任何 npm 套件。
 
-## 本地預覽
+## 核心特色（v0.3）
 
-```sh
-python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
+- **160 個精選地點（東京 80 ＋ 大阪 80）**：全數附本地 `640 × 360` 免版權實景 WebP（Wikimedia Commons `CC0 / Public Domain / CC BY`，完整來源與授權台帳見 `data/`）。
+- **8 條精選半日遊路線**：東京 4 條＋大阪 4 條，支援整條收藏、整條加入、單站刪改。
+- **台灣部落客客觀熱度排行**：定期以合規增量方式追蹤 47 位台灣獨立旅遊部落客（`scripts/sync-blogger-rankings.py`），記憶體匹配完即丟棄內文，只保留公開元資料與原文導流，透明顯示「近一年 X 位台灣部落客推薦」。
+- **先逛收藏、再排日期**：不填表即可直接切換東京／大阪、支援簡繁與「拉麵」周邊用餐搜尋、雙城順序可調、固定預約時間、跨城移動時段、分享連結與 LINE 文字預設脫敏（不外洩航班號、住宿地址與訂位代號）。
+
+## 上線前 10 秒設定（GitHub 與打賞入口）
+
+打開 `dist/site-config.js`，填入你的公開連結即可同時啟用頁尾與分享後的提示位（留空不會出現失效連結）：
+
+```js
+repoUrl: 'https://github.com/你的帳號/easy-to-go',
+tipUrl: 'https://ko-fi.com/你的打賞帳號'
 ```
 
-開啟 `http://127.0.0.1:8766/`。請勿雙擊 HTML 使用 `file://`，網站透過相對網址讀取地點 JSON。
+同時可取消註解 `.github/FUNDING.yml`，讓 GitHub 倉庫頂部顯示官方 Sponsor / 打賞按鈕。
 
-## 測試
+## 本地預覽與測試
+
+```sh
+python3 -m http.server 8769 --bind 127.0.0.1 --directory dist
+```
+
+開啟 `http://127.0.0.1:8769/`（請勿使用 `file://` 直接雙擊 HTML）。
+
+執行完整測試與資料／圖片校驗：
 
 ```sh
 node --test tests/*.test.cjs tests/trip-utils.test.js
-python3 tests/validate-image-assets.py
 python3 tests/validate-data.py
+python3 tests/validate-image-assets.py
 ```
 
-瀏覽器 smoke test：以新瀏覽器設定檔或獨立測試來源開啟預覽，把 `tests/browser-smoke.js` 貼到 DevTools Console 執行。測試會建立範例行程，請勿在保存個人行程的來源上執行。另可重新整理確認跨天移動與航班住宿資訊保留。`tests/ui21-smoke.js` 可獨立檢查精選、分批展開、配圖與底部行程入口。`tests/planning-smoke.js` 驗證當前規劃日、主／輔助標籤和用餐時段。
+手動同步最新台灣部落客熱度排行：
 
-## 資料與限制
+```sh
+python3 scripts/sync-blogger-rankings.py
+```
 
-- `dist/tokyo-places.json` 為網站實際載入的資料。來源網址與短推薦取自 `research/tokyo-50-candidates.md`。`checked_at` 記錄對照研究表的日期，不代表每個來源當天重新查驗營業資訊。
-- 公開推薦有 80 個地點；兩筆單店餐廳已移出推薦。舊餐廳及 v2 移出的六個地點另存在 `dist/tokyo-archived-places.json`，只讀取既有行程，不出現在推薦。公開清單以 `docs/東京80個目的地審閱清單.csv` 為準，新增資料從 `research/tokyo-32-expansion-candidates.md` 取停留、推薦短句與規劃區域。`data/tokyo-dining.json` 管理區域提示，不指定店家。
-- 在「探索東京」先選要規劃的天數，再把地點直接加入該日。主標籤單選；輔助標籤只影響排序。午餐和晚餐各可加入一次，可改時長、移動或刪除。
-- 80 個公開地點均使用本地 640 × 360 WebP 真實地點圖，延遲載入；卡片標為「地點實景」。`data/tokyo-image-ledger.json` 逐地點記錄來源、作者、授權、風險、尺寸、下載日期及檔案大小；僅採 CC0、Public Domain 或 CC BY 圖源。網站瀏覽時不向圖庫載入圖片。
-- 更新研究表後，以 `node scripts/build-catalog.cjs YYYY-MM-DD` 重新產生目錄；若調整地點順序或種類，需同步更新地圖查詢詞及編輯推薦。地點 ID 用於已保存的行程，不應重新分配給別的地點。
-- `data/tokyo-planning-areas.json` 以地點 ID 定義粗略行程區域；連排建議保存在 `planning_note`，不拿來計算跨區。同日超過兩區才提醒，不限制加入。
-- 粗略時段從 09:00 或預計出關時間起算，只計停留與餐時。點建議才插入用餐；18:00 後不再提示午餐，早班機日與跨午夜出關不提示加餐。晚間回程只在選好住宿區域後提示，路線仍需住宿名稱或地址。
-- 路線只外連 Google Maps，不提供站內地圖、即時交通或交通時間。路線以日文地名／入口查詢詞為基礎；正式發布前宜逐點核對 Google Maps 選到的入口。
-- 航班以日本當地時間為準；出關為落地後加 60 分鐘的估算。日期設定保留原型的 14 天上限，縮短行程前需先移走超出日期範圍的地點。
+（已內建 `.github/workflows/sync-rankings.yml`，推送到 GitHub 後每週自動免費同步更新。）
 
-## 東京＋大阪
+## 聯絡我們、合作與在地投稿
 
-- 公開目錄為東京 80、大阪 80。大阪使用無圖卡，東京維持原有本地 WebP。大阪目錄可用 `node scripts/build-osaka-catalog.cjs` 依審閱稿重建；東京參觀欄位由 `data/tokyo-visit-info.json` 與原審閱資料補齊。
-- 東京／大阪天數合計須符合日期（0 代表不去該城）；切換規劃日就切換目錄。城市調整若影響已有行程，須先在同頁確認。城市移動日只提供住宿間的外部 Google Maps 路線。
-- 原本的本機儲存鍵未變，既有東京行程視為東京單城，原住宿仍屬東京；同一個瀏覽器及同源才能讀到舊資料。既有純東京分享與備份仍可還原，新資料亦保留城市分段和兩城住宿。
+本站不公開個人信箱，任何**團隊合作、開源協作、景點歇業回報、新地點／新城市推薦、或部落客來源調整**，請直接透過本倉庫的 **GitHub Issues** 選擇對應表單聯絡我們：
+
+- **回報景點歇業／資訊更新**：Issue 表單「回報景點歇業／資訊更新」
+- **在地土著推薦新地點／新城市**：Issue 表單「推薦新地點／在地土著補充」
+- **團隊與部落客合作聯絡**：Issue 表單「團隊合作與聯絡」
+
+## 授權（程式碼與資料分離）
+
+- **前端與工具程式碼**：`MIT License`（詳見 [LICENSE](LICENSE)）
+- **地點目錄、路線與編目資料**：`CC BY-NC-SA 4.0` 非商業使用（詳見 [DATA-LICENSE.md](DATA-LICENSE.md)）
+- **實景圖片**：保留原作者之 `CC0 / Public Domain / CC BY` 授權，詳見 `data/tokyo-image-ledger.json` 與 `data/osaka-image-ledger.json`。
