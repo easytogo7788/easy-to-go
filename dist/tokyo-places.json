@@ -42,7 +42,8 @@
     "official_url": "https://www.senso-ji.jp/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-02",
@@ -89,7 +90,8 @@
     "official_url": "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-03",
@@ -136,7 +138,8 @@
     "official_url": "https://www.gotokyo.org/tc/spot/59/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-05",
@@ -182,7 +185,8 @@
     "official_url": "https://www.gotokyo.org/en/spot/506/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-06",
@@ -228,7 +232,8 @@
     "official_url": "https://official-ticket.tokyo-skytree.jp/en/faq",
     "reservation_note": "展望台需購票，建議先查日期票券。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-07",
@@ -274,7 +279,8 @@
     "official_url": "https://www.gotokyo.org/jp/spot/67/index.html",
     "reservation_note": "入館需購票，特殊活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-08",
@@ -322,7 +328,8 @@
     "official_url": "https://www.gotokyo.org/tc/story/walks-and-tours/ueno/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-09",
@@ -367,7 +374,8 @@
     "official_url": "https://www.tokyo-zoo.net/zoo/ueno/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-10",
@@ -413,7 +421,8 @@
     "official_url": "https://www.tnm.jp/?lang=en",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-11",
@@ -460,7 +469,8 @@
     "official_url": "https://www.kahaku.go.jp/english/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-12",
@@ -506,7 +516,8 @@
     "official_url": "https://www.ameyoko.net/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-13",
@@ -553,7 +564,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-14",
@@ -598,7 +610,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/northern-tokyo/yanaka-and-nezu/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "上野・淺草・兩國"
+    "planning_area": "上野・淺草・兩國",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-15",
@@ -643,7 +656,8 @@
     "official_url": "https://www.meijijingu.or.jp/en/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-16",
@@ -688,7 +702,8 @@
     "official_url": "https://www.japan.travel/tw/destinations/kanto/tokyo/harajuku-and-omotesando/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-17",
@@ -735,7 +750,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/western-tokyo/aoyama-and-omotesando/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-18",
@@ -783,7 +799,8 @@
     "official_url": "https://www.shibuya-scramble-square.com/sky/faq/",
     "reservation_note": "依日期與時段售票，建議先買指定時段票。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-19",
@@ -831,7 +848,8 @@
     "official_url": "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-20",
@@ -877,7 +895,8 @@
     "official_url": "https://en.shibuya.parco.jp/info/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-21",
@@ -923,7 +942,8 @@
     "official_url": "https://www.tokyo-park.or.jp/park/yoyogi/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-22",
@@ -969,7 +989,8 @@
     "official_url": "https://www.env.go.jp/garden/shinjukugyoen/english/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "新宿・四谷"
+    "planning_area": "新宿・四谷",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-23",
@@ -1014,7 +1035,8 @@
     "official_url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "新宿・四谷"
+    "planning_area": "新宿・四谷",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-24",
@@ -1059,7 +1081,8 @@
     "official_url": "https://www.kanko-shinjuku.jp/spot/c001-c006/article_369.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "新宿・四谷"
+    "planning_area": "新宿・四谷",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-25",
@@ -1104,7 +1127,8 @@
     "official_url": "https://www.wbstudiotour.jp/en/tickets/",
     "reservation_note": "需購買指定日期時段的入場票，建議事前完成。",
     "requires_reservation": true,
-    "planning_area": "池袋・巢鴨・練馬"
+    "planning_area": "池袋・巢鴨・練馬",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-26",
@@ -1149,7 +1173,8 @@
     "official_url": "https://sunshinecity.jp/aquarium/",
     "reservation_note": "入館需購票，繁忙日與特別活動依官方公告。",
     "requires_reservation": false,
-    "planning_area": "池袋・巢鴨・練馬"
+    "planning_area": "池袋・巢鴨・練馬",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-27",
@@ -1194,7 +1219,8 @@
     "official_url": "https://www.tokyostationcity.com/en/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-28",
@@ -1240,7 +1266,8 @@
     "official_url": "https://www.kunaicho.go.jp/visit/higashigyoen/index.html",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-29",
@@ -1285,7 +1312,8 @@
     "official_url": "https://ginza6.tokyo/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-30",
@@ -1331,7 +1359,8 @@
     "official_url": "https://www.kabukiweb.net/theatres/kabukiza/",
     "reservation_note": "若只看外觀可直接前往；觀劇請查當期場次與票券。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-31",
@@ -1377,7 +1406,8 @@
     "official_url": "https://www.tsukiji.or.jp/english/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-32",
@@ -1426,7 +1456,8 @@
     "official_url": "https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-33",
@@ -1473,7 +1504,8 @@
     "official_url": "https://www.gotokyo.org/tc/spot/660/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "東京站・銀座・築地"
+    "planning_area": "東京站・銀座・築地",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-34",
@@ -1523,7 +1555,8 @@
     "official_url": "https://www.tokyotower.co.jp/en/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "六本木・東京鐵塔・品川"
+    "planning_area": "六本木・東京鐵塔・品川",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-35",
@@ -1569,7 +1602,8 @@
     "official_url": "https://www.zojoji.or.jp/route/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "六本木・東京鐵塔・品川"
+    "planning_area": "六本木・東京鐵塔・品川",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-36",
@@ -1616,7 +1650,8 @@
     "official_url": "https://www.azabudai-hills.com/en/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "六本木・東京鐵塔・品川"
+    "planning_area": "六本木・東京鐵塔・品川",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-37",
@@ -1662,7 +1697,8 @@
     "official_url": "https://www.teamlab.art/e/tokyo/",
     "reservation_note": "需指定日期及時段票；當日有餘票才可購買。",
     "requires_reservation": true,
-    "planning_area": "六本木・東京鐵塔・品川"
+    "planning_area": "六本木・東京鐵塔・品川",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-38",
@@ -1708,7 +1744,8 @@
     "official_url": "https://tcv.roppongihills.com/en/",
     "reservation_note": "展望台需購票，入場時段或活動依官網。",
     "requires_reservation": false,
-    "planning_area": "六本木・東京鐵塔・品川"
+    "planning_area": "六本木・東京鐵塔・品川",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-39",
@@ -1753,7 +1790,8 @@
     "official_url": "https://www.nact.jp/english/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "六本木・東京鐵塔・品川"
+    "planning_area": "六本木・東京鐵塔・品川",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-40",
@@ -1802,7 +1840,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/southern-tokyo/odaiba/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "台場・豐洲・月島"
+    "planning_area": "台場・豐洲・月島",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-41",
@@ -1849,7 +1888,8 @@
     "official_url": "https://tokyo-joypolis.com/language/english/",
     "reservation_note": "樂園需購票，個別活動依公告。",
     "requires_reservation": false,
-    "planning_area": "台場・豐洲・月島"
+    "planning_area": "台場・豐洲・月島",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-42",
@@ -1896,7 +1936,8 @@
     "official_url": "https://www.teamlab.art/e/planets/",
     "reservation_note": "先查指定日期與時段票券。",
     "requires_reservation": true,
-    "planning_area": "台場・豐洲・月島"
+    "planning_area": "台場・豐洲・月島",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-43",
@@ -1942,7 +1983,8 @@
     "official_url": "https://www.toyosu-senkyakubanrai.jp/",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "台場・豐洲・月島"
+    "planning_area": "台場・豐洲・月島",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-45",
@@ -1988,7 +2030,8 @@
     "official_url": "https://www.tokyo-park.or.jp/park/kiyosumi/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "清澄白河・門前仲町"
+    "planning_area": "清澄白河・門前仲町",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-46",
@@ -2035,7 +2078,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/western-tokyo/shimokitazawa/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "下北澤"
+    "planning_area": "下北澤",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-47",
@@ -2081,7 +2125,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/southern-tokyo/nakameguro/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "澀谷・原宿・惠比壽"
+    "planning_area": "澀谷・原宿・惠比壽",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-48",
@@ -2128,7 +2173,8 @@
     "official_url": "https://www.tokyo-park.or.jp/park/inokashira/index.html",
     "reservation_note": "一般散步或參觀不需預約；活動另查。",
     "requires_reservation": false,
-    "planning_area": "吉祥寺・三鷹・小金井"
+    "planning_area": "吉祥寺・三鷹・小金井",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-49",
@@ -2175,7 +2221,8 @@
     "official_url": "https://www.ghibli-museum.jp/en/tickets/",
     "reservation_note": "須事前預約指定日期時段，館方現場不售票。",
     "requires_reservation": true,
-    "planning_area": "吉祥寺・三鷹・小金井"
+    "planning_area": "吉祥寺・三鷹・小金井",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-50",
@@ -2221,7 +2268,8 @@
     "official_url": "https://www.showakinen-koen.jp/access/",
     "reservation_note": "一般參觀與特別活動規則可能不同，請先查官方入場公告。",
     "requires_reservation": false,
-    "planning_area": "立川・昭島"
+    "planning_area": "立川・昭島",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-51",
@@ -2268,7 +2316,8 @@
     "official_url": "https://www.gotokyo.org/book/wp-content/uploads/2026/03/AO2_2603_sanpo-asakusa_low_JP.pdf#page=6",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "上野・淺草・兩國",
-    "planning_note": "藏前—淺草半日"
+    "planning_note": "藏前—淺草半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-52",
@@ -2318,7 +2367,8 @@
     "official_url": "https://visit-chiyoda.tokyo/app/spot/detail/50",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "東京站・銀座・築地",
-    "planning_note": "神保町—御茶之水半日"
+    "planning_note": "神保町—御茶之水半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-53",
@@ -2365,7 +2415,8 @@
     "official_url": "https://www.gotokyo.org/tc/destinations/central-tokyo/kagurazaka/index.html",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "飯田橋・水道橋",
-    "planning_note": "神樂坂—飯田橋半日"
+    "planning_note": "神樂坂—飯田橋半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-54",
@@ -2412,7 +2463,8 @@
     "official_url": "https://www.kouenji.or.jp/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "中野・杉並",
-    "planning_note": "高圓寺—中野半日"
+    "planning_note": "高圓寺—中野半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-55",
@@ -2459,7 +2511,8 @@
     "official_url": "https://nakano-broadway.com/aboutus/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "中野・杉並",
-    "planning_note": "中野—高圓寺半日"
+    "planning_note": "中野—高圓寺半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-56",
@@ -2506,7 +2559,8 @@
     "official_url": "https://store.tsite.jp/daikanyama/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "澀谷・原宿・惠比壽",
-    "planning_note": "代官山—中目黑半日"
+    "planning_note": "代官山—中目黑半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-57",
@@ -2554,7 +2608,8 @@
     "official_url": "https://www.taishakuten.com/en/visit-info",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "柴又・荒川沿線",
-    "planning_note": "柴又半日；接山本亭"
+    "planning_note": "柴又半日；接山本亭",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-58",
@@ -2600,7 +2655,8 @@
     "official_url": "https://www.katsushika-kanko.com/yamamoto/y3-information/index.html",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "柴又・荒川沿線",
-    "planning_note": "柴又半日；接帝釋天"
+    "planning_note": "柴又半日；接帝釋天",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-83",
@@ -2649,7 +2705,8 @@
     "official_url": "https://visit.monja.gr.jp/ja/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "台場・豐洲・月島",
-    "planning_note": "月島—佃島；可接築地或豐洲"
+    "planning_note": "月島—佃島；可接築地或豐洲",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-60",
@@ -2697,7 +2754,8 @@
     "official_url": "https://sugamo.or.jp/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "池袋・巢鴨・練馬",
-    "planning_note": "巢鴨—駒込半日"
+    "planning_note": "巢鴨—駒込半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-84",
@@ -2744,7 +2802,8 @@
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "新宿・四谷",
     "planning_note": "新宿西口傍晚；可接東京都廳",
-    "evening_activity": true
+    "evening_activity": true,
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-85",
@@ -2791,7 +2850,8 @@
     "official_url": "https://musashino-kanko.com/area/kichijouji/harmonica_street/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "吉祥寺・三鷹・小金井",
-    "planning_note": "吉祥寺半日；可接井之頭公園或吉卜力美術館"
+    "planning_note": "吉祥寺半日；可接井之頭公園或吉卜力美術館",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-63",
@@ -2838,7 +2898,8 @@
     "official_url": "https://www.gotokyo.org/tc/spot/20/index.html",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "東京站・銀座・築地",
-    "planning_note": "築地—汐留半日"
+    "planning_note": "築地—汐留半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-86",
@@ -2885,7 +2946,8 @@
     "official_url": "https://www.animate.co.jp/shop/ikebukuro/access/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "池袋・巢鴨・練馬",
-    "planning_note": "池袋東口半日；可接陽光水族館"
+    "planning_note": "池袋東口半日；可接陽光水族館",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-65",
@@ -2932,7 +2994,8 @@
     "official_url": "https://www.kcf.or.jp/fukagawa/outline/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "清澄白河・門前仲町",
-    "planning_note": "清澄白河—深川半日"
+    "planning_note": "清澄白河—深川半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-66",
@@ -2980,7 +3043,8 @@
     "official_url": "https://www.tatemonoen.jp/raien/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "吉祥寺・三鷹・小金井",
-    "planning_note": "武藏小金井半日；公園一起排"
+    "planning_note": "武藏小金井半日；公園一起排",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-67",
@@ -3027,7 +3091,8 @@
     "official_url": "https://e-tix.jp/nezu-muse",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "澀谷・原宿・惠比壽",
-    "planning_note": "表參道—南青山半日"
+    "planning_note": "表參道—南青山半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-68",
@@ -3073,7 +3138,8 @@
     "official_url": "https://mori.art.museum/jp/info/access.html",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "六本木・東京鐵塔・品川",
-    "planning_note": "六本木藝術半日"
+    "planning_note": "六本木藝術半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-69",
@@ -3120,7 +3186,8 @@
     "official_url": "https://www.2121designsight.jp/information/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "六本木・東京鐵塔・品川",
-    "planning_note": "六本木—乃木坂藝術半日"
+    "planning_note": "六本木—乃木坂藝術半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-70",
@@ -3166,7 +3233,8 @@
     "official_url": "https://www.gotokyo.org/tc/spot/142/index.html",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "東京站・銀座・築地",
-    "planning_note": "竹橋—北之丸半日"
+    "planning_note": "竹橋—北之丸半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-71",
@@ -3213,7 +3281,8 @@
     "official_url": "https://hokusai-museum.jp/modules/Page/pages/view/401?lang=tw",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "上野・淺草・兩國",
-    "planning_note": "兩國—龜澤半日"
+    "planning_note": "兩國—龜澤半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-72",
@@ -3260,7 +3329,8 @@
     "official_url": "https://www.mot-art-museum.jp/en/guide/museum-info/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "清澄白河・門前仲町",
-    "planning_note": "清澄白河—木場半日"
+    "planning_note": "清澄白河—木場半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-73",
@@ -3306,7 +3376,8 @@
     "official_url": "https://aqua-park.jp/en/aqua/faq",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "六本木・東京鐵塔・品川",
-    "planning_note": "品川—高輪半日"
+    "planning_note": "品川—高輪半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-74",
@@ -3352,7 +3423,8 @@
     "official_url": "https://www.tokyo-dome.co.jp/at-raku/schedule-price",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "飯田橋・水道橋",
-    "planning_note": "水道橋—後樂園半日"
+    "planning_note": "水道橋—後樂園半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-75",
@@ -3399,7 +3471,8 @@
     "official_url": "https://www.puroland.jp/guide/flow/",
     "reservation_note": "入場須預約，請先查官方場次。",
     "planning_area": "多摩中心",
-    "planning_note": "多摩中心半日至一日"
+    "planning_note": "多摩中心半日至一日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-76",
@@ -3446,7 +3519,8 @@
     "official_url": "https://www.art-play.or.jp/ttm/info/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "新宿・四谷",
-    "planning_note": "四谷—新宿御苑半日"
+    "planning_note": "四谷—新宿御苑半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-88",
@@ -3493,7 +3567,8 @@
     "official_url": "https://tokyoanimecenter.jp/access/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "澀谷・原宿・惠比壽",
-    "planning_note": "澀谷神南半日；可接澀谷 PARCO"
+    "planning_note": "澀谷神南半日；可接澀谷 PARCO",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-78",
@@ -3539,7 +3614,8 @@
     "official_url": "https://gardenplace.jp/special_topic/detail/topofyebisu",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "澀谷・原宿・惠比壽",
-    "planning_note": "代官山—惠比壽傍晚"
+    "planning_note": "代官山—惠比壽傍晚",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-87",
@@ -3586,7 +3662,8 @@
     "official_url": "https://sam.or.jp/english_access",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "中野・杉並",
-    "planning_note": "荻窪—西荻窪半日"
+    "planning_note": "荻窪—西荻窪半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-80",
@@ -3637,7 +3714,8 @@
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "新宿・四谷",
     "planning_note": "新宿夜晚；接東京都廳或歌舞伎町",
-    "evening_activity": true
+    "evening_activity": true,
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-81",
@@ -3683,7 +3761,8 @@
     "official_url": "https://www.city.arakawa.tokyo.jp/a038/yuuen/news/yoyaku_cyuuijikou.html",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "柴又・荒川沿線",
-    "planning_note": "都電荒川線—西尾久半日"
+    "planning_note": "都電荒川線—西尾久半日",
+    "city_id": "tokyo"
   },
   {
     "id": "tokyo-82",
@@ -3730,6 +3809,7 @@
     "official_url": "https://www.takaotozan.co.jp/",
     "reservation_note": "一般參觀無須預約；展覽及活動另查。",
     "planning_area": "高尾山",
-    "planning_note": "高尾山獨立半日至一日"
+    "planning_note": "高尾山獨立半日至一日",
+    "city_id": "tokyo"
   }
 ]

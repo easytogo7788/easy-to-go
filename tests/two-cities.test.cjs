@@ -50,9 +50,9 @@ test('legacy Daikanyama district is preserved as a private stop, not replaced by
 
 test('all airport codes and city-specific accommodation including transition route',()=>{
  const state=T.restoreState({trip:{arrivalAirport:'KIX',departureAirport:'ITM',hotelName:'A',hotelAddress:'東京住所',osakaHotelName:'B',osakaHotelArea:'梅田・大阪站',tokyoDays:'1',osakaDays:'1'},days:[[],[]]},sample), tr=state.trip;
- const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8');
- a.deepEqual(Object.keys(T.AIRPORTS).sort(),['HND','ITM','KIX','NRT']);
- for (const code of Object.keys(T.AIRPORTS)) a.match(html,new RegExp(`value="${code}"`),`${code} must be selectable in the form`);
+ const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8'), cities=fs.readFileSync(require.resolve('../dist/cities.json'),'utf8');
+ const airportCodes=['FUK','HND','ITM','KIX','NRT','OKA'];
+ for (const code of airportCodes) a.match(cities,new RegExp(`"${code}"`),`${code} must be selectable from cities data`);
  a.equal(tr.arrivalAirport,'KIX');a.equal(tr.departureAirport,'ITM');
  a.equal(T.hotelDestination(T.cityHotel(tr,'大阪')),'B 大阪');a.equal(T.hotelDestination(T.cityHotel(tr,'東京')),'東京住所');
  a.equal(new URL(T.transferLink(tr)).searchParams.get('destination'),'B 大阪');

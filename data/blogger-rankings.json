@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "synced_at": "2026-12-14T04:33:52Z",
+  "synced_at": "2026-12-14T06:01:44Z",
   "source_count": 47,
   "active_sources_hit": 46,
-  "posts_scanned": 2994,
+  "posts_scanned": 4466,
   "rankings": {
     "tokyo-17": {
       "recent_bloggers": 18,
@@ -163,8 +163,14 @@
     "tokyo-25": {
       "recent_bloggers": 19,
       "total_bloggers": 26,
-      "score": 18.53,
+      "score": 18.55,
       "top_posts": [
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027東京住宿 利夫馬克斯飯店 東京淺草橋站前店 單人房 來往成田機場方便",
+          "url": "https://ajtravel.tw/livemax-asakusabashi-ekimae/",
+          "updated_at": "2026-12-14"
+        },
         {
           "blog_name": "Mimi韓の旅遊指南",
           "title": "【2027鬼怒川住宿攻略】13間高評價飯店：溪谷絕景溫泉與一泊二食指南",
@@ -182,20 +188,20 @@
           "title": "【2027東京親子住宿】兒童可免費入住的東京親子飯店，東京親子自由行省錢就來住",
           "url": "https://gogojp.tw/tokyo-family-hotels/",
           "updated_at": "2026-12-09"
-        },
-        {
-          "blog_name": "莉芙小姐愛旅遊",
-          "title": "[KKday折扣碼2026] 12月KKday優惠碼最低5折、機票行程、樂園門票跟信用卡優惠懶人包",
-          "url": "https://travelerliv.com/kkday-coupon/",
-          "updated_at": "2026-12-08"
         }
       ]
     },
     "tokyo-06": {
       "recent_bloggers": 23,
       "total_bloggers": 37,
-      "score": 25.33,
+      "score": 25.35,
       "top_posts": [
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027東京住宿 利夫馬克斯飯店 東京淺草橋站前店 單人房 來往成田機場方便",
+          "url": "https://ajtravel.tw/livemax-asakusabashi-ekimae/",
+          "updated_at": "2026-12-14"
+        },
         {
           "blog_name": "波比看世界",
           "title": "【格拉斯麗淺草飯店】晴空塔景觀房怎麼訂？地鐵3分鐘、房型早餐＆實住評價",
@@ -213,12 +219,6 @@
           "title": "【東京必買】2026-27最新銀座樂天免稅店優惠券使用教學，九折再折二千！必買Jo Malone、THREE，附機場提領流程",
           "url": "https://yukigo.tw/post-45728670/",
           "updated_at": "2026-12-11"
-        },
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "東京燒肉推薦》20家吃過的名單，燒肉、牛舌、和牛丼怎麼挑",
-          "url": "https://alinalife.tw/tokyo-yakiniku/",
-          "updated_at": "2026-12-09"
         }
       ]
     },
@@ -256,19 +256,19 @@
     "tokyo-49": {
       "recent_bloggers": 10,
       "total_bloggers": 14,
-      "score": 10.22,
+      "score": 10.24,
       "top_posts": [
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027東京住宿 利夫馬克斯飯店 東京淺草橋站前店 單人房 來往成田機場方便",
+          "url": "https://ajtravel.tw/livemax-asakusabashi-ekimae/",
+          "updated_at": "2026-12-14"
+        },
         {
           "blog_name": "福寶媽衝日本",
           "title": "2027 東京景點 Top 20，最新東京打卡景點，N條東京一日遊行程",
           "url": "https://gogojp.tw/tokyo-spot10-2027/",
           "updated_at": "2026-12-08"
-        },
-        {
-          "blog_name": "AJ的旅行地圖",
-          "title": "2027東京自由行 淺草租和服推薦 雅Premium和服 雅旗艦店 絕美款式與預約",
-          "url": "https://ajtravel.tw/premium-miyabi/",
-          "updated_at": "2026-12-03"
         },
         {
           "blog_name": "Alina 愛琳娜",
@@ -396,68 +396,6 @@
         }
       ]
     },
-    "osaka-32": {
-      "recent_bloggers": 12,
-      "total_bloggers": 22,
-      "score": 13.99,
-      "top_posts": [
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "名古屋城2026》天守閣不能進去還值得去嗎？門票、交通、本丸御殿",
-          "url": "https://alinalife.tw/nagoyajo/",
-          "updated_at": "2026-12-11"
-        },
-        {
-          "blog_name": "Mimi韓の旅遊指南",
-          "title": "【2027大阪新飯店】新開幕住宿10間！心齋橋、難波、梅田最新話題飯店推薦",
-          "url": "https://mimigo.tw/osaka-new-hotel/",
-          "updated_at": "2026-12-03"
-        },
-        {
-          "blog_name": "AJ的旅行地圖",
-          "title": "2027大阪住宿 Vessel賓館心齋橋 早餐、雙人房開箱，大阪自由行 心齋橋住宿推薦",
-          "url": "https://ajtravel.tw/20240206/",
-          "updated_at": "2026-12-03"
-        },
-        {
-          "blog_name": "波比看世界",
-          "title": "【2026大阪城攻略】日本三大名城！天守閣重點、御座船＆門票交通彙整",
-          "url": "https://bobbytravel.tw/osaka-castle/",
-          "updated_at": "2026-11-30"
-        }
-      ]
-    },
-    "osaka-51": {
-      "recent_bloggers": 19,
-      "total_bloggers": 33,
-      "score": 24.59,
-      "top_posts": [
-        {
-          "blog_name": "小妞的生活旅程",
-          "title": "越南旅遊 | 雙樂園5日6日 團購優惠！4人自成一團、不進購物站!",
-          "url": "https://may1215.tw/vietnam1/",
-          "updated_at": "2026-12-13"
-        },
-        {
-          "blog_name": "Mimi韓の旅遊指南",
-          "title": "【2027有馬溫泉住宿推薦】13間溫泉飯店一泊二食、金湯銀湯與交通接駁懶人包",
-          "url": "https://mimigo.tw/arima-onsen-hotels/",
-          "updated_at": "2026-12-12"
-        },
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "環球影城交通攻略》大阪市區出發怎麼去、幾點到最剛好",
-          "url": "https://alinalife.tw/usj-access/",
-          "updated_at": "2026-12-10"
-        },
-        {
-          "blog_name": "福寶媽衝日本",
-          "title": "【2027岡山自由行】 岡山景點、岡山航班、岡山機場交通、岡山市區交通，用JR PASS玩鄰近城市行程",
-          "url": "https://gogojp.tw/2016-06-21-134/",
-          "updated_at": "2026-12-06"
-        }
-      ]
-    },
     "osaka-12": {
       "recent_bloggers": 23,
       "total_bloggers": 32,
@@ -486,6 +424,68 @@
           "title": "【2027大阪新飯店】新開幕住宿10間！心齋橋、難波、梅田最新話題飯店推薦",
           "url": "https://mimigo.tw/osaka-new-hotel/",
           "updated_at": "2026-12-03"
+        }
+      ]
+    },
+    "osaka-51": {
+      "recent_bloggers": 18,
+      "total_bloggers": 33,
+      "score": 24.26,
+      "top_posts": [
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "越南旅遊 | 雙樂園5日6日 團購優惠！4人自成一團、不進購物站!",
+          "url": "https://may1215.tw/vietnam1/",
+          "updated_at": "2026-12-13"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027有馬溫泉住宿推薦】13間溫泉飯店一泊二食、金湯銀湯與交通接駁懶人包",
+          "url": "https://mimigo.tw/arima-onsen-hotels/",
+          "updated_at": "2026-12-12"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "環球影城交通攻略》大阪市區出發怎麼去、幾點到最剛好",
+          "url": "https://alinalife.tw/usj-access/",
+          "updated_at": "2026-12-10"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "【2027岡山自由行】 岡山景點、岡山航班、岡山機場交通、岡山市區交通，用JR PASS玩鄰近城市行程",
+          "url": "https://gogojp.tw/2016-06-21-134/",
+          "updated_at": "2026-12-06"
+        }
+      ]
+    },
+    "osaka-32": {
+      "recent_bloggers": 12,
+      "total_bloggers": 22,
+      "score": 13.98,
+      "top_posts": [
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "名古屋城2026》天守閣不能進去還值得去嗎？門票、交通、本丸御殿",
+          "url": "https://alinalife.tw/nagoyajo/",
+          "updated_at": "2026-12-11"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027大阪新飯店】新開幕住宿10間！心齋橋、難波、梅田最新話題飯店推薦",
+          "url": "https://mimigo.tw/osaka-new-hotel/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027大阪住宿 Vessel賓館心齋橋 早餐、雙人房開箱，大阪自由行 心齋橋住宿推薦",
+          "url": "https://ajtravel.tw/20240206/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026大阪城攻略】日本三大名城！天守閣重點、御座船＆門票交通彙整",
+          "url": "https://bobbytravel.tw/osaka-castle/",
+          "updated_at": "2026-11-30"
         }
       ]
     },
@@ -551,34 +551,34 @@
         }
       ]
     },
-    "osaka-15": {
-      "recent_bloggers": 2,
-      "total_bloggers": 4,
-      "score": 2.99,
+    "osaka-53": {
+      "recent_bloggers": 6,
+      "total_bloggers": 14,
+      "score": 6.99,
       "top_posts": [
         {
+          "blog_name": "福寶媽衝日本",
+          "title": "【2027岡山自由行】 岡山景點、岡山航班、岡山機場交通、岡山市區交通，用JR PASS玩鄰近城市行程",
+          "url": "https://gogojp.tw/2016-06-21-134/",
+          "updated_at": "2026-12-06"
+        },
+        {
           "blog_name": "小氣少年的部落格",
-          "title": "京阪電車-京都大阪觀光一日券(枚方公園擴大版)|到枚方公園遊玩的超值票券",
-          "url": "https://nicklee.tw/2473/keihan-sightseeing-hirakata/",
-          "updated_at": "2026-10-25"
+          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
+          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
+          "updated_at": "2026-12-04"
         },
         {
-          "blog_name": "Alina 愛琳娜",
-          "title": "難波八阪神社｜大阪獅子殿的歷史特色、交通與抽籤參拜",
-          "url": "https://alinalife.tw/namba-yasaka-shrine/",
-          "updated_at": "2026-10-14"
+          "blog_name": "TISS玩味食尚",
+          "title": "2026大阪住宿推薦｜20間飯店實際入住心得，心齋橋、難波、新今宮、關西機場住宿整理",
+          "url": "https://tisshuang.com/blog/post/osaka-hotels",
+          "updated_at": "2026-11-26"
         },
         {
-          "blog_name": "Yuki's Lazy Channel",
-          "title": "【大阪燒肉吃到飽】あぶりや 千日前店 ABURIYA，難波燒肉吃到飽",
-          "url": "https://yukigo.tw/aburiya-namba/",
-          "updated_at": "2025-08-22"
-        },
-        {
-          "blog_name": "柒柒夫妻543",
-          "title": "日本環球影城門票價格》環球影城門票ABCDEF是什麼？門票購買還分淡旺季？",
-          "url": "https://sainteat.tw/usj-ticket/",
-          "updated_at": "2025-05-28"
+          "blog_name": "波比看世界",
+          "title": "【2026梅田住宿】直達京都神戶！Top9梅田飯店優缺點、高CP值＆訂房避雷攻略",
+          "url": "https://bobbytravel.tw/umeda-hotels/",
+          "updated_at": "2026-11-23"
         }
       ]
     },
@@ -613,34 +613,34 @@
         }
       ]
     },
-    "osaka-53": {
-      "recent_bloggers": 6,
-      "total_bloggers": 14,
-      "score": 6.99,
+    "osaka-15": {
+      "recent_bloggers": 2,
+      "total_bloggers": 4,
+      "score": 2.99,
       "top_posts": [
         {
-          "blog_name": "福寶媽衝日本",
-          "title": "【2027岡山自由行】 岡山景點、岡山航班、岡山機場交通、岡山市區交通，用JR PASS玩鄰近城市行程",
-          "url": "https://gogojp.tw/2016-06-21-134/",
-          "updated_at": "2026-12-06"
-        },
-        {
           "blog_name": "小氣少年的部落格",
-          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
-          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
-          "updated_at": "2026-12-04"
+          "title": "京阪電車-京都大阪觀光一日券(枚方公園擴大版)|到枚方公園遊玩的超值票券",
+          "url": "https://nicklee.tw/2473/keihan-sightseeing-hirakata/",
+          "updated_at": "2026-10-25"
         },
         {
-          "blog_name": "TISS玩味食尚",
-          "title": "2026大阪住宿推薦｜20間飯店實際入住心得，心齋橋、難波、新今宮、關西機場住宿整理",
-          "url": "https://tisshuang.com/blog/post/osaka-hotels",
-          "updated_at": "2026-11-26"
+          "blog_name": "Alina 愛琳娜",
+          "title": "難波八阪神社｜大阪獅子殿的歷史特色、交通與抽籤參拜",
+          "url": "https://alinalife.tw/namba-yasaka-shrine/",
+          "updated_at": "2026-10-14"
         },
         {
-          "blog_name": "波比看世界",
-          "title": "【2026梅田住宿】直達京都神戶！Top9梅田飯店優缺點、高CP值＆訂房避雷攻略",
-          "url": "https://bobbytravel.tw/umeda-hotels/",
-          "updated_at": "2026-11-23"
+          "blog_name": "Yuki's Lazy Channel",
+          "title": "【大阪燒肉吃到飽】あぶりや 千日前店 ABURIYA，難波燒肉吃到飽",
+          "url": "https://yukigo.tw/aburiya-namba/",
+          "updated_at": "2025-08-22"
+        },
+        {
+          "blog_name": "柒柒夫妻543",
+          "title": "日本環球影城門票價格》環球影城門票ABCDEF是什麼？門票購買還分淡旺季？",
+          "url": "https://sainteat.tw/usj-ticket/",
+          "updated_at": "2025-05-28"
         }
       ]
     },
@@ -675,10 +675,23 @@
         }
       ]
     },
+    "osaka-42": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.9,
+      "top_posts": [
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "2026京阪神冬季點燈 | 大阪光之饗宴,御堂筋彩燈,神戶光之雕刻",
+          "url": "https://nicklee.tw/846/kansai-lightup/",
+          "updated_at": "2026-10-17"
+        }
+      ]
+    },
     "osaka-22": {
-      "recent_bloggers": 16,
+      "recent_bloggers": 15,
       "total_bloggers": 27,
-      "score": 16.02,
+      "score": 15.69,
       "top_posts": [
         {
           "blog_name": "福寶媽衝日本",
@@ -699,23 +712,10 @@
           "updated_at": "2026-12-03"
         },
         {
-          "blog_name": "凱的日本食尚日記",
-          "title": "關西機場巴士到大阪梅田、阿倍野、環球影城最方便！親子行、大型行李超適合",
-          "url": "https://kaikk.tw/limousine-bus-kaisai/",
-          "updated_at": "2026-12-01"
-        }
-      ]
-    },
-    "osaka-42": {
-      "recent_bloggers": 1,
-      "total_bloggers": 1,
-      "score": 0.9,
-      "top_posts": [
-        {
-          "blog_name": "小氣少年的部落格",
-          "title": "2026京阪神冬季點燈 | 大阪光之饗宴,御堂筋彩燈,神戶光之雕刻",
-          "url": "https://nicklee.tw/846/kansai-lightup/",
-          "updated_at": "2026-10-17"
+          "blog_name": "波比看世界",
+          "title": "【大阪】梅田藍天大廈空中庭園展望台：螢光地板超浪漫！夜景＆門票交通彙整",
+          "url": "https://bobbytravel.tw/umeda-sky-building/",
+          "updated_at": "2026-11-30"
         }
       ]
     },
@@ -781,72 +781,10 @@
         }
       ]
     },
-    "osaka-34": {
-      "recent_bloggers": 3,
-      "total_bloggers": 5,
-      "score": 3.31,
-      "top_posts": [
-        {
-          "blog_name": "小氣少年的部落格",
-          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
-          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
-          "updated_at": "2026-12-04"
-        },
-        {
-          "blog_name": "小布少爺",
-          "title": "大阪城攻略｜天守閣門票、交通、御座船、大阪周遊卡與半日遊路線",
-          "url": "https://boo2k.com/osaka-castle/",
-          "updated_at": "2026-11-30"
-        },
-        {
-          "blog_name": "嗯嗯。莉莉嗯",
-          "title": "【2026京都住宿推薦】10間NT1300起平價高CP飯店青旅清單！",
-          "url": "https://lillian.tw/kyoto_hostels/",
-          "updated_at": "2026-10-06"
-        },
-        {
-          "blog_name": "柒柒夫妻543",
-          "title": "大阪周遊卡懶人包》免費玩40個景點＋地鐵無限搭，新手必看大阪交通票券攻略！",
-          "url": "https://sainteat.tw/%e5%a4%a7%e9%98%aa%e5%91%a8%e9%81%8a%e5%8d%a1%e6%94%bb%e7%95%a5/",
-          "updated_at": "2025-04-27"
-        }
-      ]
-    },
-    "osaka-23": {
-      "recent_bloggers": 6,
-      "total_bloggers": 10,
-      "score": 5.56,
-      "top_posts": [
-        {
-          "blog_name": "小氣少年的部落格",
-          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
-          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
-          "updated_at": "2026-12-04"
-        },
-        {
-          "blog_name": "TISS玩味食尚",
-          "title": "2026大阪住宿推薦｜20間飯店實際入住心得，心齋橋、難波、新今宮、關西機場住宿整理",
-          "url": "https://tisshuang.com/blog/post/osaka-hotels",
-          "updated_at": "2026-11-26"
-        },
-        {
-          "blog_name": "波比看世界",
-          "title": "【2026天王寺住宿】小資首選！Top7天王寺飯店優缺點、避雷訂房＆機場直達攻略",
-          "url": "https://bobbytravel.tw/tennoji-hotels/",
-          "updated_at": "2026-11-23"
-        },
-        {
-          "blog_name": "壞波妞の旅行食踨",
-          "title": "【大阪住宿】大阪難波麗嘉ANCHORED酒店，恵美須町步行2分鐘，到難波車站也不遠，住這兒玩遍大阪新世界",
-          "url": "https://boniutravel.com/blog/post/anchored-namba",
-          "updated_at": "2026-10-28"
-        }
-      ]
-    },
-    "osaka-46": {
+    "osaka-57": {
       "recent_bloggers": 2,
       "total_bloggers": 4,
-      "score": 2.01,
+      "score": 2.44,
       "top_posts": [
         {
           "blog_name": "小氣少年的部落格",
@@ -855,10 +793,10 @@
           "updated_at": "2026-12-04"
         },
         {
-          "blog_name": "樂活的大方",
-          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
-          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
-          "updated_at": "2026-02-05"
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027大阪住宿 Vessel賓館心齋橋 早餐、雙人房開箱，大阪自由行 心齋橋住宿推薦",
+          "url": "https://ajtravel.tw/20240206/",
+          "updated_at": "2026-12-03"
         },
         {
           "blog_name": "柒柒夫妻543",
@@ -871,50 +809,6 @@
           "title": "日本大阪交通｜大阪周遊卡/大阪周遊券一日券/二日券購買方式，37個免費景點任你選，兒童小孩如何買最划算",
           "url": "https://aura.tw/osaka-pass-17-04/",
           "updated_at": "2024-04-01"
-        }
-      ]
-    },
-    "osaka-73": {
-      "recent_bloggers": 1,
-      "total_bloggers": 3,
-      "score": 1.46,
-      "top_posts": [
-        {
-          "blog_name": "小氣少年的部落格",
-          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
-          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
-          "updated_at": "2026-12-04"
-        },
-        {
-          "blog_name": "柒柒夫妻543",
-          "title": "大阪周遊卡懶人包》免費玩40個景點＋地鐵無限搭，新手必看大阪交通票券攻略！",
-          "url": "https://sainteat.tw/%e5%a4%a7%e9%98%aa%e5%91%a8%e9%81%8a%e5%8d%a1%e6%94%bb%e7%95%a5/",
-          "updated_at": "2025-04-27"
-        },
-        {
-          "blog_name": "歐拉。旅行不孤單",
-          "title": "日本大阪交通｜大阪周遊卡/大阪周遊券一日券/二日券購買方式，37個免費景點任你選，兒童小孩如何買最划算",
-          "url": "https://aura.tw/osaka-pass-17-04/",
-          "updated_at": "2024-04-01"
-        }
-      ]
-    },
-    "osaka-25": {
-      "recent_bloggers": 1,
-      "total_bloggers": 2,
-      "score": 1.3,
-      "top_posts": [
-        {
-          "blog_name": "小氣少年的部落格",
-          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
-          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
-          "updated_at": "2026-12-04"
-        },
-        {
-          "blog_name": "柒柒夫妻543",
-          "title": "大阪周遊卡懶人包》免費玩40個景點＋地鐵無限搭，新手必看大阪交通票券攻略！",
-          "url": "https://sainteat.tw/%e5%a4%a7%e9%98%aa%e5%91%a8%e9%81%8a%e5%8d%a1%e6%94%bb%e7%95%a5/",
-          "updated_at": "2025-04-27"
         }
       ]
     },
@@ -949,10 +843,10 @@
         }
       ]
     },
-    "osaka-57": {
-      "recent_bloggers": 2,
-      "total_bloggers": 4,
-      "score": 2.44,
+    "osaka-25": {
+      "recent_bloggers": 1,
+      "total_bloggers": 2,
+      "score": 1.3,
       "top_posts": [
         {
           "blog_name": "小氣少年的部落格",
@@ -961,10 +855,60 @@
           "updated_at": "2026-12-04"
         },
         {
-          "blog_name": "AJ的旅行地圖",
-          "title": "2027大阪住宿 Vessel賓館心齋橋 早餐、雙人房開箱，大阪自由行 心齋橋住宿推薦",
-          "url": "https://ajtravel.tw/20240206/",
-          "updated_at": "2026-12-03"
+          "blog_name": "柒柒夫妻543",
+          "title": "大阪周遊卡懶人包》免費玩40個景點＋地鐵無限搭，新手必看大阪交通票券攻略！",
+          "url": "https://sainteat.tw/%e5%a4%a7%e9%98%aa%e5%91%a8%e9%81%8a%e5%8d%a1%e6%94%bb%e7%95%a5/",
+          "updated_at": "2025-04-27"
+        }
+      ]
+    },
+    "osaka-39": {
+      "recent_bloggers": 4,
+      "total_bloggers": 8,
+      "score": 3.76,
+      "top_posts": [
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
+          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
+          "updated_at": "2026-12-04"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026京都自由行】京都旅遊行程攻略！7條一日遊路線、景點交通＆避雷提醒",
+          "url": "https://bobbytravel.tw/kyoto-travel/",
+          "updated_at": "2026-11-06"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【大阪通天閣美食推薦】元祖串炸達摩（だるま）：炸物控必看的極致酥脆魅力",
+          "url": "https://tisshuang.com/blog/post/daruma",
+          "updated_at": "2026-02-11"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
+          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
+          "updated_at": "2026-02-05"
+        }
+      ]
+    },
+    "osaka-46": {
+      "recent_bloggers": 2,
+      "total_bloggers": 4,
+      "score": 2.01,
+      "top_posts": [
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
+          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
+          "updated_at": "2026-12-04"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
+          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
+          "updated_at": "2026-02-05"
         },
         {
           "blog_name": "柒柒夫妻543",
@@ -980,10 +924,10 @@
         }
       ]
     },
-    "osaka-26": {
-      "recent_bloggers": 1,
-      "total_bloggers": 2,
-      "score": 1.24,
+    "osaka-02": {
+      "recent_bloggers": 4,
+      "total_bloggers": 7,
+      "score": 4.64,
       "top_posts": [
         {
           "blog_name": "小氣少年的部落格",
@@ -992,10 +936,22 @@
           "updated_at": "2026-12-04"
         },
         {
-          "blog_name": "布雷克的出走旅行視界",
-          "title": "大阪新世界WING國際Premium酒店｜大阪新世界飯店住宿推薦臨近地鐵與通天閣交通與機能超方便",
-          "url": "https://blake.com.tw/blog/post/wing-shinsekai-hotel",
-          "updated_at": "2024-12-27"
+          "blog_name": "波比看世界",
+          "title": "【2026梅田住宿】直達京都神戶！Top9梅田飯店優缺點、高CP值＆訂房避雷攻略",
+          "url": "https://bobbytravel.tw/umeda-hotels/",
+          "updated_at": "2026-11-23"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2026大阪景點 HEP FIVE摩天輪 梅田紅色摩天輪 大阪樂遊卡/大阪周遊卡可用 大阪自由行",
+          "url": "https://ajtravel.tw/20240225/",
+          "updated_at": "2026-11-12"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
+          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
+          "updated_at": "2026-02-05"
         }
       ]
     },
@@ -1055,10 +1011,10 @@
         }
       ]
     },
-    "osaka-02": {
-      "recent_bloggers": 4,
-      "total_bloggers": 7,
-      "score": 4.64,
+    "osaka-73": {
+      "recent_bloggers": 1,
+      "total_bloggers": 3,
+      "score": 1.46,
       "top_posts": [
         {
           "blog_name": "小氣少年的部落格",
@@ -1067,29 +1023,23 @@
           "updated_at": "2026-12-04"
         },
         {
-          "blog_name": "波比看世界",
-          "title": "【2026梅田住宿】直達京都神戶！Top9梅田飯店優缺點、高CP值＆訂房避雷攻略",
-          "url": "https://bobbytravel.tw/umeda-hotels/",
-          "updated_at": "2026-11-23"
+          "blog_name": "柒柒夫妻543",
+          "title": "大阪周遊卡懶人包》免費玩40個景點＋地鐵無限搭，新手必看大阪交通票券攻略！",
+          "url": "https://sainteat.tw/%e5%a4%a7%e9%98%aa%e5%91%a8%e9%81%8a%e5%8d%a1%e6%94%bb%e7%95%a5/",
+          "updated_at": "2025-04-27"
         },
         {
-          "blog_name": "AJ的旅行地圖",
-          "title": "2026大阪景點 HEP FIVE摩天輪 梅田紅色摩天輪 大阪樂遊卡/大阪周遊卡可用 大阪自由行",
-          "url": "https://ajtravel.tw/20240225/",
-          "updated_at": "2026-11-12"
-        },
-        {
-          "blog_name": "樂活的大方",
-          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
-          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
-          "updated_at": "2026-02-05"
+          "blog_name": "歐拉。旅行不孤單",
+          "title": "日本大阪交通｜大阪周遊卡/大阪周遊券一日券/二日券購買方式，37個免費景點任你選，兒童小孩如何買最划算",
+          "url": "https://aura.tw/osaka-pass-17-04/",
+          "updated_at": "2024-04-01"
         }
       ]
     },
-    "osaka-39": {
-      "recent_bloggers": 4,
-      "total_bloggers": 8,
-      "score": 3.76,
+    "osaka-23": {
+      "recent_bloggers": 6,
+      "total_bloggers": 10,
+      "score": 5.56,
       "top_posts": [
         {
           "blog_name": "小氣少年的部落格",
@@ -1098,22 +1048,227 @@
           "updated_at": "2026-12-04"
         },
         {
-          "blog_name": "波比看世界",
-          "title": "【2026京都自由行】京都旅遊行程攻略！7條一日遊路線、景點交通＆避雷提醒",
-          "url": "https://bobbytravel.tw/kyoto-travel/",
-          "updated_at": "2026-11-06"
-        },
-        {
           "blog_name": "TISS玩味食尚",
-          "title": "【大阪通天閣美食推薦】元祖串炸達摩（だるま）：炸物控必看的極致酥脆魅力",
-          "url": "https://tisshuang.com/blog/post/daruma",
-          "updated_at": "2026-02-11"
+          "title": "2026大阪住宿推薦｜20間飯店實際入住心得，心齋橋、難波、新今宮、關西機場住宿整理",
+          "url": "https://tisshuang.com/blog/post/osaka-hotels",
+          "updated_at": "2026-11-26"
         },
         {
-          "blog_name": "樂活的大方",
-          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
-          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
-          "updated_at": "2026-02-05"
+          "blog_name": "波比看世界",
+          "title": "【2026天王寺住宿】小資首選！Top7天王寺飯店優缺點、避雷訂房＆機場直達攻略",
+          "url": "https://bobbytravel.tw/tennoji-hotels/",
+          "updated_at": "2026-11-23"
+        },
+        {
+          "blog_name": "壞波妞の旅行食踨",
+          "title": "【大阪住宿】大阪難波麗嘉ANCHORED酒店，恵美須町步行2分鐘，到難波車站也不遠，住這兒玩遍大阪新世界",
+          "url": "https://boniutravel.com/blog/post/anchored-namba",
+          "updated_at": "2026-10-28"
+        }
+      ]
+    },
+    "osaka-26": {
+      "recent_bloggers": 1,
+      "total_bloggers": 2,
+      "score": 1.24,
+      "top_posts": [
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
+          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
+          "updated_at": "2026-12-04"
+        },
+        {
+          "blog_name": "布雷克的出走旅行視界",
+          "title": "大阪新世界WING國際Premium酒店｜大阪新世界飯店住宿推薦臨近地鐵與通天閣交通與機能超方便",
+          "url": "https://blake.com.tw/blog/post/wing-shinsekai-hotel",
+          "updated_at": "2024-12-27"
+        }
+      ]
+    },
+    "osaka-34": {
+      "recent_bloggers": 3,
+      "total_bloggers": 5,
+      "score": 3.31,
+      "top_posts": [
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "大阪周遊卡2026值得買嗎？實際票價 vs 景點門票試算 | 2026.10.01 新增關西機場版",
+          "url": "https://nicklee.tw/758/osaka-amazing-pass/",
+          "updated_at": "2026-12-04"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "大阪城攻略｜天守閣門票、交通、御座船、大阪周遊卡與半日遊路線",
+          "url": "https://boo2k.com/osaka-castle/",
+          "updated_at": "2026-11-30"
+        },
+        {
+          "blog_name": "嗯嗯。莉莉嗯",
+          "title": "【2026京都住宿推薦】10間NT1300起平價高CP飯店青旅清單！",
+          "url": "https://lillian.tw/kyoto_hostels/",
+          "updated_at": "2026-10-06"
+        },
+        {
+          "blog_name": "柒柒夫妻543",
+          "title": "大阪周遊卡懶人包》免費玩40個景點＋地鐵無限搭，新手必看大阪交通票券攻略！",
+          "url": "https://sainteat.tw/%e5%a4%a7%e9%98%aa%e5%91%a8%e9%81%8a%e5%8d%a1%e6%94%bb%e7%95%a5/",
+          "updated_at": "2025-04-27"
+        }
+      ]
+    },
+    "fukuoka-43": {
+      "recent_bloggers": 3,
+      "total_bloggers": 4,
+      "score": 3.31,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【系島一日遊攻略】自駕路線與必訪海景景點、美食總整理｜福岡近郊小旅行",
+          "url": "https://mimigo.tw/itoshima/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026櫻井二見浦夫婦岩】超美海上白色鳥居！巴士自駕交通＆潮汐夕陽攻略",
+          "url": "https://bobbytravel.tw/sakurai-futamigaura/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "20座極具特色的日本海上鳥居/湖上鳥居",
+          "url": "https://nicklee.tw/3407/torii-umi/",
+          "updated_at": "2026-01-02"
+        },
+        {
+          "blog_name": "妮可魯的飛行日記",
+          "title": "【旅天下】九州好享吃五天四夜｜由布院金鱗湖漫步、別府溫泉體驗、福岡自由活動、柳川遊船、在地美食！佐賀、大分雙點進出一路暢玩",
+          "url": "https://nicolelee.tw/unitravelkyushu/",
+          "updated_at": "2025-07-09"
+        }
+      ]
+    },
+    "fukuoka-41": {
+      "recent_bloggers": 4,
+      "total_bloggers": 5,
+      "score": 3.9,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026小倉住宿】北九州小倉車站走路10分鐘內！交通神級方便的6間飯店評比分析",
+          "url": "https://mimigo.tw/kokura-hotel-guide/",
+          "updated_at": "2026-11-26"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "北九州機場攻略｜交通巴士、設施、美食伴手禮",
+          "url": "https://boo2k.com/kitakyushu-airport/",
+          "updated_at": "2026-11-10"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "福岡、小倉景點｜旦過市場・走進北九州市民的廚房！遇見百年市場的懷舊店家與人情味",
+          "url": "https://journey.tw/tanga-market/",
+          "updated_at": "2026-07-29"
+        },
+        {
+          "blog_name": "小氣少年的部落格",
+          "title": "北九州(小倉,門司港)與山口(下關,元乃隅神社,秋芳洞)-3天2夜小旅行",
+          "url": "https://nicklee.tw/2239/kita-kyushu-yamaguchi/",
+          "updated_at": "2026-03-09"
+        }
+      ]
+    },
+    "okinawa-01": {
+      "recent_bloggers": 20,
+      "total_bloggers": 32,
+      "score": 22.37,
+      "top_posts": [
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "MSC地中海榮耀號  限時團購優惠(12/30結團)",
+          "url": "https://may1215.tw/msc/",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "Drug Eleven (Drug 11)優惠券，最高省17％的日本藥妝店優惠券",
+          "url": "https://gogojp.tw/drug-eleven-coupon/",
+          "updated_at": "2026-11-27"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026國際通攻略】沖繩最熱鬧商店街！Top18美食必買＆住宿停車地圖",
+          "url": "https://bobbytravel.tw/kokusai-street/",
+          "updated_at": "2026-11-26"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "沖繩 · 2026新開幕 · THE皇家花園酒店ICONIC 那霸｜徒步5 分鐘逛國際通",
+          "url": "https://www.biteamap.com/blog/post/iconic/",
+          "updated_at": "2026-11-21"
+        }
+      ]
+    },
+    "okinawa-32": {
+      "recent_bloggers": 6,
+      "total_bloggers": 13,
+      "score": 6.65,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩新飯店推薦】2027最新住宿清單，親子到情侶都適合！",
+          "url": "https://mimigo.tw/okinawa-new-hotels/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "沖繩公寓式飯店23間推薦｜親子住宿、廚房洗衣機",
+          "url": "https://boo2k.com/okinawa-apartment-hotels/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        }
+      ]
+    },
+    "okinawa-37": {
+      "recent_bloggers": 10,
+      "total_bloggers": 18,
+      "score": 9.85,
+      "top_posts": [
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026美國村攻略】Top22必逛景點、美食必買、煙火時間＆住宿停車地圖",
+          "url": "https://bobbytravel.tw/american-village/",
+          "updated_at": "2026-11-27"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜45間實住飯店、親子與海景住宿比較",
+          "url": "https://boo2k.com/okinawa-hotel-review/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
         }
       ]
     },
@@ -1303,27 +1458,15 @@
         }
       ]
     },
-    "tokyo-12": {
-      "recent_bloggers": 10,
-      "total_bloggers": 15,
-      "score": 10.41,
+    "tokyo-56": {
+      "recent_bloggers": 7,
+      "total_bloggers": 11,
+      "score": 7.09,
       "top_posts": [
         {
-          "blog_name": "福寶媽衝日本",
-          "title": "【2027東京親子住宿】兒童可免費入住的東京親子飯店，東京親子自由行省錢就來住",
-          "url": "https://gogojp.tw/tokyo-family-hotels/",
-          "updated_at": "2026-12-09"
-        },
-        {
           "blog_name": "Mimi韓の旅遊指南",
-          "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
-          "url": "https://mimigo.tw/tokyo-3days-itinerary/",
-          "updated_at": "2026-12-07"
-        },
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "上野美食推薦》我吃過的11家，分上野站、阿美橫町、御徒町",
-          "url": "https://alinalife.tw/ueno-food/",
+          "title": "【2027東京住宿推薦】25家東京飯店精選｜8大住宿區域比較、首次自由行住哪最方便？",
+          "url": "https://mimigo.tw/tokyo-new-hotels/",
           "updated_at": "2026-12-07"
         },
         {
@@ -1331,6 +1474,18 @@
           "title": "【2026東京必買】Top20最夯東京伴手禮！零食小物、藥妝電器＆折價券攻略",
           "url": "https://bobbytravel.tw/tokyo-souvenirs/",
           "updated_at": "2026-11-25"
+        },
+        {
+          "blog_name": "莉芙小姐愛旅遊",
+          "title": "[東京景點] 2026 東京明治神宮外苑的銀杏大道，秋季絕美的金黃落葉步道跟天然地毯",
+          "url": "https://travelerliv.com/post-228444134/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
+          "url": "https://boo2k.com/tokyo/",
+          "updated_at": "2026-11-05"
         }
       ]
     },
@@ -1365,15 +1520,27 @@
         }
       ]
     },
-    "tokyo-56": {
-      "recent_bloggers": 7,
-      "total_bloggers": 11,
-      "score": 7.09,
+    "tokyo-12": {
+      "recent_bloggers": 10,
+      "total_bloggers": 15,
+      "score": 10.41,
       "top_posts": [
         {
+          "blog_name": "福寶媽衝日本",
+          "title": "【2027東京親子住宿】兒童可免費入住的東京親子飯店，東京親子自由行省錢就來住",
+          "url": "https://gogojp.tw/tokyo-family-hotels/",
+          "updated_at": "2026-12-09"
+        },
+        {
           "blog_name": "Mimi韓の旅遊指南",
-          "title": "【2027東京住宿推薦】25家東京飯店精選｜8大住宿區域比較、首次自由行住哪最方便？",
-          "url": "https://mimigo.tw/tokyo-new-hotels/",
+          "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
+          "url": "https://mimigo.tw/tokyo-3days-itinerary/",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "上野美食推薦》我吃過的11家，分上野站、阿美橫町、御徒町",
+          "url": "https://alinalife.tw/ueno-food/",
           "updated_at": "2026-12-07"
         },
         {
@@ -1381,18 +1548,6 @@
           "title": "【2026東京必買】Top20最夯東京伴手禮！零食小物、藥妝電器＆折價券攻略",
           "url": "https://bobbytravel.tw/tokyo-souvenirs/",
           "updated_at": "2026-11-25"
-        },
-        {
-          "blog_name": "莉芙小姐愛旅遊",
-          "title": "[東京景點] 2026 東京明治神宮外苑的銀杏大道，秋季絕美的金黃落葉步道跟天然地毯",
-          "url": "https://travelerliv.com/post-228444134/",
-          "updated_at": "2026-11-16"
-        },
-        {
-          "blog_name": "小布少爺",
-          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
-          "url": "https://boo2k.com/tokyo/",
-          "updated_at": "2026-11-05"
         }
       ]
     },
@@ -1424,7 +1579,7 @@
     "osaka-38": {
       "recent_bloggers": 3,
       "total_bloggers": 6,
-      "score": 3.15,
+      "score": 2.99,
       "top_posts": [
         {
           "blog_name": "波比看世界",
@@ -1448,7 +1603,809 @@
           "blog_name": "娜塔蝦的滑雪食旅手記",
           "title": "大阪天滿站美食巡禮︱美味七福神串炸、新時代居酒屋啤酒只要90日圓！中午就能開喝",
           "url": "https://natasha-traveler.tw/osaka-tenma/",
-          "updated_at": "2025-10-14"
+          "updated_at": "2025-02-12"
+        }
+      ]
+    },
+    "fukuoka-46": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.96,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026櫻井二見浦夫婦岩】超美海上白色鳥居！巴士自駕交通＆潮汐夕陽攻略",
+          "url": "https://bobbytravel.tw/sakurai-futamigaura/",
+          "updated_at": "2026-11-24"
+        }
+      ]
+    },
+    "fukuoka-25": {
+      "recent_bloggers": 12,
+      "total_bloggers": 19,
+      "score": 12.92,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "福岡燒肉推薦｜焼肉ハチハチ博多本店，和牛5種拼盤、厚切牛舌必點，有中文菜單超貼心",
+          "url": "https://kaikk.tw/hachihachi-hakata/",
+          "updated_at": "2026-12-13"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "福岡塔~福岡一日遊最終站(含福岡塔交通)，100選夜景，日本最高海濱塔",
+          "url": "https://gogojp.tw/fukuoka-tower/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "華航福岡飛行紀錄 台北桃園飛九州 A330-300 經濟艙座位與兒童餐開箱 CI110 / CI117",
+          "url": "https://ajtravel.tw/2019-10-06-2233/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【系島一日遊攻略】自駕路線與必訪海景景點、美食總整理｜福岡近郊小旅行",
+          "url": "https://mimigo.tw/itoshima/",
+          "updated_at": "2026-12-01"
+        }
+      ]
+    },
+    "fukuoka-29": {
+      "recent_bloggers": 12,
+      "total_bloggers": 19,
+      "score": 12.6,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡新飯店攻略】盤點近年新開幕住宿推薦｜親子住宿、奢華酒店與平價好選擇",
+          "url": "https://mimigo.tw/fukuoka-new-hotels/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "太宰府天滿宮美食｜海鮮丼 竜宮城。表參道古民家海鮮丼 長浜市場直送鮮魚",
+          "url": "https://kaikk.tw/ryuu_gu_jyou/",
+          "updated_at": "2026-11-20"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026由布院攻略】Top8必去景點＆一日遊交通！金鱗湖、花卉村一篇搞定",
+          "url": "https://bobbytravel.tw/yufuin/",
+          "updated_at": "2026-11-12"
+        },
+        {
+          "blog_name": "娜塔蝦的滑雪食旅手記",
+          "title": "福岡哪裡買藥妝最便宜？SUGI藥局最高18%優惠，合力他命超低價，",
+          "url": "https://natasha-traveler.tw/sugi-pharmacy-fukuoka-promotion/",
+          "updated_at": "2026-11-07"
+        }
+      ]
+    },
+    "fukuoka-08": {
+      "recent_bloggers": 9,
+      "total_bloggers": 14,
+      "score": 9.16,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "福岡燒肉推薦｜焼肉ハチハチ博多本店，和牛5種拼盤、厚切牛舌必點，有中文菜單超貼心",
+          "url": "https://kaikk.tw/hachihachi-hakata/",
+          "updated_at": "2026-12-13"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡新飯店攻略】盤點近年新開幕住宿推薦｜親子住宿、奢華酒店與平價好選擇",
+          "url": "https://mimigo.tw/fukuoka-new-hotels/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "福岡十日惠比須神社，超大招財御守、鯛魚御神籤求財運",
+          "url": "https://boo2k.com/fukuoka-tooka-ebisu-shrine/",
+          "updated_at": "2026-11-23"
+        },
+        {
+          "blog_name": "歐拉。旅行不孤單",
+          "title": "日本交通｜山陽&山陰JR PASS沿途100+美食景點攻略，鳥取、島根、廣島、山口、岡山、高松",
+          "url": "https://aura.tw/jr-pass-17-03/",
+          "updated_at": "2026-11-23"
+        }
+      ]
+    },
+    "fukuoka-11": {
+      "recent_bloggers": 10,
+      "total_bloggers": 17,
+      "score": 11.95,
+      "top_posts": [
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "由布院一日遊｜金鱗湖賞楓、湯之坪街道散策、龍貓店必逛景點與路線",
+          "url": "https://tisshuang.com/blog/post/oita",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡中洲住宿推薦】中洲川端站7間飯店，屋台街、博多運河城走路可到！",
+          "url": "https://mimigo.tw/fukuoka-hotels/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "福岡十日惠比須神社，超大招財御守、鯛魚御神籤求財運",
+          "url": "https://boo2k.com/fukuoka-tooka-ebisu-shrine/",
+          "updated_at": "2026-11-23"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026福岡住宿】3大地點分析！Top12福岡飯店推薦＆近車站交通方便攻略",
+          "url": "https://bobbytravel.tw/fukuoka-hotels/",
+          "updated_at": "2026-11-05"
+        }
+      ]
+    },
+    "fukuoka-15": {
+      "recent_bloggers": 10,
+      "total_bloggers": 15,
+      "score": 9.04,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡新飯店攻略】盤點近年新開幕住宿推薦｜親子住宿、奢華酒店與平價好選擇",
+          "url": "https://mimigo.tw/fukuoka-new-hotels/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "福岡塔~福岡一日遊最終站(含福岡塔交通)，100選夜景，日本最高海濱塔",
+          "url": "https://gogojp.tw/fukuoka-tower/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "福岡天神逛街攻略｜自製購物地圖、必逛商場與美食",
+          "url": "https://boo2k.com/tenjin/",
+          "updated_at": "2026-11-25"
+        },
+        {
+          "blog_name": "歐拉。旅行不孤單",
+          "title": "日本交通｜山陽&山陰JR PASS沿途100+美食景點攻略，鳥取、島根、廣島、山口、岡山、高松",
+          "url": "https://aura.tw/jr-pass-17-03/",
+          "updated_at": "2026-11-23"
+        }
+      ]
+    },
+    "fukuoka-18": {
+      "recent_bloggers": 2,
+      "total_bloggers": 2,
+      "score": 1.89,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "福岡天神逛街攻略｜自製購物地圖、必逛商場與美食",
+          "url": "https://boo2k.com/tenjin/",
+          "updated_at": "2026-11-25"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026福岡住宿】3大地點分析！Top12福岡飯店推薦＆近車站交通方便攻略",
+          "url": "https://bobbytravel.tw/fukuoka-hotels/",
+          "updated_at": "2026-11-05"
+        }
+      ]
+    },
+    "fukuoka-27": {
+      "recent_bloggers": 2,
+      "total_bloggers": 2,
+      "score": 1.53,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026福岡美食】Top26必吃推薦！博多、天神、LaLaport好吃餐廳全攻略",
+          "url": "https://bobbytravel.tw/fukuoka-foods/",
+          "updated_at": "2026-10-29"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "九州親子行．10天9夜行程、住宿、 優惠票券分享",
+          "url": "https://www.biteamap.com/blog/post/kyushutendays/",
+          "updated_at": "2026-03-30"
+        }
+      ]
+    },
+    "fukuoka-16": {
+      "recent_bloggers": 5,
+      "total_bloggers": 5,
+      "score": 4.71,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡住宿推薦＆親子住宿】博多vs天神，8間高人氣飯店真實比較",
+          "url": "https://mimigo.tw/fukuoka-family-hotel-hakata-tenjin/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "2027福岡優惠券，福岡藥妝店優惠券、福岡電器行優惠券、福岡百貨優惠券、福岡超市優惠券",
+          "url": "https://gogojp.tw/fukuoka-coupon/",
+          "updated_at": "2026-11-29"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "福岡天神逛街攻略｜自製購物地圖、必逛商場與美食",
+          "url": "https://boo2k.com/tenjin/",
+          "updated_at": "2026-11-25"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026福岡美食】Top26必吃推薦！博多、天神、LaLaport好吃餐廳全攻略",
+          "url": "https://bobbytravel.tw/fukuoka-foods/",
+          "updated_at": "2026-10-29"
+        }
+      ]
+    },
+    "fukuoka-33": {
+      "recent_bloggers": 6,
+      "total_bloggers": 11,
+      "score": 6.2,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026福岡美食】Top26必吃推薦！博多、天神、LaLaport好吃餐廳全攻略",
+          "url": "https://bobbytravel.tw/fukuoka-foods/",
+          "updated_at": "2026-10-29"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "文照堂飯店 BUNSHODO HOTEL｜博多站步行8分鐘，每人每晚不到900元",
+          "url": "https://boo2k.com/bunshodo-hotel-fukuoka/",
+          "updated_at": "2026-09-22"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "新山茶花號 New Camellia ｜福岡－釜山》票價/房型開箱/跨國玩日韓開箱體驗",
+          "url": "https://journey.tw/new-camellia/",
+          "updated_at": "2026-07-29"
+        },
+        {
+          "blog_name": "娜塔蝦的滑雪食旅手記",
+          "title": "福岡住宿︱索拉利亞西鐵飯店，西鐵天神站相通、樓下購物商場，交通購物美食都方便",
+          "url": "https://natasha-traveler.tw/fukuoka-solaria-hotel-review/",
+          "updated_at": "2026-06-26"
+        }
+      ]
+    },
+    "fukuoka-22": {
+      "recent_bloggers": 8,
+      "total_bloggers": 10,
+      "score": 7.82,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡住宿推薦＆親子住宿】博多vs天神，8間高人氣飯店真實比較",
+          "url": "https://mimigo.tw/fukuoka-family-hotel-hakata-tenjin/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026福岡美食】Top26必吃推薦！博多、天神、LaLaport好吃餐廳全攻略",
+          "url": "https://bobbytravel.tw/fukuoka-foods/",
+          "updated_at": "2026-10-29"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2026福岡住宿 平和台飯店大手門 早餐 地鐵大濠公園站 福岡自由行",
+          "url": "https://ajtravel.tw/2016-08-26-853/",
+          "updated_at": "2026-09-29"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "新手必看！福岡自由行交通攻略：6天5夜行程懶人包，輕鬆玩九州",
+          "url": "https://tisshuang.com/blog/post/kyushu",
+          "updated_at": "2026-09-21"
+        }
+      ]
+    },
+    "okinawa-28": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.97,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026美國村攻略】Top22必逛景點、美食必買、煙火時間＆住宿停車地圖",
+          "url": "https://bobbytravel.tw/american-village/",
+          "updated_at": "2026-11-27"
+        }
+      ]
+    },
+    "okinawa-03": {
+      "recent_bloggers": 3,
+      "total_bloggers": 4,
+      "score": 2.67,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026國際通攻略】沖繩最熱鬧商店街！Top18美食必買＆住宿停車地圖",
+          "url": "https://bobbytravel.tw/kokusai-street/",
+          "updated_at": "2026-11-26"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "沖繩公寓式飯店23間推薦｜親子住宿、廚房洗衣機",
+          "url": "https://boo2k.com/okinawa-apartment-hotels/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "2026沖繩國際通飯店TOP8 | 精選8間實際住過的國際通飯店，直接住在國際通街上，近單軌電車站/超市/停車場/購物中心",
+          "url": "https://bobowin.blog/naha-hotel/",
+          "updated_at": "2026-06-28"
+        },
+        {
+          "blog_name": "冰蹦拉 ICEBONLA",
+          "title": "沖繩包棟民宿》國際通旁有免費停車位的峇里島風格獨棟民宿  /AsiaYo亞洲遊",
+          "url": "https://miha.tw/oki-bali/",
+          "updated_at": "2020-11-04"
+        }
+      ]
+    },
+    "okinawa-02": {
+      "recent_bloggers": 6,
+      "total_bloggers": 8,
+      "score": 6.53,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026國際通攻略】沖繩最熱鬧商店街！Top18美食必買＆住宿停車地圖",
+          "url": "https://bobbytravel.tw/kokusai-street/",
+          "updated_at": "2026-11-26"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩國際通住宿推薦｜12間飯店、單軌交通與購物攻略",
+          "url": "https://boo2k.com/okinawa-kokusai-dori-hotels/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2026沖繩美食 第一牧志公設市場吃早餐 海鮮代客料理 沖繩自由行",
+          "url": "https://ajtravel.tw/2019-02-19-1918/",
+          "updated_at": "2026-09-03"
+        }
+      ]
+    },
+    "okinawa-26": {
+      "recent_bloggers": 11,
+      "total_bloggers": 13,
+      "score": 10.24,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩兒童王國｜15歲以下免費！餵水獺、河馬、動物園與戲水區親子攻略",
+          "url": "https://boo2k.com/okinawa-zoo/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩必買】Top18最夯沖繩伴手禮！零食衣服、藥妝電器＆優惠券攻略",
+          "url": "https://bobbytravel.tw/okinawa-souvenirs/",
+          "updated_at": "2026-11-25"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026日本百貨藥妝優惠券】唐吉軻德、松本清、Bic Camera、大丸百貨等日本藥妝電器折價券下載",
+          "url": "https://mimigo.tw/japan-coupon/",
+          "updated_at": "2026-10-21"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【沖繩新購物中心】PARCO CITY 沖繩SAN-A浦添西海岸",
+          "url": "https://ksk.tw/parcocity-okinawa/",
+          "updated_at": "2026-10-05"
+        }
+      ]
+    },
+    "okinawa-42": {
+      "recent_bloggers": 13,
+      "total_bloggers": 22,
+      "score": 13.58,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩上下舖住宿推薦｜18間親子家庭房、兒童政策與停車比較",
+          "url": "https://boo2k.com/okinawa-bunk-bed-hotels/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "便宜沖繩機票 泰國亞洲航空 台北桃園TPE-沖繩OKA A320 搭乘開箱 FD230／FD231",
+          "url": "https://ajtravel.tw/thaiairasia-oka/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026名古屋港水族館】門票優惠、交通與表演時間攻略：虎鯨海豚秀與企鵝散步必看",
+          "url": "https://mimigo.tw/nagoya-aqua/",
+          "updated_at": "2026-11-23"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩美麗海水族館】黑潮之海鯨鯊美翻天！必看表演＆門票交通全攻略",
+          "url": "https://bobbytravel.tw/churaumi-aquarium/",
+          "updated_at": "2026-10-18"
+        }
+      ]
+    },
+    "okinawa-16": {
+      "recent_bloggers": 8,
+      "total_bloggers": 9,
+      "score": 7.66,
+      "top_posts": [
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "MSC地中海榮耀號  限時團購優惠(12/30結團)",
+          "url": "https://may1215.tw/msc/",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "便宜沖繩機票 泰國亞洲航空 台北桃園TPE-沖繩OKA A320 搭乘開箱 FD230／FD231",
+          "url": "https://ajtravel.tw/thaiairasia-oka/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        }
+      ]
+    },
+    "okinawa-40": {
+      "recent_bloggers": 9,
+      "total_bloggers": 12,
+      "score": 8.96,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "沖繩水果王國｜真人版RPG冒險樂園，19道水果魔法解謎、親子闖關超有趣",
+          "url": "https://boo2k.com/okinawa-fruits-land/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        }
+      ]
+    },
+    "okinawa-41": {
+      "recent_bloggers": 3,
+      "total_bloggers": 4,
+      "score": 2.96,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【沖繩飯店推薦】瀨長島STORYLINE飯店入住心得：無邊際泳池、房內大空間海景，那霸機場10分鐘",
+          "url": "https://tisshuang.com/blog/post/storyline",
+          "updated_at": "2026-09-03"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "沖繩景點｜沖繩寶可夢中心 Pokémon Center OKINAWA・限定琉裝皮卡丘、皮卡丘風速狗與阿羅拉椰蛋樹",
+          "url": "https://journey.tw/pokemon-center-okinawa/",
+          "updated_at": "2026-08-15"
+        },
+        {
+          "blog_name": "壞波妞の旅行食踨",
+          "title": "【沖繩新景點】Okinawa Junglia叢林樂園，最獨特的叢林探險設施，必玩設施攻略幫你整理!",
+          "url": "https://boniutravel.com/blog/post/okinawa-junglia",
+          "updated_at": "2025-07-25"
+        }
+      ]
+    },
+    "okinawa-25": {
+      "recent_bloggers": 5,
+      "total_bloggers": 8,
+      "score": 5.29,
+      "top_posts": [
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "沖繩美國村住宿》沖繩北谷柔婕閣酒店La’gent Hotel Okinawa Chatan，上下舖家庭房、洗衣機、親子飯店",
+          "url": "https://bobowin.blog/lagent-hotel/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        }
+      ]
+    },
+    "okinawa-21": {
+      "recent_bloggers": 3,
+      "total_bloggers": 5,
+      "score": 3.44,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "柒柒夫妻543",
+          "title": "沖繩不自駕怎麼玩？》沖繩旅行不開車替代方案，搭車玩也超好玩！",
+          "url": "https://sainteat.tw/%e6%b2%96%e7%b9%a9%e4%b8%8d%e8%87%aa%e9%a7%95/",
+          "updated_at": "2025-05-22"
+        }
+      ]
+    },
+    "okinawa-18": {
+      "recent_bloggers": 8,
+      "total_bloggers": 16,
+      "score": 8.42,
+      "top_posts": [
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        }
+      ]
+    },
+    "okinawa-46": {
+      "recent_bloggers": 7,
+      "total_bloggers": 10,
+      "score": 6.61,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩新飯店推薦】2027最新住宿清單，親子到情侶都適合！",
+          "url": "https://mimigo.tw/okinawa-new-hotels/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        }
+      ]
+    },
+    "okinawa-38": {
+      "recent_bloggers": 3,
+      "total_bloggers": 3,
+      "score": 2.85,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩親子景點攻略】小孩嗨翻！Top16自由行必玩推薦＆5條一日遊行程",
+          "url": "https://bobbytravel.tw/okinawa-family-travel/",
+          "updated_at": "2026-11-21"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜18間高評價人氣飯店、親子住宿與海景度假村",
+          "url": "https://boo2k.com/okinawa-best-hotels/",
+          "updated_at": "2026-11-16"
+        }
+      ]
+    },
+    "okinawa-27": {
+      "recent_bloggers": 8,
+      "total_bloggers": 10,
+      "score": 7.24,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩上下舖住宿推薦｜18間親子家庭房、兒童政策與停車比較",
+          "url": "https://boo2k.com/okinawa-bunk-bed-hotels/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩自由行攻略】3~6天行程規劃、景點美食與交通購物避雷一篇搞定！",
+          "url": "https://mimigo.tw/okinawa-travel/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026美國村住宿】異國風情！Top7渡假飯店推薦＆秒逛街玩海灘攻略",
+          "url": "https://bobbytravel.tw/american-village-hotels/",
+          "updated_at": "2026-11-14"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "2026沖繩住宿推薦》精選16間飯店：六大區訂房攻略",
+          "url": "https://alinalife.tw/okinawa-hotel/",
+          "updated_at": "2026-09-24"
+        }
+      ]
+    },
+    "okinawa-48": {
+      "recent_bloggers": 4,
+      "total_bloggers": 6,
+      "score": 4.52,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜45間實住飯店、親子與海景住宿比較",
+          "url": "https://boo2k.com/okinawa-hotel-review/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩北部住宿】12間超夯沖繩北部飯店推薦！地點分析＆親子海景彙整",
+          "url": "https://bobbytravel.tw/north-okinawa-hotels/",
+          "updated_at": "2026-11-09"
+        },
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "沖繩水族館住宿【阿拉瑪哈伊納公寓式酒店】Ala Mahaina Condo Hotel, 每間房都是海景房, 下樓就是海景星巴克跟商場, 5分鐘車程到美麗海水族館",
+          "url": "https://bobowin.blog/ala-mahaina/",
+          "updated_at": "2026-09-26"
+        }
+      ]
+    },
+    "okinawa-35": {
+      "recent_bloggers": 7,
+      "total_bloggers": 10,
+      "score": 6.17,
+      "top_posts": [
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜18間高評價人氣飯店、親子住宿與海景度假村",
+          "url": "https://boo2k.com/okinawa-best-hotels/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩北部住宿】12間超夯沖繩北部飯店推薦！地點分析＆親子海景彙整",
+          "url": "https://bobbytravel.tw/north-okinawa-hotels/",
+          "updated_at": "2026-11-09"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        }
+      ]
+    },
+    "okinawa-20": {
+      "recent_bloggers": 4,
+      "total_bloggers": 5,
+      "score": 3.98,
+      "top_posts": [
+        {
+          "blog_name": "波比看世界",
+          "title": "【2026沖繩美食】Top22必吃推薦！拉麵、沖繩麵、燒肉、阿古豬名店攻略",
+          "url": "https://bobbytravel.tw/okinawa-food/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "沖繩、奧武島美食｜奧武島大城てんぷら店・開箱沖繩天婦羅聖地！(60年老店)",
+          "url": "https://journey.tw/o-jima-oshiro-tempura-ten/",
+          "updated_at": "2026-07-16"
         }
       ]
     },
@@ -1720,11 +2677,48 @@
         }
       ]
     },
+    "tokyo-16": {
+      "recent_bloggers": 5,
+      "total_bloggers": 6,
+      "score": 5.0,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
+          "url": "https://mimigo.tw/tokyo-3days-itinerary/",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "表參道美食推薦》澀谷、原宿、青山18家正餐甜點，逛街順路吃",
+          "url": "https://alinalife.tw/shibuya-omotesando-food/",
+          "updated_at": "2026-11-19"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "東京原宿逛街攻略｜竹下通、裏原宿、表參道",
+          "url": "https://boo2k.com/harajuku-shopping-guide/",
+          "updated_at": "2026-11-11"
+        },
+        {
+          "blog_name": "飛天璇的口袋",
+          "title": "【2026東京自由行】新手必看！5~10日東京行程規劃懶人包｜景點、美食、住宿、交通全攻略",
+          "url": "https://flyblog.cc/tokyo-japan/",
+          "updated_at": "2026-07-29"
+        }
+      ]
+    },
     "tokyo-18": {
       "recent_bloggers": 18,
       "total_bloggers": 29,
-      "score": 17.83,
+      "score": 17.85,
       "top_posts": [
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027東京住宿 利夫馬克斯飯店 東京淺草橋站前店 單人房 來往成田機場方便",
+          "url": "https://ajtravel.tw/livemax-asakusabashi-ekimae/",
+          "updated_at": "2026-12-14"
+        },
         {
           "blog_name": "Yuki's Lazy Channel",
           "title": "【東京必買】2026-27最新銀座樂天免稅店優惠券使用教學，九折再折二千！必買Jo Malone、THREE，附機場提領流程",
@@ -1742,12 +2736,37 @@
           "title": "【東京澀谷東急卓越大飯店】Shibuya Excel Hotel Tokyu，澀谷車站直連，Shibuya sky對面",
           "url": "https://gogojp.tw/shibuya-excel-hotel/",
           "updated_at": "2026-12-03"
+        }
+      ]
+    },
+    "tokyo-20": {
+      "recent_bloggers": 3,
+      "total_bloggers": 6,
+      "score": 3.2,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "澀谷Pokémon Center SHIBUYA｜超逼真超夢研究室、唯一DIY寶可夢T恤",
+          "url": "https://kaikk.tw/pokemon-center-shibuya/",
+          "updated_at": "2026-10-11"
         },
         {
-          "blog_name": "Alina 愛琳娜",
-          "title": "KLOOK優惠碼2026》12月最新折扣碼、國泰玉山刷卡優惠與日韓熱賣票券",
-          "url": "https://alinalife.tw/klook-coupon/",
-          "updated_at": "2026-12-03"
+          "blog_name": "樂活的大方",
+          "title": "[澀谷住宿.不踩雷] Top16！澀谷飯店推薦 @ 澀谷住哪？最潮購物景點&超便利交通全攻略",
+          "url": "https://www.bigfang.tw/blog/post/tokyo-shibuya-hotel",
+          "updated_at": "2026-03-13"
+        },
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "東京澀谷景點【澀谷寶可夢中心】 Pokemon Center SHIBUYA(澀谷PARCO六樓)",
+          "url": "https://bobowin.blog/pokemon-center-shibuya/",
+          "updated_at": "2026-02-15"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "日本10天9夜親子行｜東京迪士尼、輕井澤之旅行程、住宿與美食購物景點",
+          "url": "https://www.biteamap.com/blog/post/karuizawatokyo/",
+          "updated_at": "2025-06-08"
         }
       ]
     },
@@ -1810,68 +2829,6 @@
           "title": "東京原宿逛街攻略｜竹下通、裏原宿、表參道",
           "url": "https://boo2k.com/harajuku-shopping-guide/",
           "updated_at": "2026-11-11"
-        }
-      ]
-    },
-    "tokyo-20": {
-      "recent_bloggers": 3,
-      "total_bloggers": 6,
-      "score": 3.2,
-      "top_posts": [
-        {
-          "blog_name": "凱的日本食尚日記",
-          "title": "澀谷Pokémon Center SHIBUYA｜超逼真超夢研究室、唯一DIY寶可夢T恤",
-          "url": "https://kaikk.tw/pokemon-center-shibuya/",
-          "updated_at": "2026-10-11"
-        },
-        {
-          "blog_name": "樂活的大方",
-          "title": "[澀谷住宿.不踩雷] Top16！澀谷飯店推薦 @ 澀谷住哪？最潮購物景點&超便利交通全攻略",
-          "url": "https://www.bigfang.tw/blog/post/tokyo-shibuya-hotel",
-          "updated_at": "2026-03-13"
-        },
-        {
-          "blog_name": "寶寶溫旅行親子生活",
-          "title": "東京澀谷景點【澀谷寶可夢中心】 Pokemon Center SHIBUYA(澀谷PARCO六樓)",
-          "url": "https://bobowin.blog/pokemon-center-shibuya/",
-          "updated_at": "2026-02-15"
-        },
-        {
-          "blog_name": "焦糖熱一點 Bite A Map",
-          "title": "日本10天9夜親子行｜東京迪士尼、輕井澤之旅行程、住宿與美食購物景點",
-          "url": "https://www.biteamap.com/blog/post/karuizawatokyo/",
-          "updated_at": "2025-06-08"
-        }
-      ]
-    },
-    "tokyo-16": {
-      "recent_bloggers": 5,
-      "total_bloggers": 6,
-      "score": 5.0,
-      "top_posts": [
-        {
-          "blog_name": "Mimi韓の旅遊指南",
-          "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
-          "url": "https://mimigo.tw/tokyo-3days-itinerary/",
-          "updated_at": "2026-12-07"
-        },
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "表參道美食推薦》澀谷、原宿、青山18家正餐甜點，逛街順路吃",
-          "url": "https://alinalife.tw/shibuya-omotesando-food/",
-          "updated_at": "2026-11-19"
-        },
-        {
-          "blog_name": "小布少爺",
-          "title": "東京原宿逛街攻略｜竹下通、裏原宿、表參道",
-          "url": "https://boo2k.com/harajuku-shopping-guide/",
-          "updated_at": "2026-11-11"
-        },
-        {
-          "blog_name": "飛天璇的口袋",
-          "title": "【2026東京自由行】新手必看！5~10日東京行程規劃懶人包｜景點、美食、住宿、交通全攻略",
-          "url": "https://flyblog.cc/tokyo-japan/",
-          "updated_at": "2026-07-29"
         }
       ]
     },
@@ -2000,25 +2957,6 @@
         }
       ]
     },
-    "osaka-10": {
-      "recent_bloggers": 1,
-      "total_bloggers": 2,
-      "score": 0.7,
-      "top_posts": [
-        {
-          "blog_name": "樂活的大方",
-          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
-          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
-          "updated_at": "2026-02-05"
-        },
-        {
-          "blog_name": "WISELY's 拍拍照寫寫字",
-          "title": "京都伏見。淀水路河津櫻︱花期交通實拍分享，關西賞櫻景點",
-          "url": "https://wisely.tw/read-31495.html",
-          "updated_at": "2024-03-13"
-        }
-      ]
-    },
     "osaka-04": {
       "recent_bloggers": 1,
       "total_bloggers": 2,
@@ -2038,6 +2976,25 @@
         }
       ]
     },
+    "osaka-10": {
+      "recent_bloggers": 1,
+      "total_bloggers": 2,
+      "score": 0.7,
+      "top_posts": [
+        {
+          "blog_name": "樂活的大方",
+          "title": "[大阪飯店推薦.梅田住宿] Top18！大阪梅田住宿 @ 大阪車站住宿懶人包+景點逛街美食交通全攻略",
+          "url": "https://www.bigfang.tw/blog/post/osaka-umeda-hotel",
+          "updated_at": "2026-02-05"
+        },
+        {
+          "blog_name": "WISELY's 拍拍照寫寫字",
+          "title": "京都伏見。淀水路河津櫻︱花期交通實拍分享，關西賞櫻景點",
+          "url": "https://wisely.tw/read-31495.html",
+          "updated_at": "2024-03-13"
+        }
+      ]
+    },
     "osaka-78": {
       "recent_bloggers": 1,
       "total_bloggers": 1,
@@ -2051,34 +3008,240 @@
         }
       ]
     },
-    "tokyo-40": {
-      "recent_bloggers": 3,
-      "total_bloggers": 4,
-      "score": 2.96,
+    "fukuoka-21": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.54,
       "top_posts": [
         {
-          "blog_name": "Mimi韓の旅遊指南",
-          "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
-          "url": "https://mimigo.tw/tokyo-3days-itinerary/",
+          "blog_name": "樂活的大方",
+          "title": "[福岡新酒店2026] 最新13間！福岡新飯店 @ 最新福岡住宿地圖,交通便利,高CP及豪華5星一次看",
+          "url": "https://www.bigfang.tw/blog/post/fukuoka-city-new-hotel",
+          "updated_at": "2026-01-24"
+        }
+      ]
+    },
+    "fukuoka-38": {
+      "recent_bloggers": 3,
+      "total_bloggers": 3,
+      "score": 2.42,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "門司港一日遊攻略｜博多出發40分鐘！黑色香蕉人、藍翼、展望室看關門海峽、燒咖哩",
+          "url": "https://kaikk.tw/mojiko/",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【福岡】景點推薦懶人包、美食、住宿、購物、藥妝店、租車建議",
+          "url": "https://ksk.tw/fukuoka/",
+          "updated_at": "2026-05-15"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[福岡縣.北九州景點] 門司港懷舊 海峽廣場 攻略 @ 不用門票的超美復古港口",
+          "url": "https://www.bigfang.tw/blog/post/kaikyo-plaza-kitakyushu",
+          "updated_at": "2025-12-24"
+        }
+      ]
+    },
+    "fukuoka-35": {
+      "recent_bloggers": 4,
+      "total_bloggers": 6,
+      "score": 3.47,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "門司港一日遊攻略｜博多出發40分鐘！黑色香蕉人、藍翼、展望室看關門海峽、燒咖哩",
+          "url": "https://kaikk.tw/mojiko/",
           "updated_at": "2026-12-07"
         },
         {
           "blog_name": "小布少爺",
-          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
-          "url": "https://boo2k.com/tokyo/",
-          "updated_at": "2026-11-05"
+          "title": "北九州機場攻略｜交通巴士、設施、美食伴手禮",
+          "url": "https://boo2k.com/kitakyushu-airport/",
+          "updated_at": "2026-11-10"
         },
         {
-          "blog_name": "Alina 愛琳娜",
-          "title": "東京景點推薦2026》分區景點地圖與寶可夢樂園等新景點",
-          "url": "https://alinalife.tw/tokyo-attractions/",
-          "updated_at": "2026-11-02"
+          "blog_name": "許傑,旅行圖中",
+          "title": "福岡景點、門司港｜JR門司港車站・歷時六年修繕的百年車站再現浪漫",
+          "url": "https://journey.tw/jr-mojiko/",
+          "updated_at": "2026-07-29"
         },
         {
-          "blog_name": "小妞的生活旅程",
-          "title": "東京水上巴士(觀光船)淺草到台場，搭動漫大師松本零士設計的Himiko、Hotaruna、Emeraldas",
-          "url": "https://may1215.tw/11406745013-2/",
-          "updated_at": "2023-11-23"
+          "blog_name": "樂活的大方",
+          "title": "[福岡縣.北九州景點] 門司港懷舊 海峽廣場 攻略 @ 不用門票的超美復古港口",
+          "url": "https://www.bigfang.tw/blog/post/kaikyo-plaza-kitakyushu",
+          "updated_at": "2025-12-24"
+        }
+      ]
+    },
+    "okinawa-50": {
+      "recent_bloggers": 4,
+      "total_bloggers": 6,
+      "score": 3.8,
+      "top_posts": [
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【沖繩國際通住宿推薦】久茂地巢穴飯店｜近美榮橋站，一家四口連通房住宿心得",
+          "url": "https://tisshuang.com/blog/post/nest-hotel",
+          "updated_at": "2026-09-13"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【Nippon SIM 優惠碼】日本原生卡推薦，DOCOMO/Softbank原生線路、au KDDI 真5G網卡",
+          "url": "https://ksk.tw/2024-01-26-2419/",
+          "updated_at": "2026-05-08"
+        }
+      ]
+    },
+    "okinawa-04": {
+      "recent_bloggers": 3,
+      "total_bloggers": 5,
+      "score": 3.22,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜45間實住飯店、親子與海景住宿比較",
+          "url": "https://boo2k.com/okinawa-hotel-review/",
+          "updated_at": "2026-11-24"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "沖繩旅行提案｜15家國際通商店街逛街推薦》奇蹟一英里：購物、美食、住宿、伴手禮指南",
+          "url": "https://journey.tw/kokusai-dori/",
+          "updated_at": "2026-07-13"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[沖繩國際通必逛] 壺屋通陶瓷街 攻略 @ 文青風小街探店懶人包,陶瓷控&家居控不能錯過",
+          "url": "https://www.bigfang.tw/blog/post/tsuboya-yachimundori",
+          "updated_at": "2025-07-25"
+        }
+      ]
+    },
+    "okinawa-30": {
+      "recent_bloggers": 1,
+      "total_bloggers": 3,
+      "score": 1.18,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜18間高評價人氣飯店、親子住宿與海景度假村",
+          "url": "https://boo2k.com/okinawa-best-hotels/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[沖繩景點] 勝連城跡 @ 世界遺產、城跡登高看海景+海中道路",
+          "url": "https://www.bigfang.tw/blog/post/katsuren-castle-okinawa",
+          "updated_at": "2024-10-17"
+        },
+        {
+          "blog_name": "冰蹦拉 ICEBONLA",
+          "title": "沖繩民宿推薦》精選9間最適合跟朋友旅行的沖繩包棟民宿 比飯店更好玩",
+          "url": "https://miha.tw/okinawa-bnb/",
+          "updated_at": "2019-05-04"
+        }
+      ]
+    },
+    "okinawa-22": {
+      "recent_bloggers": 3,
+      "total_bloggers": 5,
+      "score": 3.26,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "沖繩海灘 · 十座以上特色沙灘，帶你愛上迷人的沖繩藍",
+          "url": "https://www.biteamap.com/blog/post/sea/",
+          "updated_at": "2026-10-15"
+        },
+        {
+          "blog_name": "陳小沁の吃喝玩樂",
+          "title": "沖繩景點地圖》44個必訪沖繩景點推薦 (含MAPCODE整理)",
+          "url": "https://smallchin.com/11905/",
+          "updated_at": "2025-01-01"
+        }
+      ]
+    },
+    "okinawa-44": {
+      "recent_bloggers": 3,
+      "total_bloggers": 6,
+      "score": 3.32,
+      "top_posts": [
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026 秋 · 沖繩六天五夜之旅｜入住沖繩古民宅、與海豚游泳",
+          "url": "https://www.biteamap.com/blog/post/autumninokinawa/",
+          "updated_at": "2026-11-01"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩自由行】五天自駕那霸/恩納/名護/北中南必玩景點行程、購物住宿全攻略",
+          "url": "https://mimigo.tw/okinawa-trip/",
+          "updated_at": "2026-10-10"
+        },
+        {
+          "blog_name": "陳小沁の吃喝玩樂",
+          "title": "沖繩景點地圖》44個必訪沖繩景點推薦 (含MAPCODE整理)",
+          "url": "https://smallchin.com/11905/",
+          "updated_at": "2025-01-01"
+        }
+      ]
+    },
+    "okinawa-29": {
+      "recent_bloggers": 0,
+      "total_bloggers": 2,
+      "score": 0.48,
+      "top_posts": [
+        {
+          "blog_name": "陳小沁の吃喝玩樂",
+          "title": "沖繩景點地圖》44個必訪沖繩景點推薦 (含MAPCODE整理)",
+          "url": "https://smallchin.com/11905/",
+          "updated_at": "2025-01-01"
+        },
+        {
+          "blog_name": "樂活的大方",
+          "title": "[沖繩景點] 勝連城跡 @ 世界遺產、城跡登高看海景+海中道路",
+          "url": "https://www.bigfang.tw/blog/post/katsuren-castle-okinawa",
+          "updated_at": "2024-10-17"
         }
       ]
     },
@@ -2113,11 +3276,48 @@
         }
       ]
     },
+    "tokyo-40": {
+      "recent_bloggers": 3,
+      "total_bloggers": 4,
+      "score": 2.96,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
+          "url": "https://mimigo.tw/tokyo-3days-itinerary/",
+          "updated_at": "2026-12-07"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
+          "url": "https://boo2k.com/tokyo/",
+          "updated_at": "2026-11-05"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "東京景點推薦2026》分區景點地圖與寶可夢樂園等新景點",
+          "url": "https://alinalife.tw/tokyo-attractions/",
+          "updated_at": "2026-11-02"
+        },
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "東京水上巴士(觀光船)淺草到台場，搭動漫大師松本零士設計的Himiko、Hotaruna、Emeraldas",
+          "url": "https://may1215.tw/11406745013-2/",
+          "updated_at": "2023-11-23"
+        }
+      ]
+    },
     "tokyo-42": {
       "recent_bloggers": 11,
       "total_bloggers": 17,
-      "score": 11.43,
+      "score": 11.45,
       "top_posts": [
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027東京住宿 利夫馬克斯飯店 東京淺草橋站前店 單人房 來往成田機場方便",
+          "url": "https://ajtravel.tw/livemax-asakusabashi-ekimae/",
+          "updated_at": "2026-12-14"
+        },
         {
           "blog_name": "Yuki's Lazy Channel",
           "title": "【東京必買】2026-27最新銀座樂天免稅店優惠券使用教學，九折再折二千！必買Jo Malone、THREE，附機場提領流程",
@@ -2135,12 +3335,6 @@
           "title": "【2027東京三日遊推薦行程】短天數自由行必去景點與行程安排全攻略！",
           "url": "https://mimigo.tw/tokyo-3days-itinerary/",
           "updated_at": "2026-12-07"
-        },
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "KLOOK優惠碼2026》12月最新折扣碼、國泰玉山刷卡優惠與日韓熱賣票券",
-          "url": "https://alinalife.tw/klook-coupon/",
-          "updated_at": "2026-12-03"
         }
       ]
     },
@@ -2175,34 +3369,334 @@
         }
       ]
     },
-    "tokyo-53": {
-      "recent_bloggers": 5,
-      "total_bloggers": 6,
-      "score": 4.59,
+    "fukuoka-30": {
+      "recent_bloggers": 7,
+      "total_bloggers": 11,
+      "score": 6.65,
       "top_posts": [
         {
-          "blog_name": "愛莉西亞aLiCia 日本。私旅行",
-          "title": "【東京都】隈研吾X 10件全新VS經典建築巡禮",
-          "url": "https://aliciatseng.net/kengokuma01/",
-          "updated_at": "2026-10-10"
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡新飯店攻略】盤點近年新開幕住宿推薦｜親子住宿、奢華酒店與平價好選擇",
+          "url": "https://mimigo.tw/fukuoka-new-hotels/",
+          "updated_at": "2026-12-03"
         },
         {
-          "blog_name": "凱子凱の日本旅行大補帖",
-          "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
-          "url": "https://ksk.tw/tokyo-sakura/",
-          "updated_at": "2026-10-05"
+          "blog_name": "凱的日本食尚日記",
+          "title": "太宰府天滿宮美食｜海鮮丼 竜宮城。表參道古民家海鮮丼 長浜市場直送鮮魚",
+          "url": "https://kaikk.tw/ryuu_gu_jyou/",
+          "updated_at": "2026-11-20"
         },
         {
-          "blog_name": "飛天璇的口袋",
-          "title": "【2026東京自由行】新手必看！5~10日東京行程規劃懶人包｜景點、美食、住宿、交通全攻略",
-          "url": "https://flyblog.cc/tokyo-japan/",
+          "blog_name": "小布少爺",
+          "title": "太宰府美食｜海鮮丼竜宮城，古民家裡吃夢幻海鮮珠寶箱",
+          "url": "https://boo2k.com/dazaifu-ryugujyo-kaisendon/",
+          "updated_at": "2026-09-14"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "福岡景點、門司港｜JR門司港車站・歷時六年修繕的百年車站再現浪漫",
+          "url": "https://journey.tw/jr-mojiko/",
           "updated_at": "2026-07-29"
+        }
+      ]
+    },
+    "fukuoka-10": {
+      "recent_bloggers": 3,
+      "total_bloggers": 3,
+      "score": 2.55,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2027福岡中洲住宿推薦】中洲川端站7間飯店，屋台街、博多運河城走路可到！",
+          "url": "https://mimigo.tw/fukuoka-hotels/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "福岡十日惠比須神社，超大招財御守、鯛魚御神籤求財運",
+          "url": "https://boo2k.com/fukuoka-tooka-ebisu-shrine/",
+          "updated_at": "2026-11-23"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "九州親子行．10天9夜行程、住宿、 優惠票券分享",
+          "url": "https://www.biteamap.com/blog/post/kyushutendays/",
+          "updated_at": "2026-03-30"
+        }
+      ]
+    },
+    "okinawa-08": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.95,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
+        }
+      ]
+    },
+    "okinawa-11": {
+      "recent_bloggers": 3,
+      "total_bloggers": 4,
+      "score": 2.72,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2026地中海榮耀號 沖繩那霸免費接駁車 可到國際通 沖繩自由行",
+          "url": "https://ajtravel.tw/bellissima-naha/",
+          "updated_at": "2026-10-28"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "【沖繩租車比價】沖繩新都心租車流程、注意事項、還車最方便加油站",
+          "url": "https://gogojp.tw/rent-car-shintoshin/",
+          "updated_at": "2026-09-20"
+        },
+        {
+          "blog_name": "野蠻王妃愛漂亮",
+          "title": "▌沖繩海景飯店推薦▌無邊際泳池 【LOISIR Living Suites SERAGAKI】2019年7月新開幕",
+          "url": "https://cline1413.com.tw/loisir-living-suites-seragaki/",
+          "updated_at": "2019-10-16"
+        }
+      ]
+    },
+    "okinawa-06": {
+      "recent_bloggers": 2,
+      "total_bloggers": 4,
+      "score": 2.03,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【沖繩不自駕攻略】一篇搞懂！不開車交通、住宿推薦與4~5天景點行程",
+          "url": "https://mimigo.tw/okinawa-nocar/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "嗯嗯。莉莉嗯",
+          "title": "【2024沖繩不開車自由行】一個人旅行必看！交通、住宿、景點行程、花費攻略",
+          "url": "https://lillian.tw/2015-04-10-59/",
+          "updated_at": "2024-01-03"
+        },
+        {
+          "blog_name": "鹿過日本",
+          "title": "《沖繩觀光景點》世界遺產沖繩那霸首里城知性之旅，探索琉球王國遺跡！",
+          "url": "https://liulifejp.com/syurizyo/",
+          "updated_at": "2020-12-25"
+        }
+      ]
+    },
+    "okinawa-43": {
+      "recent_bloggers": 5,
+      "total_bloggers": 5,
+      "score": 4.84,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩住宿推薦｜18間高評價人氣飯店、親子住宿與海景度假村",
+          "url": "https://boo2k.com/okinawa-best-hotels/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "2026沖繩住宿推薦》精選16間飯店：六大區訂房攻略",
+          "url": "https://alinalife.tw/okinawa-hotel/",
+          "updated_at": "2026-09-24"
+        },
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "【沖繩租車比價】沖繩新都心租車流程、注意事項、還車最方便加油站",
+          "url": "https://gogojp.tw/rent-car-shintoshin/",
+          "updated_at": "2026-09-20"
+        }
+      ]
+    },
+    "okinawa-33": {
+      "recent_bloggers": 5,
+      "total_bloggers": 8,
+      "score": 5.47,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "沖繩美國村住宿｜M’s Stay Okinawa公寓式飯店，自助報到、停車與房間開箱",
+          "url": "https://boo2k.com/ms-stay-okinawa/",
+          "updated_at": "2026-11-11"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "沖繩水族館住宿【阿拉瑪哈伊納公寓式酒店】Ala Mahaina Condo Hotel, 每間房都是海景房, 下樓就是海景星巴克跟商場, 5分鐘車程到美麗海水族館",
+          "url": "https://bobowin.blog/ala-mahaina/",
+          "updated_at": "2026-09-26"
+        }
+      ]
+    },
+    "okinawa-09": {
+      "recent_bloggers": 3,
+      "total_bloggers": 4,
+      "score": 2.94,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "沖繩住宿｜那霸倫勃朗風格飯店，機場10分鐘、雙床房兩晚不到4千，停車場早餐分享",
+          "url": "https://boo2k.com/rembrandt-style-naha/",
+          "updated_at": "2026-08-17"
+        },
+        {
+          "blog_name": "陳小沁の吃喝玩樂",
+          "title": "沖繩景點地圖》44個必訪沖繩景點推薦 (含MAPCODE整理)",
+          "url": "https://smallchin.com/11905/",
+          "updated_at": "2025-01-01"
+        }
+      ]
+    },
+    "okinawa-19": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.95,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        }
+      ]
+    },
+    "okinawa-05": {
+      "recent_bloggers": 2,
+      "total_bloggers": 3,
+      "score": 1.93,
+      "top_posts": [
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "沖繩美國村住宿》沖繩北谷柔婕閣酒店La’gent Hotel Okinawa Chatan，上下舖家庭房、洗衣機、親子飯店",
+          "url": "https://bobowin.blog/lagent-hotel/",
+          "updated_at": "2026-12-03"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
         },
         {
           "blog_name": "酒雄瘋日本",
-          "title": "神樂坂的道別與初心：「酒たまねぎや」木下大哥教我的選酒課",
-          "url": "https://www.sakehero.com/tamanegiya/",
-          "updated_at": "2026-05-03"
+          "title": "[沖繩那霸住宿]CONDOMINIO MAKISHI ANNESSO公寓式酒店  還有800日幣酒精飲料喝到飽的VERONA酒吧",
+          "url": "https://www.sakehero.com/condominio-makishi/",
+          "updated_at": "2018-12-14"
+        }
+      ]
+    },
+    "okinawa-13": {
+      "recent_bloggers": 4,
+      "total_bloggers": 7,
+      "score": 3.64,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩新飯店推薦｜近三年新開幕住宿整理",
+          "url": "https://boo2k.com/okinawa-new-hotels/",
+          "updated_at": "2026-11-30"
+        },
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【沖繩飯店推薦】瀨長島STORYLINE飯店入住心得：無邊際泳池、房內大空間海景，那霸機場10分鐘",
+          "url": "https://tisshuang.com/blog/post/storyline",
+          "updated_at": "2026-09-03"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【沖繩住宿】琉球溫泉瀨長島飯店｜海景泡湯看飛機",
+          "url": "https://baygolee.com/sanagajima/",
+          "updated_at": "2026-04-09"
+        }
+      ]
+    },
+    "okinawa-34": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.95,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        }
+      ]
+    },
+    "okinawa-17": {
+      "recent_bloggers": 2,
+      "total_bloggers": 3,
+      "score": 1.83,
+      "top_posts": [
+        {
+          "blog_name": "Mimi韓の旅遊指南",
+          "title": "【2026沖繩景點推薦】北中南30個必玩景點、親子雨天備案口袋名單！",
+          "url": "https://mimigo.tw/okinawa_trips/",
+          "updated_at": "2026-11-16"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【沖繩住宿】琉球溫泉瀨長島飯店｜海景泡湯看飛機",
+          "url": "https://baygolee.com/sanagajima/",
+          "updated_at": "2026-04-09"
+        },
+        {
+          "blog_name": "陳小沁の吃喝玩樂",
+          "title": "沖繩景點地圖》44個必訪沖繩景點推薦 (含MAPCODE整理)",
+          "url": "https://smallchin.com/11905/",
+          "updated_at": "2025-01-01"
         }
       ]
     },
@@ -2211,62 +3705,6 @@
       "total_bloggers": 1,
       "score": 0.88,
       "top_posts": [
-        {
-          "blog_name": "凱子凱の日本旅行大補帖",
-          "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
-          "url": "https://ksk.tw/tokyo-sakura/",
-          "updated_at": "2026-10-05"
-        }
-      ]
-    },
-    "tokyo-14": {
-      "recent_bloggers": 2,
-      "total_bloggers": 3,
-      "score": 1.48,
-      "top_posts": [
-        {
-          "blog_name": "凱子凱の日本旅行大補帖",
-          "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
-          "url": "https://ksk.tw/tokyo-sakura/",
-          "updated_at": "2026-10-05"
-        },
-        {
-          "blog_name": "蹦蹦走跳東京的小日子",
-          "title": "2026 東京賞櫻指南 : 看櫻花穿什麼衣服？氣溫穿搭指南、櫻花預測與私房景點推薦",
-          "url": "https://missybonbon.me/tokyo-spring-outfits-cherry-blossom-guide/",
-          "updated_at": "2026-03-21"
-        },
-        {
-          "blog_name": "妮可魯的飛行日記",
-          "title": "東京｜谷根千秋日漫步 東京老街的新型態文青旅宿「hanare」住一晚",
-          "url": "https://nicolelee.tw/hanare/",
-          "updated_at": "2019-12-04"
-        }
-      ]
-    },
-    "tokyo-48": {
-      "recent_bloggers": 8,
-      "total_bloggers": 9,
-      "score": 6.75,
-      "top_posts": [
-        {
-          "blog_name": "AJ的旅行地圖",
-          "title": "2027東京自由行 淺草租和服推薦 雅Premium和服 雅旗艦店 絕美款式與預約",
-          "url": "https://ajtravel.tw/premium-miyabi/",
-          "updated_at": "2026-12-03"
-        },
-        {
-          "blog_name": "Alina 愛琳娜",
-          "title": "東京三鷹之森吉卜力美術館｜門票交通攻略，推薦宮崎駿卡通迷必去",
-          "url": "https://alinalife.tw/ghibli-museum/",
-          "updated_at": "2026-11-19"
-        },
-        {
-          "blog_name": "小布少爺",
-          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
-          "url": "https://boo2k.com/tokyo/",
-          "updated_at": "2026-11-05"
-        },
         {
           "blog_name": "凱子凱の日本旅行大補帖",
           "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
@@ -2300,6 +3738,93 @@
         }
       ]
     },
+    "tokyo-48": {
+      "recent_bloggers": 8,
+      "total_bloggers": 9,
+      "score": 6.77,
+      "top_posts": [
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2027東京住宿 利夫馬克斯飯店 東京淺草橋站前店 單人房 來往成田機場方便",
+          "url": "https://ajtravel.tw/livemax-asakusabashi-ekimae/",
+          "updated_at": "2026-12-14"
+        },
+        {
+          "blog_name": "Alina 愛琳娜",
+          "title": "東京三鷹之森吉卜力美術館｜門票交通攻略，推薦宮崎駿卡通迷必去",
+          "url": "https://alinalife.tw/ghibli-museum/",
+          "updated_at": "2026-11-19"
+        },
+        {
+          "blog_name": "小布少爺",
+          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
+          "url": "https://boo2k.com/tokyo/",
+          "updated_at": "2026-11-05"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
+          "url": "https://ksk.tw/tokyo-sakura/",
+          "updated_at": "2026-10-05"
+        }
+      ]
+    },
+    "tokyo-14": {
+      "recent_bloggers": 2,
+      "total_bloggers": 3,
+      "score": 1.48,
+      "top_posts": [
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
+          "url": "https://ksk.tw/tokyo-sakura/",
+          "updated_at": "2026-10-05"
+        },
+        {
+          "blog_name": "蹦蹦走跳東京的小日子",
+          "title": "2026 東京賞櫻指南 : 看櫻花穿什麼衣服？氣溫穿搭指南、櫻花預測與私房景點推薦",
+          "url": "https://missybonbon.me/tokyo-spring-outfits-cherry-blossom-guide/",
+          "updated_at": "2026-03-21"
+        },
+        {
+          "blog_name": "妮可魯的飛行日記",
+          "title": "東京｜谷根千秋日漫步 東京老街的新型態文青旅宿「hanare」住一晚",
+          "url": "https://nicolelee.tw/hanare/",
+          "updated_at": "2019-12-04"
+        }
+      ]
+    },
+    "tokyo-53": {
+      "recent_bloggers": 5,
+      "total_bloggers": 6,
+      "score": 4.59,
+      "top_posts": [
+        {
+          "blog_name": "愛莉西亞aLiCia 日本。私旅行",
+          "title": "【東京都】隈研吾X 10件全新VS經典建築巡禮",
+          "url": "https://aliciatseng.net/kengokuma01/",
+          "updated_at": "2026-10-10"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【東京賞櫻景點最強懶人包】必去櫻花景點&精通方式總整理！",
+          "url": "https://ksk.tw/tokyo-sakura/",
+          "updated_at": "2026-10-05"
+        },
+        {
+          "blog_name": "飛天璇的口袋",
+          "title": "【2026東京自由行】新手必看！5~10日東京行程規劃懶人包｜景點、美食、住宿、交通全攻略",
+          "url": "https://flyblog.cc/tokyo-japan/",
+          "updated_at": "2026-07-29"
+        },
+        {
+          "blog_name": "酒雄瘋日本",
+          "title": "神樂坂的道別與初心：「酒たまねぎや」木下大哥教我的選酒課",
+          "url": "https://www.sakehero.com/tamanegiya/",
+          "updated_at": "2026-05-03"
+        }
+      ]
+    },
     "osaka-16": {
       "recent_bloggers": 5,
       "total_bloggers": 5,
@@ -2328,6 +3853,143 @@
           "title": "【大阪】Alpen Osaka、Alpen outdoors、SPORTS DEPO 難波PARKS 95折優惠券",
           "url": "https://ksk.tw/alpen-namba/",
           "updated_at": "2026-08-13"
+        }
+      ]
+    },
+    "fukuoka-37": {
+      "recent_bloggers": 2,
+      "total_bloggers": 3,
+      "score": 1.44,
+      "top_posts": [
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "福岡景點、門司港｜關門海底隧道人行道・從九州走到本州的海底人行隧道",
+          "url": "https://journey.tw/kanmon-tonneru/",
+          "updated_at": "2026-07-29"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【福岡】景點推薦懶人包、美食、住宿、購物、藥妝店、租車建議",
+          "url": "https://ksk.tw/fukuoka/",
+          "updated_at": "2026-05-15"
+        },
+        {
+          "blog_name": "野蠻王妃愛漂亮",
+          "title": "▌九州自由行▌2018九州自駕行。七天六夜親子行程總覽。博多/熊本/由布院/別府(租車、飯店、景點美食分享)",
+          "url": "https://cline1413.com.tw/2018kyushu/",
+          "updated_at": "2018-12-10"
+        }
+      ]
+    },
+    "fukuoka-47": {
+      "recent_bloggers": 2,
+      "total_bloggers": 5,
+      "score": 2.15,
+      "top_posts": [
+        {
+          "blog_name": "WISELY's 拍拍照寫寫字",
+          "title": "長崎路面電車︱一日券購票最划算︱搭乘拍攝心得分享︱路線圖下載",
+          "url": "https://wisely.tw/read-29685.html",
+          "updated_at": "2026-07-13"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【福岡】景點推薦懶人包、美食、住宿、購物、藥妝店、租車建議",
+          "url": "https://ksk.tw/fukuoka/",
+          "updated_at": "2026-05-15"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【2025九州親子自由行攻略】30大必玩景點地圖×美食×自駕全收錄！",
+          "url": "https://tisshuang.com/blog/post/kyushu-tips",
+          "updated_at": "2025-11-05"
+        },
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "九州福岡必去｜海之中道海濱公園，親子特色溜滑梯公園、春日賞櫻花粉蝶花好去處",
+          "url": "https://bobowin.blog/uminaka-park/",
+          "updated_at": "2024-06-14"
+        }
+      ]
+    },
+    "okinawa-23": {
+      "recent_bloggers": 3,
+      "total_bloggers": 7,
+      "score": 3.66,
+      "top_posts": [
+        {
+          "blog_name": "福寶媽衝日本",
+          "title": "沖繩電器行在哪!? 新開幕據點，3大最容易逛到的沖繩電器行品牌(附電器行優惠券)",
+          "url": "https://gogojp.tw/okinawa-denki/",
+          "updated_at": "2026-11-06"
+        },
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【沖繩新購物中心】PARCO CITY 沖繩SAN-A浦添西海岸",
+          "url": "https://ksk.tw/parcocity-okinawa/",
+          "updated_at": "2026-10-05"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2025沖繩秋冬．十月親子行程文",
+          "url": "https://www.biteamap.com/blog/post/octokinawa/",
+          "updated_at": "2026-08-30"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "沖繩海景購物中心「San-A浦添西海岸PARCO CITY」逛街指南",
+          "url": "https://baygolee.com/san-a-parco-city/",
+          "updated_at": "2025-07-24"
+        }
+      ]
+    },
+    "okinawa-14": {
+      "recent_bloggers": 2,
+      "total_bloggers": 2,
+      "score": 1.41,
+      "top_posts": [
+        {
+          "blog_name": "凱子凱の日本旅行大補帖",
+          "title": "【札幌藥妝 優惠券2026】北海道店鋪最多的藥妝店推薦，必用5%免稅折扣COUPON",
+          "url": "https://ksk.tw/2023-12-29-2361/",
+          "updated_at": "2026-06-25"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【2026沖繩必逛】沖繩Outlet Ashibinaa 購物城攻略！精品、運動品牌折上折，大雨備案與機場自駕交通分享",
+          "url": "https://tisshuang.com/blog/post/ashibinaa",
+          "updated_at": "2026-06-01"
+        }
+      ]
+    },
+    "okinawa-49": {
+      "recent_bloggers": 6,
+      "total_bloggers": 7,
+      "score": 5.41,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩上下舖住宿推薦｜18間親子家庭房、兒童政策與停車比較",
+          "url": "https://boo2k.com/okinawa-bunk-bed-hotels/",
+          "updated_at": "2026-12-02"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "2026最新版｜沖繩住宿飯店推薦 : 親子飯店、海景渡假飯店",
+          "url": "https://www.biteamap.com/blog/post/okinawahotel/",
+          "updated_at": "2026-12-01"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【沖繩自由行跳島】渡嘉敷島一日遊推薦｜阿波連海灘＋海龜浮潛，收藏夢幻慶良間藍",
+          "url": "https://tisshuang.com/blog/post/tokashiki-island",
+          "updated_at": "2026-09-10"
         }
       ]
     },
@@ -2487,6 +4149,19 @@
         }
       ]
     },
+    "tokyo-55": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.93,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
+          "url": "https://boo2k.com/tokyo/",
+          "updated_at": "2026-11-05"
+        }
+      ]
+    },
     "tokyo-46": {
       "recent_bloggers": 4,
       "total_bloggers": 7,
@@ -2518,23 +4193,10 @@
         }
       ]
     },
-    "tokyo-55": {
-      "recent_bloggers": 1,
-      "total_bloggers": 1,
-      "score": 0.93,
-      "top_posts": [
-        {
-          "blog_name": "小布少爺",
-          "title": "東京景點地圖｜東京必去景點 TOP20、新手自由行分區攻略",
-          "url": "https://boo2k.com/tokyo/",
-          "updated_at": "2026-11-05"
-        }
-      ]
-    },
     "osaka-37": {
       "recent_bloggers": 1,
       "total_bloggers": 4,
-      "score": 2.15,
+      "score": 1.98,
       "top_posts": [
         {
           "blog_name": "小布少爺",
@@ -2543,22 +4205,135 @@
           "updated_at": "2026-09-23"
         },
         {
-          "blog_name": "娜塔蝦的滑雪食旅手記",
-          "title": "大阪天滿站美食巡禮︱美味七福神串炸、新時代居酒屋啤酒只要90日圓！中午就能開喝",
-          "url": "https://natasha-traveler.tw/osaka-tenma/",
-          "updated_at": "2025-10-14"
-        },
-        {
           "blog_name": "焦糖熱一點 Bite A Map",
           "title": "大阪天滿宮與周邊半日遊｜COBATO street 麵包咖啡街好可愛 !",
           "url": "https://www.biteamap.com/blog/post/cobatostreet/",
           "updated_at": "2025-08-06"
         },
         {
+          "blog_name": "娜塔蝦的滑雪食旅手記",
+          "title": "大阪天滿站美食巡禮︱美味七福神串炸、新時代居酒屋啤酒只要90日圓！中午就能開喝",
+          "url": "https://natasha-traveler.tw/osaka-tenma/",
+          "updated_at": "2025-02-12"
+        },
+        {
           "blog_name": "陳小沁の吃喝玩樂",
           "title": "大阪景點地圖》大阪必玩20個景點推薦懶人包!!",
           "url": "https://smallchin.com/19704/",
           "updated_at": "2025-01-01"
+        }
+      ]
+    },
+    "fukuoka-36": {
+      "recent_bloggers": 2,
+      "total_bloggers": 2,
+      "score": 1.71,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "北九州機場攻略｜交通巴士、設施、美食伴手禮",
+          "url": "https://boo2k.com/kitakyushu-airport/",
+          "updated_at": "2026-11-10"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "福岡、北九州景點｜門司港塔展望台・站在海拔103公尺的懷舊展望室！俯瞰門司港懷舊地區的歷史輪廓（門司港レトロ展望室）",
+          "url": "https://journey.tw/mojiko-retro-tenboshitsu/",
+          "updated_at": "2026-07-29"
+        }
+      ]
+    },
+    "fukuoka-31": {
+      "recent_bloggers": 4,
+      "total_bloggers": 6,
+      "score": 3.72,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "太宰府天滿宮一日遊｜福岡必去景點、交通、御守、參道美食完整攻略",
+          "url": "https://boo2k.com/dazaifu-tenmangu/",
+          "updated_at": "2026-09-16"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "福岡景點 太宰府天滿宮、九州國立博物館、太宰府星巴克 福岡自由行",
+          "url": "https://ajtravel.tw/2017-06-16-1216/",
+          "updated_at": "2026-09-03"
+        },
+        {
+          "blog_name": "許傑,旅行圖中",
+          "title": "福岡、太宰府景點｜太宰府星巴克・隈研吾操刀的星巴克！兩千根木材交織而成的奇幻空間（天満宮表参道店）",
+          "url": "https://journey.tw/starbucks-dazaifu/",
+          "updated_at": "2026-07-29"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "九州親子行．10天9夜行程、住宿、 優惠票券分享",
+          "url": "https://www.biteamap.com/blog/post/kyushutendays/",
+          "updated_at": "2026-03-30"
+        }
+      ]
+    },
+    "fukuoka-32": {
+      "recent_bloggers": 2,
+      "total_bloggers": 2,
+      "score": 1.46,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "太宰府天滿宮一日遊｜福岡必去景點、交通、御守、參道美食完整攻略",
+          "url": "https://boo2k.com/dazaifu-tenmangu/",
+          "updated_at": "2026-09-16"
+        },
+        {
+          "blog_name": "焦糖熱一點 Bite A Map",
+          "title": "九州親子行．10天9夜行程、住宿、 優惠票券分享",
+          "url": "https://www.biteamap.com/blog/post/kyushutendays/",
+          "updated_at": "2026-03-30"
+        }
+      ]
+    },
+    "fukuoka-48": {
+      "recent_bloggers": 1,
+      "total_bloggers": 2,
+      "score": 0.83,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "九州13天自由行｜行程路線＋住宿費用整理，12晚住宿不到2萬元",
+          "url": "https://boo2k.com/kyushu-13days/",
+          "updated_at": "2026-09-07"
+        },
+        {
+          "blog_name": "野蠻王妃愛漂亮",
+          "title": "▌九州自由行▌2018九州自駕行。七天六夜親子行程總覽。博多/熊本/由布院/別府(租車、飯店、景點美食分享)",
+          "url": "https://cline1413.com.tw/2018kyushu/",
+          "updated_at": "2018-12-10"
+        }
+      ]
+    },
+    "okinawa-12": {
+      "recent_bloggers": 2,
+      "total_bloggers": 3,
+      "score": 1.99,
+      "top_posts": [
+        {
+          "blog_name": "小布少爺",
+          "title": "2027沖繩親子住宿推薦｜兒童免費同床飯店整理",
+          "url": "https://boo2k.com/okinawa-family-hotel/",
+          "updated_at": "2026-11-18"
+        },
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "焼き鳥天国 大統領，沖繩居酒屋，串燒一串100日圓，高CP值居酒屋",
+          "url": "https://may1215.tw/11406573593-2/",
+          "updated_at": "2023-08-21"
         }
       ]
     },
@@ -2572,6 +4347,37 @@
           "title": "大阪泉州景點 臨空城Outlet、古蹟、櫻花、逛酒廠、魚市場、馬拉松 大阪近郊一日遊提案",
           "url": "https://ajtravel.tw/2017-03-11-1096/",
           "updated_at": "2026-09-22"
+        }
+      ]
+    },
+    "okinawa-10": {
+      "recent_bloggers": 3,
+      "total_bloggers": 5,
+      "score": 2.95,
+      "top_posts": [
+        {
+          "blog_name": "貝哥照玩誌",
+          "title": "【2026】沖繩自由行攻略｜行程、交通、住宿、景點、美食、花費總整理",
+          "url": "https://baygolee.com/oka-pedia/",
+          "updated_at": "2026-11-08"
+        },
+        {
+          "blog_name": "AJ的旅行地圖",
+          "title": "2026地中海榮耀號 沖繩那霸免費接駁車 可到國際通 沖繩自由行",
+          "url": "https://ajtravel.tw/bellissima-naha/",
+          "updated_at": "2026-10-28"
+        },
+        {
+          "blog_name": "嗯嗯。莉莉嗯",
+          "title": "【2026沖繩住宿推薦】沖繩自助必看！10間平價高C/P青旅飯店清單",
+          "url": "https://lillian.tw/okinawa-hostel/",
+          "updated_at": "2026-07-17"
+        },
+        {
+          "blog_name": "陳小沁の吃喝玩樂",
+          "title": "沖繩住宿推薦■18間CP值極高評價好交通方便飯店民宿",
+          "url": "https://smallchin.com/10253/",
+          "updated_at": "2025-01-01"
         }
       ]
     },
@@ -2614,6 +4420,57 @@
         }
       ]
     },
+    "fukuoka-49": {
+      "recent_bloggers": 1,
+      "total_bloggers": 2,
+      "score": 1.13,
+      "top_posts": [
+        {
+          "blog_name": "娜塔蝦的滑雪食旅手記",
+          "title": "福岡能古島半日遊行程｜能古島海島公園的絕美海景&花海，花期資訊&交通攻略",
+          "url": "https://natasha-traveler.tw/fukuoka-nokonoshima-guide/",
+          "updated_at": "2026-06-21"
+        },
+        {
+          "blog_name": "寶寶溫旅行親子生活",
+          "title": "九州福岡自由行. 在「能古島」與櫻花油菜花相遇，能古島親子一日遊交通路線介紹",
+          "url": "https://bobowin.blog/nokonoshima/",
+          "updated_at": "2022-10-14"
+        }
+      ]
+    },
+    "fukuoka-50": {
+      "recent_bloggers": 0,
+      "total_bloggers": 1,
+      "score": 0.0,
+      "top_posts": [
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "【九州景點】2018 九州紫藤，柳川中山大藤まつり紫藤祭，交通接駁，超美的免費景點，每年4~5月最浪漫的景點",
+          "url": "https://may1215.tw/11402594803-2/",
+          "updated_at": "2018-10-07"
+        }
+      ]
+    },
+    "fukuoka-04": {
+      "recent_bloggers": 0,
+      "total_bloggers": 2,
+      "score": 0.45,
+      "top_posts": [
+        {
+          "blog_name": "蹦蹦走跳東京的小日子",
+          "title": "福岡博多飯店 – 地鐵站步行5分鐘，福岡Torifito飯店博多祇園(Hotel Torifito Hakata Gion)住宿體驗分享",
+          "url": "https://missybonbon.me/hotel-torifito-hakata-gion/",
+          "updated_at": "2025-10-11"
+        },
+        {
+          "blog_name": "小妞的生活旅程",
+          "title": "【九州景點】2018 九州紫藤，柳川中山大藤まつり紫藤祭，交通接駁，超美的免費景點，每年4~5月最浪漫的景點",
+          "url": "https://may1215.tw/11402594803-2/",
+          "updated_at": "2018-10-07"
+        }
+      ]
+    },
     "osaka-33": {
       "recent_bloggers": 0,
       "total_bloggers": 1,
@@ -2624,6 +4481,19 @@
           "title": "▌大阪親子景點▌大阪兒童樂園kids plaza～譲孩子們在遊玩中學習的博物館",
           "url": "https://cline1413.com.tw/kids-plaza-osaka-2/",
           "updated_at": "2019-01-19"
+        }
+      ]
+    },
+    "okinawa-24": {
+      "recent_bloggers": 0,
+      "total_bloggers": 1,
+      "score": 0.17,
+      "top_posts": [
+        {
+          "blog_name": "野蠻王妃愛漂亮",
+          "title": "▌沖繩住宿推薦▌ 三訪沖繩無敵海景飯店【蒙特利水療度假酒店】有私人沙灘、水上樂園的親子友善飯店",
+          "url": "https://cline1413.com.tw/monterey2/",
+          "updated_at": "2024-05-27"
         }
       ]
     },
@@ -2655,6 +4525,45 @@
           "title": "【東京住宿】2020年新開幕！THE AOYAMA GRAND HOTEL｜近銀座線外苑前站、表參道",
           "url": "https://liulifejp.com/the-aoyama-grand-hotel-tokyo/",
           "updated_at": "2023-05-29"
+        }
+      ]
+    },
+    "fukuoka-23": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.77,
+      "top_posts": [
+        {
+          "blog_name": "娜塔蝦的滑雪食旅手記",
+          "title": "福岡景點推薦｜大濠公園「宙-SORA-」，日本庭園夜間燈光秀，走進夢幻的光影藝術",
+          "url": "https://natasha-traveler.tw/fukuoka-ohori-park-sora-review/",
+          "updated_at": "2026-08-01"
+        }
+      ]
+    },
+    "fukuoka-42": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.99,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "九州皿倉山纜車一日遊｜福岡出發10小時玩4景點！唐戶市場吃壽司、元乃隅神社123座鳥居、百億夜景",
+          "url": "https://kaikk.tw/sarakurayama-day-tour/",
+          "updated_at": "2026-12-10"
+        }
+      ]
+    },
+    "fukuoka-39": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.99,
+      "top_posts": [
+        {
+          "blog_name": "凱的日本食尚日記",
+          "title": "門司港一日遊攻略｜博多出發40分鐘！黑色香蕉人、藍翼、展望室看關門海峽、燒咖哩",
+          "url": "https://kaikk.tw/mojiko/",
+          "updated_at": "2026-12-07"
         }
       ]
     },
@@ -2690,6 +4599,32 @@
         }
       ]
     },
+    "fukuoka-24": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.61,
+      "top_posts": [
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【2026 九州賞櫻推薦】Tiss親自走訪！15大超人氣親子賞櫻名所，帶小孩自由行行程攻略",
+          "url": "https://tisshuang.com/blog/post/kyushu-sakura",
+          "updated_at": "2026-04-01"
+        }
+      ]
+    },
+    "okinawa-39": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 0.67,
+      "top_posts": [
+        {
+          "blog_name": "TISS玩味食尚",
+          "title": "【沖繩租車推薦】OTS 租車全攻略：費用、保險怎麼算？Toyota SIENTA 實測與自駕心得",
+          "url": "https://tisshuang.com/blog/post/ots",
+          "updated_at": "2026-05-21"
+        }
+      ]
+    },
     "tokyo-45": {
       "recent_bloggers": 0,
       "total_bloggers": 1,
@@ -2700,6 +4635,19 @@
           "title": "東京在地文化散步：5 大必訪的人文街區的靜謐魅力與推薦路線",
           "url": "https://missybonbon.me/tokyo-cultural-walk-5-districts/",
           "updated_at": "2025-10-11"
+        }
+      ]
+    },
+    "fukuoka-14": {
+      "recent_bloggers": 1,
+      "total_bloggers": 1,
+      "score": 1.48,
+      "top_posts": [
+        {
+          "blog_name": "Peikie in 福岡",
+          "title": "【福岡中洲景點】Hakata Riverain Mall 逛街指南：福岡麵包超人兒童博物館in購物商場、美食購物一次滿足！有500日圓優惠券",
+          "url": "https://peikie.com/hakatariverainmall/",
+          "updated_at": "2026-12-08"
         }
       ]
     }

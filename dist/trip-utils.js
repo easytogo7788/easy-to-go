@@ -8,7 +8,9 @@
   const isMeal = item => Object.hasOwn(MEALS, item?.meal);
   const validMinutes = (mins, fallback) => Number.isInteger(mins) && mins >= 5 && mins <= 1440 ? mins : fallback;
   const LEGACY_IDS = {t1:'tokyo-01', t2:'tokyo-34', t4:'tokyo-16', t5:'tokyo-17', t6:'tokyo-18'};
-  const AIRPORTS = {NRT:{label:'成田國際機場 NRT', query:'成田国際空港'}, HND:{label:'羽田機場 HND', query:'東京国際空港 羽田空港'}, KIX:{label:'關西國際機場 KIX',query:'関西国際空港'}, ITM:{label:'大阪國際機場 ITM',query:'大阪国際空港 伊丹空港'}};
+  // Airport metadata is intentionally supplied by cities.json in app.js. This
+  // empty fallback allows future three-letter airport codes without utility edits.
+  const AIRPORTS = Object.freeze({});
   const isCustom = item => Boolean(item && item.custom === true && typeof item.name === 'string' && item.name.trim());
   const validTime = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || '') ? value : '';
   const isHttpUrl = value => /^https?:\/\//i.test((value || '').trim());
@@ -124,16 +126,16 @@
       return sum;
     }, {places:0, meals:0});
   }
-  function mealContext(items, index, byId, city = '東京') {
+  function mealContext(items, index, byId, city = '東京', nearbyFoodSuffix = '周辺 レストラン') {
     for (let i = index - 1; i >= 0; i--) {
       const item = items[i];
       if (isMeal(item)) continue;
       if (isCustom(item)) {
         const query = stopQuery(item, byId, city);
-        return {area: item.area?.trim() || item.name.trim(), hint: item.note?.trim() || '依上一個自訂地點搜尋附近餐廳。', url: search(`${query} 周辺 レストラン`)};
+        return {area: item.area?.trim() || item.name.trim(), hint: item.note?.trim() || '依上一個自訂地點搜尋附近餐廳。', url: search(`${query} ${nearbyFoodSuffix}`)};
       }
       const place = byId.get(item.id);
-      if (place) return {area:place.area, hint:place.dining_hint, url:search(`${place.map_query} 周辺 レストラン`)};
+      if (place) return {area:place.area, hint:place.dining_hint, url:search(`${place.map_query} ${nearbyFoodSuffix}`)};
     }
     return null;
   }
@@ -144,26 +146,39 @@
     const integer = v => /^(0|[1-9]\d*)$/.test(String(v));
     return Number.isInteger(total) && total>=1 && total<=MAX_DAYS && integer(tokyo) && integer(osaka) && Number(tokyo)+Number(osaka)===total;
   }
-  function dayCity(trip, index) {
+  function cityPlan(trip) {
+    if (Array.isArray(trip?.cityPlan) && trip.cityPlan.length) {
+      const plan = trip.cityPlan.flatMap(row => {
+        const city = typeof row?.city === 'string' ? row.city.trim() : '';
+        const days = Number(row?.days);
+        return city && Number.isInteger(days) && days > 0 ? [{city, days}] : [];
+      });
+      if (plan.length) return plan;
+    }
     const tokyo = Number(trip.tokyoDays) || 0, osaka = Number(trip.osakaDays) || 0;
-    if (!osaka) return '東京';
-    if (!tokyo) return '大阪';
-    return trip.cityOrder === 'osaka-first' ? (index < osaka ? '大阪' : '東京') : (index < tokyo ? '東京' : '大阪');
+    if (trip?.cityOrder === 'osaka-first') return [{city:'大阪',days:osaka},{city:'東京',days:tokyo}].filter(row=>row.days);
+    return [{city:'東京',days:tokyo},{city:'大阪',days:osaka}].filter(row=>row.days);
+  }
+  function dayCity(trip, index) {
+    let cursor = 0;
+    for (const row of cityPlan(trip)) { if (index < cursor + row.days) return row.city; cursor += row.days; }
+    return cityPlan(trip)[0]?.city || '東京';
   }
   function canPlaceOnDay(place, trip, index) { return Boolean(place && (place.city || '東京')===dayCity(trip,index)); }
   function changedOccupiedDays(days, before, after) {
     return days.flatMap((items,i)=>items.length && dayCity(before,i)!==dayCity(after,i) ? [i] : []);
   }
   function cityHotel(trip, city) {
+    if (trip?.hotels && typeof trip.hotels === 'object' && trip.hotels[city]) return {city, ...trip.hotels[city]};
     return city==='大阪'
       ? {city,hotelName:trip.osakaHotelName,hotelAddress:trip.osakaHotelAddress,hotelArea:trip.osakaHotelArea}
       : {city:'東京',hotelName:trip.hotelName,hotelAddress:trip.hotelAddress,hotelArea:trip.hotelArea};
   }
-  function transferLink(trip) {
-    if (!(Number(trip.tokyoDays)>0 && Number(trip.osakaDays)>0)) return '';
-    const from = trip.cityOrder === 'osaka-first' ? '大阪' : '東京';
-    const to = from === '東京' ? '大阪' : '東京';
-    return directions(hotelDestination(cityHotel(trip,from)),hotelDestination(cityHotel(trip,to)));
+  function transferLink(trip, index) {
+    const plan = cityPlan(trip);
+    const offset = Number.isInteger(index) ? index : plan.slice(0,-1).reduce((n,row)=>n+row.days,0);
+    const from = dayCity(trip, Math.max(0, offset - 1)), to = dayCity(trip, offset);
+    return from === to ? '' : directions(hotelDestination(cityHotel(trip,from)),hotelDestination(cityHotel(trip,to)));
   }
   function hotelDestination(trip) {
     return trip.hotelAddress?.trim() || (trip.hotelName?.trim() ? `${trip.hotelName.trim()} ${trip.city || '東京'}` : '');
@@ -229,7 +244,7 @@
     const valid = new Map(places.map(p => [p.id, p]));
     const source = raw?.trip || {};
     const value = k => typeof source[k] === 'string' ? source[k] : '';
-    const airport = k => value(k).match(/\b(NRT|HND|KIX|ITM)\b/)?.[1] || '';
+    const airport = k => value(k).match(/\b[A-Z]{3}\b/)?.[0] || '';
     const trip = {
       start:value('start'), end:value('end'), people:value('people') || '2 位旅人',
       arrivalAirport:airport('arrivalAirport'), departureAirport:airport('departureAirport'),
@@ -238,8 +253,16 @@
       hotelArea:HOTEL_AREAS.includes(value('hotelArea')) ? value('hotelArea') : '',
       tokyoDays:value('tokyoDays'),osakaDays:value('osakaDays'),osakaHotelName:value('osakaHotelName'),osakaHotelAddress:value('osakaHotelAddress'),
       osakaHotelArea:OSAKA_HOTEL_AREAS.includes(value('osakaHotelArea')) ? value('osakaHotelArea') : '',
-      cityOrder:value('cityOrder') === 'osaka-first' ? 'osaka-first' : 'tokyo-first', transferArrival:validTime(value('transferArrival'))
+      cityOrder:value('cityOrder') === 'osaka-first' ? 'osaka-first' : 'tokyo-first', transferArrival:validTime(value('transferArrival')),
+      cityPlan: [], hotels: typeof source.hotels === 'object' && source.hotels ? source.hotels : {}
     };
+    const rawPlan = Array.isArray(source.cityPlan) ? source.cityPlan : [];
+    const allowedCities = new Set(places.map(p => p.city).filter(Boolean));
+    trip.cityPlan = rawPlan.flatMap(row => {
+      const city = typeof row?.city === 'string' ? row.city.trim() : '';
+      const days = Number(row?.days);
+      return allowedCities.has(city) && Number.isInteger(days) && days > 0 ? [{city,days}] : [];
+    });
     let customSeq = 1;
     let days = (Array.isArray(raw?.days) ? raw.days : []).slice(0, MAX_DAYS).map(day => {
       const seen = new Set();
@@ -272,9 +295,13 @@
     if (!days.length) days = [[]];
     const count = dateCount(trip.start, trip.end);
     if (count >= 1 && count <= MAX_DAYS) days = reconcileDays(days, count) || days;
-    if (!validSplit(trip.tokyoDays,trip.osakaDays,days.length)) {
+    if (trip.cityPlan.length) {
+      const total = trip.cityPlan.reduce((n,row)=>n+row.days,0);
+      if (total !== days.length) trip.cityPlan = [{city: trip.cityPlan[0].city, days:days.length}];
+    } else if (!validSplit(trip.tokyoDays,trip.osakaDays,days.length)) {
       trip.tokyoDays=String(days.length); trip.osakaDays='0';
     }
+    if (!trip.cityPlan.length) trip.cityPlan = cityPlan(trip);
     days = days.map((items,i)=>items.filter(item=>isMeal(item)||isCustom(item)||canPlaceOnDay(valid.get(item.id),trip,i)));
     const saved = [...new Set((Array.isArray(raw?.saved) ? raw.saved : []).filter(id=>typeof id==='string' && valid.has(id)))];
     return {trip, days, saved, day:Math.max(0, Math.min(days.length - 1, Number.isInteger(raw?.day) ? raw.day : 0))};
@@ -286,8 +313,10 @@
     const trip = {};
     for (const [k, v] of Object.entries(state?.trip || {})) {
       const flight = ['arrivalAirport','departureAirport','landing','departure','flightOut','flightBack'].includes(k);
-      const hotel = ['hotelName','hotelAddress','hotelArea','osakaHotelName','osakaHotelAddress','osakaHotelArea'].includes(k);
-      if (typeof v === 'string' && v.trim() && !(k === 'people' && v === '2 位旅人') && (!flight || includeFlights) && (!hotel || includeHotels)) trip[k] = v.trim();
+      const hotel = ['hotelName','hotelAddress','hotelArea','osakaHotelName','osakaHotelAddress','osakaHotelArea','hotels'].includes(k);
+      if (k === 'cityPlan' && Array.isArray(v)) trip[k] = v;
+      else if (k === 'hotels' && includeHotels && v && typeof v === 'object') trip[k] = v;
+      else if (typeof v === 'string' && v.trim() && !(k === 'people' && v === '2 位旅人') && (!flight || includeFlights) && (!hotel || includeHotels)) trip[k] = v.trim();
     }
     const days = (state?.days || [[]]).map(day => day.map(item => {
       if (isMeal(item)) return {meal:item.meal, mins:item.mins};
@@ -341,7 +370,7 @@
     const summary = summarizeState(state);
     if (summary.stops > 0 || summary.meals > 0) return true;
     const trip = state?.trip || {};
-    return Object.entries(trip).some(([k, v]) => !['tokyoDays','osakaDays','cityOrder'].includes(k) && Boolean(v) && !(k === 'people' && v === '2 位旅人'));
+    return Object.entries(trip).some(([k, v]) => !['tokyoDays','osakaDays','cityOrder','cityPlan','hotels'].includes(k) && Boolean(v) && !(k === 'people' && v === '2 位旅人'));
   }
   function formatItineraryText(state, byId, options = {}) {
     const includeFlights = Boolean(options.includeFlights || options.includeFlightInfo);
@@ -358,7 +387,7 @@
     if (includeFlights && (tr.flightBack || tr.departure)) {
       lines.push(`回程：${[AIRPORTS[tr.departureAirport]?.label, tr.flightBack, tr.departure ? tr.departure.replace('T', ' ') : ''].filter(Boolean).join(' · ')}`);
     }
-    for (const city of ['東京','大阪']) {
+    for (const city of [...new Set(cityPlan(tr).map(row=>row.city))]) {
       if (!includeHotels) continue;
       const h=cityHotel(tr,city), fields=[h.hotelName,h.hotelArea,h.hotelAddress].filter(Boolean);
       if(fields.length) lines.push(`${city}住宿：${fields.join(' · ')}`);
@@ -388,5 +417,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

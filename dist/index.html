@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f7f0">
-  <meta name="description" content="為台灣旅人設計的自由行筆記：東京與大阪共 160 個編輯推薦地點、自動估算落地出關與餐食時段、自訂行程與一鍵分享連結。">
-  <meta property="og:title" content="Easy to Go｜東京・大阪自由行">
-  <meta property="og:description" content="把喜歡的東京與大阪，排進旅程裡。支援 14 天行程規劃、自訂地點、LINE 文字行程與網址分享。">
+  <meta name="theme-color" content="#faf8f3">
+  <meta name="description" content="Easy to Go｜日本自由行筆記（東京・大阪・福岡・沖繩）：260 個編輯推薦地點、行程規劃與一鍵分享。">
+  <meta property="og:title" content="Easy to Go｜日本自由行筆記（東京・大阪・福岡・沖繩）">
+  <meta property="og:description" content="把喜歡的目的地，排進旅程裡。支援東京・大阪・福岡・沖繩 260 個地點、14 天行程規劃、LINE 文字行程與脫敏網址分享。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://easytogo-jp.pages.dev/">
   <meta property="og:image" content="https://easytogo-jp.pages.dev/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23234a39'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f5d773'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
-  <title>Easy to Go｜東京・大阪自由行</title>
+  <link rel="icon" type="image/png" href="assets/logo-192.png">
+  <link rel="apple-touch-icon" href="assets/logo-192.png">
+  <title>Easy to Go｜日本自由行筆記（東京・大阪・福岡・沖繩）</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mobile.css">
   <script defer src="site-config.js"></script>
@@ -22,16 +23,16 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <div class="page-scroll" tabindex="0" role="region" aria-label="東京與大阪自由行內容">
+  <div class="page-scroll" tabindex="0" role="region" aria-label="日本自由行內容">
   <div id="top"></div>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="#top"><span aria-hidden="true">✳</span> Easy to Go</a>
+    <a class="brand" href="#top"><img class="brand-logo" src="assets/logo-192.png" width="32" height="32" alt=""> Easy to Go</a>
     <div class="planning-status" role="status"><strong id="planningStatus">正在規劃：第 1 天</strong> · <span id="planningCity">東京</span></div>
   </div></header>
   <main>
     <section class="hero wrap" aria-labelledby="title">
-      <div><p class="eyebrow">TOKYO & OSAKA, YOUR WAY</p>
-        <h1 id="title">把喜歡的東京與大阪，<br><em>排進旅程裡。</em></h1>
+      <div><p class="eyebrow">JAPAN, YOUR WAY</p>
+        <h1 id="title">把喜歡的日本，<br><em>排進旅程裡。</em></h1>
         <p>先逛地點、收藏，再慢慢安排行程。</p>
         <a class="button primary" href="#explore">探索目的地</a>
       </div>
@@ -46,32 +47,21 @@
           <label for="endDate">回程日期<input type="date" id="endDate" name="end"></label>
           <label>同行人數<select id="people" name="people"><option>1 位旅人</option><option selected>2 位旅人</option><option>3 位旅人</option><option>4 位旅人</option><option>5 位以上</option></select></label>
         </div>
-        <div class="form-grid city-allocation">
-          <label>東京幾天<input type="number" id="tokyoDays" name="tokyoDays" min="0" max="14" step="1"></label>
-          <label>大阪幾天<input type="number" id="osakaDays" name="osakaDays" min="0" max="14" step="1"></label>
-          <label id="cityOrderField" hidden>城市順序<select id="cityOrder" name="cityOrder"><option value="tokyo-first">東京 → 大阪</option><option value="osaka-first">大阪 → 東京</option></select></label>
-          <label id="transferArrivalField" hidden>城市移動日預計抵達時間（選填）<input type="time" id="transferArrival" name="transferArrival"></label>
-        </div>
-        <p class="fine" id="allocationSummary">先選日期；東京在前，大阪在後。</p>
+        <div class="city-allocation" id="cityPlanRows"></div>
+        <div class="plan-actions"><button type="button" class="button quiet" id="addCityRow">＋ 加入城市</button></div>
+        <p class="fine" id="allocationSummary">先選日期，再安排 1 個或多個城市與天數。</p>
         <details class="flight" id="flightFields">
           <summary>航班與住宿（選填）</summary>
           <p class="fine">航班日期與時間請按日本當地時間填寫。</p>
           <div class="form-grid">
-            <label>日本抵達機場<select name="arrivalAirport" id="arrivalAirport"><option value="">請選擇</option><option value="NRT">成田 NRT</option><option value="HND">羽田 HND</option><option value="KIX">關西 KIX</option><option value="ITM">伊丹 ITM</option></select></label>
+            <label>日本抵達機場<select name="arrivalAirport" id="arrivalAirport"><option value="">請選擇</option></select></label>
             <label>落地日期與時間<input type="datetime-local" name="landing" id="landing"></label>
             <label>去程航班號<input name="flightOut" id="flightOut" maxlength="20" placeholder="例如 BR 198"></label>
-            <label>日本回程出發機場<select name="departureAirport" id="departureAirport"><option value="">請選擇</option><option value="NRT">成田 NRT</option><option value="HND">羽田 HND</option><option value="KIX">關西 KIX</option><option value="ITM">伊丹 ITM</option></select></label>
+            <label>日本回程出發機場<select name="departureAirport" id="departureAirport"><option value="">請選擇</option></select></label>
             <label>回程起飛日期與時間<input type="datetime-local" name="departure" id="departure"></label>
             <label>回程航班號<input name="flightBack" id="flightBack" maxlength="20" placeholder="例如 BR 197"></label>
-            <label>東京住宿名稱<input name="hotelName" id="hotelName" maxlength="120" placeholder="例如 JR 九州飯店 Blossom 新宿"></label>
-            <label>東京住宿地址<input name="hotelAddress" id="hotelAddress" maxlength="200" placeholder="建議填日文地址"></label>
-            <label>東京住宿區域（選填）<select name="hotelArea" id="hotelArea"><option value="">未選擇</option></select></label>
           </div>
-          <div class="form-grid city-allocation">
-            <label>大阪住宿名稱<input name="osakaHotelName" id="osakaHotelName" maxlength="120"></label>
-            <label>大阪住宿地址<input name="osakaHotelAddress" id="osakaHotelAddress" maxlength="200"></label>
-            <label>大阪住宿區域（選填）<select name="osakaHotelArea" id="osakaHotelArea"><option value="">未選擇</option></select></label>
-          </div>
+          <div class="form-grid city-allocation" id="hotelRows"></div>
           <p id="clearancePreview" class="fine" role="status" hidden></p>
           <a id="hotelRoute" class="text-link" target="_blank" rel="noopener noreferrer" hidden>在 Google Maps 查詢機場 → 住宿</a>
         </details>
@@ -85,8 +75,8 @@
     </section>
     <section class="wrap section" id="explore" aria-labelledby="explore-title">
       <p class="eyebrow">01 / EXPLORE JAPAN</p><h2 id="explore-title">這次，想怎麼玩？</h2>
-      <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"><button type="button" class="button primary" data-browse-city="東京" aria-pressed="true">東京</button><button type="button" class="button quiet" data-browse-city="大阪" aria-pressed="false">大阪</button></div>
-      <p class="fine city-roadmap-note">其他城市會慢慢補充，希望給點耐心。</p>
+      <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"></div>
+      <p class="fine city-roadmap-note">城市與目的地會按需要載入，支援多城市自由組合。</p>
       <p id="browseCityNote" class="fine browse-city-note" role="status" hidden></p>
       <div class="panel planning-tools">
         <div class="planning-controls">
@@ -103,6 +93,7 @@
         <label>輔助標籤（選填）<select id="secondaryTag" disabled><option value="">不加輔助標籤</option></select></label>
         <button type="button" class="button quiet" id="resetFilters" hidden>清除篩選</button>
       </div>
+      <div id="accessFilters" class="filters" role="group" aria-label="交通方式篩選" hidden><button type="button" data-access="" aria-pressed="true">全部交通</button><button type="button" data-access="transit" aria-pressed="false">🚝 不自駕可達</button><button type="button" data-access="driving" aria-pressed="false">🚗 自駕推薦</button></div>
       <section id="routesSection" aria-labelledby="routesTitle" hidden><div class="results-head"><h3 id="routesTitle">精選半日遊路線</h3></div><div id="routeCards" class="route-cards"></div></section>
       <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span><div class="sort-toggle" role="group" aria-label="排序方式"><button type="button" class="button quiet" data-ranking-sort="editorial" aria-pressed="true">編輯精選</button><button type="button" class="button quiet" data-ranking-sort="popularity" aria-pressed="false">部落客熱度</button></div></div>
       <p id="rankingAttribution" class="fine" hidden></p>
@@ -115,7 +106,7 @@
       <p class="eyebrow">02 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
       <p>相鄰兩站之間可跳轉 Google Maps 查路線；本站不提供即時交通或路程時間。</p>
       <details id="tripSettings" class="panel trip-settings"><summary>旅程設定（日期、城市、航班與住宿）</summary></details>
-      <section class="panel saved-panel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
+      <section class="panel saved-panel" id="savedPanel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
       <div class="panel share-banner" id="shareBanner" role="region" aria-label="匯入分享行程" hidden>
         <p id="shareBannerText"></p>
         <div class="plan-actions">
@@ -175,11 +166,11 @@
     </div></section>
   </main>
   <footer class="wrap site-footer">
-    <p>Easy to Go · 東京・大阪自由行｜零廣告、零業配、免登入的免費開源工具</p>
+    <p>Easy to Go · 日本自由行筆記｜零廣告、零業配、免登入的免費開源工具</p>
     <div id="footerLinks" class="footer-links"></div>
   </footer>
   </div>
-  <div class="plan-dock"><div class="wrap dock-inner"><a class="button primary jump-plan" href="#planner">我的行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a></div></div>
+  <div class="plan-dock"><div class="wrap dock-inner"><a href="#explore">探索</a><a href="#savedPanel">收藏 <span id="savedDockCount">0</span></a><a class="jump-plan" href="#planner">我的行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

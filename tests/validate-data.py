@@ -28,6 +28,12 @@ def main():
             total += 1
     with open(os.path.join(ROOT, "dist", "tokyo-archived-places.json"), encoding="utf-8") as f: archived = json.load(f)
     assert not any(p["id"] in all_ids for p in archived), "Archived ID overlaps active catalog"
-    print(f"Data validation passed: {total} active (160 real), {len(archived)} archived.")
+    for city, expected in (("fukuoka", 50), ("okinawa", 50)):
+        with open(os.path.join(ROOT, "dist", f"{city}-places.json"), encoding="utf-8") as f: extra = json.load(f)
+        assert len(extra) == expected, f"{city}: expected {expected} places"
+        assert all(p.get("city_id") == city and p.get("checked_at") == "2026-12-14" and isinstance(p.get("source_urls"), list) for p in extra)
+        assert not any(p["id"] in all_ids for p in extra), f"{city}: duplicate ID"
+        all_ids.update(p["id"] for p in extra)
+    print(f"Data validation passed: {len(all_ids)} active (160 real + 100 pending local images), {len(archived)} archived.")
 
 if __name__ == "__main__": main()

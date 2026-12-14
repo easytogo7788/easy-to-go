@@ -6,10 +6,16 @@
     "subtitle": "從雷門表參道吃拍參拜，再沿隅田川河岸直奔東京最高地標",
     "best_time": "09:00–13:30",
     "fit_for": "第一次去東京、想一次收服經典下町與晴空塔的人",
-    "stop_ids": ["tokyo-02", "tokyo-01", "tokyo-05", "tokyo-06"],
+    "stop_ids": [
+      "tokyo-02",
+      "tokyo-01",
+      "tokyo-05",
+      "tokyo-06"
+    ],
     "total_stay_minutes": 210,
     "excluded_note": "另計步行移動、參拜排隊、買小吃與晴空塔登塔排隊時間",
-    "tip": "建議 09:00 前先抵仲見世通避開團客，從隅田公園走「隅田川步道橋」過河去晴空塔最順路又好拍。"
+    "tip": "建議 09:00 前先抵仲見世通避開團客，從隅田公園走「隅田川步道橋」過河去晴空塔最順路又好拍。",
+    "city_id": "tokyo"
   },
   {
     "id": "route-tokyo-shibuya-harajuku",
@@ -18,10 +24,16 @@
     "subtitle": "先在明治神宮森呼吸，逛完原宿直上 SHIBUYA SKY 看日落夜景",
     "best_time": "13:30–18:30",
     "fit_for": "喜歡潮流逛街、想把東京最紅高空夕陽一次打包的人",
-    "stop_ids": ["tokyo-15", "tokyo-16", "tokyo-19", "tokyo-18"],
+    "stop_ids": [
+      "tokyo-15",
+      "tokyo-16",
+      "tokyo-19",
+      "tokyo-18"
+    ],
     "total_stay_minutes": 230,
     "excluded_note": "另計步行或搭 JR 一站車程、逛街結帳與展望台入場安檢排隊時間",
-    "tip": "SHIBUYA SKY 日落場次極搶手，務必提早線上搶票；從原宿往澀谷可搭 JR 山手線一站省腳力。"
+    "tip": "SHIBUYA SKY 日落場次極搶手，務必提早線上搶票；從原宿往澀谷可搭 JR 山手線一站省腳力。",
+    "city_id": "tokyo"
   },
   {
     "id": "route-tokyo-shinjuku",
@@ -30,10 +42,16 @@
     "subtitle": "午後逛綠意庭園與神社，傍晚看免費高空夜景再鑽進小巷吃串燒",
     "best_time": "14:00–19:00",
     "fit_for": "想在繁華新宿找療癒綠洲，又愛晚上小酌吃道地居酒屋的人",
-    "stop_ids": ["tokyo-22", "tokyo-24", "tokyo-23", "tokyo-84"],
+    "stop_ids": [
+      "tokyo-22",
+      "tokyo-24",
+      "tokyo-23",
+      "tokyo-84"
+    ],
     "total_stay_minutes": 235,
     "excluded_note": "另計穿越新宿站東西口步行、都廳電梯排隊與回憶橫丁用餐候位時間",
-    "tip": "新宿御苑有季節性閉園時間且週一常休園，務必放第一站；從都廳走回新宿西口剛好順路進回憶橫丁吃晚餐。"
+    "tip": "新宿御苑有季節性閉園時間且週一常休園，務必放第一站；從都廳走回新宿西口剛好順路進回憶橫丁吃晚餐。",
+    "city_id": "tokyo"
   },
   {
     "id": "route-tokyo-ginza-tsukiji",
@@ -42,10 +60,16 @@
     "subtitle": "大啖海鮮玉子燒後一路北走，集齊傳統歌舞伎、精品百貨與紅磚車站",
     "best_time": "08:30–13:30",
     "fit_for": "熱愛早起吃美食、喜歡精品建築與質感都會街拍的人",
-    "stop_ids": ["tokyo-31", "tokyo-30", "tokyo-29", "tokyo-27"],
+    "stop_ids": [
+      "tokyo-31",
+      "tokyo-30",
+      "tokyo-29",
+      "tokyo-27"
+    ],
     "total_stay_minutes": 240,
     "excluded_note": "另計築地名店排隊用餐、沿途步行或搭地鐵轉乘時間",
-    "tip": "築地 09:00 前吃最爽快，逛完歌舞伎座剛好接上 10:30 開門的 GINZA SIX，別忘了上頂樓花園免費看銀座街景。"
+    "tip": "築地 09:00 前吃最爽快，逛完歌舞伎座剛好接上 10:30 開門的 GINZA SIX，別忘了上頂樓花園免費看銀座街景。",
+    "city_id": "tokyo"
   },
   {
     "id": "route-osaka-namba-shinsaibashi",
@@ -54,10 +78,16 @@
     "subtitle": "從超人氣大獅頭神社開走，一路順遊古巷、跑跑人運河與血拚商店街",
     "best_time": "15:00–19:30",
     "fit_for": "初訪大阪、想一次搞定必拍地標與藥妝服飾血拚的人",
-    "stop_ids": ["osaka-15", "osaka-14", "osaka-11", "osaka-12"],
+    "stop_ids": [
+      "osaka-15",
+      "osaka-14",
+      "osaka-11",
+      "osaka-12"
+    ],
     "total_stay_minutes": 220,
     "excluded_note": "另計步行移動、道頓堀美食排隊與商店街退稅結帳時間",
-    "tip": "由南往北走完全不走回頭路，15:00 先拍難波八阪神社避開關門時間，傍晚抵達道頓堀剛好拍到點燈的固力果看板。"
+    "tip": "由南往北走完全不走回頭路，15:00 先拍難波八阪神社避開關門時間，傍晚抵達道頓堀剛好拍到點燈的固力果看板。",
+    "city_id": "osaka"
   },
   {
     "id": "route-osaka-umeda",
@@ -66,10 +96,15 @@
     "subtitle": "先鑽進文青中崎町挖寶，再穿過最新梅北公園直攻空中庭園夜景",
     "best_time": "14:30–18:30",
     "fit_for": "喜歡跑咖啡廳、想看大阪最新綠地與高空夕陽夜景的情侶或好友",
-    "stop_ids": ["osaka-09", "osaka-05", "osaka-01"],
+    "stop_ids": [
+      "osaka-09",
+      "osaka-05",
+      "osaka-01"
+    ],
     "total_stay_minutes": 195,
     "excluded_note": "另計中崎町咖啡廳候位內用、步行移動與展望台購票排隊時間",
-    "tip": "梅北公園就夾在 JR 大阪站北側與梅田藍天大廈之間，由東往西走順路又愜意，傍晚前上空中庭園能一次拍到夕陽與百萬夜景。"
+    "tip": "梅北公園就夾在 JR 大阪站北側與梅田藍天大廈之間，由東往西走順路又愜意，傍晚前上空中庭園能一次拍到夕陽與百萬夜景。",
+    "city_id": "osaka"
   },
   {
     "id": "route-osaka-castle-nakanoshima",
@@ -78,10 +113,16 @@
     "subtitle": "上午登天守閣看歷史，再沿河岸一路散步到玫瑰園與紅磚公會堂",
     "best_time": "09:30–14:00",
     "fit_for": "喜歡歷史建築、河岸拍照與優雅慢步調散步的人",
-    "stop_ids": ["osaka-32", "osaka-40", "osaka-41", "osaka-42"],
+    "stop_ids": [
+      "osaka-32",
+      "osaka-40",
+      "osaka-41",
+      "osaka-42"
+    ],
     "total_stay_minutes": 220,
     "excluded_note": "另計大阪城園區步行、天守閣入場排隊與河岸咖啡用餐時間",
-    "tip": "建議 09:30 前先登大阪城天守閣避開排隊人潮，出大手門往天滿橋方向步行至八軒家濱，就能一路順著水岸逛進中之島。"
+    "tip": "建議 09:30 前先登大阪城天守閣避開排隊人潮，出大手門往天滿橋方向步行至八軒家濱，就能一路順著水岸逛進中之島。",
+    "city_id": "osaka"
   },
   {
     "id": "route-osaka-tennoji-shinsekai",
@@ -90,9 +131,159 @@
     "subtitle": "先登日本超高展望台俯瞰大阪，下樓穿過草地直奔通天閣大吃串炸",
     "best_time": "14:00–19:00",
     "fit_for": "想同時體驗現代摩天景觀與大阪濃厚昭和庶民風情的人",
-    "stop_ids": ["osaka-22", "osaka-24", "osaka-21", "osaka-29"],
+    "stop_ids": [
+      "osaka-22",
+      "osaka-24",
+      "osaka-21",
+      "osaka-29"
+    ],
     "total_stay_minutes": 240,
     "excluded_note": "另計步行移動、兩座展望台排隊入場與新世界吃串炸候位時間",
-    "tip": "由東往西一路平順好走，天黑後走進新世界與將將橫丁霓虹招牌最有氣氛，吃完剛好從旁邊的動物園前站或新今宮站搭車回飯店。"
+    "tip": "由東往西一路平順好走，天黑後走進新世界與將將橫丁霓虹招牌最有氣氛，吃完剛好從旁邊的動物園前站或新今宮站搭車回飯店。",
+    "city_id": "osaka"
+  },
+  {
+    "id": "fukuoka-route-01",
+    "city": "福岡",
+    "city_id": "fukuoka",
+    "title": "博多・中洲川端經典散步",
+    "subtitle": "從千年古剎走進昭和商店街，一路吃到中洲屋台夜色",
+    "best_time": "14:00–20:30",
+    "fit_for": "首次造訪福岡、想一次感受博多歷史風情與屋台夜生活的人",
+    "stop_ids": [
+      "fukuoka-04",
+      "fukuoka-08",
+      "fukuoka-10",
+      "fukuoka-12"
+    ],
+    "total_stay_minutes": 240,
+    "excluded_note": "未排入需較多室內逛街時間的博多運河城與LaLaport福岡，保留悠閒步行節奏",
+    "tip": "東長寺與櫛田神社建議下午四點前走完，傍晚沿川端通商店街走到中洲剛好銜接屋台點燈開張。"
+  },
+  {
+    "id": "fukuoka-route-02",
+    "city": "福岡",
+    "city_id": "fukuoka",
+    "title": "天神・大名・大濠公園文青半日",
+    "subtitle": "逛完天神新地標與大名選物巷弄，先賞美術館再收大濠湖畔夕陽",
+    "best_time": "12:30–18:30",
+    "fit_for": "喜歡設計選物、藝術空間與城市綠地慢步調的文青旅人",
+    "stop_ids": [
+      "fukuoka-16",
+      "fukuoka-17",
+      "fukuoka-23",
+      "fukuoka-22"
+    ],
+    "total_stay_minutes": 300,
+    "excluded_note": "未排入偏海岸線的福岡塔與百道海濱公園，將活動範圍集中在市中心西側一帶",
+    "tip": "福岡市美術館週一休館且傍晚五點半閉館，建議先入館看展再出來散步欣賞大濠公園黃昏水景。"
+  },
+  {
+    "id": "fukuoka-route-03",
+    "city": "福岡",
+    "city_id": "fukuoka",
+    "title": "太宰府・柳川一日輕旅",
+    "subtitle": "善用西鐵觀光套票串聯學問總本宮表參道與水鄉護城河泛舟",
+    "best_time": "09:00–17:30",
+    "fit_for": "想搭電車輕鬆玩福岡郊區經典文化與水鄉風光的自由行旅人",
+    "stop_ids": [
+      "fukuoka-29",
+      "fukuoka-30",
+      "fukuoka-33",
+      "fukuoka-34"
+    ],
+    "total_stay_minutes": 285,
+    "excluded_note": "未排入需另搭接駁車的竈門神社與停留較久的九州國立博物館，以免太宰府與柳川同日過趕",
+    "tip": "建議一早從西鐵福岡（天神）站購買太宰府柳川觀光套票出發，上午參拜太宰府並逛表參道，午後轉乘電車赴柳川泛舟最順暢。"
+  },
+  {
+    "id": "fukuoka-route-04",
+    "city": "福岡",
+    "city_id": "fukuoka",
+    "title": "門司港懷舊半日",
+    "subtitle": "漫步明治大正洋樓港灣、體驗鐵道魅力並登高俯瞰關門海峽",
+    "best_time": "13:30–18:30",
+    "fit_for": "熱愛復古港町建築、海峽風景與悠閒拍照的旅人",
+    "stop_ids": [
+      "fukuoka-37",
+      "fukuoka-35",
+      "fukuoka-38",
+      "fukuoka-36"
+    ],
+    "total_stay_minutes": 255,
+    "excluded_note": "未排入需步行跨海的關門海峽行人隧道與小倉市區景點，適合單純聚焦門司港步行圈",
+    "tip": "藍翼門司吊橋每日有固定開合時段，午後先逛九州鐵道紀念館與港區洋樓，黃昏前登上門司港懷舊展望室剛好一次看盡夕陽與夜景。"
+  },
+  {
+    "id": "okinawa-route-01",
+    "city": "沖繩",
+    "city_id": "okinawa",
+    "title": "那霸單軌不自駕經典半日",
+    "subtitle": "從復原重生的首里城一路逛到牧志市場、壺屋老街與屋台村微醺夜",
+    "best_time": "10:00–20:00（上午參訪古蹟、午後吃逛老街、入夜小酌）",
+    "fit_for": "首次遊沖繩、不自駕旅人、喜歡歷史建築與市區在地美食的自由行遊客",
+    "stop_ids": [
+      "okinawa-06",
+      "okinawa-02",
+      "okinawa-04",
+      "okinawa-03"
+    ],
+    "total_stay_minutes": 330,
+    "excluded_note": "本路線聚焦單軌沿線精華，刻意排除需步行較遠的波上宮與新都心購物區，讓步調更從容。",
+    "tip": "建議購買沖繩都市單軌電車 24 小時券，並事前上網預約首里城正殿指定時段門票，壺屋通散步完剛好銜接傍晚屋台村開張。"
+  },
+  {
+    "id": "okinawa-route-02",
+    "city": "沖繩",
+    "city_id": "okinawa",
+    "title": "南部海景・瀨長島・玉泉洞自駕線",
+    "subtitle": "湛藍海角展望、鐘乳石洞探險、漁港現烤海鮮到白色聚落落日",
+    "best_time": "09:30–19:00（順時針環遊南部海岸線，完美接軌瀨長島夕陽）",
+    "fit_for": "自駕旅人、親子與情侶同行、想在抵達首日或返國前高效玩遍沖繩南部者",
+    "stop_ids": [
+      "okinawa-21",
+      "okinawa-18",
+      "okinawa-17",
+      "okinawa-13"
+    ],
+    "total_stay_minutes": 345,
+    "excluded_note": "為避免行程過趕，未納入需完全預約的 Gangala 之谷與 Outlet 購物，若體力充裕可於知念岬旁加碼齋場御嶽。",
+    "tip": "知念岬上午順光海色最藍，玉泉洞建議先確認太鼓舞場次；傍晚前 1 小時抵達瀨長島最容易拍到飛機起降與夕陽同框。"
+  },
+  {
+    "id": "okinawa-route-03",
+    "city": "沖繩",
+    "city_id": "okinawa",
+    "title": "中部美國村・港川・讀谷慢遊線",
+    "subtitle": "外人住宅甜點尋寶、讀谷陶藝散步、壯闊斷崖與美濱港灣夜景",
+    "best_time": "10:30–20:30（文青午茶起手，傍晚收錄西海岸夕陽與異國燈火）",
+    "fit_for": "偏好文青選物、特色甜點、海景攝影與夜晚氛圍的情侶、閨蜜或自駕小團",
+    "stop_ids": [
+      "okinawa-24",
+      "okinawa-31",
+      "okinawa-32",
+      "okinawa-27"
+    ],
+    "total_stay_minutes": 390,
+    "excluded_note": "本路線著重風格街區與自然海岸，刻意避開大型室內購物中心（PARCO CITY、來客夢），把時間留給慢步與夜景。",
+    "tip": "港川外人住宅街 11:00 前最易搶到人氣甜點與車位；讀谷陶藝之里多於 17:00 打烊，逛完殘波岬後南下美國村正好迎接晚餐與點燈。"
+  },
+  {
+    "id": "okinawa-route-04",
+    "city": "沖繩",
+    "city_id": "okinawa",
+    "title": "北部美麗海水族館・備瀨・古宇利島經典一日",
+    "subtitle": "休息站購票補給、黑潮鯨鯊大水槽、綠蔭林道單車到翡翠海跨海兜風",
+    "best_time": "08:30–17:30（趁上午晴朗與人潮前直衝水族館，午後悠閒跳島）",
+    "fit_for": "所有沖繩自駕旅人、親子家庭與首次造訪沖繩北部經典海景的旅客",
+    "stop_ids": [
+      "okinawa-39",
+      "okinawa-42",
+      "okinawa-43",
+      "okinawa-45"
+    ],
+    "total_stay_minutes": 345,
+    "excluded_note": "北部車程較長，本路線未硬塞需半日以上的 JUNGLIA 沖繩與名護鳳梨園，確保各站拍照戲水都不趕場。",
+    "tip": "下許田交流道先在許田休息站買水族館優惠票並吃炸開口笑；離開美麗海後直接順逛 3 分鐘車程的備瀨福木林道，午後過古宇利大橋海色最夢幻。"
   }
 ]

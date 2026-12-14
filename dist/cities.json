@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "cities": [
+    {
+      "id": "tokyo",
+      "name_zh_hant": "東京",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": false,
+      "places_file": "./tokyo-places.json",
+      "archived_file": "./tokyo-archived-places.json",
+      "airports": [
+        {
+          "code": "NRT",
+          "label": "成田國際機場 NRT",
+          "query": "成田国際空港"
+        },
+        {
+          "code": "HND",
+          "label": "羽田機場 HND",
+          "query": "東京国際空港 羽田空港"
+        }
+      ],
+      "hotel_areas": [
+        "上野・淺草",
+        "新宿",
+        "澀谷・原宿",
+        "東京站・銀座",
+        "池袋",
+        "台場・舞濱",
+        "其他"
+      ],
+      "featured_ids": [
+        "tokyo-01",
+        "tokyo-31",
+        "tokyo-46",
+        "tokyo-18",
+        "tokyo-20",
+        "tokyo-37"
+      ],
+      "ranked_by_tag": {
+        "美食街區": [
+          "tokyo-02",
+          "tokyo-12",
+          "tokyo-13"
+        ],
+        "逛街購物": [
+          "tokyo-02",
+          "tokyo-03",
+          "tokyo-12"
+        ],
+        "文青散步": [
+          "tokyo-03",
+          "tokyo-05",
+          "tokyo-08"
+        ],
+        "經典景點": [
+          "tokyo-01",
+          "tokyo-02",
+          "tokyo-06"
+        ],
+        "夜景・展望台": [
+          "tokyo-05",
+          "tokyo-06",
+          "tokyo-18"
+        ],
+        "動漫・遊戲": [
+          "tokyo-20",
+          "tokyo-32",
+          "tokyo-33"
+        ],
+        "親子景點": [
+          "tokyo-07",
+          "tokyo-08",
+          "tokyo-09"
+        ],
+        "美術館・展覽": [
+          "tokyo-10",
+          "tokyo-11",
+          "tokyo-37"
+        ]
+      },
+      "blogger_search_terms": [
+        "東京"
+      ]
+    },
+    {
+      "id": "osaka",
+      "name_zh_hant": "大阪",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": false,
+      "places_file": "./osaka-places.json",
+      "airports": [
+        {
+          "code": "KIX",
+          "label": "關西國際機場 KIX",
+          "query": "関西国際空港"
+        },
+        {
+          "code": "ITM",
+          "label": "大阪國際機場 ITM",
+          "query": "大阪国際空港 伊丹空港"
+        }
+      ],
+      "hotel_areas": [
+        "梅田・大阪站",
+        "難波・心齋橋",
+        "天王寺・新世界",
+        "大阪城・中之島",
+        "USJ・大阪灣",
+        "北大阪・府內近郊",
+        "其他"
+      ],
+      "featured_ids": [
+        "osaka-11",
+        "osaka-32",
+        "osaka-01",
+        "osaka-53",
+        "osaka-21",
+        "osaka-51"
+      ],
+      "ranked_by_tag": {
+        "美食街區": [
+          "osaka-06",
+          "osaka-07",
+          "osaka-11"
+        ],
+        "逛街購物": [
+          "osaka-04",
+          "osaka-06",
+          "osaka-07"
+        ],
+        "文青散步": [
+          "osaka-05",
+          "osaka-09",
+          "osaka-14"
+        ],
+        "經典景點": [
+          "osaka-01",
+          "osaka-03",
+          "osaka-10"
+        ],
+        "夜景・展望台": [
+          "osaka-01",
+          "osaka-02",
+          "osaka-11"
+        ],
+        "動漫・遊戲": [
+          "osaka-08",
+          "osaka-17",
+          "osaka-19"
+        ],
+        "親子景點": [
+          "osaka-02",
+          "osaka-23",
+          "osaka-24"
+        ],
+        "美術館・展覽": [
+          "osaka-26",
+          "osaka-32",
+          "osaka-33"
+        ]
+      },
+      "blogger_search_terms": [
+        "大阪"
+      ]
+    },
+    {
+      "id": "fukuoka",
+      "name_zh_hant": "福岡",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "transit",
+        "walking",
+        "driving"
+      ],
+      "show_access_badge": true,
+      "places_file": "./fukuoka-places.json",
+      "airports": [
+        {
+          "code": "FUK",
+          "label": "福岡機場 FUK",
+          "query": "福岡空港"
+        }
+      ],
+      "hotel_areas": [
+        "博多站周邊",
+        "天神・大名",
+        "中洲川端",
+        "大濠・百道",
+        "其他"
+      ],
+      "featured_ids": [
+        "fukuoka-01",
+        "fukuoka-08",
+        "fukuoka-12",
+        "fukuoka-17",
+        "fukuoka-28",
+        "fukuoka-43"
+      ],
+      "ranked_by_tag": {
+        "美食街區": [
+          "fukuoka-02",
+          "fukuoka-03",
+          "fukuoka-10"
+        ],
+        "逛街購物": [
+          "fukuoka-01",
+          "fukuoka-03",
+          "fukuoka-07"
+        ],
+        "文青散步": [
+          "fukuoka-05",
+          "fukuoka-06",
+          "fukuoka-09"
+        ],
+        "經典景點": [
+          "fukuoka-01",
+          "fukuoka-04",
+          "fukuoka-05"
+        ],
+        "夜景・展望台": [
+          "fukuoka-25",
+          "fukuoka-26",
+          "fukuoka-36"
+        ],
+        "動漫・遊戲": [
+          "fukuoka-01",
+          "fukuoka-07",
+          "fukuoka-11"
+        ],
+        "親子景點": [
+          "fukuoka-07",
+          "fukuoka-14",
+          "fukuoka-22"
+        ],
+        "美術館・展覽": [
+          "fukuoka-09",
+          "fukuoka-13",
+          "fukuoka-23"
+        ]
+      },
+      "blogger_search_terms": [
+        "福岡"
+      ]
+    },
+    {
+      "id": "okinawa",
+      "name_zh_hant": "沖繩",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "driving",
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚝 單軌／巴士可達",
+      "places_file": "./okinawa-places.json",
+      "airports": [
+        {
+          "code": "OKA",
+          "label": "那霸機場 OKA",
+          "query": "那覇空港"
+        }
+      ],
+      "hotel_areas": [
+        "那霸國際通・單軌沿線",
+        "南部・瀨長島・糸滿",
+        "中部・美國村・北谷",
+        "恩納村・海濱渡假區",
+        "名護・本部・美麗海",
+        "其他"
+      ],
+      "featured_ids": [
+        "okinawa-02",
+        "okinawa-13",
+        "okinawa-27",
+        "okinawa-37",
+        "okinawa-42",
+        "okinawa-45"
+      ],
+      "ranked_by_tag": {
+        "美食街區": [
+          "okinawa-01",
+          "okinawa-02",
+          "okinawa-03"
+        ],
+        "逛街購物": [
+          "okinawa-01",
+          "okinawa-04",
+          "okinawa-05"
+        ],
+        "文青散步": [
+          "okinawa-04",
+          "okinawa-05",
+          "okinawa-07"
+        ],
+        "經典景點": [
+          "okinawa-01",
+          "okinawa-02",
+          "okinawa-06"
+        ],
+        "夜景・展望台": [
+          "okinawa-13",
+          "okinawa-15",
+          "okinawa-21"
+        ],
+        "動漫・遊戲": [
+          "okinawa-11",
+          "okinawa-23",
+          "okinawa-26"
+        ],
+        "親子景點": [
+          "okinawa-10",
+          "okinawa-14",
+          "okinawa-16"
+        ],
+        "美術館・展覽": [
+          "okinawa-06",
+          "okinawa-10",
+          "okinawa-16"
+        ]
+      },
+      "blogger_search_terms": [
+        "沖繩"
+      ]
+    }
+  ]
+}
