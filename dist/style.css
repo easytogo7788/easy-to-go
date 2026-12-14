@@ -185,3 +185,17 @@ footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
 .city-allocation { margin-top:.8rem; }
 .osaka-card-label { align-self:start; background:#ffe6cf; color:#773c12; font-weight:750; padding:.18rem .55rem; border-radius:.4rem; }
 #cityTransfer { overflow-wrap:anywhere; }
+
+.seo-hero h1 { font-size:clamp(1.7rem,4.5vw,2.6rem); line-height:1.22; margin-bottom:.6rem; }
+.seo-intro { font-size:1.02rem; line-height:1.7; max-width:52rem; margin-bottom:1rem; }
+.seo-route-grid,.seo-two-col { display:grid; gap:.9rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+.seo-route-card h3,.seo-two-col h3 { margin:0 0 .45rem; font-size:1.08rem; }
+.seo-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:1rem; background:var(--paper); }
+.seo-table { width:100%; border-collapse:collapse; font-size:.92rem; text-align:left; }
+.seo-table th,.seo-table td { padding:.7rem .8rem; border-bottom:1px solid var(--line); vertical-align:top; }
+.seo-table th { background:var(--soft); font-weight:800; white-space:nowrap; }
+.seo-table tr:last-child td { border-bottom:0; }
+.seo-list,.seo-directory { display:grid; gap:.45rem; padding-left:1.25rem; line-height:1.6; }
+.seo-faq-list { display:grid; gap:.55rem; margin-top:.85rem; }
+.seo-faq summary { cursor:pointer; font-weight:750; list-style:none; }
+.seo-faq p { margin:.55rem 0 0; line-height:1.65; color:var(--muted); }

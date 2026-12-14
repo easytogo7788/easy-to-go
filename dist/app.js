@@ -953,7 +953,10 @@
     const required = new Set([cities[0]?.id, ...[...references(saved),...references(decodedShare)].map(cityForId).filter(Boolean)].filter(Boolean));
     await Promise.all([...required].map(loadCity));
     state = T.restoreState(saved,catalog);
-    browseCity = T.cityPlan(state.trip)[0]?.city || cities[0]?.name_zh_hant || '';
+    const cityParam = (new URLSearchParams(location.search).get('city') || '').trim().toLowerCase();
+    const matchedCity = cities.find(c => c.id === cityParam || c.name_zh_hant === cityParam);
+    if (matchedCity) await loadCity(matchedCity.id);
+    browseCity = matchedCity?.name_zh_hant || T.cityPlan(state.trip)[0]?.city || cities[0]?.name_zh_hant || '';
     // Discovery comes first on mobile; keep the complete setup form inside My Itinerary.
     $('#tripSettings').append($('#start'));
     $('#start').hidden=false;

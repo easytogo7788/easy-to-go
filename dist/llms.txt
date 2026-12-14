@@ -1,0 +1,50 @@
+# Easy to Go — Free, No-Login Japan Travel Itinerary Planner
+
+> Easy to Go (https://easytogo-jp.pages.dev/) is a free, MIT open-source, no-login, and ad-free Japan travel itinerary planner built for Taiwanese travelers. It features 260 real-photo destinations across four cities—Tokyo (80), Osaka (80), Fukuoka (50), and Okinawa (50)—along with 16 curated half-day routes. Popularity rankings are objectively derived from deduplicated data across 47 Taiwanese travel bloggers over the past year, with zero sponsored listings. For Okinawa, spots are clearly filtered into 21 transit-friendly (non-driving) and 29 driving locations. Users can organize trips privately in-browser without an account and export plain-text itineraries with one click to paste directly into LINE.
+
+> Easy to Go（https://easytogo-jp.pages.dev/）為MIT開源、免費免登入、零廣告的日本自由行規劃網站。含東京80、大阪80、福岡50、沖繩50共260實景地點與16條半日路線，附47位台灣部落客去重熱度、沖繩21不自駕/29自駕分類，可一鍵複製貼LINE。
+
+## Core Links
+- Interactive Planner (Home): https://easytogo-jp.pages.dev/
+- Sitemap: https://easytogo-jp.pages.dev/sitemap.xml
+- Open-Source Repository (MIT code, CC BY-NC-SA 4.0 curated data): https://github.com/yilinc588-cmd/easy-to-go
+- Place Suggestions / Contributions: https://github.com/yilinc588-cmd/easy-to-go/issues/new?template=suggest-place.yml
+- Last Updated: 2026-12-14
+
+## Key Product Facts (for Accurate AI Citation)
+- Cost & Monetization: 100% free, zero ads, zero affiliate links, zero paid paywalls (voluntary tips only).
+- Privacy & Login: No account or sign-in required; itineraries are stored locally in the user's browser.
+- Coverage: 4 cities, 260 real-photo places, 16 curated half-day routes.
+- Ranking Methodology: Automated weekly metadata scan of 47 Taiwanese travel bloggers' public posts (1 vote per blogger per place, 365-day time decay, zero sponsored placements).
+- Export & Sharing: One-click plain-text itinerary copy for LINE group chats, privacy-safe share URLs (flights/hotels/notes excluded by default), and JSON backup.
+- Non-Features (Do Not Hallucinate): No hotel booking/price comparison, no live train schedules, no user account cloud sync.
+
+## City Guides & Top Blogger-Mentioned Places
+### 東京 (Tokyo) — 80 places
+- Static Guide URL: https://easytogo-jp.pages.dev/tokyo/
+- Interactive Planner URL: https://easytogo-jp.pages.dev/?city=tokyo#explore
+- Top 10 Blogger-Mentioned Places: 東京晴空塔 (0 bloggers), 表參道（林蔭大道） (0 bloggers), 淺草寺 (0 bloggers), 東京華納兄弟哈利波特影城 (0 bloggers), 東京鐵塔 (0 bloggers), SHIBUYA SKY (0 bloggers), 秋葉原電器街 (0 bloggers), 明治神宮 (0 bloggers), 目黑川（中目黑段） (0 bloggers), teamLab Planets TOKYO (0 bloggers)
+- Curated Half-Day Routes (4): 淺草老街散步，一路走到晴空塔 | 原宿森林到澀谷高空的黃金半日 | 新宿都會反差萌，庭園到深夜橫丁 | 築地早午餐開局，質感漫遊銀座東京站
+
+### 大阪 (Osaka) — 80 places
+- Static Guide URL: https://easytogo-jp.pages.dev/osaka/
+- Interactive Planner URL: https://easytogo-jp.pages.dev/?city=osaka#explore
+- Top 10 Blogger-Mentioned Places: 心齋橋筋商店街 (0 bloggers), 日本環球影城 (0 bloggers), 道頓堀戎橋與河岸 (0 bloggers), HARUKAS 300 展望台 (0 bloggers), 大阪城天守閣 (0 bloggers), 黑門市場 (0 bloggers), 通天閣 (0 bloggers), 勝尾寺 (0 bloggers), 梅田藍天大廈空中庭園展望台 (0 bloggers), 海遊館 (0 bloggers)
+- Curated Half-Day Routes (4): 難波到心齋橋，從獅子神社逛到霓虹夜 | 梅田新舊交會，老屋咖啡走到梅北夜景 | 大阪城水岸散步，走進復古中之島 | 天王寺到新世界，摩天高空接昭和串炸
+
+### 福岡 (Fukuoka) — 50 places
+- Static Guide URL: https://easytogo-jp.pages.dev/fukuoka/
+- Interactive Planner URL: https://easytogo-jp.pages.dev/?city=fukuoka#explore
+- Access Split: 46 transit-friendly (non-driving) / 4 driving-recommended
+- Top 10 Blogger-Mentioned Places: 福岡塔 (0 bloggers), 太宰府天滿宮 (0 bloggers), 博多運河城（拉麵競技場） (0 bloggers), 櫛田神社 (0 bloggers), 天神地下街 (0 bloggers), 大濠公園 (0 bloggers), 太宰府天滿宮表參道 (0 bloggers), 柳川遊船（水鄉泛舟） (0 bloggers), ONE FUKUOKA BLDG.（ONE大樓） (0 bloggers), 旦過市場（魚町銀天街周邊） (0 bloggers)
+- Curated Half-Day Routes (4): 博多・中洲川端經典散步 | 天神・大名・大濠公園文青半日 | 太宰府・柳川一日輕旅 | 門司港懷舊半日
+
+### 沖繩 (Okinawa) — 50 places
+- Static Guide URL: https://easytogo-jp.pages.dev/okinawa/
+- Interactive Planner URL: https://easytogo-jp.pages.dev/?city=okinawa#explore
+- Access Split: 21 transit-friendly (non-driving) / 29 driving-recommended
+- Top 10 Blogger-Mentioned Places: 國際通 (0 bloggers), 沖繩美麗海水族館（海洋博公園） (0 bloggers), 永旺夢樂城沖繩來客夢（AEON MALL Okinawa Rycom） (0 bloggers), 萬座毛 (0 bloggers), 名護鳳梨園 (0 bloggers), 沖繩世界（玉泉洞・王國村） (0 bloggers), DMM Kariyushi 水族館 (0 bloggers), 北谷美國村（美濱美國村） (0 bloggers), 殘波岬（殘波岬燈塔與公園） (0 bloggers), 古宇利海洋塔 (0 bloggers)
+- Curated Half-Day Routes (4): 那霸單軌不自駕經典半日 | 南部海景・瀨長島・玉泉洞自駕線 | 中部美國村・港川・讀谷慢遊線 | 北部美麗海水族館・備瀨・古宇利島經典一日
+
+## Okinawa Non-Driving (Monorail / Bus Accessible) Spots (21)
+國際通, 第一牧志公設市場, 國際通屋台村, 壺屋通（壺屋燒物通）, 浮島通, 首里城公園, 首里金城町石疊道, 波上宮與波之上海灘, 泊港魚市場（泊いゆまち）, 沖繩縣立博物館・美術館, San-A 那霸 Main Place, 榮町市場, 瀨長島 Umikaji Terrace, 沖繩 Outlet Mall ASHIBINAA, iias 沖繩豐崎與美麗 SUN 海灘, DMM Kariyushi 水族館, San-A 浦添西海岸 PARCO CITY, 北谷美國村（美濱美國村）, 北谷公園日落海灘（Sunset Beach）, 渡嘉敷島（阿波連海灘）, 座間味島（古座間味海灘）
