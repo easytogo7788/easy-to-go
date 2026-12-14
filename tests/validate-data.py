@@ -1,57 +1,33 @@
 #!/usr/bin/env python3
-"""Validate catalog schema, image file existence, dimensions, and license ledger consistency."""
+"""Validate both city catalogs and their full real-image/ledger contract."""
 import json
 import os
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLACES_PATH = os.path.join(ROOT, "dist", "tokyo-places.json")
-ARCHIVED_PATH = os.path.join(ROOT, "dist", "tokyo-archived-places.json")
-LEDGER_PATH = os.path.join(ROOT, "data", "tokyo-image-ledger.json")
-
-ALLOWED_REAL_LICENSES = {"CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0"}
+ALLOWED = {"CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0"}
 
 def main():
-    with open(PLACES_PATH, encoding="utf-8") as f:
-        places = json.load(f)
-    with open(ARCHIVED_PATH, encoding="utf-8") as f:
-        archived = json.load(f)
-    with open(LEDGER_PATH, encoding="utf-8") as f:
-        ledger = json.load(f).get("entries", {})
+    all_ids, all_urls, total = set(), set(), 0
+    for city in ("tokyo", "osaka"):
+        with open(os.path.join(ROOT, "dist", f"{city}-places.json"), encoding="utf-8") as f: places = json.load(f)
+        with open(os.path.join(ROOT, "data", f"{city}-image-ledger.json"), encoding="utf-8") as f: ledger = json.load(f).get("entries", {})
+        assert len(places) == len(ledger) == 80, f"{city}: expected 80 places and ledger entries"
+        for p in places:
+            pid = p["id"]; assert pid not in all_ids, f"Duplicate ID: {pid}"; all_ids.add(pid)
+            for field in ("name_zh_hant", "area", "planning_area", "tags", "stay_minutes", "reason", "map_query", "image"):
+                assert p.get(field), f"{pid} missing required field {field}"
+            img = p["image"]
+            assert img == ledger.get(pid), f"{pid}: catalog image must exactly match ledger"
+            assert img["kind"] == "real" and img["license"] in ALLOWED, f"{pid}: unsafe/non-real image"
+            assert img["url"].endswith(".webp") and img["url"].startswith("assets/locations/"), f"{pid}: non-local WebP"
+            assert img["url"] not in all_urls, f"{pid}: reused image"; all_urls.add(img["url"])
+            assert os.path.isfile(os.path.join(ROOT, "dist", img["url"])), f"{pid} missing image file"
+            assert (img["width"], img["height"]) == (640, 360), f"{pid}: invalid dimensions"
+            assert img.get("source_url") and img.get("original_url") and img.get("license_url") and img.get("credit"), f"{pid}: incomplete attribution"
+            assert not img.get("pending_reason"), f"{pid}: no pending images allowed"
+            total += 1
+    with open(os.path.join(ROOT, "dist", "tokyo-archived-places.json"), encoding="utf-8") as f: archived = json.load(f)
+    assert not any(p["id"] in all_ids for p in archived), "Archived ID overlaps active catalog"
+    print(f"Data validation passed: {total} active (160 real), {len(archived)} archived.")
 
-    assert len(places) == 80, f"Expected 80 places, got {len(places)}"
-    seen_ids = set()
-    real_count = 0
-    illus_count = 0
-
-    for p in places:
-        pid = p["id"]
-        assert pid not in seen_ids, f"Duplicate ID: {pid}"
-        seen_ids.add(pid)
-        for field in ("name_zh_hant", "area", "planning_area", "tags", "stay_minutes", "reason", "map_query", "image"):
-            assert p.get(field), f"{pid} missing required field {field}"
-
-        img = p["image"]
-        img_path = os.path.join(ROOT, "dist", img["url"])
-        assert os.path.isfile(img_path), f"{pid} missing image file {img_path}"
-        assert img.get("width") == 640 and img.get("height") == 360, f"{pid} invalid dims {img.get('width')}x{img.get('height')}"
-        assert img.get("source_url") and img.get("license_url") and img.get("credit"), f"{pid} missing attribution fields"
-
-        if img["kind"] == "real":
-            real_count += 1
-            assert img["license"] in ALLOWED_REAL_LICENSES, f"{pid} disallowed license {img['license']}"
-            assert not img.get("pending_reason"), f"{pid} real image should not have pending_reason"
-        else:
-            illus_count += 1
-            assert img.get("pending_reason"), f"{pid} illustrative image missing pending_reason"
-
-        assert pid in ledger, f"{pid} missing from image ledger"
-        assert ledger[pid]["url"] == img["url"] and ledger[pid]["kind"] == img["kind"], f"{pid} ledger mismatch"
-
-    for p in archived:
-        assert p["id"] not in seen_ids, f"Archived ID overlaps active catalog: {p['id']}"
-
-    print(f"Data validation passed: {len(places)} active ({real_count} real, {illus_count} illustrative), {len(archived)} archived.")
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()

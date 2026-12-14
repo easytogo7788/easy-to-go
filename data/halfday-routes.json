@@ -1,0 +1,98 @@
+[
+  {
+    "id": "route-tokyo-asakusa",
+    "city": "東京",
+    "title": "淺草老街散步，一路走到晴空塔",
+    "subtitle": "從雷門表參道吃拍參拜，再沿隅田川河岸直奔東京最高地標",
+    "best_time": "09:00–13:30",
+    "fit_for": "第一次去東京、想一次收服經典下町與晴空塔的人",
+    "stop_ids": ["tokyo-02", "tokyo-01", "tokyo-05", "tokyo-06"],
+    "total_stay_minutes": 210,
+    "excluded_note": "另計步行移動、參拜排隊、買小吃與晴空塔登塔排隊時間",
+    "tip": "建議 09:00 前先抵仲見世通避開團客，從隅田公園走「隅田川步道橋」過河去晴空塔最順路又好拍。"
+  },
+  {
+    "id": "route-tokyo-shibuya-harajuku",
+    "city": "東京",
+    "title": "原宿森林到澀谷高空的黃金半日",
+    "subtitle": "先在明治神宮森呼吸，逛完原宿直上 SHIBUYA SKY 看日落夜景",
+    "best_time": "13:30–18:30",
+    "fit_for": "喜歡潮流逛街、想把東京最紅高空夕陽一次打包的人",
+    "stop_ids": ["tokyo-15", "tokyo-16", "tokyo-19", "tokyo-18"],
+    "total_stay_minutes": 230,
+    "excluded_note": "另計步行或搭 JR 一站車程、逛街結帳與展望台入場安檢排隊時間",
+    "tip": "SHIBUYA SKY 日落場次極搶手，務必提早線上搶票；從原宿往澀谷可搭 JR 山手線一站省腳力。"
+  },
+  {
+    "id": "route-tokyo-shinjuku",
+    "city": "東京",
+    "title": "新宿都會反差萌，庭園到深夜橫丁",
+    "subtitle": "午後逛綠意庭園與神社，傍晚看免費高空夜景再鑽進小巷吃串燒",
+    "best_time": "14:00–19:00",
+    "fit_for": "想在繁華新宿找療癒綠洲，又愛晚上小酌吃道地居酒屋的人",
+    "stop_ids": ["tokyo-22", "tokyo-24", "tokyo-23", "tokyo-84"],
+    "total_stay_minutes": 235,
+    "excluded_note": "另計穿越新宿站東西口步行、都廳電梯排隊與回憶橫丁用餐候位時間",
+    "tip": "新宿御苑有季節性閉園時間且週一常休園，務必放第一站；從都廳走回新宿西口剛好順路進回憶橫丁吃晚餐。"
+  },
+  {
+    "id": "route-tokyo-ginza-tsukiji",
+    "city": "東京",
+    "title": "築地早午餐開局，質感漫遊銀座東京站",
+    "subtitle": "大啖海鮮玉子燒後一路北走，集齊傳統歌舞伎、精品百貨與紅磚車站",
+    "best_time": "08:30–13:30",
+    "fit_for": "熱愛早起吃美食、喜歡精品建築與質感都會街拍的人",
+    "stop_ids": ["tokyo-31", "tokyo-30", "tokyo-29", "tokyo-27"],
+    "total_stay_minutes": 240,
+    "excluded_note": "另計築地名店排隊用餐、沿途步行或搭地鐵轉乘時間",
+    "tip": "築地 09:00 前吃最爽快，逛完歌舞伎座剛好接上 10:30 開門的 GINZA SIX，別忘了上頂樓花園免費看銀座街景。"
+  },
+  {
+    "id": "route-osaka-namba-shinsaibashi",
+    "city": "大阪",
+    "title": "難波到心齋橋，從獅子神社逛到霓虹夜",
+    "subtitle": "從超人氣大獅頭神社開走，一路順遊古巷、跑跑人運河與血拚商店街",
+    "best_time": "15:00–19:30",
+    "fit_for": "初訪大阪、想一次搞定必拍地標與藥妝服飾血拚的人",
+    "stop_ids": ["osaka-15", "osaka-14", "osaka-11", "osaka-12"],
+    "total_stay_minutes": 220,
+    "excluded_note": "另計步行移動、道頓堀美食排隊與商店街退稅結帳時間",
+    "tip": "由南往北走完全不走回頭路，15:00 先拍難波八阪神社避開關門時間，傍晚抵達道頓堀剛好拍到點燈的固力果看板。"
+  },
+  {
+    "id": "route-osaka-umeda",
+    "city": "大阪",
+    "title": "梅田新舊交會，老屋咖啡走到梅北夜景",
+    "subtitle": "先鑽進文青中崎町挖寶，再穿過最新梅北公園直攻空中庭園夜景",
+    "best_time": "14:30–18:30",
+    "fit_for": "喜歡跑咖啡廳、想看大阪最新綠地與高空夕陽夜景的情侶或好友",
+    "stop_ids": ["osaka-09", "osaka-05", "osaka-01"],
+    "total_stay_minutes": 195,
+    "excluded_note": "另計中崎町咖啡廳候位內用、步行移動與展望台購票排隊時間",
+    "tip": "梅北公園就夾在 JR 大阪站北側與梅田藍天大廈之間，由東往西走順路又愜意，傍晚前上空中庭園能一次拍到夕陽與百萬夜景。"
+  },
+  {
+    "id": "route-osaka-castle-nakanoshima",
+    "city": "大阪",
+    "title": "大阪城水岸散步，走進復古中之島",
+    "subtitle": "上午登天守閣看歷史，再沿河岸一路散步到玫瑰園與紅磚公會堂",
+    "best_time": "09:30–14:00",
+    "fit_for": "喜歡歷史建築、河岸拍照與優雅慢步調散步的人",
+    "stop_ids": ["osaka-32", "osaka-40", "osaka-41", "osaka-42"],
+    "total_stay_minutes": 220,
+    "excluded_note": "另計大阪城園區步行、天守閣入場排隊與河岸咖啡用餐時間",
+    "tip": "建議 09:30 前先登大阪城天守閣避開排隊人潮，出大手門往天滿橋方向步行至八軒家濱，就能一路順著水岸逛進中之島。"
+  },
+  {
+    "id": "route-osaka-tennoji-shinsekai",
+    "city": "大阪",
+    "title": "天王寺到新世界，摩天高空接昭和串炸",
+    "subtitle": "先登日本超高展望台俯瞰大阪，下樓穿過草地直奔通天閣大吃串炸",
+    "best_time": "14:00–19:00",
+    "fit_for": "想同時體驗現代摩天景觀與大阪濃厚昭和庶民風情的人",
+    "stop_ids": ["osaka-22", "osaka-24", "osaka-21", "osaka-29"],
+    "total_stay_minutes": 240,
+    "excluded_note": "另計步行移動、兩座展望台排隊入場與新世界吃串炸候位時間",
+    "tip": "由東往西一路平順好走，天黑後走進新世界與將將橫丁霓虹招牌最有氣氛，吃完剛好從旁邊的動物園前站或新今宮站搭車回飯店。"
+  }
+]

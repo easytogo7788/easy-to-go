@@ -1,13 +1,14 @@
 const test=require('node:test'), a=require('node:assert/strict'), fs=require('node:fs');
 require('../dist/trip-utils.js'); const T=globalThis.TripUtils;
 const tokyo=require('../dist/tokyo-places.json');
+const osakaLedger=require('../data/osaka-image-ledger.json').entries;
 const sample=[{id:'tokyo-01',city:'東京',stay_minutes:45},{id:'osaka-01',city:'大阪',stay_minutes:75,tags:['夜景・展望台'],map_query:'梅田'}];
-test('160 approved public places; Osaka metadata matches review and contains no images',()=>{
+test('160 approved public places; Osaka metadata and audited local images match review',()=>{
  const osaka=JSON.parse(fs.readFileSync(require.resolve('../research/osaka-80-candidates.md').replace('/research/osaka-80-candidates.md','/dist/osaka-places.json'),'utf8'));
  const rows=fs.readFileSync(require.resolve('../research/osaka-80-candidates.md'),'utf8').split('\n').filter(l=>/^\| osaka-\d{2} \|/.test(l));
  a.equal(tokyo.length,80); a.equal(osaka.length,80); a.equal(rows.length,80);
  a.equal(new Set([...tokyo,...osaka].map(p=>p.id)).size,160);
- for(const [i,p] of osaka.entries()) {const [id,name,area,region,tags,stay,reason,query,booking,official,guide]=rows[i].trim().slice(1,-1).split('|').map(s=>s.trim()); a.deepEqual([p.id,p.name_zh_hant,p.area,p.planning_area,p.tags,p.stay_minutes,p.reason,p.map_query,p.reservation_note],[id,name,area,region,tags.split('、'),Number(stay),reason,query,booking]);a.equal(p.official_url,official.match(/\((https:\/\/.*)\)$/)[1]);a.deepEqual(p.source_urls,[guide.match(/\((https:\/\/.*)\)$/)[1]]);a.equal(p.city,'大阪');a.equal(p.public_pick,true);a.ok(!('image' in p));}
+ for(const [i,p] of osaka.entries()) {const [id,name,area,region,tags,stay,reason,query,booking,official,guide]=rows[i].trim().slice(1,-1).split('|').map(s=>s.trim()); a.deepEqual([p.id,p.name_zh_hant,p.area,p.planning_area,p.tags,p.stay_minutes,p.reason,p.map_query,p.reservation_note],[id,name,area,region,tags.split('、'),Number(stay),reason,query,booking]);a.equal(p.official_url,official.match(/\((https:\/\/.*)\)$/)[1]);a.deepEqual(p.source_urls,[guide.match(/\((https:\/\/.*)\)$/)[1]]);a.equal(p.city,'大阪');a.equal(p.public_pick,true);a.deepEqual(p.image,osakaLedger[p.id]);a.equal(p.image.kind,'real');a.match(p.image.url,/^assets\/locations\/osaka-\d{2}\.webp$/);a.equal(p.image.width,640);a.equal(p.image.height,360);}
  a.ok(tokyo.every(p=>p.image.url.endsWith('.webp')));
  for(const p of [...tokyo,...osaka]) {
    a.match(p.official_url||'',/^https:\/\//,p.id);

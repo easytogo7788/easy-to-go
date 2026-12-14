@@ -20,7 +20,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%A2%85%E7%94%B0%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%93%E3%83%AB.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/%E6%A2%85%E7%94%B0%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%93%E3%83%AB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "加茂川の民",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 3000,
+      "original_height": 4000,
+      "subject": "梅田藍天大廈空中庭園展望台：梅田スカイビル.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-01.webp",
+      "bytes": 45160,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-02",
@@ -43,7 +66,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHEP_FIVE_20260223.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/HEP_FIVE_20260223.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ノボホショコロトソ",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 3024,
+      "original_height": 4032,
+      "subject": "HEP FIVE 摩天輪：HEP FIVE 20260223.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-02.webp",
+      "bytes": 17996,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-03",
@@ -65,7 +111,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AToki-no-hiroba_Plaza%2C_Osaka_Station_%E6%99%82%E7%A9%BA%E3%81%AE%E5%BA%83%E5%A0%B4_-_Feb_17%2C_2014.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Toki-no-hiroba_Plaza%2C_Osaka_Station_%E6%99%82%E7%A9%BA%E3%81%AE%E5%BA%83%E5%A0%B4_-_Feb_17%2C_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "yagi-s",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 5184,
+      "original_height": 3456,
+      "subject": "大阪站時空廣場：Toki-no-hiroba Plaza, Osaka Station 時空の広場 - Feb 17, 2014.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-03.webp",
+      "bytes": 61410,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-04",
@@ -87,7 +156,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA_GRAND_FRONT_OSAKA_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA_GRAND_FRONT_OSAKA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "iloverjoa",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 3264,
+      "original_height": 2448,
+      "subject": "Grand Front Osaka：グランフロント大阪 GRAND FRONT OSAKA - panoramio.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-04.webp",
+      "bytes": 42052,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-05",
@@ -109,7 +201,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E5%A4%A7%E9%98%AA%E3%81%AE%E6%A7%98%E5%AD%901%282023%E5%B9%B412%E6%9C%88%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E5%A4%A7%E9%98%AA%E3%81%AE%E6%A7%98%E5%AD%901%282023%E5%B9%B412%E6%9C%88%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Greendacara",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 4032,
+      "original_height": 3024,
+      "subject": "Grand Green Osaka 梅北公園：グラングリーン大阪の様子1(2023年12月).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-05.webp",
+      "bytes": 57532,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-06",
@@ -132,7 +247,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97_Hankyu_Umeda_Main_Store_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97_Hankyu_Umeda_Main_Store_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "iloverjoa",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2448,
+      "original_height": 3264,
+      "subject": "阪急百貨梅田總店：阪急うめだ本店 Hankyu Umeda Main Store - panoramio.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-06.webp",
+      "bytes": 47002,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-07",
@@ -155,7 +293,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%83%9B%E3%83%BC%E3%83%A0_%2815066986996%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/%E3%83%9B%E3%83%BC%E3%83%A0_%2815066986996%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "minoir from kyoto, japan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 4608,
+      "original_height": 3072,
+      "subject": "LUCUA Osaka：ホーム (15066986996).jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-07.webp",
+      "bytes": 81012,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-08",
@@ -178,7 +339,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOSAKA_STATION_CITY_at_night%2C23th_February_2015.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/OSAKA_STATION_CITY_at_night%2C23th_February_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 2560,
+      "original_height": 1920,
+      "subject": "Nintendo OSAKA：OSAKA STATION CITY at night,23th February 2015.JPG",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-08.webp",
+      "bytes": 27376,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-09",
@@ -200,7 +384,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%AD%E5%B4%8E%E7%94%BA%E3%83%9B%E3%83%BC%E3%83%AB.jpeg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/%E4%B8%AD%E5%B4%8E%E7%94%BA%E3%83%9B%E3%83%BC%E3%83%AB.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Edomother",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 640,
+      "original_height": 473,
+      "subject": "中崎町街區：中崎町ホール.jpeg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-09.webp",
+      "bytes": 41520,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-10",
@@ -222,7 +429,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOhatsu_Tenjin_%28Osaka_Kita-ku%29_Shrine_hdsr_S5_c01.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Ohatsu_Tenjin_%28Osaka_Kita-ku%29_Shrine_hdsr_S5_c01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 5328,
+      "original_height": 4000,
+      "subject": "露天神社（初天神）：Ohatsu Tenjin (Osaka Kita-ku) Shrine hdsr S5 c01.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-10.webp",
+      "bytes": 72166,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-11",
@@ -246,7 +476,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%28JPN-Osaka%29_Ebisubashi_2024-11-17.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/%28JPN-Osaka%29_Ebisubashi_2024-11-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "S5A-0043",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 6000,
+      "original_height": 3375,
+      "subject": "道頓堀戎橋與河岸：(JPN-Osaka) Ebisubashi 2024-11-17.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-11.webp",
+      "bytes": 61826,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-12",
@@ -268,7 +521,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A2018_Shinsaibashi_Shopping_Arcade%2C_Shinsaibashi_%2843477561214%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/2018_Shinsaibashi_Shopping_Arcade%2C_Shinsaibashi_%2843477561214%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Fabio Achilli from Milano, Italy",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 3024,
+      "original_height": 4032,
+      "subject": "心齋橋筋商店街：2018 Shinsaibashi Shopping Arcade, Shinsaibashi (43477561214).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-12.webp",
+      "bytes": 48000,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-13",
@@ -290,7 +566,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AKuromon_Market_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Kuromon_Market_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "DVMG",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1600,
+      "original_height": 1200,
+      "subject": "黑門市場：Kuromon Market - panoramio.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-13.webp",
+      "bytes": 48472,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-14",
@@ -313,7 +612,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADoutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%281%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Doutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "warabi hatogaya",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1540,
+      "original_height": 1155,
+      "subject": "法善寺與法善寺橫丁：Doutombori 法善寺横丁 - panoramio (1).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-14.webp",
+      "bytes": 29644,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-15",
@@ -335,7 +657,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ABronze_horse_statue_at_Namba_Yasaka_Shrine_-_2025.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Bronze_horse_statue_at_Namba_Yasaka_Shrine_-_2025.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Wvdp",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 7728,
+      "original_height": 5152,
+      "subject": "難波八阪神社：Bronze horse statue at Namba Yasaka Shrine - 2025.JPG",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-15.webp",
+      "bytes": 87132,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-16",
@@ -358,7 +703,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANanba_Parks_%2C_%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Nanba_Parks_%2C_%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "z tanuki",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2660,
+      "original_height": 900,
+      "subject": "難波 Parks：Nanba Parks , なんばパークス - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-16.webp",
+      "bytes": 42242,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-17",
@@ -381,7 +749,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADen-Den_Town%2C_Nipponbashi%2C_Osaka_-_Jul_12%2C_2023.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Den-Den_Town%2C_Nipponbashi%2C_Osaka_-_Jul_12%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Clemens Vasters",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 6960,
+      "original_height": 4640,
+      "subject": "日本橋電電城：Den-Den Town, Nipponbashi, Osaka - Jul 12, 2023.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-17.webp",
+      "bytes": 57364,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-18",
@@ -404,7 +795,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ATakoyaki_and_tea_by_nozawana_in_Amerikamura%2C_Osaka.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Takoyaki_and_tea_by_nozawana_in_Amerikamura%2C_Osaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "nozawana from Amerikamura, Shinsaibashi, Osaka",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 1024,
+      "original_height": 768,
+      "subject": "美國村三角公園周邊：Takoyaki and tea by nozawana in Amerikamura, Osaka.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-18.webp",
+      "bytes": 60488,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-19",
@@ -427,7 +841,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADAIMARU_Shinsaibashi_store_Osaka_Japan01-r.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/DAIMARU_Shinsaibashi_store_Osaka_Japan01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Oilstreet",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 4000,
+      "original_height": 3000,
+      "subject": "寶可夢中心 Osaka DX：DAIMARU Shinsaibashi store Osaka Japan01-r.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-19.webp",
+      "bytes": 62454,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-20",
@@ -449,7 +886,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A20190420osaka_03t.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/20190420osaka_03t.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "内閣官房内閣広報室",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 2000,
+      "original_height": 1260,
+      "subject": "難波豪華花月：20190420osaka 03t.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-20.webp",
+      "bytes": 52386,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-21",
@@ -472,7 +932,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%80%9A%E5%A4%A9%E9%96%A3_Tsutenkaku_Tower_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%E9%80%9A%E5%A4%A9%E9%96%A3_Tsutenkaku_Tower_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "iloverjoa",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2112,
+      "original_height": 2816,
+      "subject": "通天閣：通天閣 Tsutenkaku Tower - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-21.webp",
+      "bytes": 30888,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-22",
@@ -495,7 +978,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AJR%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E3%81%A8%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9_Tennoji_Sta._%5E_HARUKAS_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/JR%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E3%81%A8%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9_Tennoji_Sta._%5E_HARUKAS_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "iloverjoa",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2112,
+      "original_height": 2816,
+      "subject": "HARUKAS 300 展望台：JR天王寺駅とあべのハルカス Tennoji Sta. ^ HARUKAS - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-22.webp",
+      "bytes": 32910,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-23",
@@ -518,7 +1024,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ATennoji_zoo_entrance.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Tennoji_zoo_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sakai Yayoi",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 5663,
+      "original_height": 3397,
+      "subject": "天王寺動物園：Tennoji zoo entrance.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-23.webp",
+      "bytes": 38380,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-24",
@@ -540,7 +1069,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AZoo_%28Osaka_Tennoji-ku%29_Area_hdsr_S5_03.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Zoo_%28Osaka_Tennoji-ku%29_Area_hdsr_S5_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 5328,
+      "original_height": 4000,
+      "subject": "天芝廣場：Zoo (Osaka Tennoji-ku) Area hdsr S5 03.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-24.webp",
+      "bytes": 50828,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-25",
@@ -562,7 +1114,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AKeitakuen%2C_Osaka_-_DSC05771.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Keitakuen%2C_Osaka_-_DSC05771.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Daderot",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 4320,
+      "original_height": 3240,
+      "subject": "慶澤園：Keitakuen, Osaka - DSC05771.JPG",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-25.webp",
+      "bytes": 95066,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-26",
@@ -584,7 +1159,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A20250827_%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/20250827_%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Adece033090",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 3989,
+      "original_height": 2992,
+      "subject": "大阪市立美術館：20250827 大阪市立美術館.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-26.webp",
+      "bytes": 36004,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-27",
@@ -606,7 +1204,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AShitenno-ji_Temple_%40_Osaka_%2813382587705%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Shitenno-ji_Temple_%40_Osaka_%2813382587705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Guilhem Vellut from Annecy, France",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 2976,
+      "original_height": 3968,
+      "subject": "四天王寺：Shitenno-ji Temple @ Osaka (13382587705).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-27.webp",
+      "bytes": 45384,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-28",
@@ -629,7 +1250,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AIsshinji_%28Osaka_Tennoji-ku%29_hdsr_Temple_S5_002.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Isshinji_%28Osaka_Tennoji-ku%29_hdsr_Temple_S5_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 4000,
+      "original_height": 5328,
+      "subject": "一心寺：Isshinji (Osaka Tennoji-ku) hdsr Temple S5 002.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-28.webp",
+      "bytes": 69488,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-29",
@@ -652,7 +1296,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A3_Chome_Ebisuhigashi%2C_Naniwa-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_556-0002%2C_Japan_-_panoramio_%282%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/3_Chome_Ebisuhigashi%2C_Naniwa-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_556-0002%2C_Japan_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ESU",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1440,
+      "original_height": 1920,
+      "subject": "新世界將將橫丁：3 Chome Ebisuhigashi, Naniwa-ku, Ōsaka-shi, Ōsaka-fu 556-0002, Japan - panoramio (2).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-29.webp",
+      "bytes": 36698,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-30",
@@ -674,7 +1341,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ChingHua Chung",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 4000,
+      "original_height": 2672,
+      "subject": "SPAWORLD 世界大溫泉：快適空間 スパワールド 世界の大温泉 (11378331165).jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-30.webp",
+      "bytes": 44318,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-31",
@@ -697,7 +1387,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka_castle_%2C_%E5%A4%A7%E9%98%AA%E5%9F%8E_-_panoramio_%2840%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Osaka_castle_%2C_%E5%A4%A7%E9%98%AA%E5%9F%8E_-_panoramio_%2840%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "z tanuki",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2400,
+      "original_height": 1600,
+      "subject": "大阪城公園外苑：Osaka castle , 大阪城 - panoramio (40).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-31.webp",
+      "bytes": 63298,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-32",
@@ -720,7 +1433,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka-jo_Castle_Evening_2024-07.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Osaka-jo_Castle_Evening_2024-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Mr.ちゅらさん",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 4320,
+      "original_height": 3240,
+      "subject": "大阪城天守閣：Osaka-jo Castle Evening 2024-07.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-32.webp",
+      "bytes": 25368,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-33",
@@ -743,7 +1479,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A140923_Osaka_Museum_of_History_Osaka_Japan01s3.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/140923_Osaka_Museum_of_History_Osaka_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 2960,
+      "original_height": 4440,
+      "subject": "Kids Plaza Osaka 大阪兒童樂園：140923 Osaka Museum of History Osaka Japan01s3.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-33.webp",
+      "bytes": 43252,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-34",
@@ -766,7 +1525,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka_Tenmangu_Shrine_2026.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Osaka_Tenmangu_Shrine_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sakai Yayoi",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 5562,
+      "original_height": 4171,
+      "subject": "大阪歷史博物館：Osaka Tenmangu Shrine 2026.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-34.webp",
+      "bytes": 44024,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-35",
@@ -788,7 +1570,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ATenjinbashisuji_Shopping_Street_-_Jul_14%2C_2011.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Tenjinbashisuji_Shopping_Street_-_Jul_14%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Bytemarks",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 2592,
+      "original_height": 1936,
+      "subject": "和平大阪（大阪國際和平中心）：Tenjinbashisuji Shopping Street - Jul 14, 2011.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-35.webp",
+      "bytes": 61758,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-36",
@@ -811,7 +1616,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E4%BD%8F%E3%81%BE%E3%81%84%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%80%8C%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8%E3%80%8D_%2855089578247%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E4%BD%8F%E3%81%BE%E3%81%84%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%80%8C%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8%E3%80%8D_%2855089578247%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "nagi usano from Tokyo, Japan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 5472,
+      "original_height": 3648,
+      "subject": "造幣博物館：大阪市立住まいのミュージアム「大阪くらしの今昔館」 (55089578247).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-36.webp",
+      "bytes": 43344,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-37",
@@ -833,7 +1661,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E9%80%A0%E5%B9%A3%E5%B1%80.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/%E5%A4%A7%E9%98%AA%E5%B8%82%E9%80%A0%E5%B9%A3%E5%B1%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sense2000",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 4272,
+      "original_height": 2848,
+      "subject": "大阪天滿宮：大阪市造幣局.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-37.webp",
+      "bytes": 40424,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-38",
@@ -856,7 +1707,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka---2025-02-15_073.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Osaka---2025-02-15_073.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "RuinDig/Yuki Uchida",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 3648,
+      "original_height": 2736,
+      "subject": "天神橋筋商店街：Osaka---2025-02-15 073.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-38.webp",
+      "bytes": 55568,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-39",
@@ -879,7 +1753,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92%EF%BC%88%E5%A4%A7%E9%98%AA%E5%B8%82%EF%BC%89.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92%EF%BC%88%E5%A4%A7%E9%98%AA%E5%B8%82%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "QUBELEY WHITE",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 2592,
+      "original_height": 1944,
+      "subject": "大阪生活今昔館：中之島公園（大阪市）.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-39.webp",
+      "bytes": 36298,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-40",
@@ -901,7 +1798,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANakanoshima%2C_Osaka_City_Central_Public_Hall_-1_%28September_2009%29_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Nakanoshima%2C_Osaka_City_Central_Public_Hall_-1_%28September_2009%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ttshr1970",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2048,
+      "original_height": 1365,
+      "subject": "八軒家濱河岸：Nakanoshima, Osaka City Central Public Hall -1 (September 2009) - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-40.webp",
+      "bytes": 38586,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-41",
@@ -923,7 +1843,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka---2025-02-15_058.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Osaka---2025-02-15_058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "RuinDig/Yuki Uchida",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 3648,
+      "original_height": 2736,
+      "subject": "中之島公園玫瑰園：Osaka---2025-02-15 058.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-41.webp",
+      "bytes": 62448,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-42",
@@ -946,7 +1889,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A2020_%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/2020_%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Zhizhou Deng",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 5753,
+      "original_height": 3835,
+      "subject": "大阪市中央公會堂：2020 大阪市中央公会堂.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-42.webp",
+      "bytes": 71104,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-43",
@@ -968,7 +1934,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AAi13.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Ai13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "投稿者がファイル作成",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original_width": 1486,
+      "original_height": 1927,
+      "subject": "大阪府立中之島圖書館：Ai13.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-43.webp",
+      "bytes": 30206,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-44",
@@ -990,7 +1979,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_Museum_of_Oriental_Ceramics%2C_Osaka_Japan01-r.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/The_Museum_of_Oriental_Ceramics%2C_Osaka_Japan01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Oilstreet",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 5472,
+      "original_height": 3648,
+      "subject": "大阪市立東洋陶磁美術館：The Museum of Oriental Ceramics, Osaka Japan01-r.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-44.webp",
+      "bytes": 79974,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-45",
@@ -1012,7 +2024,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANakanoshima_Museum_of_Art%2C_Osaka.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Nakanoshima_Museum_of_Art%2C_Osaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sakai Yayoi",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 3811,
+      "original_height": 2541,
+      "subject": "大阪中之島美術館：Nakanoshima Museum of Art, Osaka.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-45.webp",
+      "bytes": 39506,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-46",
@@ -1034,7 +2069,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANMAO01s3200.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/NMAO01s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 2440,
+      "original_height": 3660,
+      "subject": "國立國際美術館：NMAO01s3200.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-46.webp",
+      "bytes": 49332,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-47",
@@ -1057,7 +2115,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%A7%91%E5%AD%A6%E9%A4%A8_%2822063453721%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%A7%91%E5%AD%A6%E9%A4%A8_%2822063453721%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "nobu3withfoxy from Iga,Mie, Japan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 2738,
+      "original_height": 1825,
+      "subject": "大阪市立科學館：大阪市立科学館 (22063453721).jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-47.webp",
+      "bytes": 41746,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-48",
@@ -1080,7 +2161,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AFukushima_-_panoramio_%2812%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Fukushima_-_panoramio_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "DVMG",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1600,
+      "original_height": 1200,
+      "subject": "福島聖天通商店街：Fukushima - panoramio (12).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-48.webp",
+      "bytes": 46184,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-49",
@@ -1102,7 +2206,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADOJIMA_RIVER_FORUM_Osaka_Japan01-r.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/DOJIMA_RIVER_FORUM_Osaka_Japan01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Oilstreet",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 2672,
+      "original_height": 4000,
+      "subject": "螢火蟲町堂島川河岸：DOJIMA RIVER FORUM Osaka Japan01-r.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-49.webp",
+      "bytes": 43038,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-50",
@@ -1125,7 +2252,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在本町・靱公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在本町・靱公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AUtsbo_Park_Osaka_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Utsbo_Park_Osaka_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "yuichiro anazawa",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 3680,
+      "original_height": 2760,
+      "subject": "靱公園：Utsbo Park Osaka - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-50.webp",
+      "bytes": 47394,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-51",
@@ -1149,7 +2299,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AJRWest-Universal_City_Station.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/JRWest-Universal_City_Station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Staka",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1024,
+      "original_height": 768,
+      "subject": "日本環球影城：JRWest-Universal City Station.JPG",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-51.webp",
+      "bytes": 20310,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-52",
@@ -1172,7 +2345,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AUniversal_CityWalk_Osaka.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Universal_CityWalk_Osaka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Terence Ong",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 1600,
+      "original_height": 1200,
+      "subject": "環球影城步行街大阪：Universal CityWalk Osaka.JPG",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-52.webp",
+      "bytes": 36630,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-53",
@@ -1195,7 +2391,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AKaiyu_Culturel_Museum%2C_gaikan.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kaiyu_Culturel_Museum%2C_gaikan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Saigen Jiro",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 6002,
+      "original_height": 3978,
+      "subject": "海遊館：Kaiyu Culturel Museum, gaikan.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-53.webp",
+      "bytes": 45640,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-54",
@@ -1218,7 +2437,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AFerris_Wheel_%28223575457%29.jpeg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Ferris_Wheel_%28223575457%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Foooomio",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2048,
+      "original_height": 1356,
+      "subject": "天保山大摩天輪：Ferris Wheel (223575457).jpeg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-54.webp",
+      "bytes": 55708,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-55",
@@ -1241,7 +2483,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AKentoshi-sen_Osaka_port_Japan01n.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kentoshi-sen_Osaka_port_Japan01n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 3990,
+      "original_height": 2660,
+      "subject": "天保山市場街：Kentoshi-sen Osaka port Japan01n.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-55.webp",
+      "bytes": 31950,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-56",
@@ -1264,7 +2529,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AFormer_Sumitomo_Warehouse_Osaka_Japan01s3.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Former_Sumitomo_Warehouse_Osaka_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 4050,
+      "original_height": 2700,
+      "subject": "GLION MUSEUM 大阪紅磚倉庫：Former Sumitomo Warehouse Osaka Japan01s3.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-56.webp",
+      "bytes": 42666,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-57",
@@ -1286,7 +2574,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka_Sakishima_2026.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Osaka_Sakishima_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sakai Yayoi",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 4032,
+      "original_height": 2268,
+      "subject": "咲洲宇宙塔展望台：Osaka Sakishima 2026.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-57.webp",
+      "bytes": 19880,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-58",
@@ -1309,7 +2620,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AATC_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/ATC_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "kajikawa",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1600,
+      "original_height": 1200,
+      "subject": "大阪南港 ATC 海濱廣場：ATC - panoramio.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-58.webp",
+      "bytes": 30028,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-59",
@@ -1331,7 +2665,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%8D%97%E6%B8%AF%E9%87%8E%E9%B3%A5%E5%9C%92PB130370.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/%E5%A4%A7%E9%98%AA%E5%8D%97%E6%B8%AF%E9%87%8E%E9%B3%A5%E5%9C%92PB130370.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Akiyoshi's Room",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original_width": 1280,
+      "original_height": 960,
+      "subject": "大阪南港野鳥園：大阪南港野鳥園PB130370.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-59.webp",
+      "bytes": 20628,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-60",
@@ -1354,7 +2711,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACaptainHarry_CaptainLine_Tenpozan_20040228.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/CaptainHarry_CaptainLine_Tenpozan_20040228.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Olegushka",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 2898,
+      "original_height": 1912,
+      "subject": "大阪樂高探索中心：CaptainHarry CaptainLine Tenpozan 20040228.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-60.webp",
+      "bytes": 53156,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-61",
@@ -1377,7 +2757,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A2_Minook%C5%8Den%2C_Minoo-shi%2C_%C5%8Csaka-fu_562-0002%2C_Japan_-_panoramio_%2815%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2_Minook%C5%8Den%2C_Minoo-shi%2C_%C5%8Csaka-fu_562-0002%2C_Japan_-_panoramio_%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "yokoyokoi",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 3648,
+      "original_height": 2736,
+      "subject": "箕面大瀑布與瀧道：2 Minookōen, Minoo-shi, Ōsaka-fu 562-0002, Japan - panoramio (15).jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-61.webp",
+      "bytes": 54510,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-62",
@@ -1399,7 +2802,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ARyuanji_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ryuanji_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "hajime",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 3264,
+      "original_height": 2448,
+      "subject": "瀧安寺：Ryuanji - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-62.webp",
+      "bytes": 90482,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-63",
@@ -1421,7 +2847,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ABridge_at_Katsuo-ji_Osaka_Japan_by_Don_Ramey_Logan.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Bridge_at_Katsuo-ji_Osaka_Japan_by_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Don Ramey Logan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 11648,
+      "original_height": 8736,
+      "subject": "勝尾寺：Bridge at Katsuo-ji Osaka Japan by Don Ramey Logan.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-63.webp",
+      "bytes": 51542,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-64",
@@ -1444,7 +2893,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan08s3.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan08s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 4912,
+      "original_height": 3264,
+      "subject": "萬博紀念公園自然文化園：131116 Expo Commemoration Park Suita Osaka pref Japan08s3.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-64.webp",
+      "bytes": 77894,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-65",
@@ -1467,7 +2939,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan01s3.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 4560,
+      "original_height": 3040,
+      "subject": "太陽之塔內部：131116 Expo Commemoration Park Suita Osaka pref Japan01s3.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-65.webp",
+      "bytes": 105984,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-66",
@@ -1489,7 +2984,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANational_Museum_of_Ethnology_20201109_01.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/National_Museum_of_Ethnology_20201109_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "先従隗始",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 3456,
+      "original_height": 4608,
+      "subject": "國立民族學博物館：National Museum of Ethnology 20201109 01.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-66.webp",
+      "bytes": 62452,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-67",
@@ -1512,7 +3030,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANifrel%2C_Expocity%2C_Suita%2C_Osaka_-_Apr_12%2C_2019.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Nifrel%2C_Expocity%2C_Suita%2C_Osaka_-_Apr_12%2C_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Dick Thomas Johnson",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 6000,
+      "original_height": 4000,
+      "subject": "NIFREL 生物感性博物館：Nifrel, Expocity, Suita, Osaka - Apr 12, 2019.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-67.webp",
+      "bytes": 24804,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-68",
@@ -1535,7 +3076,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AEXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/EXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "MIKI Yoshihito from Sapporo City, Hokkaido, Japan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 5472,
+      "original_height": 3077,
+      "subject": "LaLaport EXPOCITY：EXPOCITY - Osaka Wheel 123m! (33110502333).jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-68.webp",
+      "bytes": 30920,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-69",
@@ -1558,7 +3122,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AMomofuku_Ando_Instant_Ramen_Museum_%2811369666834%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Momofuku_Ando_Instant_Ramen_Museum_%2811369666834%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "chee.hong",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 2848,
+      "original_height": 4288,
+      "subject": "日清杯麵博物館 大阪池田：Momofuku Ando Instant Ramen Museum (11369666834).jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-69.webp",
+      "bytes": 25180,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-70",
@@ -1580,7 +3167,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AIkeda_Suigetsu_Park.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Ikeda_Suigetsu_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Fishytailstales",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 8160,
+      "original_height": 6144,
+      "subject": "五月山公園：Ikeda Suigetsu Park.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-70.webp",
+      "bytes": 60264,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-71",
@@ -1602,7 +3212,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AA_festival_at_the_Sumiyoshi_Shrine.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/A_festival_at_the_Sumiyoshi_Shrine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Unknown artistUnknown artist",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original_width": 5600,
+      "original_height": 3295,
+      "subject": "住吉大社：A festival at the Sumiyoshi Shrine.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-71.webp",
+      "bytes": 51308,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-72",
@@ -1625,7 +3258,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_03.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 5328,
+      "original_height": 4000,
+      "subject": "teamLab 植物園大阪：Nagai Botanical Garden (Osaka Higashisumiyoshi-ku) Park hdsr S5 03.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-72.webp",
+      "bytes": 72300,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-73",
@@ -1648,7 +3304,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_001.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 5328,
+      "original_height": 4000,
+      "subject": "大阪市立自然史博物館：Nagai Botanical Garden (Osaka Higashisumiyoshi-ku) Park hdsr S5 001.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-73.webp",
+      "bytes": 24762,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-74",
@@ -1671,7 +3350,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADaisen-park-1-r.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Daisen-park-1-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Oilstreet",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 4224,
+      "original_height": 2376,
+      "subject": "大仙公園：Daisen-park-1-r.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-74.webp",
+      "bytes": 52578,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-75",
@@ -1694,7 +3396,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AMozu_Mounded_Tombs_Visitor_Center%2C_Sakai_-_Jan_17%2C_2023.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Mozu_Mounded_Tombs_Visitor_Center%2C_Sakai_-_Jan_17%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "xiquinhosilva",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 2560,
+      "original_height": 1703,
+      "subject": "百舌鳥古墳群遊客中心與大仙陵古墳外圍：Mozu Mounded Tombs Visitor Center, Sakai - Jan 17, 2023.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-75.webp",
+      "bytes": 45814,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-76",
@@ -1716,7 +3441,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASakai_City_Hall_2024.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Sakai_City_Hall_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sakai Yayoi",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 5712,
+      "original_height": 4284,
+      "subject": "堺利晶之杜：Sakai City Hall 2024.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-76.webp",
+      "bytes": 44886,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-77",
@@ -1738,7 +3486,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%B2%B8%E5%92%8C%E7%94%B0%E5%9F%8E_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/%E5%B2%B8%E5%92%8C%E7%94%B0%E5%9F%8E_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "田附宏秀",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 1280,
+      "original_height": 960,
+      "subject": "岸和田城：岸和田城 - panoramio.jpg",
+      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "kind": "real",
+      "url": "assets/locations/osaka-77.webp",
+      "bytes": 47832,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-78",
@@ -1760,7 +3531,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ARinku_premium_outlets01s3200.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Rinku_premium_outlets01s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 3872,
+      "original_height": 2592,
+      "subject": "臨空城 Premium Outlets：Rinku premium outlets01s3200.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-78.webp",
+      "bytes": 50222,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-79",
@@ -1782,7 +3576,30 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在枚方一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在枚方一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHirakata-koen-STA_West-Gate.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Hirakata-koen-STA_West-Gate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "MaedaAkihiko",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 2540,
+      "original_height": 1693,
+      "subject": "枚方公園遊樂園：Hirakata-koen-STA West-Gate.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-79.webp",
+      "bytes": 48378,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   },
   {
     "id": "osaka-80",
@@ -1805,6 +3622,29 @@
     ],
     "checked_at": "2026-12-10",
     "public_pick": true,
-    "dining_hint": "可在東大阪一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。"
+    "dining_hint": "可在東大阪一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
+    "image": {
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AWestward_view_over_Higashiosaka_and_Osaka_from_the_Kintetsu-Nara_Line%2C_2016.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Westward_view_over_Higashiosaka_and_Osaka_from_the_Kintetsu-Nara_Line%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "DimiTalen",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 5942,
+      "original_height": 3530,
+      "subject": "司馬遼太郎紀念館：Westward view over Higashiosaka and Osaka from the Kintetsu-Nara Line, 2016.jpg",
+      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "kind": "real",
+      "url": "assets/locations/osaka-80.webp",
+      "bytes": 41676,
+      "width": 640,
+      "height": 360,
+      "downloaded_at": "2026-12-14",
+      "crop": "cover",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    }
   }
 ]
