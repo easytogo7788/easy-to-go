@@ -84,12 +84,12 @@
     <section class="wrap section" id="explore" aria-labelledby="explore-title">
       <p class="eyebrow">01 / EXPLORE JAPAN</p><h2 id="explore-title">這次，想怎麼玩？</h2>
       <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"><button type="button" class="button primary" data-browse-city="東京" aria-pressed="true">東京</button><button type="button" class="button quiet" data-browse-city="大阪" aria-pressed="false">大阪</button></div>
+      <p id="browseCityNote" class="fine browse-city-note" role="status" hidden></p>
       <div class="panel planning-tools">
         <div class="planning-controls">
-          <label>先選要規劃的天數<select id="planningDay" disabled></select></label>
+          <label>目前排程目標<select id="planningDay" disabled></select></label>
           <button type="button" class="button quiet" id="addPlanningDay" hidden>＋ 新增一天</button>
         </div>
-        <p class="fine">點卡片上的「加入行程」，會直接加入目前規劃的天數。</p>
       </div>
       <p id="filterHint">選一個主標籤，或先瀏覽編輯精選。輔助標籤只調整排序，不會排除符合主標籤的地點。</p>
       <p class="filter-label" id="mainTagLabel">主標籤（單選）</p>
@@ -102,6 +102,7 @@
       </div>
       <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span></div>
       <p class="fine">依編輯推薦排序，不代表人氣排名。開放資訊與預約請以官方公告為準。</p>
+      <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>
       <div id="cards" class="cards"></div>
       <button type="button" class="button quiet show-more" id="showMore" aria-controls="cards" hidden>查看更多</button>
     </section>
@@ -110,7 +111,6 @@
       <p>相鄰兩站之間可跳轉 Google Maps 查路線；本站不提供即時交通或路程時間。</p>
       <details id="tripSettings" class="panel trip-settings"><summary>旅程設定（日期、城市、航班與住宿）</summary></details>
       <section class="panel saved-panel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
-      <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>
       <div class="panel share-banner" id="shareBanner" role="region" aria-label="匯入分享行程" hidden>
         <p id="shareBannerText"></p>
         <div class="plan-actions">
