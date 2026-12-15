@@ -444,6 +444,7 @@
     }
     if (options.selectHero && wasEmptyTrip) renderPlan();
     else syncBrowseCityUI();
+    renderSeasonalRadar();
     filterChanged();
   }
   function selectDay(day) {
@@ -544,7 +545,7 @@
     $('#navcount').textContent = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
     $('#savedCount').textContent=state.saved.length;
     $('#savedDockCount').textContent=state.saved.length;
-    for (const btn of document.querySelectorAll('.favorite-toggle[data-save], .postcard-save[data-save]')) {
+    for (const btn of document.querySelectorAll('.favorite-toggle[data-save], .postcard-save[data-save], .radar-save[data-save]')) {
       const saved = state.saved.includes(btn.dataset.save);
       const place = byId.get(btn.dataset.save);
       btn.textContent = saved ? '♥' : '♡';
@@ -829,6 +830,19 @@
       renderSeasonalRadar();
     });
     $('#seasonalPanel')?.addEventListener('click', async e => {
+      const saveId = e.target.closest('[data-save]')?.dataset.save;
+      if (saveId) {
+        state.saved = state.saved.includes(saveId) ? state.saved.filter(id => id !== saveId) : [...state.saved, saveId];
+        commit(state.saved.includes(saveId) ? '已加入收藏。' : '已移出收藏。');
+        renderPlan();
+        return;
+      }
+      const addId = e.target.closest('[data-radar-add]')?.dataset.radarAdd;
+      if (addId) {
+        const p = byId.get(addId);
+        if (p?.public_pick) requestPlaceAdd(p);
+        return;
+      }
       const cid = e.target.closest('[data-radar-city]')?.dataset.radarCity;
       if (!cid) return;
       const target = cityById.get(cid);
@@ -1104,13 +1118,78 @@
     if (maxM - minM > 6) return month >= maxM || month <= minM;
     return month >= Math.max(1, minM - 1) && month <= maxM;
   }
+  function seasonalSpotPicks(cityObj, catId) {
+    if (!cityObj) return [];
+    const list = places.filter(p => p.city === cityObj.name_zh_hant && p.public_pick);
+    if (!list.length) return [];
+    const patterns = {
+      autumn: /紅葉|楓|銀杏|秋|夜楓/,
+      sakura: /櫻|桜|花見|花筏|春/,
+      fireworks: /花火|煙火|祭|夏|海|夜景/,
+      concerts: /巨蛋|夜景|夜市|街區|購物|宵夜/,
+    };
+    const re = patterns[catId] || patterns.autumn;
+    const featuredIdx = new Map((cityObj.featured_ids || []).map((id, i) => [id, i]));
+    const score = p => {
+      let s = 0;
+      if (re.test(p.seasonal_note || '')) s += 6;
+      if (re.test(`${p.name_zh_hant} ${p.reason || ''}`)) s += 3;
+      if (catId === 'concerts' && (p.evening_activity || (p.tags || []).includes('美食街區') || (p.tags || []).includes('夜景・展望台'))) s += 4;
+      if (catId === 'fireworks' && p.evening_activity) s += 2;
+      if (p.seasonal_note) s += 1;
+      if (featuredIdx.has(p.id)) s += 1;
+      return s;
+    };
+    return [...list].sort((a, b) => score(b) - score(a) || (featuredIdx.get(a.id) ?? 99) - (featuredIdx.get(b.id) ?? 99)).slice(0, 4);
+  }
   function renderSeasonalRadar() {
     const tabsEl = $('#seasonalTabs'), panelEl = $('#seasonalPanel');
     if (!tabsEl || !panelEl || !seasonalData?.categories?.length) return;
     const cats = seasonalData.categories;
     const current = cats.find(c => c.id === activeSeasonalTab) || cats[0];
     const nowMonth = new Date().getMonth() + 1;
+    const selectedCityObj = browseCity ? cityByName.get(browseCity) : null;
+    const selectedCid = selectedCityObj?.id || '';
     tabsEl.innerHTML = cats.map(cat => `<button type="button" class="button quiet seasonal-tab" data-seasonal-tab="${esc(cat.id)}" aria-pressed="${cat.id === current.id}">${esc(cat.icon)} ${esc(cat.title.replace(/（.*?）/g,''))}</button>`).join('');
+    let citySpotlightHtml = '';
+    if (selectedCityObj) {
+      const picks = seasonalSpotPicks(selectedCityObj, current.id);
+      const pickTitles = {
+        autumn: `${selectedCityObj.name_zh_hant}賞楓・銀杏推薦地點`,
+        sakura: `${selectedCityObj.name_zh_hant}賞櫻・春遊推薦地點`,
+        fireworks: `${selectedCityObj.name_zh_hant}夏夜・祭典順遊推薦`,
+        concerts: `${selectedCityObj.name_zh_hant}看演出前後・宵夜夜景推薦`,
+      };
+      const pickHeading = pickTitles[current.id] || `${selectedCityObj.name_zh_hant}推薦地點`;
+      const matchedWin = (current.city_windows || []).find(w => w.city_id === selectedCid);
+      const matchedEvents = (current.events || []).filter(ev => ev.city_id === selectedCid);
+      const matchedVenues = (current.venues || []).filter(v => v.city_id === selectedCid);
+      const summaryLine = matchedWin
+        ? `<p class="fine"><strong>${esc(selectedCityObj.name_zh_hant)}例年最佳期：${esc(matchedWin.peak_window)}</strong> — ${esc(matchedWin.highlights)}</p>`
+        : matchedEvents.length
+          ? `<p class="fine"><strong>${esc(selectedCityObj.name_zh_hant)}對應煙火：</strong>${matchedEvents.map(e => `${esc(e.name)}（${esc(e.typical_month)}）`).join('、')}</p>`
+          : matchedVenues.length
+            ? `<p class="fine"><strong>${esc(selectedCityObj.name_zh_hant)}主力演出場館：</strong>${matchedVenues.map(v => esc(v.name)).join('、')}</p>`
+            : `<p class="fine">已同步連動你上方選擇的「${esc(selectedCityObj.name_zh_hant)}」，以下為這座城市適合搭配的順遊地點。</p>`;
+      const spotCards = picks.map(p => {
+        const saved = state?.saved?.includes(p.id);
+        return `<article class="radar-spot">
+          ${p.image?.url ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt="">` : ''}
+          <div class="radar-spot-body">
+            <strong>${esc(p.name_zh_hant)}</strong>
+            <span class="fine">${esc(p.area)}</span>
+            ${p.seasonal_note ? `<span class="radar-spot-note">${esc(p.seasonal_note)}</span>` : ''}
+            <div class="radar-spot-actions">
+              <button type="button" class="button quiet radar-save${saved ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-pressed="${Boolean(saved)}">${saved ? '♥' : '♡'}</button>
+              <button type="button" class="button primary seasonal-btn" data-radar-add="${esc(p.id)}">＋ 加入行程</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      citySpotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 連動目前目的地：${esc(selectedCityObj.name_zh_hant)}</span><h3 style="margin:0;font-size:1.05rem">${esc(pickHeading)}</h3></div>${summaryLine}${spotCards ? `<div class="radar-spot-grid">${spotCards}</div>` : ''}</div>`;
+    } else {
+      citySpotlightHtml = '<p class="fine seasonal-link-hint">💡 在上方先選好目的地，這裡會自動把該城市的季節情報與 4 個必訪景點排在最前面。</p>';
+    }
     const officialHtml = (current.official_links || []).length
       ? `<div class="seasonal-officials"><p class="filter-label">官方即時預報／售票查詢入口</p><div class="seasonal-link-row">${current.official_links.map(l => `<a class="seasonal-official-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(l.name)} ↗</strong><span>${esc(l.note || '')}</span></a>`).join('')}</div></div>`
       : '';
@@ -1119,31 +1198,40 @@
     const liveHtml = liveCat
       ? `<div class="panel seasonal-live-box"><div class="seasonal-card-head"><p class="filter-label" style="margin:0">${current.id === 'concerts' ? '🎤 近期日本演唱會・巡演快訊' : '📡 當季最新情報快訊'}</p><span class="seasonal-window">${esc(liveCat.cadence_label || '')}</span>${liveCat.synced_at ? `<span class="fine">更新：${esc(liveCat.synced_at)}</span>` : ''}</div>${liveItems.length ? `<ul class="seasonal-live-list">${liveItems.slice(0, 8).map(item => `<li>${external(item.url, item.title)} <span class="fine">· ${esc(item.source || '')}${item.published_at ? ` · ${esc(item.published_at)}` : ''}</span></li>`).join('')}</ul>` : `<p class="fine" style="margin:.35rem 0 0">${liveCat.active ? '目前尚無最新快訊，請直接點上方官方入口查看即時公告。' : '目前非本季高峰期（將於當季自動每週同步），可先參考下方例年花期規劃行程。'}</p>`}</div>`
       : '';
+    const prioritizeSelected = arr => selectedCid
+      ? [...arr].sort((a, b) => Number(b.city_id === selectedCid) - Number(a.city_id === selectedCid))
+      : arr;
     let cardsHtml = '';
     if (Array.isArray(current.city_windows) && current.city_windows.length) {
-      cardsHtml = `<div class="seasonal-grid">${current.city_windows.map(w => {
+      cardsHtml = `<div class="seasonal-grid">${prioritizeSelected(current.city_windows).map(w => {
         const hasCity = cityById.has(w.city_id);
+        const isSel = selectedCid && w.city_id === selectedCid;
         const activeBadge = isWindowActiveNow(w.peak_window, nowMonth) ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '';
-        return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(w.city)}</h4><span class="seasonal-window">${esc(w.peak_window)}</span>${activeBadge}</div><p>${esc(w.highlights)}</p><div class="seasonal-card-actions">${w.official_region_url ? external(w.official_region_url, '查官方實況 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(w.city_id)}">去排${esc(cityById.get(w.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+        const selBadge = isSel ? '<span class="seasonal-selected-pill">目前所選</span>' : '';
+        return `<article class="panel seasonal-card${isSel ? ' is-selected' : ''}"><div class="seasonal-card-head"><h4>${esc(w.city)}</h4><span class="seasonal-window">${esc(w.peak_window)}</span>${selBadge}${activeBadge}</div><p>${esc(w.highlights)}</p><div class="seasonal-card-actions">${w.official_region_url ? external(w.official_region_url, '查官方實況 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(w.city_id)}">去排${esc(cityById.get(w.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
       }).join('')}</div>`;
     } else if (Array.isArray(current.events) && current.events.length) {
-      cardsHtml = `<div class="seasonal-grid">${current.events.map(ev => {
+      cardsHtml = `<div class="seasonal-grid">${prioritizeSelected(current.events).map(ev => {
         const hasCity = cityById.has(ev.city_id);
+        const isSel = selectedCid && ev.city_id === selectedCid;
         const activeBadge = isWindowActiveNow(ev.typical_month, nowMonth) ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '';
+        const selBadge = isSel ? '<span class="seasonal-selected-pill">目前所選</span>' : '';
         const mapUrl = ev.map_query ? T.search(ev.map_query, cityById.get(ev.city_id)?.map_provider || 'google') : '';
-        return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(ev.name)}</h4><span class="seasonal-window">${esc(ev.typical_month)}</span>${activeBadge}</div><p class="fine">${esc(ev.region)} · ${esc(ev.scale)}</p><p><strong>搶席／卡位：</strong>${esc(ev.booking_tip)}</p><p><strong>散場避塞：</strong>${esc(ev.transit_tip)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看會場地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(ev.city_id)}">去排${esc(cityById.get(ev.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+        return `<article class="panel seasonal-card${isSel ? ' is-selected' : ''}"><div class="seasonal-card-head"><h4>${esc(ev.name)}</h4><span class="seasonal-window">${esc(ev.typical_month)}</span>${selBadge}${activeBadge}</div><p class="fine">${esc(ev.region)} · ${esc(ev.scale)}</p><p><strong>搶席／卡位：</strong>${esc(ev.booking_tip)}</p><p><strong>散場避塞：</strong>${esc(ev.transit_tip)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看會場地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(ev.city_id)}">去排${esc(cityById.get(ev.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
       }).join('')}</div>`;
     } else if (Array.isArray(current.venues) && current.venues.length) {
-      cardsHtml = `<div class="seasonal-grid">${current.venues.map(v => {
+      cardsHtml = `<div class="seasonal-grid">${prioritizeSelected(current.venues).map(v => {
         const hasCity = cityById.has(v.city_id);
+        const isSel = selectedCid && v.city_id === selectedCid;
+        const selBadge = isSel ? '<span class="seasonal-selected-pill">目前所選</span>' : '';
         const mapUrl = v.map_query ? T.search(v.map_query, cityById.get(v.city_id)?.map_provider || 'google') : '';
-        return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span></div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+        return `<article class="panel seasonal-card${isSel ? ' is-selected' : ''}"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span>${selBadge}</div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
       }).join('')}</div>`;
     }
     const tipsHtml = (current.tips || []).length
       ? `<div class="panel seasonal-tips"><p class="filter-label">行前實戰提醒</p><ul>${current.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`
       : '';
-    panelEl.innerHTML = `<p class="fine seasonal-subtitle">${esc(current.subtitle || '')}</p>${officialHtml}${liveHtml}${cardsHtml}${tipsHtml}`;
+    panelEl.innerHTML = `<p class="fine seasonal-subtitle">${esc(current.subtitle || '')}</p>${citySpotlightHtml}${officialHtml}${liveHtml}${cardsHtml}${tipsHtml}`;
   }
   async function init() {
     const readCatalog = async file => {
