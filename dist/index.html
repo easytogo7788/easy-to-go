@@ -25,11 +25,11 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <div class="page-scroll" tabindex="0" role="region" aria-label="日本自由行內容">
+  <div class="page-scroll" tabindex="0" role="region" aria-label="自由行規劃內容">
   <div id="top"></div>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="#top"><img class="brand-logo" src="assets/logo-192.png" width="32" height="32" alt=""> Easy to Go</a>
-    <div class="planning-status" role="status"><strong id="planningStatus">正在規劃：第 1 天</strong> · <span id="planningCity">東京</span></div>
+    <div class="planning-status" role="status"><strong id="planningStatus">正在規劃</strong> · <span id="planningCity">尚未選擇目的地</span></div>
   </div></header>
   <main>
     <section class="hero wrap" aria-labelledby="title">
@@ -81,12 +81,12 @@
         <p class="fine" id="allocationSummary">先選日期，再安排 1 個或多個城市與天數。</p>
         <details class="flight" id="flightFields">
           <summary>航班與住宿（選填）</summary>
-          <p class="fine">航班日期與時間請按日本當地時間填寫。</p>
+          <p class="fine">航班日期與時間請按目的地當地時間填寫。</p>
           <div class="form-grid">
-            <label>日本抵達機場<select name="arrivalAirport" id="arrivalAirport"><option value="">請選擇</option></select></label>
+            <label>抵達機場<select name="arrivalAirport" id="arrivalAirport"><option value="">請選擇</option></select></label>
             <label>落地日期與時間<input type="datetime-local" name="landing" id="landing"></label>
             <label>去程航班號<input name="flightOut" id="flightOut" maxlength="20" placeholder="例如 BR 198"></label>
-            <label>日本回程出發機場<select name="departureAirport" id="departureAirport"><option value="">請選擇</option></select></label>
+            <label>回程出發機場<select name="departureAirport" id="departureAirport"><option value="">請選擇</option></select></label>
             <label>回程起飛日期與時間<input type="datetime-local" name="departure" id="departure"></label>
             <label>回程航班號<input name="flightBack" id="flightBack" maxlength="20" placeholder="例如 BR 197"></label>
           </div>
@@ -103,7 +103,7 @@
       </form>
     </section>
     <section class="wrap section" id="explore" aria-labelledby="explore-title">
-      <p class="eyebrow">01 / EXPLORE JAPAN</p><h2 id="explore-title">這次，想怎麼玩？</h2>
+      <p class="eyebrow">01 / EXPLORE DESTINATIONS</p><h2 id="explore-title">這次，想怎麼玩？</h2>
       <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"></div>
       <p class="fine city-roadmap-note">目的地城市正在陸續規劃中，請給我們一點時間，也歡迎<span data-submit-place>投稿你喜歡的目的地</span>。</p>
       <p id="browseCityNote" class="fine browse-city-note" role="status" hidden></p>
@@ -129,7 +129,7 @@
         <div id="accessFilters" class="filters" role="group" aria-label="交通方式篩選" hidden><button type="button" data-access="" aria-pressed="true">全部交通</button><button type="button" data-access="transit" aria-pressed="false">🚝 不自駕可達</button><button type="button" data-access="driving" aria-pressed="false">🚗 自駕推薦</button></div>
       </details>
       <section id="routesSection" aria-labelledby="routesTitle" hidden><div class="results-head"><h3 id="routesTitle">精選半日遊路線</h3></div><div id="routeCards" class="route-cards"></div></section>
-      <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中…</span><div class="sort-toggle" role="group" aria-label="排序方式"><button type="button" class="button quiet" data-ranking-sort="editorial" aria-pressed="true">編輯精選</button><button type="button" class="button quiet" data-ranking-sort="popularity" aria-pressed="false">部落客熱度</button></div></div>
+      <div class="results-head"><h3 id="resultTitle">先選一個目的地城市</h3><span id="resultCount" role="status">尚未選擇</span><div class="sort-toggle" role="group" aria-label="排序方式"><button type="button" class="button quiet" data-ranking-sort="editorial" aria-pressed="true">編輯精選</button><button type="button" class="button quiet" data-ranking-sort="popularity" aria-pressed="false">部落客熱度</button></div></div>
       <p id="rankingAttribution" class="fine" hidden></p>
       <details class="ranking-explainer"><summary>熱度怎麼算？</summary><p>每週自動掃描台灣自由行部落客公開文章，以近一年權重加權計算；每位部落客對同一地點最多計 1 票，僅統計公開提及次數，不含商業業配。</p></details>
       <p class="fine">編輯精選維持主題與區域多樣性；部落客熱度依近期獨立部落客更新整理。開放資訊與預約請以官方公告為準。</p>

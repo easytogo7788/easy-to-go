@@ -159,7 +159,7 @@
     line.hidden = false;
   }
   function renderRoutes() {
-    const active = !(mainTag || searchQuery || areaFilter);
+    const active = Boolean(browseCity) && !(mainTag || searchQuery || areaFilter);
     const section = $('#routesSection');
     section.hidden = !active;
     if (!active) return;
@@ -178,6 +178,13 @@
   }
   function renderCards(append = false) {
     if (!append) renderRoutes();
+    if (!browseCity) {
+      $('#resultTitle').textContent = '先選一個目的地城市';
+      $('#resultCount').textContent = '尚未選擇';
+      $('#cards').innerHTML = '<div class="postcard-empty" style="grid-column:1 / -1">✈︎ 點選上方任一城市（日本或首爾），就能立刻查看該城市的精選路線與景點。</div>';
+      $('#showMore').hidden = true;
+      return;
+    }
     const found = matchingPlaces();
     const dining = T.nearbyDiningMatches(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
     const otherCity = cities.find(city => city.name_zh_hant !== browseCity && loadedCities.has(city.id))?.name_zh_hant || '';
@@ -236,7 +243,7 @@
     });
     const count = tripCount();
     if (count && [tr.landing, tr.departure].some(t => t && (t.slice(0,10) < tr.start || t.slice(0,10) > tr.end))) {
-      flight.push('<p class="feedback">有航班日期不在旅程日期內，請核對日本當地日期。</p>');
+      flight.push('<p class="feedback">有航班日期不在旅程日期內，請核對目的地當地日期。</p>');
     } else if (!hasDates() && (tr.landing || tr.departure)) {
       flight.push('<p class="feedback">設定出發與回程日期後，航班會出現在對應行程天數。</p>');
     }
@@ -283,19 +290,32 @@
     renderPlan();
     $(`[data-meal="${meal}"] input`).focus({preventScroll:true});
   }
+  function isCityUnpicked() {
+    return !heroChosenCity && !T.hasUserData(state);
+  }
   function renderPlanningDay() {
     const status = $('#planningStatus');
+    const select = $('#planningDay');
+    const addPlanBtn = $('#addPlanningDay');
+    if (isCityUnpicked()) {
+      status.textContent = '正在規劃';
+      $('#planningCity').textContent = '尚未選擇目的地';
+      select.innerHTML = '<option value="0">先點選上方城市</option>';
+      select.disabled = true;
+      for (const button of [$('#addDay'), addPlanBtn]) {
+        button.hidden = true;
+      }
+      return;
+    }
     const label = `正在規劃：第 ${state.day+1} 天`;
     $('#planningCity').textContent = currentCity();
     if (status.textContent !== label) status.textContent = label;
-    const select = $('#planningDay');
     select.innerHTML = dayOptions(state.day,wantDays());
     select.disabled = false;
-    for (const button of [$('#addDay'),$('#addPlanningDay')]) {
+    for (const button of [$('#addDay'),addPlanBtn]) {
       button.hidden = hasDates();
       button.disabled = wantDays() >= T.MAX_DAYS;
     }
-    const addPlanBtn = $('#addPlanningDay');
     if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
   function currentSeasonKey() {
@@ -395,20 +415,25 @@
     }
     const note = $('#browseCityNote');
     if (note && state) {
-      const mismatch = browseCity !== currentCity();
+      const mismatch = Boolean(browseCity) && !isCityUnpicked() && browseCity !== currentCity();
       note.hidden = !mismatch;
       note.textContent = mismatch
         ? `目前正在逛「${browseCity}」，但排程目標為第 ${state.day+1} 天・${currentCity()}；可直接點「＋ 新增 1 天${browseCity}」或「收藏」。`
         : '';
     }
     const addPlanBtn = $('#addPlanningDay');
-    if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
+    if (addPlanBtn && browseCity) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
   async function setBrowseCity(city, options = {}) {
     if (!cityByName.has(city)) return;
     await loadCity(cityByName.get(city).id);
     const changedHero = Boolean(options.selectHero) && heroChosenCity !== city;
+    const wasEmptyTrip = state && !T.hasUserData(state);
     if (options.selectHero) heroChosenCity = city;
+    if (options.selectHero && wasEmptyTrip) {
+      state.trip.cityPlan = [{city, days: state.days.length}];
+      syncFormFromState();
+    }
     browseCity=city; shownCity=city; areaFilter='';
     const mismatchBox = $('#cityMismatch'); if (mismatchBox) mismatchBox.hidden = true;
     const areas=[...new Set(currentPlaces().map(p=>p.planning_area))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
@@ -417,7 +442,8 @@
       renderBoardingPass(heroChosenCity, changedHero);
       renderHeroPostcards(heroChosenCity);
     }
-    syncBrowseCityUI();
+    if (options.selectHero && wasEmptyTrip) renderPlan();
+    else syncBrowseCityUI();
     filterChanged();
   }
   function selectDay(day) {
@@ -510,7 +536,7 @@
   function renderPlan() {
     renderPlanningDay();
     const city = currentCity();
-    if (shownCity!==browseCity) setBrowseCity(browseCity);
+    if (browseCity && shownCity!==browseCity) setBrowseCity(browseCity);
     else syncBrowseCityUI();
     const tr = state.trip;
     const items = state.days[state.day];
@@ -531,7 +557,8 @@
     $('#days').innerHTML = state.days.map((items,i) => {
       const day = i < (tripCount() || 0) ? T.dateAt(tr.start,i) : '';
       const placesCount = items.filter(item => !T.isMeal(item)).length;
-      return `<button type="button" data-day="${i}" data-city="${T.dayCity(tr,i)}" aria-pressed="${state.day===i}">第 ${i+1} 天 · ${T.dayCity(tr,i)}${day ? ' · '+day : ''}（${placesCount} 個地點）</button>`;
+      const dayLabelCity = isCityUnpicked() ? '尚未選目的地' : T.dayCity(tr,i);
+      return `<button type="button" data-day="${i}" data-city="${esc(dayLabelCity)}" aria-pressed="${state.day===i}">第 ${i+1} 天 · ${esc(dayLabelCity)}${day ? ' · '+day : ''}（${placesCount} 個地點）</button>`;
     }).join('');
     if (hadFocus) $(`#days [data-day="${state.day}"]`).focus({preventScroll:true});
     for (const button of document.querySelectorAll('[data-add-meal]')) {
@@ -1151,8 +1178,12 @@
     state = T.restoreState(saved,catalog);
     const cityParam = (new URLSearchParams(location.search).get('city') || '').trim().toLowerCase();
     const matchedCity = cities.find(c => c.id === cityParam || c.name_zh_hant === cityParam);
-    if (matchedCity) await loadCity(matchedCity.id);
-    browseCity = matchedCity?.name_zh_hant || T.cityPlan(state.trip)[0]?.city || cities[0]?.name_zh_hant || '';
+    if (matchedCity) {
+      await loadCity(matchedCity.id);
+      if (!T.hasUserData(state)) state.trip.cityPlan = [{city: matchedCity.name_zh_hant, days: state.days.length}];
+    }
+    browseCity = matchedCity?.name_zh_hant || (T.hasUserData(state) ? (T.cityPlan(state.trip)[0]?.city || cities[0]?.name_zh_hant || '') : '');
+    heroChosenCity = browseCity;
     // Discovery comes first on mobile; keep the complete setup form inside My Itinerary.
     $('#tripSettings').append($('#start'));
     $('#start').hidden=false;
@@ -1195,7 +1226,6 @@
         return `<div class="hero-country-group">${label}<div class="hero-dests">${btns}</div></div>`;
       }).join('');
     }
-    heroChosenCity = matchedCity ? matchedCity.name_zh_hant : (T.hasUserData(state) ? browseCity : '');
     renderBoardingPass(heroChosenCity, false);
     renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
