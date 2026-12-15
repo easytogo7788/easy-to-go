@@ -55,10 +55,10 @@ def build_city_page(
     intro = seo.get("intro") or description
     faqs = seo.get("faqs") or []
 
-    # Sort by blogger popularity (descending unique_bloggers, then score)
+    # Sort by blogger popularity (descending total_bloggers, then score)
     def rank_key(p: dict[str, Any]) -> tuple[int, float, str]:
         r = rankings.get(p["id"]) or {}
-        return (-int(r.get("unique_bloggers") or 0), -float(r.get("score") or 0), p["id"])
+        return (-int(r.get("total_bloggers") or r.get("unique_bloggers") or 0), -float(r.get("score") or 0), p["id"])
 
     ranked_places = sorted(places, key=rank_key)
     top_places = ranked_places[:20]
@@ -143,7 +143,7 @@ def build_city_page(
     top_rows = []
     for idx, p in enumerate(top_places, 1):
         r = rankings.get(p["id"]) or {}
-        cnt = int(r.get("unique_bloggers") or 0)
+        cnt = int(r.get("total_bloggers") or r.get("unique_bloggers") or 0)
         pop = f"🔥 {cnt} 位部落客提及" if cnt > 0 else "編輯精選"
         access_cell = ""
         if show_access:

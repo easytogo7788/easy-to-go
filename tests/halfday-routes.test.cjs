@@ -6,15 +6,16 @@ const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'data/halfday-routes.json'), 'utf8');
 const routes = JSON.parse(source);
 assert.equal(fs.readFileSync(path.join(root, 'dist/halfday-routes.json'), 'utf8'), source, 'published route data matches curated source exactly');
-assert.equal(routes.length, 16, 'has sixteen curated routes');
-for (const city of ['東京','大阪','福岡','沖繩']) assert.equal(routes.filter(route => route.city === city).length, 4, `has four ${city} routes`);
+const cityList = JSON.parse(fs.readFileSync(path.join(root, 'dist/cities.json'), 'utf8')).cities;
+assert.equal(routes.length, cityList.length * 4, `has ${cityList.length * 4} curated routes`);
+for (const city of cityList) assert.equal(routes.filter(route => route.city === city.name_zh_hant).length, 4, `has four ${city.name_zh_hant} routes`);
 
-const catalogs = new Map([
-  ['東京', JSON.parse(fs.readFileSync(path.join(root, 'dist/tokyo-places.json'), 'utf8'))],
-  ['大阪', JSON.parse(fs.readFileSync(path.join(root, 'dist/osaka-places.json'), 'utf8'))],
-  ['福岡', JSON.parse(fs.readFileSync(path.join(root, 'dist/fukuoka-places.json'), 'utf8'))],
-  ['沖繩', JSON.parse(fs.readFileSync(path.join(root, 'dist/okinawa-places.json'), 'utf8'))]
-]);
+const catalogs = new Map(
+  cityList.map(city => [
+    city.name_zh_hant,
+    JSON.parse(fs.readFileSync(path.join(root, 'dist', city.places_file.replace(/^\.\//, '')), 'utf8'))
+  ])
+);
 for (const route of routes) {
   assert.ok(route.city_id, `${route.id} has city_id`);
   const catalog = new Map(catalogs.get(route.city).map(place => [place.id, place]));

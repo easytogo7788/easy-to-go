@@ -343,6 +343,529 @@
       "blogger_search_terms": [
         "沖繩"
       ]
+    },
+    {
+      "id": "kyoto",
+      "name_zh_hant": "京都",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": false,
+      "airports": [
+        {
+          "code": "KIX",
+          "label": "關西國際機場 KIX",
+          "query": "関西国際空港"
+        },
+        {
+          "code": "ITM",
+          "label": "大阪國際機場 ITM",
+          "query": "大阪国際空港 伊丹空港"
+        }
+      ],
+      "hotel_areas": [
+        "京都車站周邊",
+        "四條河原町・烏丸",
+        "祇園・東山",
+        "嵐山・嵯峨野",
+        "二條・丸太町",
+        "其他"
+      ],
+      "featured_ids": [
+        "kyoto-01",
+        "kyoto-20",
+        "kyoto-26",
+        "kyoto-31",
+        "kyoto-10",
+        "kyoto-45"
+      ],
+      "blogger_search_terms": [
+        "京都"
+      ],
+      "places_file": "./kyoto-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "kyoto-01",
+          "kyoto-02",
+          "kyoto-03"
+        ],
+        "美食街區": [
+          "kyoto-06",
+          "kyoto-10",
+          "kyoto-11"
+        ],
+        "逛街購物": [
+          "kyoto-02",
+          "kyoto-10",
+          "kyoto-13"
+        ],
+        "文青散步": [
+          "kyoto-02",
+          "kyoto-03",
+          "kyoto-04"
+        ],
+        "夜景・展望台": [
+          "kyoto-05",
+          "kyoto-18",
+          "kyoto-19"
+        ],
+        "動漫・遊戲": [
+          "kyoto-14",
+          "kyoto-17",
+          "kyoto-45"
+        ],
+        "親子景點": [
+          "kyoto-15",
+          "kyoto-17",
+          "kyoto-23"
+        ],
+        "美術館・展覽": [
+          "kyoto-08",
+          "kyoto-09",
+          "kyoto-17"
+        ]
+      }
+    },
+    {
+      "id": "hokkaido",
+      "name_zh_hant": "北海道",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "driving",
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚆 JR／地鐵可達",
+      "airports": [
+        {
+          "code": "CTS",
+          "label": "新千歲機場 CTS",
+          "query": "新千歳空港"
+        },
+        {
+          "code": "HKD",
+          "label": "函館機場 HKD",
+          "query": "函館空港"
+        },
+        {
+          "code": "AKJ",
+          "label": "旭川機場 AKJ",
+          "query": "旭川空港"
+        }
+      ],
+      "hotel_areas": [
+        "札幌車站・大通",
+        "薄野・狸小路",
+        "小樽運河周邊",
+        "函館車站・元町",
+        "富良野・美瑛",
+        "登別・洞爺湖溫泉",
+        "其他"
+      ],
+      "featured_ids": [
+        "hokkaido-01",
+        "hokkaido-18",
+        "hokkaido-24",
+        "hokkaido-30",
+        "hokkaido-32",
+        "hokkaido-37"
+      ],
+      "blogger_search_terms": [
+        "北海道"
+      ],
+      "places_file": "./hokkaido-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "hokkaido-01",
+          "hokkaido-02",
+          "hokkaido-05"
+        ],
+        "美食街區": [
+          "hokkaido-03",
+          "hokkaido-04",
+          "hokkaido-05"
+        ],
+        "逛街購物": [
+          "hokkaido-03",
+          "hokkaido-09",
+          "hokkaido-14"
+        ],
+        "文青散步": [
+          "hokkaido-01",
+          "hokkaido-06",
+          "hokkaido-07"
+        ],
+        "夜景・展望台": [
+          "hokkaido-02",
+          "hokkaido-04",
+          "hokkaido-10"
+        ],
+        "動漫・遊戲": [
+          "hokkaido-03",
+          "hokkaido-14",
+          "hokkaido-26"
+        ],
+        "親子景點": [
+          "hokkaido-07",
+          "hokkaido-09",
+          "hokkaido-12"
+        ],
+        "美術館・展覽": [
+          "hokkaido-08",
+          "hokkaido-11",
+          "hokkaido-12"
+        ]
+      }
+    },
+    {
+      "id": "aomori",
+      "name_zh_hant": "青森",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "driving",
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚆 JR／巴士可達",
+      "airports": [
+        {
+          "code": "AOJ",
+          "label": "青森機場 AOJ",
+          "query": "青森空港"
+        },
+        {
+          "code": "MSJ",
+          "label": "三澤機場 MSJ",
+          "query": "三沢空港"
+        }
+      ],
+      "hotel_areas": [
+        "青森車站周邊",
+        "弘前車站・公園周邊",
+        "奧入瀨・十和田湖",
+        "八戶車站・中心街",
+        "淺蟲溫泉",
+        "其他"
+      ],
+      "featured_ids": [
+        "aomori-01",
+        "aomori-07",
+        "aomori-12",
+        "aomori-28",
+        "aomori-33",
+        "aomori-37"
+      ],
+      "blogger_search_terms": [
+        "青森"
+      ],
+      "places_file": "./aomori-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "aomori-01",
+          "aomori-03",
+          "aomori-04"
+        ],
+        "美食街區": [
+          "aomori-02",
+          "aomori-03",
+          "aomori-09"
+        ],
+        "逛街購物": [
+          "aomori-02",
+          "aomori-05",
+          "aomori-11"
+        ],
+        "文青散步": [
+          "aomori-02",
+          "aomori-06",
+          "aomori-07"
+        ],
+        "夜景・展望台": [
+          "aomori-05",
+          "aomori-06",
+          "aomori-09"
+        ],
+        "動漫・遊戲": [
+          "aomori-13",
+          "aomori-21",
+          "aomori-27"
+        ],
+        "親子景點": [
+          "aomori-01",
+          "aomori-04",
+          "aomori-08"
+        ],
+        "美術館・展覽": [
+          "aomori-01",
+          "aomori-04",
+          "aomori-07"
+        ]
+      }
+    },
+    {
+      "id": "kumamoto",
+      "name_zh_hant": "熊本",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "driving",
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚋 市電／JR可達",
+      "airports": [
+        {
+          "code": "KMJ",
+          "label": "阿蘇熊本機場 KMJ",
+          "query": "阿蘇くまもと空港"
+        }
+      ],
+      "hotel_areas": [
+        "熊本車站周邊",
+        "上下通・辛島町・熊本城",
+        "阿蘇・內牧溫泉",
+        "黑川溫泉",
+        "天草",
+        "其他"
+      ],
+      "featured_ids": [
+        "kumamoto-01",
+        "kumamoto-18",
+        "kumamoto-19",
+        "kumamoto-30",
+        "kumamoto-37",
+        "kumamoto-49"
+      ],
+      "blogger_search_terms": [
+        "熊本"
+      ],
+      "places_file": "./kumamoto-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "kumamoto-01",
+          "kumamoto-02",
+          "kumamoto-03"
+        ],
+        "美食街區": [
+          "kumamoto-02",
+          "kumamoto-06",
+          "kumamoto-08"
+        ],
+        "逛街購物": [
+          "kumamoto-02",
+          "kumamoto-06",
+          "kumamoto-07"
+        ],
+        "文青散步": [
+          "kumamoto-03",
+          "kumamoto-05",
+          "kumamoto-10"
+        ],
+        "夜景・展望台": [
+          "kumamoto-01",
+          "kumamoto-04",
+          "kumamoto-08"
+        ],
+        "動漫・遊戲": [
+          "kumamoto-07",
+          "kumamoto-10",
+          "kumamoto-12"
+        ],
+        "親子景點": [
+          "kumamoto-07",
+          "kumamoto-09",
+          "kumamoto-12"
+        ],
+        "美術館・展覽": [
+          "kumamoto-11",
+          "kumamoto-14",
+          "kumamoto-20"
+        ]
+      }
+    },
+    {
+      "id": "nagoya",
+      "name_zh_hant": "名古屋",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "transit",
+        "driving",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚆 地鐵／名鐵可達",
+      "airports": [
+        {
+          "code": "NGO",
+          "label": "中部國際機場 NGO",
+          "query": "中部国際空港 セントレア"
+        }
+      ],
+      "hotel_areas": [
+        "名古屋車站（名驛）",
+        "榮・久屋大通",
+        "大須・伏見",
+        "金山・熱田",
+        "高山・下呂溫泉",
+        "其他"
+      ],
+      "featured_ids": [
+        "nagoya-01",
+        "nagoya-14",
+        "nagoya-23",
+        "nagoya-31",
+        "nagoya-32",
+        "nagoya-44"
+      ],
+      "blogger_search_terms": [
+        "名古屋"
+      ],
+      "places_file": "./nagoya-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "nagoya-01",
+          "nagoya-06",
+          "nagoya-10"
+        ],
+        "美食街區": [
+          "nagoya-02",
+          "nagoya-03",
+          "nagoya-05"
+        ],
+        "逛街購物": [
+          "nagoya-02",
+          "nagoya-03",
+          "nagoya-04"
+        ],
+        "文青散步": [
+          "nagoya-07",
+          "nagoya-09",
+          "nagoya-11"
+        ],
+        "夜景・展望台": [
+          "nagoya-04",
+          "nagoya-12",
+          "nagoya-15"
+        ],
+        "動漫・遊戲": [
+          "nagoya-14",
+          "nagoya-16",
+          "nagoya-20"
+        ],
+        "親子景點": [
+          "nagoya-01",
+          "nagoya-08",
+          "nagoya-19"
+        ],
+        "美術館・展覽": [
+          "nagoya-07",
+          "nagoya-08",
+          "nagoya-10"
+        ]
+      }
+    },
+    {
+      "id": "sendai",
+      "name_zh_hant": "仙台",
+      "country_code": "JP",
+      "country_zh_hant": "日本",
+      "timezone_label": "日本時間",
+      "nearby_food_suffix": "周辺 レストラン",
+      "default_transport": [
+        "transit",
+        "driving",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚆 JR／地鐵可達",
+      "airports": [
+        {
+          "code": "SDJ",
+          "label": "仙台機場 SDJ",
+          "query": "仙台空港"
+        }
+      ],
+      "hotel_areas": [
+        "仙台車站西口・一番町",
+        "仙台車站東口",
+        "松島海岸",
+        "秋保・作並溫泉",
+        "山形・藏王・銀山溫泉",
+        "其他"
+      ],
+      "featured_ids": [
+        "sendai-01",
+        "sendai-19",
+        "sendai-39",
+        "sendai-45",
+        "sendai-47",
+        "sendai-48"
+      ],
+      "blogger_search_terms": [
+        "仙台"
+      ],
+      "places_file": "./sendai-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "sendai-01",
+          "sendai-02",
+          "sendai-03"
+        ],
+        "美食街區": [
+          "sendai-05",
+          "sendai-06",
+          "sendai-07"
+        ],
+        "逛街購物": [
+          "sendai-05",
+          "sendai-06",
+          "sendai-07"
+        ],
+        "文青散步": [
+          "sendai-02",
+          "sendai-04",
+          "sendai-10"
+        ],
+        "夜景・展望台": [
+          "sendai-01",
+          "sendai-04",
+          "sendai-09"
+        ],
+        "動漫・遊戲": [
+          "sendai-13",
+          "sendai-15",
+          "sendai-35"
+        ],
+        "親子景點": [
+          "sendai-15",
+          "sendai-16",
+          "sendai-17"
+        ],
+        "美術館・展覽": [
+          "sendai-10",
+          "sendai-11",
+          "sendai-12"
+        ]
+      }
     }
   ]
 }

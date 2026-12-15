@@ -33,14 +33,15 @@ print(json.dumps({'guard':guard[0]['updated_at'], 'single':single, 'decay':decay
   assert.equal(result.all.score, 2.5);
 });
 
-test('generated rankings only contain allowed metadata for valid four-city places', () => {
+test('generated rankings only contain allowed metadata for valid catalog places', () => {
   const payload = read('dist/blogger-rankings.json');
-  const places = ['tokyo','osaka','fukuoka','okinawa'].flatMap(city => read(`dist/${city}-places.json`));
+  const cityList = read('dist/cities.json').cities;
+  const places = cityList.flatMap(city => read(`dist/${city.places_file.replace(/^\.\//, '')}`));
   const cities = new Map(places.map(place => [place.id, place.city]));
   assert.equal(payload.source_count, 47);
   assert.ok(payload.active_sources_hit > 0);
   assert.ok(payload.posts_scanned > 0);
-  const counts = new Map(['東京','大阪','福岡','沖繩'].map(city=>[city,0]));
+  const counts = new Map(cityList.map(city => [city.name_zh_hant, 0]));
   for (const [id, ranking] of Object.entries(payload.rankings)) {
     assert.ok(cities.has(id), `unknown place id ${id}`);
     counts.set(cities.get(id), counts.get(cities.get(id)) + 1);

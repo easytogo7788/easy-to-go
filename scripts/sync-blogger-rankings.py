@@ -156,13 +156,13 @@ def allowed_by_robots(base: str, target: str) -> bool:
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError):
         return False
 
-def wp_posts(source: dict, city_terms: list[str]) -> list[dict]:
+def wp_posts(source: dict, city_terms: list[tuple[str, str]]) -> list[dict]:
     base = source["url"].rstrip("/") + "/"
     endpoint = urllib.parse.urljoin(base, "wp-json/wp/v2/posts")
     # The searchable city vocabulary comes from dist/cities.json, never source
-    # code.  This is intentionally one query per city so a post earns at most
-    # one vote per blogger/place after score_posts' deduplication.
-    queries = [{"search": term, "city": term} for term in city_terms] + [{"city": None}]
+    # code.  Each term maps back to its canonical city name_zh_hant so place
+    # matching stays aligned with place["city"] even when a city defines aliases.
+    queries = [{"search": term, "city": target_city} for term, target_city in city_terms] + [{"city": None}]
     # All WP requests share this endpoint path; one robots decision covers them.
     if not allowed_by_robots(base, endpoint): return []
     posts, seen = [], set()
@@ -195,7 +195,7 @@ def rss_posts(source: dict) -> list[dict]:
         out.append({"id": text("guid") or text("link"), "link": text("link"), "title": text("title"), "date": text("pubDate"), "modified": text("pubDate"), "content": text("description") + content, "_city_context": None})
     return out
 
-def fetch_source(source: dict, city_terms: list[str]) -> tuple[dict, list[dict]]:
+def fetch_source(source: dict, city_terms: list[tuple[str, str]]) -> tuple[dict, list[dict]]:
     try: return source, (wp_posts(source, city_terms) if source["mode"] == "wp-json" else rss_posts(source))
     except Exception: return source, []  # One remote site never blocks a weekly sync.
 
@@ -203,7 +203,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(); parser.add_argument("--dry-run", action="store_true"); args = parser.parse_args()
     sources = json.loads((ROOT / "data/taiwan-bloggers.json").read_text())["sources"]
     cities = json.loads((ROOT / "dist/cities.json").read_text())["cities"]
-    city_terms = [term for city in cities for term in city.get("blogger_search_terms", []) if isinstance(term, str) and term]
+    city_terms = [(term, city["name_zh_hant"]) for city in cities for term in city.get("blogger_search_terms", []) if isinstance(term, str) and term]
     places = []
     for city in cities:
         places.extend(json.loads((ROOT / "dist" / city["places_file"].removeprefix("./")).read_text()))
@@ -218,7 +218,11 @@ def main() -> int:
                 context = post.get("_city_context")
                 # Recent/RSS posts must explicitly establish city relevance; search
                 # endpoint results already establish it through their query.
-                contexts = [context] if context else [city for city in city_terms if normalize(city) in normalize(title + " " + body)]
+                if context:
+                    contexts = [context]
+                else:
+                    norm_doc = normalize(title + " " + body)
+                    contexts = list(dict.fromkeys(target_city for term, target_city in city_terms if normalize(term) in norm_doc))
                 for city in contexts:
                     ids, title_ids = match_place_ids(title, body, aliases, city, by_id)
                     for place_id in ids:
