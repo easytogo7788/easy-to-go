@@ -29,77 +29,422 @@
           "city": "北海道",
           "peak_window": "9月下旬–11月上旬",
           "highlights": "大雪山層雲峽全日本最早轉紅；定山溪約10月中旬，札幌北海道大學金黃銀杏大道與中島公園約10月下旬–11月上旬",
-          "official_region_url": "https://tenki.jp/kouyou/1/"
+          "official_region_url": "https://tenki.jp/kouyou/1/",
+          "spots": [
+            {
+              "place_id": "hokkaido-06",
+              "name": "北海道神宮",
+              "area": "北海道札幌市中央區・圓山",
+              "window": "🌸 櫻花與梅花 4月下旬–5月上旬／🍁 紅葉 10月中旬–11月上旬"
+            },
+            {
+              "place_id": "hokkaido-07",
+              "name": "圓山公園",
+              "area": "北海道札幌市中央區・圓山",
+              "window": "🌸 櫻花 4月下旬–5月上旬／🍁 紅葉 10月中旬–11月上旬"
+            },
+            {
+              "place_id": "hokkaido-08",
+              "name": "北海道大學 銀杏並木",
+              "area": "北海道札幌市北區・札幌站北口",
+              "window": "🍁 銀杏大道 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "hokkaido-13",
+              "name": "北海道廳舊本廳舍（紅磚廳舍）",
+              "area": "北海道札幌市中央區・札幌站南口",
+              "window": "🍁 前庭銀杏 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "hokkaido-17",
+              "name": "定山溪溫泉・二見吊橋",
+              "area": "北海道札幌市南區・定山溪",
+              "window": "🍁 溪谷紅葉 10月上旬–10月中旬／❄️ 雪燈路 1月下旬–2月上旬"
+            },
+            {
+              "place_id": "hokkaido-38",
+              "name": "登別地獄谷",
+              "area": "北海道登別市・登別溫泉町",
+              "window": "🍁 火山谷紅葉 10月中旬–10月下旬"
+            }
+          ]
         },
         {
           "city_id": "aomori",
           "city": "青森",
           "peak_window": "10月中旬–11月上旬",
           "highlights": "八甲田山與城倉大橋率先染紅，奧入瀨溪流、十和田湖及蔦沼朝燒楓紅集中於10月下旬；弘前公園約10月底–11月上旬",
-          "official_region_url": "https://tenki.jp/kouyou/2/"
+          "official_region_url": "https://tenki.jp/kouyou/2/",
+          "spots": [
+            {
+              "place_id": "aomori-13",
+              "name": "藤田紀念庭園",
+              "area": "弘前市區",
+              "window": "🍁 紅葉 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "aomori-19",
+              "name": "弘前最勝院五重塔",
+              "area": "弘前市區",
+              "window": "🍁 紅葉 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "aomori-21",
+              "name": "盛美園",
+              "area": "平川",
+              "window": "🍁 庭園紅葉 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "aomori-28",
+              "name": "奧入瀨溪流",
+              "area": "奧入瀨",
+              "window": "🍁 紅葉 10月中旬–10月下旬"
+            },
+            {
+              "place_id": "aomori-29",
+              "name": "十和田湖休屋（乙女像・十和田神社）",
+              "area": "十和田湖",
+              "window": "🍁 紅葉 10月中旬–10月下旬"
+            },
+            {
+              "place_id": "aomori-30",
+              "name": "十和田湖發荷峠展望台",
+              "area": "十和田湖",
+              "window": "🍁 紅葉 10月中旬–10月下旬"
+            }
+          ]
         },
         {
           "city_id": "sendai",
           "city": "仙台・東北",
           "peak_window": "10月中旬–11月中旬",
           "highlights": "宮城鳴子峽10月下旬進入最美期，山寺、松島圓通院夜楓及仙台市區定禪寺通約11月上旬–中旬",
-          "official_region_url": "https://tenki.jp/kouyou/2/"
+          "official_region_url": "https://tenki.jp/kouyou/2/",
+          "spots": [
+            {
+              "place_id": "sendai-02",
+              "name": "瑞鳳殿",
+              "area": "青葉區",
+              "window": "🍁 11月中旬紅葉點燈・🎋 8月七夕竹燈夜"
+            },
+            {
+              "place_id": "sendai-22",
+              "name": "圓通院",
+              "area": "松島町",
+              "window": "🍁 紅葉夜間點燈 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "sendai-29",
+              "name": "秋保溫泉與磊磊峽",
+              "area": "太白區",
+              "window": "🍁 磊磊峽紅葉 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "sendai-30",
+              "name": "秋保大瀑布",
+              "area": "太白區",
+              "window": "🍁 秋保大瀑布紅葉 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "sendai-31",
+              "name": "NIKKA宮城峽蒸餾所",
+              "area": "青葉區",
+              "window": "🍁 紅磚廠房紅葉 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "sendai-32",
+              "name": "定義如來西方寺",
+              "area": "青葉區",
+              "window": "🍁 五重塔紅葉 10月下旬–11月上旬"
+            }
+          ]
         },
         {
           "city_id": "tokyo",
           "city": "東京",
           "peak_window": "11月中旬–12月上旬",
           "highlights": "郊區高尾山、河口湖楓葉迴廊約11月上–中旬；市區明治神宮外苑銀杏並木、昭和紀念公園與六義園夜楓為11月下旬–12月初",
-          "official_region_url": "https://tenki.jp/kouyou/3/"
+          "official_region_url": "https://tenki.jp/kouyou/3/",
+          "spots": [
+            {
+              "place_id": null,
+              "name": "明治神宮外苑 銀杏並木",
+              "area": "港區・青山",
+              "window": "11月下旬–12月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "六義園 夜楓",
+              "area": "文京區・駒込",
+              "window": "11月下旬–12月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "高尾山",
+              "area": "八王子市",
+              "window": "11月中旬–11月下旬"
+            },
+            {
+              "place_id": null,
+              "name": "昭和紀念公園 銀杏大道",
+              "area": "立川市",
+              "window": "11月中旬–11月下旬"
+            }
+          ]
         },
         {
           "city_id": "nagoya",
           "city": "名古屋・中部",
           "peak_window": "11月上旬–12月上旬",
           "highlights": "黑部立山、上高地與白川鄉約10月中–下旬；愛知香嵐溪與小原四季櫻紅葉同框為11月中旬–下旬，市區東山動植物園與白鳥庭園至12月初",
-          "official_region_url": "https://tenki.jp/kouyou/5/"
+          "official_region_url": "https://tenki.jp/kouyou/5/",
+          "spots": [
+            {
+              "place_id": "nagoya-10",
+              "name": "德川園",
+              "area": "東區",
+              "window": "🍁 德川園紅葉 11月下旬–12月上旬"
+            },
+            {
+              "place_id": "nagoya-22",
+              "name": "東山動植物園",
+              "area": "東山",
+              "window": "🌸 櫻花 3月下旬–4月上旬／🍁 紅葉 11月下旬"
+            },
+            {
+              "place_id": "nagoya-35",
+              "name": "博物館明治村",
+              "area": "犬山",
+              "window": "🍁 明治村紅葉 11月中旬–11月下旬"
+            },
+            {
+              "place_id": "nagoya-40",
+              "name": "香嵐溪",
+              "area": "豐田",
+              "window": "🍁 香嵐溪紅葉 11月中旬–11月下旬"
+            },
+            {
+              "place_id": "nagoya-45",
+              "name": "新穗高纜車",
+              "area": "奧飛驒",
+              "window": "🍁 紅葉 10月中旬／❄️ 雪壁 1月–3月"
+            },
+            {
+              "place_id": "nagoya-47",
+              "name": "郡上八幡",
+              "area": "郡上",
+              "window": "🏮 郡上舞 7月中旬–9月上旬／🍁 紅葉 11月中旬"
+            }
+          ]
         },
         {
           "city_id": "kyoto",
           "city": "京都",
           "peak_window": "11月中旬–12月上旬",
           "highlights": "高雄神護寺、比叡山最早轉紅；清水寺、東福寺、永觀堂、嵐山渡月橋與琉璃光院多於11月下旬迎來巔峰",
-          "official_region_url": "https://tenki.jp/kouyou/6/"
+          "official_region_url": "https://tenki.jp/kouyou/6/",
+          "spots": [
+            {
+              "place_id": "kyoto-01",
+              "name": "清水寺",
+              "area": "京都市東山區・清水",
+              "window": "🍁 紅葉 11月中旬–12月上旬 · 🌸 櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kyoto-04",
+              "name": "高台寺",
+              "area": "京都市東山區・高台寺",
+              "window": "🍁 紅葉 11月中旬–12月上旬 · 🌸 櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kyoto-08",
+              "name": "建仁寺",
+              "area": "京都市東山區・祇園",
+              "window": "🍁 紅葉 11月中旬–12月上旬"
+            },
+            {
+              "place_id": "kyoto-16",
+              "name": "元離宮二條城",
+              "area": "京都市中京區・二條",
+              "window": "🌸 櫻花 3月下旬–4月中旬 · 🍁 紅葉 11月中旬–12月上旬"
+            },
+            {
+              "place_id": "kyoto-21",
+              "name": "東福寺",
+              "area": "京都市東山區・本町",
+              "window": "🍁 紅葉 11月中旬–12月上旬 · 🌿 青楓 5月–6月"
+            },
+            {
+              "place_id": "kyoto-22",
+              "name": "東寺（教王護國寺）",
+              "area": "京都市南區・九條",
+              "window": "🌸 櫻花 3月下旬–4月上旬 · 🍁 紅葉 11月中旬–12月上旬"
+            }
+          ]
         },
         {
           "city_id": "osaka",
           "city": "大阪",
           "peak_window": "11月中旬–12月上旬",
           "highlights": "箕面公園瀑布步道與勝尾寺達摩楓紅約11月中旬–下旬；大阪城公園銀杏與御堂筋金黃大道持續至12月初",
-          "official_region_url": "https://tenki.jp/kouyou/6/"
+          "official_region_url": "https://tenki.jp/kouyou/6/",
+          "spots": [
+            {
+              "place_id": null,
+              "name": "箕面公園 瀑布步道",
+              "area": "箕面市",
+              "window": "11月中旬–11月下旬"
+            },
+            {
+              "place_id": null,
+              "name": "勝尾寺 達摩楓紅",
+              "area": "箕面市",
+              "window": "11月中旬–11月下旬"
+            },
+            {
+              "place_id": null,
+              "name": "大阪城公園 銀杏大道",
+              "area": "中央區",
+              "window": "11月下旬–12月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "御堂筋 銀杏大道",
+              "area": "中央區",
+              "window": "11月下旬–12月上旬"
+            }
+          ]
         },
         {
           "city_id": "fukuoka",
           "city": "福岡",
           "peak_window": "11月中旬–12月上旬",
           "highlights": "秋月城跡黑門楓葉、雷山千如寺大楓樹與太宰府竈門神社夜楓為11月中–下旬；柳川與大濠公園日本庭園約11月下旬",
-          "official_region_url": "https://tenki.jp/kouyou/9/"
+          "official_region_url": "https://tenki.jp/kouyou/9/",
+          "spots": [
+            {
+              "place_id": null,
+              "name": "秋月城跡 黑門楓葉",
+              "area": "朝倉市",
+              "window": "11月中旬–11月下旬"
+            },
+            {
+              "place_id": null,
+              "name": "雷山千如寺 大楓樹",
+              "area": "糸島市",
+              "window": "11月中旬–11月下旬"
+            },
+            {
+              "place_id": null,
+              "name": "太宰府 竈門神社夜楓",
+              "area": "太宰府市",
+              "window": "11月中旬–11月下旬"
+            }
+          ]
         },
         {
           "city_id": "kumamoto",
           "city": "熊本",
           "peak_window": "11月上旬–12月上旬",
           "highlights": "菊池溪谷、五家莊山區約11月上旬–中旬；熊本城大銀杏與阿蘇九重夢大吊橋周邊可一路賞至11月底–12月初",
-          "official_region_url": "https://tenki.jp/kouyou/9/"
+          "official_region_url": "https://tenki.jp/kouyou/9/",
+          "spots": [
+            {
+              "place_id": "kumamoto-03",
+              "name": "加藤神社",
+              "area": "中央區",
+              "window": "🌸 境內櫻花與銀杏 3月底及11月下旬"
+            },
+            {
+              "place_id": "kumamoto-10",
+              "name": "熊本縣廳魯夫銅像",
+              "area": "中央區",
+              "window": "🍁 縣廳銀杏大道 11月中旬–12月上旬"
+            },
+            {
+              "place_id": "kumamoto-17",
+              "name": "靈巖洞（雲巖禪寺）",
+              "area": "西區",
+              "window": "🍁 寺境紅葉 11月中旬–11月下旬"
+            },
+            {
+              "place_id": "kumamoto-27",
+              "name": "白川水源",
+              "area": "南阿蘇村",
+              "window": "🍁 境內溪畔紅葉 11月上旬–11月下旬"
+            },
+            {
+              "place_id": "kumamoto-30",
+              "name": "黑川溫泉街",
+              "area": "南小國町",
+              "window": "🎋 湯明竹燈點燈 12月下旬–3月底；🍁 紅葉 11月上旬"
+            },
+            {
+              "place_id": "kumamoto-32",
+              "name": "菊池溪谷",
+              "area": "菊池市",
+              "window": "🍁 溪谷紅葉 11月上旬–11月下旬"
+            }
+          ]
         },
         {
           "city_id": "seoul",
           "city": "首爾",
           "peak_window": "10月下旬–11月中旬",
           "highlights": "南怡島、內藏山與雪嶽山10月下旬率先進入全盛；首爾市區德壽宮石牆路、景福宮、昌德宮秘苑及南山公園銀杏楓紅約10月底–11月中旬",
-          "official_region_url": "https://big5chinese.visitkorea.or.kr/"
+          "official_region_url": "https://big5chinese.visitkorea.or.kr/",
+          "spots": [
+            {
+              "place_id": "seoul-01",
+              "name": "景福宮",
+              "area": "鐘路",
+              "window": "🍁 銀杏紅葉 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "seoul-03",
+              "name": "三清洞",
+              "area": "鐘路",
+              "window": "🍁 銀杏大道 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "seoul-05",
+              "name": "昌德宮秘苑",
+              "area": "鐘路",
+              "window": "🍁 秘苑楓紅 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "seoul-06",
+              "name": "德壽宮石牆路",
+              "area": "市廳",
+              "window": "🍁 德壽宮銀杏紅葉 10月下旬–11月中旬"
+            },
+            {
+              "place_id": "seoul-24",
+              "name": "新村・梨花女子大學",
+              "area": "新村梨大",
+              "window": "🍁 梨大校園銀杏 10月下旬–11月上旬"
+            },
+            {
+              "place_id": "seoul-28",
+              "name": "首爾林",
+              "area": "聖水洞",
+              "window": "🌸 櫻花4月上旬 🍁 銀杏林11月上旬"
+            }
+          ]
         }
       ],
       "tips": [
         "高海拔比平地早紅 2–3 週：若遇暖秋市區楓葉偏晚，可臨時改衝日光、高尾山、箕面、菊池溪谷等山區景點，並善用銀杏較耐暖的特性同步排入銀杏大道。",
         "夜楓點燈排隊時間長且體感偏冷：京都永觀堂、清水寺與高台寺夜楓常需排隊 40–60 分鐘，建議採洋蔥式穿搭並攜帶暖暖包與防風外套；琉璃光院等熱門點務必先確認是否採事前預約制。",
         "出發前 3 天看實況照最準：近年秋季氣溫波動大，建議搭配 Weathernews 網友實拍與 tenki.jp 單點狀態（色づき始め／見頃／落葉），彈性調換行程順序。"
-      ]
+      ],
+      "active_months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "off_season_note": "紅葉季為 9–12 月（各地不同）"
     },
     {
       "id": "sakura",
@@ -129,84 +474,420 @@
           "city": "沖繩",
           "peak_window": "1月下旬–2月中旬",
           "highlights": "全日本最早開的桃紅緋寒櫻！由北往南盛開，本部八重岳、今歸仁城跡與名護城公園約1月底–2月初，那霸與儀公園約2月中旬",
-          "official_region_url": "https://tenki.jp/sakura/10/"
+          "official_region_url": "https://tenki.jp/sakura/10/",
+          "spots": [
+            {
+              "place_id": null,
+              "name": "本部八重岳 櫻之森公園",
+              "area": "本部町",
+              "window": "1月下旬–2月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "今歸仁城跡 緋寒櫻夜櫻",
+              "area": "今歸仁村",
+              "window": "1月下旬–2月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "名護城公園",
+              "area": "名護市",
+              "window": "1月下旬–2月上旬"
+            }
+          ]
         },
         {
           "city_id": "fukuoka",
           "city": "福岡",
           "peak_window": "3月下旬–4月上旬",
           "highlights": "舞鶴公園（福岡城跡）夜櫻、西公園千本櫻與秋月杉之馬場櫻花隧道多在3月底–4月初迎來滿開",
-          "official_region_url": "https://tenki.jp/sakura/9/"
+          "official_region_url": "https://tenki.jp/sakura/9/",
+          "spots": [
+            {
+              "place_id": "fukuoka-43",
+              "name": "櫻井二見浦（夫婦岩・白色鳥居）",
+              "area": "福岡縣糸島市・志摩櫻井",
+              "window": ""
+            },
+            {
+              "place_id": null,
+              "name": "舞鶴公園（福岡城跡夜櫻）",
+              "area": "中央區",
+              "window": "3月下旬–4月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "西公園 千本櫻",
+              "area": "中央區",
+              "window": "3月下旬–4月上旬"
+            }
+          ]
         },
         {
           "city_id": "kumamoto",
           "city": "熊本",
           "peak_window": "3月下旬–4月上旬",
           "highlights": "熊本城行幸坂與二之丸廣場、水前寺成趣園及南阿蘇一心行大櫻，例年3月底至4月第一週最壯觀",
-          "official_region_url": "https://tenki.jp/sakura/9/"
+          "official_region_url": "https://tenki.jp/sakura/9/",
+          "spots": [
+            {
+              "place_id": "kumamoto-01",
+              "name": "熊本城",
+              "area": "中央區",
+              "window": "🌸 熊本城櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kumamoto-02",
+              "name": "櫻之馬場 城彩苑",
+              "area": "中央區",
+              "window": "🌸 周邊行幸坂櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kumamoto-03",
+              "name": "加藤神社",
+              "area": "中央區",
+              "window": "🌸 境內櫻花與銀杏 3月底及11月下旬"
+            },
+            {
+              "place_id": "kumamoto-04",
+              "name": "熊本市役所14樓展望大廳",
+              "area": "中央區",
+              "window": "🌸 俯瞰櫻花包圍熊本城 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kumamoto-05",
+              "name": "水前寺成趣園",
+              "area": "中央區",
+              "window": "🌸 園內百株櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kumamoto-12",
+              "name": "熊本市動植物園",
+              "area": "東區",
+              "window": "🌸 園區菜花與櫻花 3月中旬–4月上旬"
+            }
+          ]
         },
         {
           "city_id": "tokyo",
           "city": "東京",
           "peak_window": "3月下旬–4月上旬",
           "highlights": "目黑川夜櫻、千鳥淵護城河划船、上野恩賜公園與新宿御苑；若遇早開可順遊靜岡河津櫻（2月下旬）或改看晚開八重櫻",
-          "official_region_url": "https://tenki.jp/sakura/3/"
+          "official_region_url": "https://tenki.jp/sakura/3/",
+          "spots": [
+            {
+              "place_id": null,
+              "name": "目黑川 夜櫻",
+              "area": "目黑區",
+              "window": "3月下旬–4月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "千鳥淵 護城河櫻花",
+              "area": "千代田區",
+              "window": "3月下旬–4月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "上野恩賜公園",
+              "area": "台東區",
+              "window": "3月下旬–4月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "新宿御苑",
+              "area": "新宿區",
+              "window": "3月下旬–4月中旬"
+            }
+          ]
         },
         {
           "city_id": "nagoya",
           "city": "名古屋・中部",
           "peak_window": "3月下旬–4月上旬",
           "highlights": "名古屋城、鶴舞公園與山崎川四季之道約3月底–4月初；高遠城址公園與合掌村等山區櫻花則延至4月中旬",
-          "official_region_url": "https://tenki.jp/sakura/5/"
+          "official_region_url": "https://tenki.jp/sakura/5/",
+          "spots": [
+            {
+              "place_id": "nagoya-01",
+              "name": "名古屋城",
+              "area": "丸之內",
+              "window": "🌸 名古屋城櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "nagoya-22",
+              "name": "東山動植物園",
+              "area": "東山",
+              "window": "🌸 櫻花 3月下旬–4月上旬／🍁 紅葉 11月下旬"
+            },
+            {
+              "place_id": "nagoya-32",
+              "name": "國寶犬山城",
+              "area": "犬山",
+              "window": "🌸 木曾川櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "nagoya-41",
+              "name": "岡崎城",
+              "area": "岡崎",
+              "window": "🌸 櫻花 3月下旬–4月上旬／💜 紫藤 4月下旬"
+            },
+            {
+              "place_id": "nagoya-42",
+              "name": "飛驒高山老街",
+              "area": "高山",
+              "window": "🌸 中橋櫻花 4月中旬"
+            },
+            {
+              "place_id": "nagoya-50",
+              "name": "伊勢神宮（內宮）與托福橫丁",
+              "area": "伊勢",
+              "window": "🌸 五十鈴川櫻花 3月下旬–4月上旬"
+            }
+          ]
         },
         {
           "city_id": "kyoto",
           "city": "京都",
           "peak_window": "3月下旬–4月上旬",
           "highlights": "哲學之道、背割堤櫻花隧道、醍醐寺、蹴上傾斜鐵道與嵐山；晚開的仁和寺御室櫻約4月中旬才滿開",
-          "official_region_url": "https://tenki.jp/sakura/6/"
+          "official_region_url": "https://tenki.jp/sakura/6/",
+          "spots": [
+            {
+              "place_id": "kyoto-01",
+              "name": "清水寺",
+              "area": "京都市東山區・清水",
+              "window": "🍁 紅葉 11月中旬–12月上旬 · 🌸 櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kyoto-02",
+              "name": "二年坂・三年坂（產寧坂）",
+              "area": "京都市東山區・清水",
+              "window": "🌸 櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kyoto-04",
+              "name": "高台寺",
+              "area": "京都市東山區・高台寺",
+              "window": "🍁 紅葉 11月中旬–12月上旬 · 🌸 櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kyoto-05",
+              "name": "八坂神社",
+              "area": "京都市東山區・祇園",
+              "window": "🌸 櫻花 3月下旬–4月上旬（毗鄰圓山公園）"
+            },
+            {
+              "place_id": "kyoto-07",
+              "name": "祇園白川・巽橋",
+              "area": "京都市東山區・祇園白川",
+              "window": "🌸 櫻花 3月下旬–4月上旬"
+            },
+            {
+              "place_id": "kyoto-12",
+              "name": "木屋町通・高瀨川",
+              "area": "京都市中京區・木屋町",
+              "window": "🌸 櫻花 3月下旬–4月上旬"
+            }
+          ]
         },
         {
           "city_id": "osaka",
           "city": "大阪",
           "peak_window": "3月下旬–4月上旬",
           "highlights": "大阪城西之丸庭園夜櫻、毛馬櫻之宮公園河岸與萬博紀念公園；造幣局櫻花大道為晚開八重櫻，多在4月上–中旬限期開放",
-          "official_region_url": "https://tenki.jp/sakura/6/"
+          "official_region_url": "https://tenki.jp/sakura/6/",
+          "spots": [
+            {
+              "place_id": null,
+              "name": "大阪城 西之丸庭園夜櫻",
+              "area": "中央區",
+              "window": "3月下旬–4月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "毛馬櫻之宮公園",
+              "area": "都島區",
+              "window": "3月下旬–4月上旬"
+            },
+            {
+              "place_id": null,
+              "name": "大阪造幣局 櫻花大道（八重櫻）",
+              "area": "北區",
+              "window": "4月上旬–4月中旬"
+            }
+          ]
         },
         {
           "city_id": "seoul",
           "city": "首爾",
           "peak_window": "4月上旬–4月中旬",
           "highlights": "汝矣島輪中路櫻花節、石村湖環湖櫻花與慶熙大學為4月上旬；南山循環步道與首爾大公園略晚數日",
-          "official_region_url": "https://big5chinese.visitkorea.or.kr/"
+          "official_region_url": "https://big5chinese.visitkorea.or.kr/",
+          "spots": [
+            {
+              "place_id": "seoul-10",
+              "name": "N首爾塔・南山纜車",
+              "area": "南山",
+              "window": "🌸 南山櫻花步道 4月上旬"
+            },
+            {
+              "place_id": "seoul-22",
+              "name": "延南洞・京義線林蔭道",
+              "area": "延南洞",
+              "window": "🌸 延南洞櫻花 4月上旬"
+            },
+            {
+              "place_id": "seoul-25",
+              "name": "合井・上水文青街區",
+              "area": "合井",
+              "window": "🌸 合井櫻花巷 4月上旬"
+            },
+            {
+              "place_id": "seoul-28",
+              "name": "首爾林",
+              "area": "聖水洞",
+              "window": "🌸 櫻花4月上旬 🍁 銀杏林11月上旬"
+            },
+            {
+              "place_id": "seoul-34",
+              "name": "石村湖",
+              "area": "蠶室",
+              "window": "🌸 石村湖櫻花節 4月上旬"
+            },
+            {
+              "place_id": "seoul-40",
+              "name": "汝矣島漢江公園",
+              "area": "汝矣島",
+              "window": "🌸 汝矣島櫻花 4月上旬"
+            }
+          ]
         },
         {
           "city_id": "sendai",
           "city": "仙台・東北",
           "peak_window": "4月上旬–4月下旬",
           "highlights": "白石川堤一目千本櫻與船岡城址公園約4月上–中旬；岩手北上展勝地與秋田角館武家屋敷垂櫻約4月中–下旬",
-          "official_region_url": "https://tenki.jp/sakura/2/"
+          "official_region_url": "https://tenki.jp/sakura/2/",
+          "spots": [
+            {
+              "place_id": "sendai-16",
+              "name": "榴岡公園",
+              "area": "宮城野區",
+              "window": "🌸 枝垂櫻 4月上旬–中旬"
+            },
+            {
+              "place_id": "sendai-24",
+              "name": "西行戻之松公園",
+              "area": "松島町",
+              "window": "🌸 櫻花與海灣全景 4月中旬–下旬"
+            },
+            {
+              "place_id": "sendai-27",
+              "name": "鹽竈神社",
+              "area": "鹽釜市",
+              "window": "🌸 鹽竈櫻 4月下旬–5月上旬"
+            },
+            {
+              "place_id": "sendai-41",
+              "name": "白石城",
+              "area": "白石市",
+              "window": "🌸 益岡公園櫻花 4月上旬–中旬"
+            },
+            {
+              "place_id": "sendai-42",
+              "name": "船岡城址公園與白石川堤一目千本櫻",
+              "area": "柴田町・大河原町",
+              "window": "🌸 白石川堤一目千本櫻 4月上旬–中旬"
+            },
+            {
+              "place_id": "sendai-49",
+              "name": "霞城公園",
+              "area": "山形市",
+              "window": "🌸 霞城千本櫻 4月上旬–中旬"
+            }
+          ]
         },
         {
           "city_id": "aomori",
           "city": "青森",
           "peak_window": "4月下旬–5月上旬",
           "highlights": "弘前公園2,600株櫻花與舉世聞名的粉紅花筏護城河，加上蘆野公園櫻花鐵道，完美銜接台灣勞動節連假",
-          "official_region_url": "https://tenki.jp/sakura/2/"
+          "official_region_url": "https://tenki.jp/sakura/2/",
+          "spots": [
+            {
+              "place_id": "aomori-12",
+              "name": "弘前城・弘前公園",
+              "area": "弘前市區",
+              "window": "🌸 弘前櫻花 4月下旬–5月上旬"
+            },
+            {
+              "place_id": "aomori-20",
+              "name": "岩木山神社",
+              "area": "岩木山麓",
+              "window": "🌸 櫻花林蔭道 4月下旬–5月上旬"
+            },
+            {
+              "place_id": "aomori-24",
+              "name": "鶴之舞橋",
+              "area": "鶴田",
+              "window": "🌸 湖畔櫻花 4月下旬–5月上旬"
+            },
+            {
+              "place_id": "aomori-32",
+              "name": "官廳街通與十和田藝術廣場",
+              "area": "十和田市區",
+              "window": "🌸 櫻花街道 4月中旬–4月下旬"
+            }
+          ]
         },
         {
           "city_id": "hokkaido",
           "city": "北海道",
           "peak_window": "4月下旬–5月中旬",
           "highlights": "函館五稜郭星形櫻花與松前公園約4月底–5月初；札幌圓山公園、北海道神宮與靜內二十間道路櫻並木約5月上–中旬",
-          "official_region_url": "https://tenki.jp/sakura/1/"
+          "official_region_url": "https://tenki.jp/sakura/1/",
+          "spots": [
+            {
+              "place_id": "hokkaido-06",
+              "name": "北海道神宮",
+              "area": "北海道札幌市中央區・圓山",
+              "window": "🌸 櫻花與梅花 4月下旬–5月上旬／🍁 紅葉 10月中旬–11月上旬"
+            },
+            {
+              "place_id": "hokkaido-07",
+              "name": "圓山公園",
+              "area": "北海道札幌市中央區・圓山",
+              "window": "🌸 櫻花 4月下旬–5月上旬／🍁 紅葉 10月中旬–11月上旬"
+            },
+            {
+              "place_id": "hokkaido-12",
+              "name": "莫埃來沼公園",
+              "area": "北海道札幌市東區・莫埃來沼",
+              "window": "🌸 櫻花 5月上旬／❄️ 雪丘玩雪 1月上旬–3月上旬"
+            },
+            {
+              "place_id": "hokkaido-26",
+              "name": "五稜郭公園・五稜郭塔",
+              "area": "北海道函館市・五稜郭町",
+              "window": "🌸 櫻花 4月下旬–5月上旬／❄️ 五稜星之夢點燈 12月–2月"
+            }
+          ]
         }
       ],
       "tips": [
         "鎖定「滿開日後 3–5 天」容錯率最高：染井吉野櫻從開花到滿開約 5–7 天，滿開後若無大雨可撐 5–7 天並欣賞浪漫櫻吹雪；訂機票建議鎖定例年滿開前後一週。",
         "萬一花期提早或延後別慌：早開就往郊區高海拔、東北或晚開八重櫻（如京都仁和寺、大阪造幣局）移動；晚開就改衝早開枝垂櫻（如醍醐寺、御苑）或搭配鬱金香／粉蝶花景點。",
         "賞櫻名所清晨 7 點拍空景、野餐遵守在地規則：熱門如蹴上傾斜鐵道與目黑川上午 9 點後即爆滿；公園野餐嚴禁跨入樹根區或拉扯樹枝，垃圾需分類帶走，新宿御苑等處亦禁止攜帶酒精。"
-      ]
+      ],
+      "active_months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "off_season_note": "櫻花季為 1–5 月（沖繩最早、北海道最晚）"
     },
     {
       "id": "fireworks",
@@ -234,7 +915,13 @@
           "scale": "約 20,000 發｜關東最具代表性雙會場花火，可同框晴空塔",
           "booking_tip": "官方市民協贊席採事前抽選且中籤率低，一般旅人建議提早於晴空塔展望台特別場、屋形船或淺草周邊餐廳搶訂觀賞方案；免費區多為單向移動觀賞、幾乎無法坐地佔位。",
           "transit_tip": "淺草站與押上站散場會實施嚴格動線管制，建議多走 15 分鐘改至田原町站、藏前站或本所吾妻橋外圍搭車，並預先儲值 Suica／PASMO。",
-          "map_query": "隅田川花火大会 桜橋"
+          "map_query": "隅田川花火大会 桜橋",
+          "months": [
+            7
+          ],
+          "linked_cities": [
+            "tokyo"
+          ]
         },
         {
           "name": "浪速淀川花火大會",
@@ -244,7 +931,13 @@
           "scale": "非公開（例年萬發等級）｜水上大型連發花火與高密度音樂星光彈",
           "booking_tip": "強烈建議於 6 月開賣時搶購十三側付費協贊席（附座位與專用廁所）；免費河堤區視野易被擋且下午 2 點前就須卡位。",
           "transit_tip": "阪急十三站散場極度擁擠，動輒排隊 1 小時以上；若訂梅田側座位可直接步行約 25–30 分鐘回 JR 大阪站或西中島南方站分流。",
-          "map_query": "なにわ淀川花火大会 十三会場"
+          "map_query": "なにわ淀川花火大会 十三会場",
+          "months": [
+            8
+          ],
+          "linked_cities": [
+            "osaka"
+          ]
         },
         {
           "name": "長岡祭大花火大會",
@@ -254,7 +947,13 @@
           "scale": "兩日合計約 20,000 發｜日本三大花火，必看 2 公里寬「復興祈願鳳凰」與正三尺玉",
           "booking_tip": "全會場採付費觀覽席制（無一般免費區），需關注 5–6 月官方售票與海外／旅行社名額；住宿極難訂，多數旅人住新潟市、高崎或大宮搭新幹線往返。",
           "transit_tip": "散場 JR 長岡站新幹線月台會控管入場，務必提前畫好回程指定席車票，預留至少 60–90 分鐘步行與排隊進站時間。",
-          "map_query": "長岡まつり大花火大会 信濃川河川敷"
+          "map_query": "長岡まつり大花火大会 信濃川河川敷",
+          "months": [
+            8
+          ],
+          "linked_cities": [
+            "tokyo"
+          ]
         },
         {
           "name": "全國花火競技大會（大曲花火）",
@@ -264,7 +963,14 @@
           "scale": "約 18,000 發｜日本三大花火之最高殿堂，含罕見的「晝花火」與日本頂尖花火師競賽",
           "booking_tip": "觀覽席多採付費預約抽選，自 6 月起於官方網站與票務平台分階段發售；附近飯店一年前即客滿，建議訂盛岡或秋田市區並搭配官方專車／巴士團。",
           "transit_tip": "JR 大曲站散場人潮非常驚人，秋田新幹線回程班次有限且全車指定席，未搶到票者建議直接參加仙台／秋田出發的一日巴士團最省心。",
-          "map_query": "大曲の花火 雄物川河畔"
+          "map_query": "大曲の花火 雄物川河畔",
+          "months": [
+            8
+          ],
+          "linked_cities": [
+            "sendai",
+            "aomori"
+          ]
         },
         {
           "name": "洞爺湖長期花火大會",
@@ -274,7 +980,19 @@
           "scale": "每晚約 450 發（約 20 分鐘）｜日本最長天數湖上移動船隻施放，連住溫泉飯店就能看",
           "booking_tip": "無須搶席！訂房時直接鎖定洞爺湖「湖景房（レイクビュー）」，或在晚間 20:30 搭乘花火觀賞船從湖面仰望，視野零死角。",
           "transit_tip": "溫泉街湖畔步道皆可免費欣賞，建議直接下榻洞爺湖溫泉一晚，避免夜間無大眾運輸返回札幌。",
-          "map_query": "洞爺湖ロングラン花火大会"
+          "map_query": "洞爺湖ロングラン花火大会",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "linked_cities": [
+            "hokkaido"
+          ]
         },
         {
           "name": "青森睡魔祭海上花火大會",
@@ -284,7 +1002,13 @@
           "scale": "約 10,000–11,000 發｜受賞大型睡魔花車乘船海上巡遊＋海上花火同框",
           "booking_tip": "青森港付費觀覽席於 6–7 月開賣，含正面海上睡魔巡遊視野；A-FACTORY 與藍海公園一帶免費區建議 16:00 前卡位。",
           "transit_tip": "會場步行至 JR 青森站僅約 10 分鐘，但 8 月初正值東北四大祭旺季，青森市區住宿與新幹線回新青森站車票務必提早 3–6 個月預訂。",
-          "map_query": "青森花火大会 青い海公園"
+          "map_query": "青森花火大会 青い海公園",
+          "months": [
+            8
+          ],
+          "linked_cities": [
+            "aomori"
+          ]
         },
         {
           "name": "熱海海上花火大會",
@@ -294,7 +1018,24 @@
           "scale": "每場約 5,000 發｜三面環山形成天然立體回音，壓軸「大空中尼加拉瓜瀑布」震撼全場",
           "booking_tip": "熱海陽光海灘（サンビーチ）與親水公園免費視野極佳，不必花大錢搶席；若想更愜意可預訂面海溫泉旅館陽台房。",
           "transit_tip": "從熱海海灘走回 JR 熱海站為上坡路約 15–20 分鐘，散場時人潮集中於商店街，建議提早買好新幹線或踊子號回程車票。",
-          "map_query": "熱海サンビーチ"
+          "map_query": "熱海サンビーチ",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "linked_cities": [
+            "tokyo"
+          ]
         },
         {
           "name": "諏訪湖祭湖上花火大會",
@@ -304,7 +1045,14 @@
           "scale": "例年數萬發規模｜湖畔群山環繞震撼音壓，壓軸水上半圓煙火與尼加拉瓜瀑布最出名",
           "booking_tip": "湖畔正面區塊多改為全付費指定席，需提前於官網抽選或一般販售購入；若未搶到票，立石公園可俯瞰全景但需極早卡位且下山塞車。",
           "transit_tip": "JR 上諏訪站散場會大排長龍，往返東京或名古屋的臨時特急幾乎全滿，強烈建議住松本、鹽尻或報名新宿往返的一日巴士團。",
-          "map_query": "諏訪湖祭湖上花火大会 諏訪市湖畔公園"
+          "map_query": "諏訪湖祭湖上花火大会 諏訪市湖畔公園",
+          "months": [
+            8
+          ],
+          "linked_cities": [
+            "tokyo",
+            "nagoya"
+          ]
         },
         {
           "name": "筑後川花火大會",
@@ -314,7 +1062,14 @@
           "scale": "約 15,000–18,000 發｜逾 350 年歷史，西日本最大級河川雙會場花火",
           "booking_tip": "京町會場與篠山會場河岸腹地廣闊，免費區多但好位置 17:00 前就會被野餐墊佔滿；想輕鬆看可留意當地付費協贊區。",
           "transit_tip": "散場往 JR 久留米站與西鐵久留米站方向皆會管制，建議走京町會場往 JR 久留米站較近，並先買好紙本回程票或備妥交通 IC 卡。",
-          "map_query": "筑後川花火大会 京町会場"
+          "map_query": "筑後川花火大会 京町会場",
+          "months": [
+            8
+          ],
+          "linked_cities": [
+            "fukuoka",
+            "kumamoto"
+          ]
         },
         {
           "name": "廣島港夢花火大會（含宮島水中花火最新動態）",
@@ -324,7 +1079,15 @@
           "scale": "廣島港夢花火約 10,000 發｜瀨戶內海倒映高空尺玉與水中花火，為目前廣島最穩定的大型海上花火",
           "booking_tip": "追廣島海上花火建議優先鎖定「廣島港夢花火」的付費協贊席或廣島灣觀覽船；若想追宮島沖賽事，務必於出發當年度確認「嚴島水中花火大會」是否正式舉辦再訂房。",
           "transit_tip": "廣島港散場時廣島電鐵路面電車候車極長，建議利用官方臨時接駁巴士回廣島站，或先散步至元宇品／皆實町一帶避開尖峰。",
-          "map_query": "広島港1万トンバース"
+          "map_query": "広島港1万トンバース",
+          "months": [
+            7,
+            8
+          ],
+          "linked_cities": [
+            "fukuoka",
+            "osaka"
+          ]
         },
         {
           "name": "琉球海炎祭",
@@ -334,7 +1097,13 @@
           "scale": "約 10,000 發｜日本最早登場的大型夏花火，結合沖繩音樂與設計師名家藝術花火",
           "booking_tip": "採全場購票入場制（無免費會場），台灣旅人可提前透過官網或旅遊平台預購入場券、沙灘椅席與那霸接駁專車套票。",
           "transit_tip": "宜野灣周邊無單軌電車且散場計程車極難叫，自駕須事前購買專用停車券且出場易塞 1–2 小時，最推薦直接買官方來回接駁巴士。",
-          "map_query": "ぎのわん海浜公園 トロピカルビーチ"
+          "map_query": "ぎのわん海浜公園 トロピカルビーチ",
+          "months": [
+            4
+          ],
+          "linked_cities": [
+            "okinawa"
+          ]
         },
         {
           "name": "河口湖冬季花火大會",
@@ -344,20 +1113,37 @@
           "scale": "每場約 1,800 發（約 20 分鐘）｜冬日清澈夜空與雪妝富士山、湖面倒影同框",
           "booking_tip": "主會場大池公園與八木崎公園皆免費觀賞；想拍經典「富士山＋煙火＋湖面倒影」建議 18:30 前至河口湖北岸大石公園或產屋崎卡位。",
           "transit_tip": "施放時間為 20:00–20:20，結束後往新宿直達車已收班，務必安排河口湖住一晚；夜間氣溫常降至零下，腳架與極度保暖裝備不可少。",
-          "map_query": "河口湖 大池公園"
+          "map_query": "河口湖 大池公園",
+          "months": [
+            1,
+            2
+          ],
+          "linked_cities": [
+            "tokyo"
+          ]
         }
       ],
       "tips": [
         "避開散場地獄三招：提前 10–15 分鐘往外圍車站邊走邊看壓軸、進場前先把交通 IC 卡儲值足夠餘額、或直接選擇距離主車站多走 1 站的替代路線搭車。",
         "當天下午務必雙重確認是否延期／取消：日本花火對「強風」比小雨更敏感，出發前 3 小時請上大會官網 X（Twitter）與 tenki.jp 確認最新公告，並準備好室內商場或夜景餐廳作雨天備案。",
         "基本裝備帶齊更舒適：野餐墊（切勿過大佔位）、折疊扇或手持風扇、防蚊液、行動電源、輕便雨衣（會場通常禁止撐傘以免遮擋視線）與裝垃圾的塑膠袋，行動網路在會場易塞車，同行親友務必先約好散場集合點。"
-      ]
+      ],
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "off_season_note": "大型夏花火集中於 7–8 月；冬季可追 1–2 月河口湖冬花火與全年熱海花火"
     },
     {
       "id": "concerts",
       "icon": "🎤",
-      "title": "日本演唱會・巨蛋場館速查",
-      "subtitle": "官方購票日程入口＋台灣人最常飛的 12 大巨蛋／Arena 交通與散場攻略",
+      "title": "日本・首爾演唱會＆巨蛋場館速查",
+      "subtitle": "全年每月自動同步日韓官方場館演出日曆（誰開唱、日期、場館）＋15 大巨蛋／Arena 散場避塞攻略",
       "official_links": [
         {
           "name": "e+（イープラス）日本演唱會日程",
@@ -378,6 +1164,11 @@
           "name": "LiveFans 日本現場演出資料庫",
           "url": "https://www.livefans.jp/",
           "note": "可查各場館日程與過往歌單"
+        },
+        {
+          "name": "NOL World（原 Interpark Global）首爾演唱會",
+          "url": "https://www.globalinterpark.com/en/category-list/concert",
+          "note": "韓國最常用海外購票平台，可直接查首爾 K-POP 與海外歌手巡演"
         }
       ],
       "venues": [
@@ -488,12 +1279,53 @@
           "exit_tip": "全場僅仰賴東豐線「福住站」單一站點疏運，散場進站排隊動輒 45–60 分鐘；若下雪結冰路滑切記穿防滑鞋，並可先在福住站旁 Ito-Yokado 或周邊餐廳稍作休息再進站。",
           "stay_area": "大通、薄野（Susukino）、札幌站周邊（東豐線直達免轉車）",
           "map_query": "大和ハウス プレミストドーム"
+        },
+        {
+          "name": "KSPO DOME（奧林匹克體操競技場）",
+          "city_id": "seoul",
+          "capacity": "約 15,000 人（韓國 K-POP 指標場館）",
+          "nearest_station": "地鐵 5／9 號線奧林匹克公園站 3 號出口步行 8 分",
+          "exit_tip": "散場時 9 號線急行月台極擁擠，建議改搭 5 號線或往夢村土城站（8 號線）步行 12 分分流回蠶室／江南。",
+          "stay_area": "蠶室（松坡）、江南、建大入口、東大門（5 號線直達）",
+          "map_query": "올림픽공원 KSPO DOME"
+        },
+        {
+          "name": "高尺天空巨蛋（Gocheok Sky Dome）",
+          "city_id": "seoul",
+          "capacity": "約 16,000–25,000 人（韓國首座室內巨蛋）",
+          "nearest_station": "地鐵 1 號線九一站 2 號出口步行 3 分",
+          "exit_tip": "九一站僅有 1 號線且月台狹窄，散場排隊動輒 40 分鐘；可步行 12 分往九老站或改搭公車往新道林站轉 2 號線回弘大／明洞。",
+          "stay_area": "新道林、永登浦、弘大（2 號線）、首爾站（1 號線直達）",
+          "map_query": "고척스카이돔"
+        },
+        {
+          "name": "INSPIRE Arena（仁川迎仕柏綜藝館）",
+          "city_id": "seoul",
+          "capacity": "約 15,000 人（仁川機場旁最新頂級音樂場館）",
+          "nearest_station": "仁川機場第 1／第 2 航廈轉官方免費接駁巴士（約 15–20 分）",
+          "exit_tip": "場館在永宗島、無地鐵直達！散場計程車極難叫且接駁車大排長龍，強烈建議提前預約往弘大／首爾站的演唱會專車接駁，或直接住雲西站／仁川機場周邊。",
+          "stay_area": "仁川雲西站、仁川機場周邊飯店、弘大入口（機場快線直達）",
+          "map_query": "인스파이어 아레나"
         }
       ],
       "tips": [
         "日本票務實名制與手機認證門檻高：e+、Ticket PIA、Lawson Ticket 多需日本手機號碼簡訊認證並採電子票 App（如 AnyPASS、チケプラ）入場；台灣旅人建議優先鎖定官方「海外粉絲專屬抽選（Overseas / Inbound Ticket）」並攜帶護照正本核對。",
         "散場規制退場要有心理準備：巨蛋級場館多採分區「規制退場」，從結束到坐上電車常需 40–70 分鐘；切勿把當晚新幹線末班車或機場航班卡太緊，住主要轉乘大站沿線最保險。",
         "周邊物販排隊與寄物櫃攻略：熱門周邊常於上午開賣甚至改採事前線上整理券／現場預購領取，行前必查官方 X 公告；大型行李箱嚴禁帶入座位區且場館寄物櫃極少，務必先寄放飯店或出發前寄存於主要車站大型寄物櫃／ecbo cloak。"
+      ],
+      "active_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
       ]
     }
   ]

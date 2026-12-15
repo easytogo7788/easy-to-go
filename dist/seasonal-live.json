@@ -1,86 +1,239 @@
 {
-  "version": 1,
-  "synced_at": "2026-12-15T07:06:01Z",
+  "version": 2,
+  "synced_at": "2026-12-15T08:12:11Z",
   "month": 12,
   "categories": {
     "concerts": {
       "cadence": "monthly",
-      "cadence_label": "全年每月自動更新",
+      "cadence_label": "全年每月同步日韓場館日曆",
       "active": true,
       "synced_month": "2026-12",
       "synced_at": "2026-12-15",
       "items": [
         {
-          "source": "音楽ナタリー",
-          "title": "「ツタロックフェス」にバニラズ、WurtS、マルシィ、Wiennersら13組出演決定",
-          "url": "https://natalie.mu/music/news/702882",
-          "published_at": "2026-12-15"
+          "city_id": "osaka",
+          "venue": "京瓷巨蛋大阪（Kyocera Dome）",
+          "title": "藤井風 Fujii Kaze Prema World Tour",
+          "start_date": "2026-12-13",
+          "date_display": "2026-12-13",
+          "url": "https://hehn.fujiikaze.com/pwt/",
+          "source": "京瓷巨蛋官網"
         },
         {
-          "source": "音楽ナタリー",
-          "title": "Bialystocks初の日本武道館公演が映像作品化、新アルバム「Savanna」アナログ盤も同日発売",
-          "url": "https://natalie.mu/music/news/702860",
-          "published_at": "2026-12-15"
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "BIGBANG 2026 WORLD TOUR IN JAPAN",
+          "start_date": "2026-12-13",
+          "date_display": "2026-12-13 ~ 12-15",
+          "url": "https://ygex.jp/bigbang/20th-anniv/",
+          "source": "東京巨蛋官網"
         },
         {
-          "source": "音楽ナタリー",
-          "title": "OAUが新曲「さんかくしかく」配信リリース、年明けにビルボードライブ東阪公演",
-          "url": "https://natalie.mu/music/news/702855",
-          "published_at": "2026-12-15"
+          "city_id": "seoul",
+          "venue": "BLUESQUARE WOORI WON BANKING HALL",
+          "title": "KIMCHIKURA x ANISAMA SEOUL 2027",
+          "start_date": "2026-12-15",
+          "date_display": "近期售票中",
+          "url": "https://www.globalinterpark.com/en/ticket/products/26016535",
+          "source": "NOL World (Interpark)"
         },
         {
-          "source": "音楽ナタリー",
-          "title": "横浜みなとみらい周遊型フェスに幾田りら、ゆず、MAZZEL、乃木坂、TXT、電気グルーヴら23組",
-          "url": "https://natalie.mu/music/news/702828",
-          "published_at": "2026-12-15"
+          "city_id": "seoul",
+          "venue": "BLUESQUARE WOORI WON BANKING HALL",
+          "title": "Grand Sultan Night",
+          "start_date": "2026-12-15",
+          "date_display": "近期售票中",
+          "url": "https://www.globalinterpark.com/en/ticket/products/26016837",
+          "source": "NOL World (Interpark)"
         },
         {
-          "source": "音楽ナタリー",
-          "title": "BABYMETAL「フォートナイト」内でコンサート、「ギミチョコ！！」新ライブリミックス聴ける",
-          "url": "https://natalie.mu/music/news/702825",
-          "published_at": "2026-12-15"
+          "city_id": "seoul",
+          "venue": "KINTEX 2 Exhibition Hall 9",
+          "title": "THORNAPPLE Concert 'DIORAMA'",
+          "start_date": "2026-12-15",
+          "date_display": "近期售票中",
+          "url": "https://www.globalinterpark.com/en/ticket/products/26016745",
+          "source": "NOL World (Interpark)"
         },
         {
-          "source": "Billboard JAPAN",
-          "title": "H ZETTRIO、書道×音楽を融合させた「更新と拡張」MV公開　大阪でもスタンディングライブ開催決定",
-          "url": "https://www.billboard-japan.com/d_news/detail/168460",
-          "published_at": "2026-12-15"
+          "city_id": "nagoya",
+          "venue": "Vantelin 巨蛋名古屋",
+          "title": "Hey! Say! JUMP コンサート",
+          "start_date": "2026-12-19",
+          "date_display": "2026-12-19 ~ 12-20",
+          "url": "https://www.nagoya-dome.co.jp/newstopics/event/2026/12/15-2167.php",
+          "source": "名古屋巨蛋官網"
         },
         {
-          "source": "Billboard JAPAN",
-          "title": "Bialystocks、初の日本武道館公演の映像作品＆ニューAL『Savanna』アナログ盤を3/24同時リリース",
-          "url": "https://www.billboard-japan.com/d_news/detail/168447",
-          "published_at": "2026-12-15"
+          "city_id": "osaka",
+          "venue": "京瓷巨蛋大阪（Kyocera Dome）",
+          "title": "2026 LE SSERAFIM TOUR ‘PUREFLOW’ IN KYOCERA DOME OSAKA",
+          "start_date": "2026-12-19",
+          "date_display": "2026-12-19 ~ 12-20",
+          "url": "https://www.hybejapan-concert.com/statics/le-sserafim_pureflow_kyocera_dome_osaka",
+          "source": "京瓷巨蛋官網"
         },
         {
-          "source": "Billboard JAPAN",
-          "title": "ディオンヌ・ワーウィック、66年近いライブ活動から引退発表",
-          "url": "https://www.billboard-japan.com/d_news/detail/168446",
-          "published_at": "2026-12-15"
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "Fujii Kaze「Prema World Tour」",
+          "start_date": "2026-12-19",
+          "date_display": "2026-12-19 ~ 12-20",
+          "url": "https://hehn.fujiikaze.com/pwt/",
+          "source": "東京巨蛋官網"
         },
         {
-          "source": "Billboard JAPAN",
-          "title": "OWV、両国国技館で開催したツアーファイナルのライブレポート到着",
-          "url": "https://www.billboard-japan.com/d_news/detail/168442",
-          "published_at": "2026-12-15"
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "Snow Man DOME TOUR 2026-2027 ALL SUITE",
+          "start_date": "2026-12-23",
+          "date_display": "2026-12-23 ~ 12-26",
+          "url": "https://starto.jp/s/p/live/10578",
+          "source": "東京巨蛋官網"
         },
         {
-          "source": "Billboard JAPAN",
-          "title": "ピンク・フロイド、『アニマルズ』50周年記念企画として未発表ライブ音源を2週間限定公開",
-          "url": "https://www.billboard-japan.com/d_news/detail/168438",
-          "published_at": "2026-12-15"
+          "city_id": "osaka",
+          "venue": "京瓷巨蛋大阪（Kyocera Dome）",
+          "title": "Kis-My-Ft2 DOME TOUR 2026-2027 fan IS・・・・・・",
+          "start_date": "2026-12-25",
+          "date_display": "2026-12-25 ~ 12-26",
+          "url": "https://www.kyoceradome-osaka.jp/schedule/",
+          "source": "京瓷巨蛋官網"
         },
         {
-          "source": "Billboard JAPAN",
-          "title": "ボン・ジョヴィ、来日記念リリース第1弾としてオリジナル・アルバム16タイトル再発",
-          "url": "https://www.billboard-japan.com/d_news/detail/168437",
-          "published_at": "2026-12-15"
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "Hey! Say! JUMP DOME TOUR 2026-2027 Juliet",
+          "start_date": "2026-12-29",
+          "date_display": "2026-12-29 ~ 01-01",
+          "url": "https://starto.jp/s/p/live/10602?tab=ticket",
+          "source": "東京巨蛋官網"
         },
         {
-          "source": "音楽ナタリー",
-          "title": "「MUSIC BANK」ライブでStray Kids、MISAMO、ATEEZ、NiziU、INI、&TEAM、CORTISら25組が熱演",
-          "url": "https://natalie.mu/music/news/702809",
-          "published_at": "2026-12-14"
+          "city_id": "osaka",
+          "venue": "京瓷巨蛋大阪（Kyocera Dome）",
+          "title": "なにわ男子 DOME LIVE 2026-2027「ND⁵+」～あけおめぇ 初夢ぇ Stay with MEE～",
+          "start_date": "2026-12-31",
+          "date_display": "2026-12-31",
+          "url": "https://www.kyoceradome-osaka.jp/schedule/",
+          "source": "京瓷巨蛋官網"
+        },
+        {
+          "city_id": "seoul",
+          "venue": "Cube Convention Center",
+          "title": "2026 BOYFRIEND FAN-CONCERT IN SEOUL ENCORE",
+          "start_date": "2026-12-31",
+          "date_display": "2026-12-31",
+          "url": "https://www.globalinterpark.com/en/ticket/products/26016723",
+          "source": "NOL World (Interpark)"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD",
+          "start_date": "2026-12-31",
+          "date_display": "2026-12-31",
+          "url": "https://starto.jp/s/p/live/10631",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "TOMORROW X TOGETHER WORLD TOUR ＜STEAL THE WIND＞ IN JAPAN",
+          "start_date": "2027-01-07",
+          "date_display": "2027-01-07 ~ 01-08",
+          "url": "https://www.hybejapan-concert.com/statics/txt_steal_the_wind_in_japan",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "hokkaido",
+          "venue": "大和房屋 Premist 巨蛋（札幌）",
+          "title": "Bruno Mars – The Romantic Tour in Japan",
+          "start_date": "2027-01-10",
+          "date_display": "2027-01-10 ~ 01-11",
+          "url": "https://www.sapporo-dome.co.jp/schedule/detail?date=20270110",
+          "source": "札幌巨蛋官網"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "BE:FIRST 5th Anniversary DOME TOUR 2027",
+          "start_date": "2027-01-11",
+          "date_display": "2027-01-11 ~ 01-12",
+          "url": "https://befirst.tokyo/tour/dometour2027/",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "なにわ男子 DOME LIVE 2026-2027 「ND⁵⁺」 ～あけおめぇ 初夢ぇ Stay with MEE～",
+          "start_date": "2027-01-15",
+          "date_display": "2027-01-15 ~ 01-16",
+          "url": "https://starto.jp/s/p/live/10617?ima=1131&amp;artist=56",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」",
+          "start_date": "2027-01-19",
+          "date_display": "2027-01-19 ~ 01-20",
+          "url": "https://equal-love.jp/feature/specialsite_tokyodomeconcert",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "LAPOSTA 2027",
+          "start_date": "2027-01-23",
+          "date_display": "2027-01-23 ~ 01-24",
+          "url": "https://lapone.jp/feature/laposta2027",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "seoul",
+          "venue": "Kintex 1 Exhibition Hall 4,5",
+          "title": "Maroon 5 Asia 2027 in Seoul",
+          "start_date": "2027-01-27",
+          "date_display": "2027-01-27",
+          "url": "https://www.globalinterpark.com/en/ticket/products/26011315",
+          "source": "NOL World (Interpark)"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "Bruno Mars - The Romantic Tour in Japan",
+          "start_date": "2027-01-27",
+          "date_display": "2027-01-27 ~ 01-28",
+          "url": "https://www.livenationhip.co.jp/all-events/bruno-mars-tickets-ae147754",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "tokyo",
+          "venue": "東京巨蛋（Tokyo Dome）",
+          "title": "Maroon 5 Asia 2027",
+          "start_date": "2027-01-30",
+          "date_display": "2027-01-30 ~ 01-31",
+          "url": "https://www.livenationhip.co.jp/all-events/maroon-5-tickets-ae618",
+          "source": "東京巨蛋官網"
+        },
+        {
+          "city_id": "seoul",
+          "venue": "Musinsa Garage",
+          "title": "Tiffany Day - HALO WORLD TOUR in Seoul",
+          "start_date": "2027-02-03",
+          "date_display": "2027-02-03",
+          "url": "https://www.globalinterpark.com/en/ticket/products/26016602",
+          "source": "NOL World (Interpark)"
+        },
+        {
+          "city_id": "hokkaido",
+          "venue": "大和房屋 Premist 巨蛋（札幌）",
+          "title": "BTS WORLD TOUR ‘ARIRANG’ IN JAPAN",
+          "start_date": "2027-03-27",
+          "date_display": "2027-03-27 ~ 03-28",
+          "url": "https://www.sapporo-dome.co.jp/schedule/detail?date=20270327",
+          "source": "札幌巨蛋官網"
         }
       ]
     },
@@ -88,6 +241,13 @@
       "cadence": "weekly_in_season",
       "cadence_label": "1–5 月花季每週自動更新",
       "active": false,
+      "active_months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "synced_at": "2026-12-15",
       "items": []
     },
@@ -95,6 +255,13 @@
       "cadence": "weekly_in_season",
       "cadence_label": "5–9 月花火季每週自動更新",
       "active": false,
+      "active_months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "synced_at": "2026-12-15",
       "items": []
     },
@@ -102,6 +269,12 @@
       "cadence": "weekly_in_season",
       "cadence_label": "9–12 月紅葉季每週自動更新",
       "active": true,
+      "active_months": [
+        9,
+        10,
+        11,
+        12
+      ],
       "synced_at": "2026-12-15",
       "items": []
     }

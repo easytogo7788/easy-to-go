@@ -430,12 +430,14 @@ def build_seasonal_page(
         live_block = ""
         if live_items:
             lis = "".join(
-                f'<li><a href="{esc(i["url"])}" target="_blank" rel="noopener noreferrer">{esc(i["title"])}</a> <span class="fine">（{esc(i.get("source",""))} · {esc(i.get("published_at",""))}）</span></li>'
-                for i in live_items[:8]
+                f'<li><strong>{esc(i.get("date_display") or i.get("start_date") or i.get("published_at",""))}</strong> · '
+                f'<a href="{esc(i["url"])}" target="_blank" rel="noopener noreferrer">{esc(i["title"])}</a> '
+                f'<span class="fine">（{esc(i.get("venue") or i.get("source",""))}）</span></li>'
+                for i in live_items[:18]
             )
             live_block = (
                 f'<div class="panel seasonal-live-box">'
-                f'<h3>最新自動同步快訊（{esc(live_cat.get("cadence_label",""))} · {esc(live_cat.get("synced_at",""))}）</h3>'
+                f'<h3>近期確認演出日曆（{esc(live_cat.get("cadence_label",""))} · {esc(live_cat.get("synced_at",""))}）</h3>'
                 f'<ul class="seo-list">{lis}</ul></div>'
             )
 

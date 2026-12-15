@@ -307,3 +307,19 @@ footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
 .radar-spot-actions { display:flex; gap:.38rem; margin-top:auto; padding-top:.35rem; align-items:center; }
 .radar-save { min-height:36px; min-width:36px; padding:.2rem .45rem; color:var(--accent); }
 .radar-save.is-saved { background:var(--accent); color:#fff; border-color:var(--accent); }
+.seasonal-tab.is-off-season:not([aria-pressed='true']) { opacity:.76; }
+.tab-off-badge { display:inline-block; margin-left:.3rem; padding:.06rem .38rem; border-radius:999px; background:rgba(109,103,94,.16); color:var(--muted); font-size:.7rem; font-weight:750; vertical-align:middle; }
+.seasonal-tab[aria-pressed='true'] .tab-off-badge { background:rgba(255,255,255,.22); color:#fff; }
+.seasonal-off-banner { margin:0 0 .85rem; padding:.55rem .8rem; border-radius:.65rem; background:#F1EFEA; border:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+.seasonal-off-pill { display:inline-block; padding:.14rem .5rem; border-radius:999px; background:#ECEAE4; color:var(--muted); font-size:.75rem; font-weight:750; }
+.seasonal-card.is-off-card, .seasonal-for-city.is-off-card { background:#FAF9F6; border-color:#E6E2D8; opacity:.86; }
+.radar-spot.is-muted { opacity:.88; }
+.concert-live-list { list-style:none; margin:.65rem 0 0; padding:0; display:grid; gap:.5rem; }
+.concert-live-item { display:grid; grid-template-columns:minmax(7.4rem,auto) 1fr auto; gap:.4rem .75rem; align-items:center; padding:.6rem .75rem; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.concert-date { font-size:.82rem; font-weight:800; color:var(--accent-ink); background:var(--accent-soft); padding:.18rem .5rem; border-radius:6px; white-space:nowrap; text-align:center; }
+.concert-main { display:grid; gap:.12rem; min-width:0; }
+.concert-main strong { font-size:.94rem; color:var(--ink); line-height:1.35; }
+@media (max-width: 34rem) {
+  .concert-live-item { grid-template-columns:1fr; gap:.35rem; }
+  .concert-date { justify-self:start; }
+}
