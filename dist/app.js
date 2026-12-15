@@ -68,6 +68,7 @@
   const featured = () => cityInfo(browseCity).featured_ids || [];
   const ranked = () => cityInfo(browseCity).ranked_by_tag || {};
   let seasonalData = null, seasonalLive = null, activeSeasonalTab = 'autumn';
+  let heroChosenCity = '';
   let shownCity = '';
   function wantDays() { return state.days.length; }
   function hasDates() { return tripCount() >= 1 && tripCount() <= T.MAX_DAYS; }
@@ -297,6 +298,79 @@
     const addPlanBtn = $('#addPlanningDay');
     if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
+  function currentSeasonKey() {
+    const m = new Date().getMonth() + 1;
+    if (m >= 3 && m <= 5) return 'spring';
+    if (m >= 6 && m <= 8) return 'summer';
+    if (m >= 9 && m <= 11) return 'autumn';
+    return 'winter';
+  }
+  function renderBoardingPass(cityName, animate = false) {
+    const passEl = $('#heroPass');
+    if (!passEl) return;
+    const c = cityName ? cityByName.get(cityName) : null;
+    const isKr = c?.country_code === 'KR';
+    const flag = isKr ? '🇰🇷' : '🇯🇵';
+    const codes = (c?.airports || []).map(a => a.code);
+    const mainCode = codes[0] || c?.id?.toUpperCase().slice(0, 3) || '???';
+    const altCodes = codes.length > 1 ? ` · 或 ${codes.slice(1).join('/')}` : '';
+    const now = new Date();
+    const postmarkYm = `${now.getFullYear()} · ${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const seasonText = c?.seasonal_picks?.[currentSeasonKey()] || '四季皆宜';
+    const spotLabel = c?.hero_spot || c?.name_zh_hant || '';
+    passEl.className = `bp-pass ${c ? (isKr ? 'kr' : 'jp') : 'empty'}`;
+    passEl.innerHTML = `
+      <div class="bp-main">
+        <div class="bp-top"><span>BOARDING PASS · 登機證</span><b>${c ? `${flag} ${esc(c.country_zh_hant || '日本')}` : '目的地未定'}</b></div>
+        <div class="bp-route">
+          <div class="bp-apt"><span class="c">TPE</span><span class="n">台北 · 桃園</span></div>
+          <div class="bp-line"><span>✈︎</span></div>
+          <div class="bp-apt to"><span class="c">${esc(mainCode)}</span><span class="n">${c ? `${esc(c.name_zh_hant)}${esc(altCodes)}` : '← 先選目的地'}</span></div>
+        </div>
+        <div class="bp-fields">
+          <div class="bp-f"><small>時差</small><b>${c ? esc(c.tz_offset || '+1 小時') : '—'}</b></div>
+          <div class="bp-f"><small>飛行時間</small><b>${c && c.flight_time ? `約 ${esc(c.flight_time)}` : '—'}</b></div>
+          <div class="bp-f"><small>地圖導航</small><b>${c ? esc(c.map_provider_label || 'Google Maps') : '—'}</b></div>
+          <div class="bp-f"><small>這季推薦</small><b>${c ? esc(seasonText) : '—'}</b></div>
+        </div>
+        <div class="bp-barcode" aria-hidden="true"></div>
+      </div>
+      <div class="bp-stub">
+        <figure class="bp-polaroid">${c ? `<img src="assets/locations/${esc(c.id)}-01.webp" alt="${esc(spotLabel)}"><figcaption>${esc(spotLabel)}</figcaption>` : '<div class="blank">等你決定<br>下一站</div><figcaption>&nbsp;</figcaption>'}</figure>
+        ${c ? `<div class="bp-postmark"><span><b>${esc(c.en_code || c.id.toUpperCase())}</b>EASY TO GO<br>${esc(postmarkYm)}</span></div>` : ''}
+      </div>`;
+    if (animate && c) {
+      void passEl.offsetWidth;
+      passEl.classList.add('flip', 'stamp');
+    }
+  }
+  function renderHeroPostcards(cityName) {
+    const rail = $('#heroPostcards'), titleEl = $('#postcardsTitle'), hintEl = $('#postcardsHint');
+    if (!rail) return;
+    const c = cityName ? cityByName.get(cityName) : null;
+    if (!c) {
+      if (titleEl) titleEl.textContent = '目的地明信片';
+      if (hintEl) hintEl.textContent = '選好目的地後，這裡會出現該城市的明信片。';
+      rail.innerHTML = '<div class="postcard-empty">✈︎ 先在上面選一個目的地</div>';
+      return;
+    }
+    const cityPlaces = places.filter(p => p.city === c.name_zh_hant && p.image?.url);
+    const featuredOrder = new Map((c.featured_ids || []).map((id, i) => [id, i]));
+    const picks = [...cityPlaces]
+      .sort((a, b) => (featuredOrder.get(a.id) ?? 999) - (featuredOrder.get(b.id) ?? 999) || a.id.localeCompare(b.id))
+      .slice(0, 8);
+    if (titleEl) titleEl.textContent = `${c.name_zh_hant}明信片`;
+    if (hintEl) hintEl.textContent = '往右滑看更多 · 點 ♡ 直接加入收藏';
+    rail.innerHTML = picks.map((p, i) => {
+      const saved = state?.saved?.includes(p.id);
+      return `<article class="postcard" style="animation-delay:${i * 55}ms">
+        <img src="${esc(p.image.url)}" width="640" height="360" alt="" loading="lazy" decoding="async">
+        <button type="button" class="postcard-save${saved ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-pressed="${Boolean(saved)}" aria-label="${saved ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}">${saved ? '♥' : '♡'}</button>
+        <b>${esc(p.name_zh_hant)}</b><small>${esc(p.area)}</small>
+      </article>`;
+    }).join('') + `<button type="button" class="postcard more" data-more-city="${esc(c.name_zh_hant)}" style="animation-delay:${picks.length * 55}ms"><span><b>→</b><br>看更多${esc(c.name_zh_hant)}地點</span></button>`;
+    rail.scrollTo({ left: 0 });
+  }
   function syncBrowseCityUI() {
     for (const button of document.querySelectorAll('#citySwitcher [data-browse-city]')) {
       const active = button.dataset.browseCity === browseCity;
@@ -305,12 +379,20 @@
       button.classList.toggle('quiet', !active);
     }
     for (const stamp of document.querySelectorAll('#heroStamps [data-hero-city]')) {
-      const active = stamp.dataset.heroCity === browseCity;
+      const active = Boolean(heroChosenCity) && stamp.dataset.heroCity === heroChosenCity;
       stamp.setAttribute('aria-pressed', String(active));
       stamp.classList.toggle('active', active);
     }
-    const heroCtaCity = $('#heroCtaCity');
-    if (heroCtaCity) heroCtaCity.textContent = browseCity;
+    const heroCta = $('#heroCta');
+    if (heroCta) {
+      if (heroChosenCity) {
+        heroCta.textContent = `開始排 ${heroChosenCity} 行程 →`;
+        heroCta.removeAttribute('aria-disabled');
+      } else {
+        heroCta.textContent = '先選一個目的地';
+        heroCta.setAttribute('aria-disabled', 'true');
+      }
+    }
     const note = $('#browseCityNote');
     if (note && state) {
       const mismatch = browseCity !== currentCity();
@@ -322,13 +404,19 @@
     const addPlanBtn = $('#addPlanningDay');
     if (addPlanBtn) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
   }
-  async function setBrowseCity(city) {
+  async function setBrowseCity(city, options = {}) {
     if (!cityByName.has(city)) return;
     await loadCity(cityByName.get(city).id);
+    const changedHero = Boolean(options.selectHero) && heroChosenCity !== city;
+    if (options.selectHero) heroChosenCity = city;
     browseCity=city; shownCity=city; areaFilter='';
     const mismatchBox = $('#cityMismatch'); if (mismatchBox) mismatchBox.hidden = true;
     const areas=[...new Set(currentPlaces().map(p=>p.planning_area))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
     $('#areaFilter').innerHTML='<option value="">全部區域</option>'+areas.map(area=>`<option value="${esc(area)}">${esc(area)}</option>`).join('');
+    if (options.selectHero) {
+      renderBoardingPass(heroChosenCity, changedHero);
+      renderHeroPostcards(heroChosenCity);
+    }
     syncBrowseCityUI();
     filterChanged();
   }
@@ -430,7 +518,7 @@
     $('#navcount').textContent = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
     $('#savedCount').textContent=state.saved.length;
     $('#savedDockCount').textContent=state.saved.length;
-    for (const btn of document.querySelectorAll('.favorite-toggle[data-save]')) {
+    for (const btn of document.querySelectorAll('.favorite-toggle[data-save], .postcard-save[data-save]')) {
       const saved = state.saved.includes(btn.dataset.save);
       const place = byId.get(btn.dataset.save);
       btn.textContent = saved ? '♥' : '♡';
@@ -718,15 +806,36 @@
       if (!cid) return;
       const target = cityById.get(cid);
       if (!target) return;
-      await setBrowseCity(target.name_zh_hant);
+      await setBrowseCity(target.name_zh_hant, {selectHero: true});
       $('#explore')?.scrollIntoView({behavior:'smooth', block:'start'});
     });
-    $('#citySwitcher').addEventListener('click',e=>setBrowseCity(e.target.closest('[data-browse-city]')?.dataset.browseCity));
+    $('#citySwitcher').addEventListener('click',e=>{
+      const city = e.target.closest('[data-browse-city]')?.dataset.browseCity;
+      if (city) setBrowseCity(city, {selectHero: true});
+    });
     $('#heroStamps')?.addEventListener('click', async e => {
       const city = e.target.closest('[data-hero-city]')?.dataset.heroCity;
       if (!city) return;
-      await setBrowseCity(city);
-      $('#explore')?.scrollIntoView({behavior:'smooth', block:'start'});
+      await setBrowseCity(city, {selectHero: true});
+    });
+    $('#heroCta')?.addEventListener('click', e => {
+      if ($('#heroCta').getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        const picker = $('#heroStamps');
+        if (picker) { picker.classList.remove('is-hint'); void picker.offsetWidth; picker.classList.add('is-hint'); }
+      }
+    });
+    $('#heroPostcards')?.addEventListener('click', e => {
+      const save = e.target.closest('[data-save]')?.dataset.save;
+      if (save) {
+        state.saved = state.saved.includes(save) ? state.saved.filter(id => id !== save) : [...state.saved, save];
+        commit(state.saved.includes(save) ? '已加入收藏。' : '已移出收藏。');
+        renderPlan();
+        return;
+      }
+      if (e.target.closest('[data-more-city]')) {
+        $('#explore')?.scrollIntoView({behavior:'smooth', block:'start'});
+      }
     });
     $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave || e.target.closest('[data-saved-add]')?.dataset.savedAdd; if(!id)return; if(e.target.closest('[data-unsave]')){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} else requestPlaceAdd(byId.get(id)); });
     $('#routeCards').addEventListener('click', e => { const id=e.target.closest('[data-route-save]')?.dataset.routeSave || e.target.closest('[data-route-add]')?.dataset.routeAdd; const route=routes.find(item=>item.id===id); if(!route)return; if(e.target.closest('[data-route-save]')) savePlaces(route.stop_ids); else if(route.city===currentCity()) addRoute(route,state.day); else showRouteMismatch(route); });
@@ -1076,17 +1185,19 @@
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(city);
       }
-      const multiCountry = groups.size > 1;
       heroStamps.innerHTML = [...groups.entries()].map(([country, list]) => {
         const isKr = list[0]?.country_code === 'KR';
-        const label = multiCountry ? `<p class="hero-country-label">${isKr ? '🇰🇷' : '🇯🇵'} ${esc(country)}${isKr ? ' · Naver Map 路線' : ` · ${list.length} 城`}</p>` : '';
-        const stamps = list.map(city => {
+        const label = `<p class="hero-country-label">${isKr ? '🇰🇷' : '🇯🇵'} ${esc(country)}</p>`;
+        const btns = list.map(city => {
           const code = city.airports?.[0]?.code || city.id.toUpperCase().slice(0, 3);
-          return `<button type="button" class="hero-stamp" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><span class="hero-stamp-code">✈ ${esc(code)}</span><span class="hero-stamp-name">${esc(city.name_zh_hant)}</span></button>`;
+          return `<button type="button" class="hero-dest${isKr ? ' kr' : ''}" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><small>${esc(code)}</small>${esc(city.name_zh_hant)}</button>`;
         }).join('');
-        return `<div class="hero-country-group">${label}<div class="hero-stamps-grid${list.length <= 2 ? ' is-compact' : ''}">${stamps}</div></div>`;
+        return `<div class="hero-country-group">${label}<div class="hero-dests">${btns}</div></div>`;
       }).join('');
     }
+    heroChosenCity = matchedCity ? matchedCity.name_zh_hant : (T.hasUserData(state) ? browseCity : '');
+    renderBoardingPass(heroChosenCity, false);
+    renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
     bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderCards();

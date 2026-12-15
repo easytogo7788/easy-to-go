@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8f3">
-  <title>日本・首爾自由行行程規劃｜Easy to Go 免登入排 11 城 610 實景景點</title>
+  <title>日本・首爾自由行行程規劃｜Easy to Go 個人旅行筆記</title>
   <meta name="description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本10城＋韓國首爾共610個實景地點與44條路線，日本串接 Google Maps、韓國串接 Naver Map，附四季紅葉櫻花煙火演唱會雷達與47位台灣部落客熱度。">
   <link rel="canonical" href="https://easytogo-jp.pages.dev/">
-  <meta property="og:title" content="日本・首爾自由行行程規劃｜Easy to Go 免登入排 11 城 610 實景景點">
+  <meta property="og:title" content="日本・首爾自由行行程規劃｜Easy to Go 個人旅行筆記">
   <meta property="og:description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本10城＋首爾共610實景地點、44條路線，韓國專屬 Naver Map 路線、四季花期煙火演唱會雷達，排好一鍵貼 LINE。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://easytogo-jp.pages.dev/">
@@ -33,18 +33,38 @@
   </div></header>
   <main>
     <section class="hero wrap" aria-labelledby="title">
-      <div class="hero-copy"><p class="eyebrow">EASY TO GO · 個人旅行筆記</p>
+      <div class="hero-copy">
+        <p class="eyebrow">EASY TO GO · 個人旅行筆記</p>
         <h1 id="title">想去哪裡，<br><em>自己排・跟著走。</em></h1>
-        <p>先逛地點、收藏，再慢慢安排行程。點右側機場登機章可直接切換目的地。</p>
+        <p class="hero-lead">先選目的地，登機證會蓋上這一站的郵戳，下面就是這座城市的明信片。</p>
+        <p class="hero-step"><i>1</i>這次想去哪裡？</p>
+        <div id="heroStamps" class="hero-picker" role="group" aria-label="選擇目的地城市"></div>
         <div class="hero-cta-row">
-          <a class="button primary" href="#explore">開始排 <span id="heroCtaCity">東京</span> 行程 →</a>
-          <a class="button quiet" href="#seasonal">🍁 紅葉・櫻花・煙火・演唱會雷達</a>
+          <a class="button primary" id="heroCta" href="#explore" aria-disabled="true">先選一個目的地</a>
+          <a class="button quiet" href="#seasonal">🍁 季節雷達</a>
         </div>
+        <p class="fine hero-roadmap">目的地城市正在陸續規劃中，也歡迎<span data-submit-place>投稿你喜歡的目的地</span>。</p>
       </div>
-      <div class="hero-route">
-        <img class="hero-banner" src="assets/hero-banner.webp" width="788" height="442" decoding="async" alt="Easy to Go 台灣出發飛往日本航線插畫">
-        <div id="heroStamps" class="hero-stamps" role="group" aria-label="選擇目的地機場"></div>
-        <p class="fine hero-roadmap">目的地城市正在陸續規劃中，請給我們一點時間，也歡迎<span data-submit-place>投稿你喜歡的目的地</span>。</p>
+      <div class="pass-stage">
+        <svg class="pass-doodle" viewBox="0 0 300 120" aria-hidden="true">
+          <path d="M10 100 C 80 20, 180 10, 285 40" fill="none" stroke="#B5443A" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+          <g transform="translate(262 30) rotate(14)"><path d="M0 6 L22 0 L26 3 L22 6 L26 9 L22 12 L0 6Z M8 6 L4 -4 L9 -4 L15 6 L9 16 L4 16Z" fill="#B5443A" opacity=".85"/></g>
+          <path d="M36 22 q6 -8 12 0 t12 0" fill="none" stroke="#8a7f70" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M70 12 q5 -6 10 0 t10 0" fill="none" stroke="#8a7f70" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <article class="bp-pass empty" id="heroPass" aria-live="polite"></article>
+      </div>
+    </section>
+    <section class="wrap postcard-section" id="heroPostcardsSection" aria-labelledby="postcardsTitle">
+      <div class="postcard-head">
+        <div>
+          <p class="hero-step" style="margin:0 0 .22rem"><i>2</i>挑幾個想去的地方</p>
+          <h2 id="postcardsTitle">目的地明信片</h2>
+        </div>
+        <p id="postcardsHint" class="fine">選好目的地後，這裡會出現該城市的明信片。</p>
+      </div>
+      <div id="heroPostcards" class="postcard-rail" role="region" aria-label="城市明信片">
+        <div class="postcard-empty">✈︎ 先在上面選一個目的地</div>
       </div>
     </section>
     <section class="wrap section" id="start" aria-labelledby="trip-title" hidden>
@@ -197,17 +217,17 @@
     <p class="eyebrow">CITY GUIDES &amp; FAQ</p>
     <h2 id="guide-links-title">城市靜態攻略總覽與常見問題</h2>
     <nav class="plan-actions" aria-label="城市攻略頁">
-      <a class="button quiet" href="tokyo/">東京 80 景點攻略</a>
-      <a class="button quiet" href="osaka/">大阪 80 景點攻略</a>
-      <a class="button quiet" href="kyoto/">京都 50 景點攻略</a>
-      <a class="button quiet" href="hokkaido/">北海道 50 景點攻略</a>
-      <a class="button quiet" href="fukuoka/">福岡 50 景點攻略</a>
-      <a class="button quiet" href="okinawa/">沖繩 50 景點攻略</a>
-      <a class="button quiet" href="aomori/">青森 50 景點攻略</a>
-      <a class="button quiet" href="kumamoto/">熊本 50 景點攻略</a>
-      <a class="button quiet" href="nagoya/">名古屋 50 景點攻略</a>
-      <a class="button quiet" href="sendai/">仙台 50 景點攻略</a>
-      <a class="button quiet" href="seoul/">🇰🇷 首爾 50 景點攻略</a>
+      <a class="button quiet" href="tokyo/">東京攻略</a>
+      <a class="button quiet" href="osaka/">大阪攻略</a>
+      <a class="button quiet" href="kyoto/">京都攻略</a>
+      <a class="button quiet" href="hokkaido/">北海道攻略</a>
+      <a class="button quiet" href="fukuoka/">福岡攻略</a>
+      <a class="button quiet" href="okinawa/">沖繩攻略</a>
+      <a class="button quiet" href="aomori/">青森攻略</a>
+      <a class="button quiet" href="kumamoto/">熊本攻略</a>
+      <a class="button quiet" href="nagoya/">名古屋攻略</a>
+      <a class="button quiet" href="sendai/">仙台攻略</a>
+      <a class="button quiet" href="seoul/">🇰🇷 首爾攻略</a>
       <a class="button quiet" href="seasonal/">🍁 四季・煙火・演唱會雷達</a>
     </nav>
     <div class="seo-faq-list">

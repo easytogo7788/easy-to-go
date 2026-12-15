@@ -88,7 +88,17 @@
       },
       "blogger_search_terms": [
         "東京"
-      ]
+      ],
+      "en_code": "TOKYO",
+      "tz_offset": "+1 小時",
+      "flight_time": "3h10",
+      "hero_spot": "淺草寺",
+      "seasonal_picks": {
+        "spring": "目黑川賞櫻",
+        "summer": "隅田川花火",
+        "autumn": "神宮外苑銀杏",
+        "winter": "冬季燈飾"
+      }
     },
     {
       "id": "osaka",
@@ -176,7 +186,17 @@
       },
       "blogger_search_terms": [
         "大阪"
-      ]
+      ],
+      "en_code": "OSAKA",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h35",
+      "hero_spot": "梅田空中庭園",
+      "seasonal_picks": {
+        "spring": "大阪城夜櫻",
+        "summer": "淀川花火",
+        "autumn": "箕面賞楓",
+        "winter": "御堂筋燈光秀"
+      }
     },
     {
       "id": "fukuoka",
@@ -258,7 +278,17 @@
       },
       "blogger_search_terms": [
         "福岡"
-      ]
+      ],
+      "en_code": "FUKUOKA",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h10",
+      "hero_spot": "博多站",
+      "seasonal_picks": {
+        "spring": "舞鶴公園賞櫻",
+        "summer": "筑後川花火",
+        "autumn": "秋月城賞楓",
+        "winter": "屋台季"
+      }
     },
     {
       "id": "okinawa",
@@ -342,7 +372,17 @@
       },
       "blogger_search_terms": [
         "沖繩"
-      ]
+      ],
+      "en_code": "OKINAWA",
+      "tz_offset": "+1 小時",
+      "flight_time": "1h25",
+      "hero_spot": "國際通",
+      "seasonal_picks": {
+        "spring": "海炎祭花火",
+        "summer": "離島海灘",
+        "autumn": "溫暖海風",
+        "winter": "冬季賞鯨"
+      }
     },
     {
       "id": "kyoto",
@@ -429,6 +469,16 @@
           "kyoto-09",
           "kyoto-17"
         ]
+      },
+      "en_code": "KYOTO",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h35",
+      "hero_spot": "清水寺",
+      "seasonal_picks": {
+        "spring": "哲學之道賞櫻",
+        "summer": "鴨川納涼床",
+        "autumn": "東山夜楓",
+        "winter": "冬日寺院"
       }
     },
     {
@@ -524,6 +574,16 @@
           "hokkaido-11",
           "hokkaido-12"
         ]
+      },
+      "en_code": "HOKKAIDO",
+      "tz_offset": "+1 小時",
+      "flight_time": "3h50",
+      "hero_spot": "大通公園",
+      "seasonal_picks": {
+        "spring": "五稜郭櫻花",
+        "summer": "富良野薰衣草",
+        "autumn": "層雲峽楓紅",
+        "winter": "札幌雪祭"
       }
     },
     {
@@ -613,6 +673,16 @@
           "aomori-04",
           "aomori-07"
         ]
+      },
+      "en_code": "AOMORI",
+      "tz_offset": "+1 小時",
+      "flight_time": "3h40",
+      "hero_spot": "睡魔之家",
+      "seasonal_picks": {
+        "spring": "弘前櫻花花筏",
+        "summer": "青森睡魔祭",
+        "autumn": "奧入瀨楓紅",
+        "winter": "八甲田樹冰"
       }
     },
     {
@@ -697,6 +767,16 @@
           "kumamoto-14",
           "kumamoto-20"
         ]
+      },
+      "en_code": "KUMAMOTO",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h00",
+      "hero_spot": "熊本城",
+      "seasonal_picks": {
+        "spring": "熊本城櫻花",
+        "summer": "阿蘇大草原",
+        "autumn": "菊池溪谷楓葉",
+        "winter": "黑川溫泉"
       }
     },
     {
@@ -781,6 +861,16 @@
           "nagoya-08",
           "nagoya-10"
         ]
+      },
+      "en_code": "NAGOYA",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h50",
+      "hero_spot": "名古屋城",
+      "seasonal_picks": {
+        "spring": "名古屋城賞櫻",
+        "summer": "中部避暑",
+        "autumn": "香嵐溪紅葉",
+        "winter": "合掌村點燈"
       }
     },
     {
@@ -865,6 +955,16 @@
           "sendai-11",
           "sendai-12"
         ]
+      },
+      "en_code": "SENDAI",
+      "tz_offset": "+1 小時",
+      "flight_time": "3h20",
+      "hero_spot": "仙台城跡",
+      "seasonal_picks": {
+        "spring": "一目千本櫻",
+        "summer": "仙台七夕祭",
+        "autumn": "鳴子峽賞楓",
+        "winter": "藏王樹冰"
       }
     },
     {
@@ -957,6 +1057,16 @@
           "seoul-20",
           "seoul-21"
         ]
+      },
+      "en_code": "SEOUL",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h25",
+      "hero_spot": "景福宮",
+      "seasonal_picks": {
+        "spring": "汝矣島賞櫻",
+        "summer": "漢江夏夜",
+        "autumn": "古宮銀杏楓葉",
+        "winter": "冬季滑雪"
       }
     }
   ]
