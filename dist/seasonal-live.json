@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "synced_at": "2026-12-15T07:06:01Z",
+  "month": 12,
+  "categories": {
+    "concerts": {
+      "cadence": "monthly",
+      "cadence_label": "全年每月自動更新",
+      "active": true,
+      "synced_month": "2026-12",
+      "synced_at": "2026-12-15",
+      "items": [
+        {
+          "source": "音楽ナタリー",
+          "title": "「ツタロックフェス」にバニラズ、WurtS、マルシィ、Wiennersら13組出演決定",
+          "url": "https://natalie.mu/music/news/702882",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "音楽ナタリー",
+          "title": "Bialystocks初の日本武道館公演が映像作品化、新アルバム「Savanna」アナログ盤も同日発売",
+          "url": "https://natalie.mu/music/news/702860",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "音楽ナタリー",
+          "title": "OAUが新曲「さんかくしかく」配信リリース、年明けにビルボードライブ東阪公演",
+          "url": "https://natalie.mu/music/news/702855",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "音楽ナタリー",
+          "title": "横浜みなとみらい周遊型フェスに幾田りら、ゆず、MAZZEL、乃木坂、TXT、電気グルーヴら23組",
+          "url": "https://natalie.mu/music/news/702828",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "音楽ナタリー",
+          "title": "BABYMETAL「フォートナイト」内でコンサート、「ギミチョコ！！」新ライブリミックス聴ける",
+          "url": "https://natalie.mu/music/news/702825",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "Billboard JAPAN",
+          "title": "H ZETTRIO、書道×音楽を融合させた「更新と拡張」MV公開　大阪でもスタンディングライブ開催決定",
+          "url": "https://www.billboard-japan.com/d_news/detail/168460",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "Billboard JAPAN",
+          "title": "Bialystocks、初の日本武道館公演の映像作品＆ニューAL『Savanna』アナログ盤を3/24同時リリース",
+          "url": "https://www.billboard-japan.com/d_news/detail/168447",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "Billboard JAPAN",
+          "title": "ディオンヌ・ワーウィック、66年近いライブ活動から引退発表",
+          "url": "https://www.billboard-japan.com/d_news/detail/168446",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "Billboard JAPAN",
+          "title": "OWV、両国国技館で開催したツアーファイナルのライブレポート到着",
+          "url": "https://www.billboard-japan.com/d_news/detail/168442",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "Billboard JAPAN",
+          "title": "ピンク・フロイド、『アニマルズ』50周年記念企画として未発表ライブ音源を2週間限定公開",
+          "url": "https://www.billboard-japan.com/d_news/detail/168438",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "Billboard JAPAN",
+          "title": "ボン・ジョヴィ、来日記念リリース第1弾としてオリジナル・アルバム16タイトル再発",
+          "url": "https://www.billboard-japan.com/d_news/detail/168437",
+          "published_at": "2026-12-15"
+        },
+        {
+          "source": "音楽ナタリー",
+          "title": "「MUSIC BANK」ライブでStray Kids、MISAMO、ATEEZ、NiziU、INI、&TEAM、CORTISら25組が熱演",
+          "url": "https://natalie.mu/music/news/702809",
+          "published_at": "2026-12-14"
+        }
+      ]
+    },
+    "sakura": {
+      "cadence": "weekly_in_season",
+      "cadence_label": "1–5 月花季每週自動更新",
+      "active": false,
+      "synced_at": "2026-12-15",
+      "items": []
+    },
+    "fireworks": {
+      "cadence": "weekly_in_season",
+      "cadence_label": "5–9 月花火季每週自動更新",
+      "active": false,
+      "synced_at": "2026-12-15",
+      "items": []
+    },
+    "autumn": {
+      "cadence": "weekly_in_season",
+      "cadence_label": "9–12 月紅葉季每週自動更新",
+      "active": true,
+      "synced_at": "2026-12-15",
+      "items": []
+    }
+  }
+}

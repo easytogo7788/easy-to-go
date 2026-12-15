@@ -62,8 +62,12 @@
   let browseCity = '';
   const currentPlaces = () => places.filter(p=>p.city===browseCity);
   const cityInfo = city => cityByName.get(city) || {};
+  const mapProvider = city => cityInfo(city).map_provider || 'google';
+  const mapLabel = city => cityInfo(city).map_provider_label || 'Google Maps';
+  const timezoneLabel = city => cityInfo(city).timezone_label || '日本時間';
   const featured = () => cityInfo(browseCity).featured_ids || [];
   const ranked = () => cityInfo(browseCity).ranked_by_tag || {};
+  let seasonalData = null, seasonalLive = null, activeSeasonalTab = 'autumn';
   let shownCity = '';
   function wantDays() { return state.days.length; }
   function hasDates() { return tripCount() >= 1 && tripCount() <= T.MAX_DAYS; }
@@ -75,7 +79,7 @@
       return `<option value="${i}"${i === current ? ' selected' : ''}>第 ${i+1} 天 · ${city}${date ? ' · '+date : ''}</option>`;
     }).join('');
   }
-  function hotelLink(trip, city) { return T.directions(airportMeta[trip.arrivalAirport]?.query || '', T.hotelDestination(T.cityHotel(trip,city))); }
+  function hotelLink(trip, city) { return T.directions(airportMeta[trip.arrivalAirport]?.query || '', T.hotelDestination(T.cityHotel(trip,city)), 'transit', mapProvider(city)); }
   function readForm() {
     const trip = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,value.trim()]));
     trip.cityPlan = [...document.querySelectorAll('[data-city-plan-row]')].flatMap(row => {
@@ -104,14 +108,15 @@
   function updateTripPreview() {
     const trip = readForm();
     const exit = T.addMinutes(trip.landing, 60);
+    const landingDay = T.dateCount(trip.start,trip.landing.slice(0,10));
+    const landingCity = T.dayCity(trip,landingDay>0 ? landingDay-1 : state.day);
     const preview = $('#clearancePreview');
     preview.hidden = !exit;
-    preview.textContent = exit ? `預計出關時間：${fmt(exit)}（日本時間，落地後 60 分鐘估算）` : '';
-    const landingDay = T.dateCount(trip.start,trip.landing.slice(0,10));
-    const route = hotelLink(trip,T.dayCity(trip,landingDay>0 ? landingDay-1 : state.day));
+    preview.textContent = exit ? `預計出關時間：${fmt(exit)}（${timezoneLabel(landingCity)}，落地後 60 分鐘估算）` : '';
+    const route = hotelLink(trip,landingCity);
     const link = $('#hotelRoute');
     link.hidden = !route;
-    if (route) link.href = route; else link.removeAttribute('href');
+    if (route) { link.href = route; link.textContent = `在 ${mapLabel(landingCity)} 查詢機場 → 住宿`; } else link.removeAttribute('href');
   }
   function renderFilters() {
     for (const button of $('#filters').children) button.setAttribute('aria-pressed', String(button.dataset.tag === mainTag));
@@ -200,7 +205,7 @@
       ${cityInfo(p.city).show_access_badge && p.access_mode ? (()=>{ const note = p.access_mode==='driving' ? (p.access_note || '').replace(/^建議自駕(?:前往)?[，、\s]*/, '') : (p.access_note || ''); return `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${note ? ` · ${esc(note)}` : ''}</p>`; })() : ''}
       <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
       <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
-        <div class="source-links">${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}</div></details>
+        <div class="source-links">${mapProvider(p.city)==='naver' ? external(T.search(p.map_query,'naver'),'在 Naver Map 查看') : ''}${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}</div></details>
       <div class="card-add"><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
       </article>`).join('');
     const diningHtml = !append && dining.length ? `<section class="nearby-dining"><h4>附近用餐建議</h4><p class="fine">這些是景點附近的用餐提示，不是餐廳清單。</p>${dining.slice(0,BATCH).map(p=>`<p><strong>${esc(p.name_zh_hant)}</strong>：${esc(p.dining_hint || '')}</p>`).join('')}</section>` : '';
@@ -216,17 +221,17 @@
   }
   function renderFlight(flights) {
     const tr = state.trip;
-    const city = currentCity(), hotel = T.cityHotel(tr,city);
+    const city = currentCity(), hotel = T.cityHotel(tr,city), provider = mapProvider(city), mLabel = mapLabel(city);
     const flight = flights.map(f => {
       const isArrival = f.type === 'arrival';
       const title = isArrival ? '落地時間' : '回程起飛時間';
       const detail = [airportMeta[f.airport]?.label, f.number].filter(Boolean).join(' · ');
       const stay = [hotel.hotelName,hotel.hotelAddress].filter(Boolean).map(esc).join(' · ');
-      const route = isArrival ? hotelLink(tr,city) : T.directions(T.hotelDestination(hotel),airportMeta[f.airport]?.query || '');
-      return `<div class="flight-card"><p><strong>${title}</strong>：${esc(fmt(f.time))}（日本時間）${detail ? ' · '+esc(detail) : ''}</p>
+      const route = isArrival ? hotelLink(tr,city) : T.directions(T.hotelDestination(hotel),airportMeta[f.airport]?.query || '','transit',provider);
+      return `<div class="flight-card"><p><strong>${title}</strong>：${esc(fmt(f.time))}（${esc(timezoneLabel(city))}）${detail ? ' · '+esc(detail) : ''}</p>
         ${isArrival && f.clearance ? `<p>預計出關時間：<strong>${esc(fmt(f.clearance))}</strong>（落地後 60 分鐘估算）</p>` : ''}
         ${isArrival && stay ? `<p>住宿：${stay}</p>` : ''}
-        ${route ? external(route,isArrival?'在 Google Maps 查詢機場 → 住宿':'在 Google Maps 查詢住宿 → 機場','text-link') : ''}</div>`;
+        ${route ? external(route,isArrival?`在 ${mLabel} 查詢機場 → 住宿`:`在 ${mLabel} 查詢住宿 → 機場`,'text-link') : ''}</div>`;
     });
     const count = tripCount();
     if (count && [tr.landing, tr.departure].some(t => t && (t.slice(0,10) < tr.start || t.slice(0,10) > tr.end))) {
@@ -258,10 +263,11 @@
     const arrival = flights.some(f=>f.type==='arrival' && f.clearance);
     $('#scheduleEstimate').textContent = transition && !state.trip.transferArrival ? '交通待確認：城市移動日尚未設定抵達時間；以下僅作粗略估算。' : `粗略時段：從${arrival?'預計出關時間 ':''}${clockLabel(start)} 起算，只加總地點停留與已加入的用餐時間，不含交通、排隊與候位。`;
     if (schedule.conflicts?.length) $('#areaWarning').textContent=`固定時間衝突：${schedule.conflicts.map(c=>`${c.name || '行程'}晚 ${c.lateBy} 分`).join('；')}`;
-    const late = T.lateReturn(items,byId,T.cityHotel(state.trip,currentCity()),suggestions.some(s=>s.kind==='night'));
+    const cityNow = currentCity(), providerNow = mapProvider(cityNow), mLabelNow = mapLabel(cityNow);
+    const late = T.lateReturn(items,byId,T.cityHotel(state.trip,cityNow),suggestions.some(s=>s.kind==='night'),providerNow,cityInfo(cityNow).hotel_areas);
     const info = $('#lateReturn');
     info.hidden = !late;
-    info.innerHTML = late ? `<p><strong>晚間回程提醒</strong>：住宿在${esc(late.area)}，出發前可確認返回住宿的路線與末班車。</p>${late.url ? external(late.url,'在 Google Maps 查詢最後一站 → 住宿','text-link') : ''}` : '';
+    info.innerHTML = late ? `<p><strong>晚間回程提醒</strong>：住宿在${esc(late.area)}，出發前可確認返回住宿的路線與末班車。</p>${late.url ? external(late.url,`在 ${mLabelNow} 查詢最後一站 → 住宿`,'text-link') : ''}` : '';
     for (const slot of document.querySelectorAll('[data-schedule-slot]')) {
       slot.innerHTML = suggestions.filter(s=>s.index===Number(slot.dataset.scheduleSlot)).map(s=>s.kind==='night'
         ? `<p class="schedule-suggestion" data-night-tip>約 ${clockLabel(s.minutes)} 後，可考慮安排夜景或晚間商圈。</p>`
@@ -449,11 +455,12 @@
     $('#clearPlan').disabled = !state.days.some(day => day.length);
     const flights = T.flightForDay(tr,state.day);
     renderFlight(flights);
+    const provider = mapProvider(city), mLabel = mapLabel(city);
     const transfer = $('#cityTransfer');
     transfer.hidden = !(state.day>0 && city!==T.dayCity(tr,state.day-1));
-    const route = transfer.hidden ? '' : T.transferLink(tr,state.day);
+    const route = transfer.hidden ? '' : T.transferLink(tr,state.day,provider);
     const from = T.dayCity(tr,state.day-1), to=city;
-    transfer.innerHTML = transfer.hidden ? '' : `<p><strong>城市移動日：${from} → ${to}</strong></p>${tr.transferArrival ? `<p>預計抵達${to}：${esc(tr.transferArrival)}</p>` : '<p class="feedback">交通待確認：未設定預計抵達時間。</p>'}${route ? external(route,`在 Google Maps 查詢${from}住宿 → ${to}住宿`,'text-link') : '<p class="fine">填寫兩城市的住宿名稱或地址，即可查詢路線。</p>'}`;
+    transfer.innerHTML = transfer.hidden ? '' : `<p><strong>城市移動日：${from} → ${to}</strong></p>${tr.transferArrival ? `<p>預計抵達${to}：${esc(tr.transferArrival)}</p>` : '<p class="feedback">交通待確認：未設定預計抵達時間。</p>'}${route ? external(route,`在 ${mLabel} 查詢${from}住宿 → ${to}住宿`,'text-link') : '<p class="fine">填寫兩城市的住宿名稱或地址，即可查詢路線。</p>'}`;
     renderTotals(items, flights);
     const max = wantDays();
     const options = dayOptions(state.day,max);
@@ -470,24 +477,26 @@
       const currentQuery = !meal ? T.stopQuery(item, byId, city) : '';
       const nextQuery = nextItem ? T.stopQuery(nextItem, byId, city) : '';
       const leg = nextItem && currentQuery && nextQuery
-        ? `<div class="leg" data-leg="${i}">下一個地點：${esc(stopTitle(nextItem))} · ${external(T.directions(currentQuery,nextQuery),'查乘車','text-link')} ${external(T.directions(currentQuery,nextQuery,'walking'),'查步行','text-link')}${cityInfo(city).default_transport?.includes('driving') ? ' '+external(T.directions(currentQuery,nextQuery,'driving'),'🚗 查開車','text-link') : ''}</div>`
+        ? (provider === 'naver'
+          ? `<div class="leg" data-leg="${i}">下一個地點：${esc(stopTitle(nextItem))} · ${external(T.search(nextQuery,'naver'),'在 Naver Map 開啟下一站','text-link')} <button type="button" class="button quiet copy-naver-btn" data-copy-query="${esc(T.naverQuery(nextQuery))}">📋 複製韓文</button></div>`
+          : `<div class="leg" data-leg="${i}">下一個地點：${esc(stopTitle(nextItem))} · ${external(T.directions(currentQuery,nextQuery),'查乘車','text-link')} ${external(T.directions(currentQuery,nextQuery,'walking'),'查步行','text-link')}${cityInfo(city).default_transport?.includes('driving') ? ' '+external(T.directions(currentQuery,nextQuery,'driving'),'🚗 查開車','text-link') : ''}</div>`)
         : '';
-      const context = meal && T.mealContext(items,i,byId,city,cityInfo(city).nearby_food_suffix);
+      const context = meal && T.mealContext(items,i,byId,city,cityInfo(city).nearby_food_suffix,provider);
       const customDetails = `${item.area ? `<p class="fine">${esc(item.area)}</p>` : ''}${item.note ? `<p class="fine">${esc(item.note)}</p>` : ''}`;
       const details = meal
         ? (context
-          ? `<div class="meal-context"><p><strong>${esc(context.area)}</strong></p><p class="fine">${esc(context.hint)}</p>${external(context.url,'在 Google Maps 找附近吃的','text-link nearby-food')}</div>`
+          ? `<div class="meal-context"><p><strong>${esc(context.area)}</strong></p><p class="fine">${esc(context.hint)}</p>${external(context.url,`在 ${mLabel} 找附近吃的`,'text-link nearby-food')}</div>`
           : '<p class="fine meal-context">前面還沒有地點。把用餐時段移到某個地點後，就能看附近的用餐提示。</p>')
         : (custom ? customDetails : `<p class="fine">${esc(p.area)}</p>`);
       const stopAttr = meal ? `data-meal="${item.meal}"` : `data-stop="${esc(item.id)}"`;
-      const mapHref = !meal ? T.stopLink(item, byId, city) : '';
+      const mapHref = !meal ? T.stopLink(item, byId, city, provider) : '';
       return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" ${stopAttr}><h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}${item.fixedTime ? `<span class="fixed-time-badge">固定 ${esc(item.fixedTime)}</span>` : ''}</h4>${details}
         <label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>${!meal ? `<label class="stop-fixed">固定時間（選填）<input data-fixed-time="${i}" type="time" value="${esc(item.fixedTime || '')}"></label>` : ''}
         <div class="stop-actions"><button type="button" class="button quiet" data-up="${i}" aria-label="將${name}往上移" ${i===0?'disabled':''}>↑</button>
         <button type="button" class="button quiet" data-down="${i}" aria-label="將${name}往下移" ${i===items.length-1?'disabled':''}>↓</button>
         <select data-move-day="${i}" aria-label="將${name}移至其他天" ${(meal || custom ? max===1 : !canMoveLocally)?'disabled':''}>${meal || custom ? options : localOptions}</select>
         <button type="button" class="button quiet" data-remove="${i}" aria-label="移除${name}">移除</button>
-        ${mapHref ? external(mapHref,'查看地點','text-link') : ''}</div></article>${leg}`;
+        ${mapHref ? external(mapHref,provider==='naver'?'在 Naver Map 查看':'查看地點','text-link') : ''}${!meal && provider==='naver' && currentQuery ? `<button type="button" class="button quiet copy-naver-btn" data-copy-query="${esc(T.naverQuery(currentQuery))}">📋 複製韓文</button>` : ''}</div></article>${leg}`;
     }).join('') + slot(items.length) + (items.length ? '' : '<p class="empty">這天還沒有安排。到 <a href="#explore">探索目的地</a> 加入地點，或先加入用餐／自訂地點。</p>');
     renderSchedule(items,flights);
     updateSharePreview();
@@ -691,6 +700,26 @@
       const p=byId.get(id);
       if (!p?.public_pick) return;
       requestPlaceAdd(p);
+    });
+    $('#stops').addEventListener('click', e => {
+      const copyQ = e.target.closest('[data-copy-query]')?.dataset.copyQuery;
+      if (copyQ) {
+        copyText(copyQ, `已複製「${copyQ}」，可直接貼到 Naver Map！`);
+      }
+    });
+    $('#seasonalTabs')?.addEventListener('click', e => {
+      const id = e.target.closest('[data-seasonal-tab]')?.dataset.seasonalTab;
+      if (!id) return;
+      activeSeasonalTab = id;
+      renderSeasonalRadar();
+    });
+    $('#seasonalPanel')?.addEventListener('click', async e => {
+      const cid = e.target.closest('[data-radar-city]')?.dataset.radarCity;
+      if (!cid) return;
+      const target = cityById.get(cid);
+      if (!target) return;
+      await setBrowseCity(target.name_zh_hant);
+      $('#explore')?.scrollIntoView({behavior:'smooth', block:'start'});
     });
     $('#citySwitcher').addEventListener('click',e=>setBrowseCity(e.target.closest('[data-browse-city]')?.dataset.browseCity));
     $('#heroStamps')?.addEventListener('click', async e => {
@@ -926,6 +955,60 @@
     byId = new Map(catalog.map(p=>[p.id,p]));
     loadedCities.add(cityId);
   }
+  function defaultSeasonalTabForMonth(month) {
+    if (month >= 1 && month <= 4) return 'sakura';
+    if (month >= 5 && month <= 8) return 'fireworks';
+    if (month >= 9 && month <= 11) return 'autumn';
+    return 'concerts';
+  }
+  function isWindowActiveNow(text, month) {
+    const nums = [...String(text || '').matchAll(/(\d{1,2})\s*月/g)].map(m => Number(m[1]));
+    if (!nums.length) return false;
+    const minM = Math.min(...nums), maxM = Math.max(...nums);
+    if (maxM - minM > 6) return month >= maxM || month <= minM;
+    return month >= Math.max(1, minM - 1) && month <= maxM;
+  }
+  function renderSeasonalRadar() {
+    const tabsEl = $('#seasonalTabs'), panelEl = $('#seasonalPanel');
+    if (!tabsEl || !panelEl || !seasonalData?.categories?.length) return;
+    const cats = seasonalData.categories;
+    const current = cats.find(c => c.id === activeSeasonalTab) || cats[0];
+    const nowMonth = new Date().getMonth() + 1;
+    tabsEl.innerHTML = cats.map(cat => `<button type="button" class="button quiet seasonal-tab" data-seasonal-tab="${esc(cat.id)}" aria-pressed="${cat.id === current.id}">${esc(cat.icon)} ${esc(cat.title.replace(/（.*?）/g,''))}</button>`).join('');
+    const officialHtml = (current.official_links || []).length
+      ? `<div class="seasonal-officials"><p class="filter-label">官方即時預報／售票查詢入口</p><div class="seasonal-link-row">${current.official_links.map(l => `<a class="seasonal-official-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(l.name)} ↗</strong><span>${esc(l.note || '')}</span></a>`).join('')}</div></div>`
+      : '';
+    const liveCat = seasonalLive?.categories?.[current.id];
+    const liveItems = Array.isArray(liveCat?.items) ? liveCat.items : [];
+    const liveHtml = liveCat
+      ? `<div class="panel seasonal-live-box"><div class="seasonal-card-head"><p class="filter-label" style="margin:0">${current.id === 'concerts' ? '🎤 近期日本演唱會・巡演快訊' : '📡 當季最新情報快訊'}</p><span class="seasonal-window">${esc(liveCat.cadence_label || '')}</span>${liveCat.synced_at ? `<span class="fine">更新：${esc(liveCat.synced_at)}</span>` : ''}</div>${liveItems.length ? `<ul class="seasonal-live-list">${liveItems.slice(0, 8).map(item => `<li>${external(item.url, item.title)} <span class="fine">· ${esc(item.source || '')}${item.published_at ? ` · ${esc(item.published_at)}` : ''}</span></li>`).join('')}</ul>` : `<p class="fine" style="margin:.35rem 0 0">${liveCat.active ? '目前尚無最新快訊，請直接點上方官方入口查看即時公告。' : '目前非本季高峰期（將於當季自動每週同步），可先參考下方例年花期規劃行程。'}</p>`}</div>`
+      : '';
+    let cardsHtml = '';
+    if (Array.isArray(current.city_windows) && current.city_windows.length) {
+      cardsHtml = `<div class="seasonal-grid">${current.city_windows.map(w => {
+        const hasCity = cityById.has(w.city_id);
+        const activeBadge = isWindowActiveNow(w.peak_window, nowMonth) ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '';
+        return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(w.city)}</h4><span class="seasonal-window">${esc(w.peak_window)}</span>${activeBadge}</div><p>${esc(w.highlights)}</p><div class="seasonal-card-actions">${w.official_region_url ? external(w.official_region_url, '查官方實況 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(w.city_id)}">去排${esc(cityById.get(w.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+      }).join('')}</div>`;
+    } else if (Array.isArray(current.events) && current.events.length) {
+      cardsHtml = `<div class="seasonal-grid">${current.events.map(ev => {
+        const hasCity = cityById.has(ev.city_id);
+        const activeBadge = isWindowActiveNow(ev.typical_month, nowMonth) ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '';
+        const mapUrl = ev.map_query ? T.search(ev.map_query, cityById.get(ev.city_id)?.map_provider || 'google') : '';
+        return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(ev.name)}</h4><span class="seasonal-window">${esc(ev.typical_month)}</span>${activeBadge}</div><p class="fine">${esc(ev.region)} · ${esc(ev.scale)}</p><p><strong>搶席／卡位：</strong>${esc(ev.booking_tip)}</p><p><strong>散場避塞：</strong>${esc(ev.transit_tip)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看會場地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(ev.city_id)}">去排${esc(cityById.get(ev.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+      }).join('')}</div>`;
+    } else if (Array.isArray(current.venues) && current.venues.length) {
+      cardsHtml = `<div class="seasonal-grid">${current.venues.map(v => {
+        const hasCity = cityById.has(v.city_id);
+        const mapUrl = v.map_query ? T.search(v.map_query, cityById.get(v.city_id)?.map_provider || 'google') : '';
+        return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span></div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+      }).join('')}</div>`;
+    }
+    const tipsHtml = (current.tips || []).length
+      ? `<div class="panel seasonal-tips"><p class="filter-label">行前實戰提醒</p><ul>${current.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`
+      : '';
+    panelEl.innerHTML = `<p class="fine seasonal-subtitle">${esc(current.subtitle || '')}</p>${officialHtml}${liveHtml}${cardsHtml}${tipsHtml}`;
+  }
   async function init() {
     const readCatalog = async file => {
       const response = await fetch(file);
@@ -933,7 +1016,12 @@
       return response.json();
     };
     const readRanking = async () => { try { const response = await fetch('./blogger-rankings.json'); return response.ok ? response.json() : {}; } catch { return {}; } };
-    const [cityData, routeData, rankingData] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking()]);
+    const readSeasonal = async () => { try { const response = await fetch('./seasonal-events.json'); return response.ok ? response.json() : null; } catch { return null; } };
+    const readSeasonalLive = async () => { try { const response = await fetch('./seasonal-live.json'); return response.ok ? response.json() : null; } catch { return null; } };
+    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive()]);
+    seasonalData = seasonalJson;
+    seasonalLive = seasonalLiveJson;
+    activeSeasonalTab = defaultSeasonalTabForMonth(new Date().getMonth() + 1);
     cities = Array.isArray(cityData?.cities) ? cityData.cities : [];
     cityByName = new Map(cities.map(city=>[city.name_zh_hant,city])); cityById = new Map(cities.map(city=>[city.id,city]));
     airportMeta = Object.fromEntries(cities.flatMap(city=>(city.airports || []).map(airport=>[airport.code,airport])));
@@ -976,17 +1064,32 @@
         toast('分享連結無效或沒有包含行程資料。');
       }
     }
-    $('#citySwitcher').innerHTML = cities.map(city=>`<button type="button" class="button quiet" data-browse-city="${esc(city.name_zh_hant)}" aria-pressed="false">${esc(city.name_zh_hant)}</button>`).join('');
+    $('#citySwitcher').innerHTML = cities.map(city=>{
+      const flag = city.country_code === 'KR' ? '🇰🇷 ' : '';
+      return `<button type="button" class="button quiet" data-browse-city="${esc(city.name_zh_hant)}" aria-pressed="false">${flag}${esc(city.name_zh_hant)}</button>`;
+    }).join('');
     const heroStamps = $('#heroStamps');
     if (heroStamps) {
-      heroStamps.innerHTML = cities.map(city => {
-        const code = city.airports?.[0]?.code || city.id.toUpperCase().slice(0, 3);
-        return `<button type="button" class="hero-stamp" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><span class="hero-stamp-code">✈ ${esc(code)}</span><span class="hero-stamp-name">${esc(city.name_zh_hant)}</span></button>`;
+      const groups = new Map();
+      for (const city of cities) {
+        const key = city.country_zh_hant || '日本';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(city);
+      }
+      const multiCountry = groups.size > 1;
+      heroStamps.innerHTML = [...groups.entries()].map(([country, list]) => {
+        const isKr = list[0]?.country_code === 'KR';
+        const label = multiCountry ? `<p class="hero-country-label">${isKr ? '🇰🇷' : '🇯🇵'} ${esc(country)}${isKr ? ' · Naver Map 路線' : ` · ${list.length} 城`}</p>` : '';
+        const stamps = list.map(city => {
+          const code = city.airports?.[0]?.code || city.id.toUpperCase().slice(0, 3);
+          return `<button type="button" class="hero-stamp" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><span class="hero-stamp-code">✈ ${esc(code)}</span><span class="hero-stamp-name">${esc(city.name_zh_hant)}</span></button>`;
+        }).join('');
+        return `<div class="hero-country-group">${label}<div class="hero-stamps-grid${list.length <= 2 ? ' is-compact' : ''}">${stamps}</div></div>`;
       }).join('');
     }
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderCards();
+    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderCards();
     if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {

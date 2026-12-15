@@ -866,6 +866,98 @@
           "sendai-12"
         ]
       }
+    },
+    {
+      "id": "seoul",
+      "name_zh_hant": "首爾",
+      "country_code": "KR",
+      "country_zh_hant": "韓國",
+      "timezone_label": "韓國時間",
+      "map_provider": "naver",
+      "map_provider_label": "Naver Map",
+      "nearby_food_suffix": "맛집",
+      "default_transport": [
+        "transit",
+        "walking",
+        "driving"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚇 地鐵／公車可達",
+      "airports": [
+        {
+          "code": "ICN",
+          "label": "仁川國際機場 ICN",
+          "query": "인천국제공항"
+        },
+        {
+          "code": "GMP",
+          "label": "金浦國際機場 GMP",
+          "query": "김포국제공항"
+        }
+      ],
+      "hotel_areas": [
+        "明洞・乙支路",
+        "弘大・延南洞",
+        "聖水洞・建大",
+        "江南・新沙・蠶室",
+        "東大門・鐘路",
+        "首爾站・龍山",
+        "其他"
+      ],
+      "featured_ids": [
+        "seoul-01",
+        "seoul-02",
+        "seoul-06",
+        "seoul-20",
+        "seoul-27",
+        "seoul-39"
+      ],
+      "blogger_search_terms": [
+        "首爾"
+      ],
+      "places_file": "./seoul-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "seoul-01",
+          "seoul-02",
+          "seoul-05"
+        ],
+        "文青散步": [
+          "seoul-02",
+          "seoul-03",
+          "seoul-04"
+        ],
+        "逛街購物": [
+          "seoul-03",
+          "seoul-09",
+          "seoul-11"
+        ],
+        "美食街區": [
+          "seoul-04",
+          "seoul-07",
+          "seoul-08"
+        ],
+        "夜景・展望台": [
+          "seoul-10",
+          "seoul-12",
+          "seoul-13"
+        ],
+        "美術館・展覽": [
+          "seoul-12",
+          "seoul-16",
+          "seoul-17"
+        ],
+        "親子景點": [
+          "seoul-17",
+          "seoul-19",
+          "seoul-28"
+        ],
+        "動漫・遊戲": [
+          "seoul-19",
+          "seoul-20",
+          "seoul-21"
+        ]
+      }
     }
   ]
 }

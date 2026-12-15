@@ -27,6 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+ENWIKI_API = "https://en.wikipedia.org/w/api.php"
+KOWIKI_API = "https://ko.wikipedia.org/w/api.php"
 JAWIKI_API = "https://ja.wikipedia.org/w/api.php"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 UA = "EasyToGoResearch/1.0 (https://easytogo-jp.pages.dev/; attributed location photos)"
@@ -94,6 +96,10 @@ SAFE_QUERIES = {
     "sendai-38": "Kesennuma Bay",
     "sendai-42": "Funaoka Castle Park cherry",
     "sendai-44": "Zao Miyagi",
+    "seoul-29": "Common Ground Seoul",
+    "seoul-31": "Seoul Forest Park",
+    "seoul-33": "Lotte World Tower Seoul",
+    "seoul-36": "Bongeunsa Seoul",
 }
 RISKY = {k for k in SAFE_QUERIES if k.startswith(("fukuoka-", "okinawa-"))}
 
@@ -164,28 +170,46 @@ def normalized_license(meta):
     return None
 
 
-def resolve_wiki_hints(query):
-    """Return (commons_category, en_title) from Japanese Wikipedia + Wikidata."""
+def resolve_wiki_hints(query, cid=""):
+    """Return (commons_category, en_title) from Wikipedia + Wikidata (supports ja/ko/en)."""
+    cache_key = (cid, query)
     with CACHE_LOCK:
-        if query in WIKI_CACHE:
-            return WIKI_CACHE[query]
+        if cache_key in WIKI_CACHE:
+            return WIKI_CACHE[cache_key]
     cat, en_title = None, None
+    has_hangul = bool(re.search(r"[\uAC00-\uD7A3]", query))
+    en_part = re.sub(r"[\uAC00-\uD7A3]+", "", query).strip()
+    ko_part = " ".join(re.findall(r"[\uAC00-\uD7A30-9]+", query)).strip()
+    probes = []
+    if has_hangul or cid == "seoul":
+        if en_part and len(en_part) >= 3:
+            probes.append((ENWIKI_API, f"{en_part} Seoul", True))
+            probes.append((ENWIKI_API, en_part, True))
+        if ko_part:
+            probes.append((KOWIKI_API, ko_part, False))
+    else:
+        probes.append((JAWIKI_API, query, False))
     try:
-        sr = get_json(JAWIKI_API, {
-            "action": "query", "format": "json", "list": "search",
-            "srsearch": query, "srlimit": 1,
-        })
-        hits = sr.get("query", {}).get("search") or []
-        if hits:
-            ja_title = hits[0]["title"]
-            info = get_json(JAWIKI_API, {
-                "action": "query", "format": "json", "titles": ja_title,
-                "prop": "pageprops|langlinks", "lllang": "en", "redirects": 1,
+        for api_url, sr_q, is_en in probes:
+            sr = get_json(api_url, {
+                "action": "query", "format": "json", "list": "search",
+                "srsearch": sr_q, "srlimit": 1,
             })
+            hits = sr.get("query", {}).get("search") or []
+            if not hits:
+                continue
+            title = hits[0]["title"]
+            if is_en:
+                en_title = title
+                props = {"action": "query", "format": "json", "titles": title, "prop": "pageprops", "redirects": 1}
+            else:
+                props = {"action": "query", "format": "json", "titles": title, "prop": "pageprops|langlinks", "lllang": "en", "redirects": 1}
+            info = get_json(api_url, props)
             for page in (info.get("query", {}).get("pages") or {}).values():
-                lls = page.get("langlinks") or []
-                if lls:
-                    en_title = lls[0].get("*")
+                if not is_en:
+                    lls = page.get("langlinks") or []
+                    if lls:
+                        en_title = lls[0].get("*")
                 qid = (page.get("pageprops") or {}).get("wikibase_item")
                 if qid:
                     wd = get_json(WIKIDATA_API, {
@@ -196,10 +220,12 @@ def resolve_wiki_hints(query):
                     p373 = claims.get("P373") or []
                     if p373:
                         cat = (((p373[0].get("mainsnak") or {}).get("datavalue") or {}).get("value"))
+            if cat or en_title:
+                break
     except Exception:
         pass
     with CACHE_LOCK:
-        WIKI_CACHE[query] = (cat, en_title)
+        WIKI_CACHE[cache_key] = (cat, en_title)
     return cat, en_title
 
 
@@ -275,8 +301,8 @@ def choose(place, query, used_originals, lock):
     city_en = CITY_ENGLISH.get(cid, "")
     base_tokens = [x.lower() for x in re.split(r"[ ・\s（()）]+", query) if len(x) > 1]
 
-    # 1. Resolve exact Commons Category + English title via Japanese Wikipedia -> Wikidata
-    cat, en_title = resolve_wiki_hints(query)
+    # 1. Resolve exact Commons Category + English title via Wikipedia -> Wikidata
+    cat, en_title = resolve_wiki_hints(query, cid)
     if cat:
         cat_tokens = [x.lower() for x in re.split(r"[\s_\-]+", cat) if len(x) > 2]
         picked = pick_unique(commons_category_members(cat), cat_tokens + base_tokens, used_originals, lock)

@@ -5,8 +5,8 @@ require('../dist/trip-utils.js');
 const T = globalThis.TripUtils;
 const cities = require('../dist/cities.json').cities;
 
-test('cities.json is the ten-city source of truth and public catalog has 560 places', () => {
-  assert.deepEqual(cities.map(city=>city.id), ['tokyo','osaka','fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai']);
+test('cities.json is the eleven-city source of truth and public catalog has 610 places', () => {
+  assert.deepEqual(cities.map(city=>city.id), ['tokyo','osaka','fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul']);
   let total = 0;
   for (const city of cities) {
     for (const key of ['name_zh_hant','country_code','timezone_label','places_file','airports','hotel_areas','featured_ids','ranked_by_tag','blogger_search_terms']) assert.ok(city[key], `${city.id}:${key}`);
@@ -14,10 +14,31 @@ test('cities.json is the ten-city source of truth and public catalog has 560 pla
     total += places.length;
     assert.ok(places.every(place=>place.city_id===city.id && place.city===city.name_zh_hant));
   }
-  assert.equal(total,560);
-  for (const cid of ['fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai']) {
+  assert.equal(total,610);
+  for (const cid of ['fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul']) {
     assert.equal(require(`../dist/${cid}-places.json`).length,50, `${cid} has 50 places`);
   }
+  const seoul = cities.find(c => c.id === 'seoul');
+  assert.equal(seoul.map_provider, 'naver');
+  assert.equal(seoul.country_code, 'KR');
+});
+
+test('Korea (Naver Map) routes and search never generate Google Maps URLs', () => {
+  assert.equal(T.naverQuery('경복궁 Gyeongbokgung'), '경복궁');
+  assert.equal(T.naverQuery('더현대 서울 The Hyundai Seoul'), '더현대 서울');
+  assert.equal(T.naverQuery('N서울타워 N Seoul Tower'), 'N서울타워');
+  const searchUrl = T.search('경복궁 Gyeongbokgung', 'naver');
+  assert.ok(searchUrl.startsWith('https://map.naver.com/p/search/'), searchUrl);
+  assert.ok(!searchUrl.includes('google.com'));
+  const dirUrl = T.directions('경복궁 Gyeongbokgung', '북촌한옥마을 Bukchon Hanok', 'transit', 'naver');
+  assert.ok(dirUrl.startsWith('https://map.naver.com/p/search/'), dirUrl);
+  assert.ok(!dirUrl.includes('google.com'));
+  const byId = new Map([['seoul-01', {id:'seoul-01', area:'鐘路', dining_hint:'蔘雞湯', map_query:'경복궁 Gyeongbokgung'}]]);
+  const meal = T.mealContext([{id:'seoul-01', mins:120}, {meal:'lunch', mins:60}], 1, byId, '首爾', '맛집', 'naver');
+  assert.ok(meal.url.startsWith('https://map.naver.com/p/search/'));
+  assert.ok(decodeURIComponent(meal.url).includes('맛집'));
+  assert.equal(T.isNaverMapUrl('https://map.naver.com/p/search/seoul'), true);
+  assert.equal(T.isNaverMapUrl('https://evil.example/phish'), false);
 });
 
 test('generic cityPlan restores, retains hotels, and driving directions use Google Maps', () => {

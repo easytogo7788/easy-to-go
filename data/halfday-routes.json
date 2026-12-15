@@ -759,5 +759,76 @@
     "tip": "冬季前往銀山溫泉務必事前預約大正浪漫館接駁巴士，山寺登階準備防滑鞋與保暖配備。",
     "summary": "登千階眺盆地、黃昏直擊煤氣燈夢幻溫泉街",
     "best_for": "深度跨縣旅人、攝影迷與溫泉愛好者"
+  },
+  {
+    "id": "seoul-route-01",
+    "city": "首爾",
+    "city_id": "seoul",
+    "title": "景福宮韓服・北村三清洞古今一日遊",
+    "subtitle": "一天走遍朝鮮古宮、韓屋聚落與最紅益善洞",
+    "best_time": "09:30–18:00",
+    "fit_for": "首訪首爾、韓服拍照、韓屋文青愛好者",
+    "stop_ids": [
+      "seoul-01",
+      "seoul-02",
+      "seoul-03",
+      "seoul-04"
+    ],
+    "total_stay_minutes": 360,
+    "excluded_note": "避開週二景福宮公休，北村紅區17:00後禁觀光",
+    "tip": "先租韓服免費進景福宮，午後慢逛三清洞再進益善洞喝茶吃點心"
+  },
+  {
+    "id": "seoul-route-02",
+    "city": "首爾",
+    "city_id": "seoul",
+    "title": "望遠市場・延南弘大潮玩一日遊",
+    "subtitle": "在地銅板美食起手，逛滿文青巷弄與動漫商圈",
+    "best_time": "11:00–20:30",
+    "fit_for": "美食控、年輕族群、動漫潮牌購物愛好者",
+    "stop_ids": [
+      "seoul-23",
+      "seoul-22",
+      "seoul-20",
+      "seoul-21"
+    ],
+    "total_stay_minutes": 450,
+    "excluded_note": "望遠市場多數攤販19:00後陸續收攤，建議先逛",
+    "tip": "上午先在望遠市場吃小吃，下午沿京義線林蔭道一路血拚到弘大夜景"
+  },
+  {
+    "id": "seoul-route-03",
+    "city": "首爾",
+    "city_id": "seoul",
+    "title": "首爾林・聖水洞潮牌建大時尚一日遊",
+    "subtitle": "森林散步接軌紅磚快閃店，晚上大啖建大宵夜",
+    "best_time": "10:30–20:30",
+    "fit_for": "時尚選物控、咖啡甜點迷、愛逛快閃店旅人",
+    "stop_ids": [
+      "seoul-28",
+      "seoul-27",
+      "seoul-29",
+      "seoul-30"
+    ],
+    "total_stay_minutes": 390,
+    "excluded_note": "熱門快閃店週末排隊久，建議平日走訪體驗更佳",
+    "tip": "搭水仁盆唐線從首爾林往聖水洞步行，傍晚搭一站地鐵至建大用餐"
+  },
+  {
+    "id": "seoul-route-04",
+    "city": "首爾",
+    "city_id": "seoul",
+    "title": "現代百貨・漢江野餐彩虹噴泉一日遊",
+    "subtitle": "室內最美百貨血拚配江邊泡麵，壓軸賞水舞夜景",
+    "best_time": "11:30–21:00",
+    "fit_for": "情侶約會、雨備血拚、韓劇浪漫夜景愛好者",
+    "stop_ids": [
+      "seoul-39",
+      "seoul-40",
+      "seoul-41"
+    ],
+    "total_stay_minutes": 360,
+    "excluded_note": "盤浦彩虹噴泉僅4–10月開放，冬季可改逛地下街",
+    "tip": "逛完現代百貨直接拎外帶去汝矣島漢江看夕陽，再搭9號線快車赴盤浦"
   }
 ]

@@ -348,13 +348,13 @@ def build_llms_txt(
         ranked = sorted(
             places,
             key=lambda p: (
-                -int((rankings.get(p["id"]) or {}).get("unique_bloggers") or 0),
+                -int((rankings.get(p["id"]) or {}).get("total_bloggers") or (rankings.get(p["id"]) or {}).get("unique_bloggers") or 0),
                 -float((rankings.get(p["id"]) or {}).get("score") or 0),
                 p["id"],
             ),
         )[:10]
         top_str = ", ".join(
-            f"{p['name_zh_hant']} ({int((rankings.get(p['id']) or {}).get('unique_bloggers') or 0)} bloggers)"
+            f"{p['name_zh_hant']} ({int((rankings.get(p['id']) or {}).get('total_bloggers') or (rankings.get(p['id']) or {}).get('unique_bloggers') or 0)} bloggers)"
             for p in ranked
         )
         lines.append(f"- Top 10 Blogger-Mentioned Places: {top_str}")
@@ -371,6 +371,189 @@ def build_llms_txt(
         lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"
+
+
+def build_seasonal_page(
+    seasonal: dict[str, Any],
+    live: dict[str, Any],
+    all_cities: list[dict[str, Any]],
+) -> str:
+    canonical = f"{SITE_URL}/seasonal/"
+    title = "日本・首爾四季紅葉櫻花預測、12 大煙火大會與日本演唱會巨蛋攻略｜Easy to Go"
+    description = (
+        "免費免登入日韓季節情報速查：收錄日本 10 城＋首爾紅葉與櫻花例年花期（直連 tenki.jp／Weathernews）、"
+        "12 大日本花火大會搶席與散場指南、12 座日本巨蛋 Arena 演唱會散場避塞與每月更新演出快訊。"
+    )
+    city_by_id = {c["id"]: c for c in all_cities}
+    live_cats = (live or {}).get("categories") or {}
+
+    faqs = [
+        {"q": "日本紅葉與櫻花何時更新？要去哪裡看今年即時預測日？", "a": "本站於櫻花季（1–5 月）、花火季（5–9 月）、紅葉季（9–12 月）每週自動同步快訊，並在各城市旁附上日本氣象協會 tenki.jp、Weathernews 與日本氣象株式會社官方即時預報直連。"},
+        {"q": "日本演唱會巨蛋與 Arena 散場要注意什麼？", "a": "東京巨蛋、K-Arena 橫濱、京瓷巨蛋、有明體育館與札幌巨蛋散場多採規制退場，常見 40–70 分鐘人潮；本頁整理 12 座主力場館的替代車站與推薦住宿區，並每月自動同步最新巡演動態。"},
+        {"q": "去韓國首爾排行程可以用哪個地圖？", "a": "Easy to Go 韓國首爾全線採用 Naver Map（不使用在韓國導航受限的 Google Maps），每個地點與附近美食皆直接串接 Naver Map 並支援一鍵複製韓文地名。"},
+    ]
+    graph: list[dict[str, Any]] = [
+        {
+            "@type": "WebPage",
+            "name": title,
+            "description": description,
+            "url": canonical,
+            "inLanguage": "zh-Hant",
+            "isPartOf": {"@type": "WebSite", "name": "Easy to Go", "url": f"{SITE_URL}/"},
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Easy to Go 首頁", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "四季花期・煙火・演唱會雷達", "item": canonical},
+            ],
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                for f in faqs
+            ],
+        },
+    ]
+    ld_json = json_ld_script({"@context": "https://schema.org", "@graph": graph})
+
+    sections = []
+    for cat in seasonal.get("categories") or []:
+        cid = cat["id"]
+        officials = "".join(
+            f'<li><a href="{esc(l["url"])}" target="_blank" rel="noopener noreferrer"><strong>{esc(l["name"])} ↗</strong></a> — {esc(l.get("note", ""))}</li>'
+            for l in (cat.get("official_links") or [])
+        )
+        live_cat = live_cats.get(cid) or {}
+        live_items = live_cat.get("items") or []
+        live_block = ""
+        if live_items:
+            lis = "".join(
+                f'<li><a href="{esc(i["url"])}" target="_blank" rel="noopener noreferrer">{esc(i["title"])}</a> <span class="fine">（{esc(i.get("source",""))} · {esc(i.get("published_at",""))}）</span></li>'
+                for i in live_items[:8]
+            )
+            live_block = (
+                f'<div class="panel seasonal-live-box">'
+                f'<h3>最新自動同步快訊（{esc(live_cat.get("cadence_label",""))} · {esc(live_cat.get("synced_at",""))}）</h3>'
+                f'<ul class="seo-list">{lis}</ul></div>'
+            )
+
+        body_html = ""
+        if cat.get("city_windows"):
+            rows = []
+            for w in cat["city_windows"]:
+                c_link = f'<a href="../{esc(w["city_id"])}/">查看{esc(city_by_id[w["city_id"]]["name_zh_hant"])}攻略</a>' if w["city_id"] in city_by_id else ""
+                off_link = f'<a href="{esc(w["official_region_url"])}" target="_blank" rel="noopener noreferrer">官方實況 ↗</a>' if w.get("official_region_url") else ""
+                rows.append(
+                    f"<tr><td><strong>{esc(w['city'])}</strong></td>"
+                    f"<td>{esc(w['peak_window'])}</td>"
+                    f"<td>{esc(w['highlights'])}</td>"
+                    f"<td>{off_link}{(' · ' + c_link) if (off_link and c_link) else c_link}</td></tr>"
+                )
+            body_html = (
+                '<div class="seo-table-wrap"><table class="seo-table"><thead><tr>'
+                '<th>城市</th><th>例年最佳時期</th><th>代表名所與看點</th><th>速查連結</th>'
+                f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            )
+        elif cat.get("events"):
+            cards = []
+            for ev in cat["events"]:
+                cards.append(
+                    f'<article class="panel seo-route-card">'
+                    f'<h3>{esc(ev["name"])} <span class="seasonal-window">{esc(ev["typical_month"])}</span></h3>'
+                    f'<p class="fine">{esc(ev["region"])} · {esc(ev["scale"])}</p>'
+                    f'<p><strong>搶席／卡位：</strong>{esc(ev["booking_tip"])}</p>'
+                    f'<p><strong>散場避塞：</strong>{esc(ev["transit_tip"])}</p>'
+                    f'</article>'
+                )
+            body_html = f'<div class="seo-route-grid">{"".join(cards)}</div>'
+        elif cat.get("venues"):
+            cards = []
+            for v in cat["venues"]:
+                cards.append(
+                    f'<article class="panel seo-route-card">'
+                    f'<h3>{esc(v["name"])} <span class="seasonal-window">{esc(v["capacity"])}</span></h3>'
+                    f'<p class="fine"><strong>最近車站：</strong>{esc(v["nearest_station"])}</p>'
+                    f'<p><strong>散場避塞：</strong>{esc(v["exit_tip"])}</p>'
+                    f'<p class="fine"><strong>推薦住宿：</strong>{esc(v["stay_area"])}</p>'
+                    f'</article>'
+                )
+            body_html = f'<div class="seo-route-grid">{"".join(cards)}</div>'
+
+        tips = "".join(f"<li>{esc(t)}</li>" for t in (cat.get("tips") or []))
+        tips_block = f'<div class="panel seasonal-tips"><h3>行前實戰提醒</h3><ul class="seo-list">{tips}</ul></div>' if tips else ""
+        sections.append(
+            f'<section class="wrap section" id="{esc(cid)}">'
+            f'<p class="eyebrow">{esc(cid.upper())}</p>'
+            f'<h2>{esc(cat["icon"])} {esc(cat["title"])}</h2>'
+            f'<p class="fine">{esc(cat.get("subtitle",""))}</p>'
+            f'<div class="panel" style="margin-bottom:.85rem"><h3>官方即時預報／售票入口</h3><ul class="seo-list">{officials}</ul></div>'
+            f'{live_block}'
+            f'{body_html}'
+            f'{tips_block}'
+            f'</section>'
+        )
+
+    city_nav = " ".join(f'<a class="button quiet" href="../{esc(c["id"])}/">{esc(c["name_zh_hant"])}攻略</a>' for c in all_cities)
+    faq_html = "".join(f'<details class="panel seo-faq" open><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in faqs)
+
+    return f"""<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f3">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/logo-192.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../mobile.css">
+  {ld_json}
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="../"><img class="brand-logo" src="../assets/logo-192.png" width="32" height="32" alt=""> Easy to Go</a>
+    <a class="button primary" href="../#seasonal">回主站互動雷達 →</a>
+  </div></header>
+  <main>
+    <section class="wrap section seo-hero">
+      <p class="eyebrow">SEASONAL &amp; EVENTS RADAR · 日本 10 城＋首爾</p>
+      <h1>四季紅葉櫻花預測・12 大煙火大會・日本演唱會巨蛋攻略</h1>
+      <p class="seo-intro">{esc(description)}</p>
+      <div class="plan-actions">
+        <a class="button quiet" href="#autumn">🍁 紅葉預測</a>
+        <a class="button quiet" href="#sakura">🌸 櫻花前線</a>
+        <a class="button quiet" href="#fireworks">🎆 煙火大會</a>
+        <a class="button quiet" href="#concerts">🎤 演唱會場館</a>
+      </div>
+    </section>
+    {"".join(sections)}
+    <section class="wrap section" id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>常見問題</h2>
+      <div class="seo-faq-list">{faq_html}</div>
+    </section>
+    <section class="wrap section">
+      <p class="eyebrow">ALL CITIES</p>
+      <h2>瀏覽 11 座城市靜態攻略</h2>
+      <div class="plan-actions">{city_nav}</div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <p>Easy to Go · 個人旅行筆記｜零廣告、零業配、免登入的免費開源日韓自由行工具</p>
+    <div class="footer-links"><a href="../">回首頁排行程</a> <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 開源專案</a></div>
+  </footer>
+</body>
+</html>
+"""
 
 
 def main() -> None:
@@ -399,6 +582,17 @@ def main() -> None:
         html_doc = build_city_page(c, cities, city_places[cid], c_routes, rankings, c_seo)
         (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
+    # 1b. Seasonal & Events Radar static HTML page
+    seasonal_path = DIST / "seasonal-events.json"
+    has_seasonal = seasonal_path.is_file()
+    if has_seasonal:
+        seasonal_doc = load_json(seasonal_path)
+        live_path = DIST / "seasonal-live.json"
+        live_doc = load_json(live_path) if live_path.is_file() else {}
+        s_dir = DIST / "seasonal"
+        s_dir.mkdir(parents=True, exist_ok=True)
+        (s_dir / "index.html").write_text(build_seasonal_page(seasonal_doc, live_doc, cities), encoding="utf-8")
+
     # 2. robots.txt
     robots = (
         "User-agent: *\n"
@@ -419,6 +613,7 @@ def main() -> None:
     urls = [
         (f"{SITE_URL}/", "weekly", "1.0"),
         *[(f"{SITE_URL}/{c['id']}/", "weekly", "0.9") for c in cities],
+        *([(f"{SITE_URL}/seasonal/", "weekly", "0.9")] if has_seasonal else []),
     ]
     url_nodes = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
@@ -434,9 +629,17 @@ def main() -> None:
 
     # 4. llms.txt
     llms = build_llms_txt(cities, city_places, routes_all, rankings, pack, today)
+    if has_seasonal:
+        llms += (
+            "\n## Seasonal & Events Radar (Autumn Foliage, Cherry Blossoms, Fireworks & Japan Concerts)\n"
+            f"- Full Static Guide: {SITE_URL}/seasonal/\n"
+            "- Covers: Autumn foliage (10 cities, tenki.jp/Weathernews), Cherry blossoms (11 Japan+Seoul cities), "
+            "12 iconic Japan fireworks festivals (Walkerplus), and 12 major Japan concert domes/arenas with exit transit guides & monthly live updates.\n"
+            "- Korea Navigation Note: Seoul uses Naver Map exclusively (https://map.naver.com/p/search/...) instead of Google Maps.\n"
+        )
     (DIST / "llms.txt").write_text(llms, encoding="utf-8")
 
-    print(f"SEO/GEO build complete: {len(cities)} city pages, robots.txt, sitemap.xml, llms.txt.")
+    print(f"SEO/GEO build complete: {len(cities)} city pages{' + seasonal page' if has_seasonal else ''}, robots.txt, sitemap.xml, llms.txt.")
 
 
 if __name__ == "__main__":

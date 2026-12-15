@@ -65,4 +65,10 @@ test('Every city in cities.json has a valid, zero-inline-JS static SEO/GEO guide
     );
     assert.equal(nonLdScripts.length, 0, `${c.id}/index.html must not contain executable inline scripts`);
   }
+  const seasonalPath = path.join(DIST, 'seasonal', 'index.html');
+  assert.ok(fs.existsSync(seasonalPath), 'Missing static guide for seasonal/');
+  const seasonalHtml = fs.readFileSync(seasonalPath, 'utf8');
+  assert.ok(seasonalHtml.includes(`<link rel="canonical" href="${SITE_URL}/seasonal/">`));
+  assert.ok(seasonalHtml.includes('tenki.jp'));
+  assert.ok(seasonalHtml.includes('eplus.jp'));
 });

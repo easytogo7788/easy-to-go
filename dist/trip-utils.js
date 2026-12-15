@@ -27,6 +27,21 @@
         || (/^(www\.)?google\.(com|co\.jp|com\.tw|com\.hk)$/.test(host) && url.pathname.startsWith('/maps'));
     } catch { return false; }
   };
+  const isNaverMapUrl = value => {
+    try {
+      const url = new URL(String(value || '').trim());
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
+      const host = url.hostname.toLowerCase();
+      return host === 'map.naver.com' || host === 'm.map.naver.com' || host === 'naver.me';
+    } catch { return false; }
+  };
+  const isAllowedMapUrl = value => isGoogleMapsUrl(value) || isNaverMapUrl(value);
+  function naverQuery(query) {
+    const raw = String(query || '').trim();
+    if (!/[\uAC00-\uD7A3]/.test(raw)) return raw;
+    const koreanTokens = raw.split(/\s+/).filter(tok => /[\uAC00-\uD7A3]/.test(tok) || /^\d+[가-힣A-Za-z-]*$/.test(tok));
+    return koreanTokens.join(' ').trim() || raw;
+  }
   const stopQuery = (item, byId, city = '東京') => {
     if (isCustom(item)) {
       const q = (item.map_query || '').trim();
@@ -36,10 +51,10 @@
     }
     return byId?.get(item?.id)?.map_query || '';
   };
-  const stopLink = (item, byId, city = '東京') => {
-    if (isCustom(item) && isGoogleMapsUrl(item.map_query)) return item.map_query.trim();
+  const stopLink = (item, byId, city = '東京', provider = 'google') => {
+    if (isCustom(item) && (provider === 'naver' ? isNaverMapUrl(item.map_query) : isAllowedMapUrl(item.map_query))) return item.map_query.trim();
     const q = stopQuery(item, byId, city);
-    return q ? search(q) : '';
+    return q ? search(q, provider) : '';
   };
 
   function utcDay(value) {
@@ -92,12 +107,14 @@
     if (minutes > 360) warnings.push('busy');
     return warnings;
   }
-  function directions(origin, destination, travelmode = 'transit') {
+  function directions(origin, destination, travelmode = 'transit', provider = 'google') {
     if (!origin.trim() || !destination.trim()) return '';
+    if (provider === 'naver') return search(destination, 'naver');
     const params = new URLSearchParams({api:'1', origin, destination, travelmode});
     return `https://www.google.com/maps/dir/?${params}`;
   }
-  function search(query) {
+  function search(query, provider = 'google') {
+    if (provider === 'naver') return `https://map.naver.com/p/search/${encodeURIComponent(naverQuery(query))}`;
     return `https://www.google.com/maps/search/?${new URLSearchParams({api:'1', query})}`;
   }
   const SEARCH_ALIASES = Object.freeze({
@@ -139,16 +156,16 @@
       return sum;
     }, {places:0, meals:0});
   }
-  function mealContext(items, index, byId, city = '東京', nearbyFoodSuffix = '周辺 レストラン') {
+  function mealContext(items, index, byId, city = '東京', nearbyFoodSuffix = '周辺 レストラン', provider = 'google') {
     for (let i = index - 1; i >= 0; i--) {
       const item = items[i];
       if (isMeal(item)) continue;
       if (isCustom(item)) {
         const query = stopQuery(item, byId, city);
-        return {area: item.area?.trim() || item.name.trim(), hint: item.note?.trim() || '依上一個自訂地點搜尋附近餐廳。', url: search(`${query} ${nearbyFoodSuffix}`)};
+        return {area: item.area?.trim() || item.name.trim(), hint: item.note?.trim() || '依上一個自訂地點搜尋附近餐廳。', url: search(`${query} ${nearbyFoodSuffix}`, provider)};
       }
       const place = byId.get(item.id);
-      if (place) return {area:place.area, hint:place.dining_hint, url:search(`${place.map_query} ${nearbyFoodSuffix}`)};
+      if (place) return {area:place.area, hint:place.dining_hint, url:search(`${place.map_query} ${nearbyFoodSuffix}`, provider)};
     }
     return null;
   }
@@ -187,24 +204,25 @@
       ? {city,hotelName:trip.osakaHotelName,hotelAddress:trip.osakaHotelAddress,hotelArea:trip.osakaHotelArea}
       : {city:'東京',hotelName:trip.hotelName,hotelAddress:trip.hotelAddress,hotelArea:trip.hotelArea};
   }
-  function transferLink(trip, index) {
+  function transferLink(trip, index, provider = 'google') {
     const plan = cityPlan(trip);
     const offset = Number.isInteger(index) ? index : plan.slice(0,-1).reduce((n,row)=>n+row.days,0);
     const from = dayCity(trip, Math.max(0, offset - 1)), to = dayCity(trip, offset);
-    return from === to ? '' : directions(hotelDestination(cityHotel(trip,from)),hotelDestination(cityHotel(trip,to)));
+    return from === to ? '' : directions(hotelDestination(cityHotel(trip,from)),hotelDestination(cityHotel(trip,to)),'transit',provider);
   }
   function hotelDestination(trip) {
     return trip.hotelAddress?.trim() || (trip.hotelName?.trim() ? `${trip.hotelName.trim()} ${trip.city || '東京'}` : '');
   }
-  function lateReturn(items, byId, trip, hasNightSuggestion) {
-    if (!(trip.city==='大阪' ? OSAKA_HOTEL_AREAS : HOTEL_AREAS).includes(trip.hotelArea)) return null;
+  function lateReturn(items, byId, trip, hasNightSuggestion, provider = 'google', allowedAreas = null) {
+    const areas = Array.isArray(allowedAreas) && allowedAreas.length ? allowedAreas : (trip.city==='大阪' ? OSAKA_HOTEL_AREAS : HOTEL_AREAS);
+    if (!areas.includes(trip.hotelArea)) return null;
     const stops = items.filter(item => !isMeal(item)).filter(item => isCustom(item) || byId.get(item.id));
     const hasNight = stops.some(item => {
       const place = byId.get(item.id);
       return place && (place.evening_activity || place.tags?.includes('夜景・展望台'));
     });
     if (!hasNightSuggestion && !hasNight) return null;
-    return {area:trip.hotelArea, url:directions(stops.length ? stopQuery(stops.at(-1), byId, trip.city) : '', hotelDestination(trip))};
+    return {area:trip.hotelArea, url:directions(stops.length ? stopQuery(stops.at(-1), byId, trip.city) : '', hotelDestination(trip), 'transit', provider)};
   }
   function daySchedule(items, flights, options = {}) {
     const arrival = flights.find(f=>f.type==='arrival' && f.clearance);
@@ -447,5 +465,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

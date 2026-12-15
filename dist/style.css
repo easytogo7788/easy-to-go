@@ -29,7 +29,12 @@ main { padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px)); }
 .hero em { color:var(--accent); font-style:normal; }
 .hero-route { display:grid; gap:.65rem; min-width:0; }
 .hero-banner { width:100%; height:auto; display:block; mix-blend-mode:multiply; filter:brightness(1.045) contrast(1.02); }
-.hero-stamps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+.hero-cta-row { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+.hero-stamps { display:grid; gap:.55rem; }
+.hero-country-group { display:grid; gap:.32rem; }
+.hero-country-label { margin:0; font-size:.76rem; font-weight:800; letter-spacing:.06em; color:var(--muted); }
+.hero-stamps-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+.hero-stamps-grid.is-compact { grid-template-columns:repeat(auto-fit,minmax(8.5rem,max-content)); }
 .hero-stamp { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:.35rem; padding:.4rem .62rem; border-radius:.75rem; border:1.5px dashed #D6CBB8; background:rgba(255,255,255,.82); color:var(--green); text-align:left; min-height:40px; cursor:pointer; transition:border-color .15s,background .15s,transform .15s; white-space:nowrap; }
 .hero-stamp:hover { border-color:var(--accent); background:#fff; transform:translateY(-1px); }
 .hero-stamp.active { border-style:solid; border-color:var(--accent); background:#FDF3F1; }
@@ -200,3 +205,26 @@ footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
 .seo-faq-list { display:grid; gap:.55rem; margin-top:.85rem; }
 .seo-faq summary { cursor:pointer; font-weight:750; list-style:none; }
 .seo-faq p { margin:.55rem 0 0; line-height:1.65; color:var(--muted); }
+.copy-naver-btn { min-height:36px; padding:.28rem .55rem; font-size:.82rem; }
+.seasonal-tabs { margin:.65rem 0 .85rem; }
+.seasonal-subtitle { margin-bottom:.75rem; }
+.seasonal-officials { margin-bottom:1rem; }
+.seasonal-link-row { display:grid; gap:.55rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); margin-top:.35rem; }
+.seasonal-official-card { display:grid; gap:.18rem; padding:.7rem .85rem; border:1px solid var(--line); border-radius:12px; background:#fff; text-decoration:none; color:var(--ink); transition:border-color .15s,transform .15s; }
+.seasonal-official-card:hover { border-color:var(--accent); transform:translateY(-1px); }
+.seasonal-official-card strong { color:var(--accent-ink); font-size:.94rem; }
+.seasonal-official-card span { color:var(--muted); font-size:.84rem; line-height:1.45; }
+.seasonal-live-box { margin-bottom:1rem; background:#FDF9F2; border-color:#E7D8BE; }
+.seasonal-live-list { display:grid; gap:.45rem; margin:.45rem 0 0; padding-left:1.15rem; }
+.seasonal-live-list li { line-height:1.5; font-size:.92rem; }
+.seasonal-grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
+.seasonal-card { display:flex; flex-direction:column; gap:.45rem; }
+.seasonal-card p { margin:0; font-size:.92rem; line-height:1.55; }
+.seasonal-card-head { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .5rem; }
+.seasonal-card-head h4 { margin:0; font-size:1.05rem; color:var(--green); }
+.seasonal-window { display:inline-block; padding:.14rem .5rem; border-radius:999px; background:#F8F1E4; border:1px solid #E7D8BE; color:#6B4A1E; font-size:.78rem; font-weight:750; }
+.seasonal-now-pill { display:inline-block; padding:.14rem .48rem; border-radius:999px; background:#E6F4EA; color:#1E6B3A; font-size:.75rem; font-weight:800; }
+.seasonal-card-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:auto; padding-top:.3rem; }
+.seasonal-btn { min-height:38px; padding:.35rem .68rem; font-size:.85rem; }
+.seasonal-tips { margin-top:.9rem; background:var(--soft); }
+.seasonal-tips ul { margin:.35rem 0 0; padding-left:1.2rem; display:grid; gap:.35rem; font-size:.9rem; }
