@@ -67,43 +67,64 @@
         <div class="postcard-empty">✈︎ 先在上面選一個目的地</div>
       </div>
     </section>
-    <section class="wrap section" id="start" aria-labelledby="trip-title" hidden>
-      <p class="eyebrow">01 / YOUR TRIP</p><h2 id="trip-title">旅程設定</h2>
-      <p>選好日期並儲存，就會建立每日行程（最多 14 天）。航班與住宿可晚點填。</p>
-      <form id="tripForm" class="panel">
-        <div class="form-grid dates">
-          <label for="startDate">出發日期<input type="date" id="startDate" name="start"></label>
-          <label for="endDate">回程日期<input type="date" id="endDate" name="end"></label>
-          <label>同行人數<select id="people" name="people"><option>1 位旅人</option><option selected>2 位旅人</option><option>3 位旅人</option><option>4 位旅人</option><option>5 位以上</option></select></label>
-        </div>
-        <div class="city-allocation" id="cityPlanRows"></div>
-        <div class="plan-actions"><button type="button" class="button quiet" id="addCityRow">＋ 加入城市</button></div>
-        <p class="fine" id="allocationSummary">先選日期，再安排 1 個或多個城市與天數。</p>
-        <details class="flight" id="flightFields">
-          <summary>航班與住宿（選填）</summary>
-          <p class="fine">航班日期與時間請按目的地當地時間填寫。</p>
-          <div class="form-grid">
-            <label>抵達機場<select name="arrivalAirport" id="arrivalAirport"><option value="">請選擇</option></select></label>
-            <label>落地日期與時間<input type="datetime-local" name="landing" id="landing"></label>
-            <label>去程航班號<input name="flightOut" id="flightOut" maxlength="20" placeholder="例如 BR 198"></label>
-            <label>回程出發機場<select name="departureAirport" id="departureAirport"><option value="">請選擇</option></select></label>
-            <label>回程起飛日期與時間<input type="datetime-local" name="departure" id="departure"></label>
-            <label>回程航班號<input name="flightBack" id="flightBack" maxlength="20" placeholder="例如 BR 197"></label>
+    <section class="wrap section trip-setup-section" id="start" aria-labelledby="trip-title">
+      <details id="tripSettings" class="panel trip-settings" open>
+        <summary><span class="trip-step-summary"><i class="step-dot">3</i><span>旅程設定（日期、天數、城市、航班與住宿）</span></span><span id="tripSettingsPill" class="fine trip-settings-pill">尚未設定日期 · 1 天</span></summary>
+        <div class="trip-setup-inner">
+          <div class="quick-days-row" role="group" aria-label="快速設定天數">
+            <span class="fine">還沒定日期？先選幾天：</span>
+            <button type="button" class="button quiet quick-day-btn" data-quick-days="3">3 天</button>
+            <button type="button" class="button quiet quick-day-btn" data-quick-days="5">5 天</button>
+            <button type="button" class="button quiet quick-day-btn" data-quick-days="7">7 天</button>
           </div>
-          <div class="form-grid city-allocation" id="hotelRows"></div>
-          <p id="clearancePreview" class="fine" role="status" hidden></p>
-          <a id="hotelRoute" class="text-link" target="_blank" rel="noopener noreferrer" hidden>在 Google Maps 查詢機場 → 住宿</a>
-        </details>
-        <div class="plan-actions"><button class="button quiet" id="clearDatesFlights" type="button">清除日期與航班</button><button class="button primary" id="saveTrip" type="submit">儲存旅程</button></div>
-        <p class="feedback" id="feedback" role="status" hidden></p>
-        <section class="feedback" id="splitConfirmation" hidden>
-          <p id="splitConfirmationText"></p>
-          <div class="plan-actions"><button type="button" class="button primary" id="confirmSplit">確認調整</button><button type="button" class="button quiet" id="cancelSplit">取消</button></div>
-        </section>
-      </form>
+          <form id="tripForm" class="trip-form-inner">
+            <h2 id="trip-title" class="visually-hidden">旅程設定</h2>
+            <div class="form-grid dates">
+              <label for="startDate">出發日期（選填）<input type="date" id="startDate" name="start"></label>
+              <label for="endDate">回程日期（選填）<input type="date" id="endDate" name="end"></label>
+              <label>同行人數<select id="people" name="people"><option>1 位旅人</option><option selected>2 位旅人</option><option>3 位旅人</option><option>4 位旅人</option><option>5 位以上</option></select></label>
+            </div>
+            <div class="city-allocation" id="cityPlanRows"></div>
+            <div class="plan-actions"><button type="button" class="button quiet" id="addCityRow">＋ 加入其他城市（多城串遊）</button></div>
+            <p class="fine" id="allocationSummary">選好日期或點上方快速天數，就能建立每日行程（最多 14 天）。</p>
+            <details class="flight" id="flightFields">
+              <summary>航班與住宿（選填，晚點再填也可以）</summary>
+              <p class="fine">航班日期與時間請按目的地當地時間填寫。</p>
+              <div class="form-grid">
+                <label>抵達機場<select name="arrivalAirport" id="arrivalAirport"><option value="">請選擇</option></select></label>
+                <label>落地日期與時間<input type="datetime-local" name="landing" id="landing"></label>
+                <label>去程航班號<input name="flightOut" id="flightOut" maxlength="20" placeholder="例如 BR 198"></label>
+                <label>回程出發機場<select name="departureAirport" id="departureAirport"><option value="">請選擇</option></select></label>
+                <label>回程起飛日期與時間<input type="datetime-local" name="departure" id="departure"></label>
+                <label>回程航班號<input name="flightBack" id="flightBack" maxlength="20" placeholder="例如 BR 197"></label>
+              </div>
+              <div class="form-grid city-allocation" id="hotelRows"></div>
+              <p id="clearancePreview" class="fine" role="status" hidden></p>
+              <a id="hotelRoute" class="text-link" target="_blank" rel="noopener noreferrer" hidden>在 Google Maps 查詢機場 → 住宿</a>
+            </details>
+            <div class="plan-actions"><button class="button quiet" id="clearDatesFlights" type="button">清除日期與航班</button><button class="button primary" id="saveTrip" type="submit">套用旅程設定</button></div>
+            <p class="feedback" id="feedback" role="status" hidden></p>
+            <section class="feedback" id="splitConfirmation" hidden>
+              <p id="splitConfirmationText"></p>
+              <div class="plan-actions"><button type="button" class="button primary" id="confirmSplit">確認調整</button><button type="button" class="button quiet" id="cancelSplit">取消</button></div>
+            </section>
+          </form>
+        </div>
+      </details>
+    </section>
+    <section class="wrap section seasonal-section" id="seasonal" aria-labelledby="seasonal-title">
+      <div class="results-head" style="margin-top:0">
+        <div>
+          <p class="eyebrow">SEASONAL &amp; CONCERT RADAR</p>
+          <h2 id="seasonal-title" style="margin-bottom:.15rem">當季花期・煙火・演唱會雷達</h2>
+        </div>
+        <a class="text-link" href="seasonal/">完整靜態總表 →</a>
+      </div>
+      <div id="seasonalTabs" class="filters seasonal-tabs" role="group" aria-label="情報分類"></div>
+      <div id="seasonalPanel" class="seasonal-panel"></div>
     </section>
     <section class="wrap section" id="explore" aria-labelledby="explore-title">
-      <p class="eyebrow">01 / EXPLORE DESTINATIONS</p><h2 id="explore-title">這次，想怎麼玩？</h2>
+      <p class="eyebrow">04 / EXPLORE DESTINATIONS</p><h2 id="explore-title">這次，想怎麼玩？</h2>
       <div id="citySwitcher" class="city-switcher" role="group" aria-label="瀏覽城市"></div>
       <p class="fine city-roadmap-note">目的地城市正在陸續規劃中，請給我們一點時間，也歡迎<span data-submit-place>投稿你喜歡的目的地</span>。</p>
       <p id="browseCityNote" class="fine browse-city-note" role="status" hidden></p>
@@ -138,9 +159,8 @@
       <button type="button" class="button quiet show-more" id="showMore" aria-controls="cards" hidden>查看更多</button>
     </section>
     <section class="planner section" id="planner" aria-labelledby="plan-title" tabindex="-1"><div class="wrap">
-      <p class="eyebrow">02 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
+      <p class="eyebrow">05 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
       <p>日本行程串接 Google Maps、韓國首爾串接 Naver Map 查路線與附近美食；本站不提供即時交通或路程時間。</p>
-      <details id="tripSettings" class="panel trip-settings"><summary>旅程設定（日期、城市、航班與住宿）</summary></details>
       <section class="panel saved-panel" id="savedPanel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
       <div class="panel share-banner" id="shareBanner" role="region" aria-label="匯入分享行程" hidden>
         <p id="shareBannerText"></p>
@@ -203,16 +223,6 @@
       </div>
     </div></section>
   </main>
-  <section class="wrap section seasonal-section" id="seasonal" aria-labelledby="seasonal-title">
-    <p class="eyebrow">03 / SEASONAL &amp; EVENTS RADAR</p>
-    <div class="results-head">
-      <h2 id="seasonal-title">四季花期・煙火・演唱會情報雷達</h2>
-      <a class="text-link" href="seasonal/">查看完整靜態速查頁 →</a>
-    </div>
-    <p class="fine">依當下月份自動切換當季主題，並可隨時切換四類情報；紅葉／櫻花／煙火當季每週同步、日本演唱會動態每月自動更新。</p>
-    <div id="seasonalTabs" class="filters seasonal-tabs" role="group" aria-label="情報分類"></div>
-    <div id="seasonalPanel" class="seasonal-panel"></div>
-  </section>
   <section class="wrap section seo-home-extras" aria-labelledby="guide-links-title">
     <p class="eyebrow">CITY GUIDES &amp; FAQ</p>
     <h2 id="guide-links-title">城市靜態攻略總覽與常見問題</h2>

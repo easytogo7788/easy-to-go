@@ -180,9 +180,17 @@ input,select { min-width:0; width:100%; max-width:100%; min-height:44px; padding
 .saved-item { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .55rem; }
 .saved-city { color:var(--muted); font-size:.88rem; }
 .saved-actions { display:flex; flex-wrap:wrap; gap:.35rem; }
-.trip-settings { margin:.75rem 0; }
-.trip-settings > summary { cursor:pointer; font-weight:750; color:var(--green); min-height:44px; display:flex; align-items:center; }
-.trip-settings #start { width:100%; margin:0; padding:1rem 0 0; border:0; }
+.trip-setup-section { padding-block:.9rem 1.2rem; }
+.trip-settings { margin:0; }
+.trip-settings > summary { cursor:pointer; font-weight:750; color:var(--green); min-height:44px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem .8rem; list-style:none; }
+.trip-settings > summary::-webkit-details-marker { display:none; }
+.trip-step-summary { display:inline-flex; align-items:center; gap:.5rem; }
+.step-dot { font-style:normal; display:inline-grid; place-items:center; width:1.38rem; height:1.38rem; border-radius:50%; background:var(--ink); color:#fff; font-size:.74rem; font-weight:800; flex:0 0 auto; }
+.trip-settings-pill { font-weight:650; }
+.trip-setup-inner { padding-top:.75rem; border-top:1px solid var(--line); margin-top:.55rem; }
+.quick-days-row { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-bottom:.75rem; }
+.quick-day-btn { min-height:36px; padding:.28rem .68rem; font-size:.86rem; }
+.trip-form-inner { display:block; }
 .share-privacy { display:block; margin:.35rem 0; font-weight:500; }
 .share-privacy input { width:auto; min-height:0; }
 .planning-status { background:#F4EFE6; color:var(--green); border:1px solid var(--line); border-radius:999px; padding:.32rem .72rem; font-size:.88rem; white-space:nowrap; }
@@ -314,6 +322,12 @@ footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
 .seasonal-off-pill { display:inline-block; padding:.14rem .5rem; border-radius:999px; background:#ECEAE4; color:var(--muted); font-size:.75rem; font-weight:750; }
 .seasonal-card.is-off-card, .seasonal-for-city.is-off-card { background:#FAF9F6; border-color:#E6E2D8; opacity:.86; }
 .radar-spot.is-muted { opacity:.88; }
+.seasonal-drawer { margin-top:.65rem; border:1px solid var(--line); border-radius:12px; background:#fff; padding:.6rem .85rem; }
+.seasonal-drawer > summary { cursor:pointer; font-weight:750; color:var(--ink); font-size:.92rem; min-height:36px; display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.seasonal-drawer[open] > summary { margin-bottom:.65rem; padding-bottom:.5rem; border-bottom:1px solid var(--line); }
+.seasonal-sub-drawer { margin-top:.55rem; }
+.seasonal-sub-drawer > summary { cursor:pointer; font-weight:750; color:var(--accent-ink); font-size:.88rem; padding:.3rem 0; }
+.seasonal-month-note { display:inline-block; margin-bottom:.55rem; padding:.18rem .58rem; border-radius:999px; background:#EEF4FB; color:#234B74; font-size:.78rem; font-weight:750; }
 .concert-live-list { list-style:none; margin:.65rem 0 0; padding:0; display:grid; gap:.5rem; }
 .concert-live-item { display:grid; grid-template-columns:minmax(7.4rem,auto) 1fr auto; gap:.4rem .75rem; align-items:center; padding:.6rem .75rem; border:1px solid var(--line); border-radius:10px; background:#fff; }
 .concert-date { font-size:.82rem; font-weight:800; color:var(--accent-ink); background:var(--accent-soft); padding:.18rem .5rem; border-radius:6px; white-space:nowrap; text-align:center; }

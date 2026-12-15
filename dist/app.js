@@ -67,7 +67,7 @@
   const timezoneLabel = city => cityInfo(city).timezone_label || '日本時間';
   const featured = () => cityInfo(browseCity).featured_ids || [];
   const ranked = () => cityInfo(browseCity).ranked_by_tag || {};
-  let seasonalData = null, seasonalLive = null, activeSeasonalTab = 'autumn';
+  let seasonalData = null, seasonalLive = null, activeSeasonalTab = 'autumn', seasonalTabManual = false;
   let heroChosenCity = '';
   let shownCity = '';
   function wantDays() { return state.days.length; }
@@ -555,6 +555,13 @@
     }
     $('#savedList').innerHTML=state.saved.length ? state.saved.map(id=>{ const place=byId.get(id); return `<li class="saved-item"><span>${esc(place?.name_zh_hant || id)}</span><span class="saved-city">[${esc(place?.city || '')}]</span><span class="saved-actions"><button type="button" class="button quiet" data-saved-add="${esc(id)}">＋ 加入行程</button><button type="button" class="button quiet" data-unsave="${esc(id)}">移除</button></span></li>`; }).join('') : '<li class="fine">還沒有收藏；先從上方探索城市，把想去的存起來。</li>';
     $('#tripSummary').textContent = `${hasDates() ? tr.start+' ～ '+tr.end : '未設定旅程日期'} · ${tr.people}`;
+    const pill = $('#tripSettingsPill');
+    if (pill) {
+      const planLabel = isCityUnpicked()
+        ? '尚未選目的地'
+        : T.cityPlan(tr).map(row => `${row.city} ${row.days} 天`).join(' → ');
+      pill.textContent = `${hasDates() ? `${tr.start} ～ ${tr.end}` : '未定日期'} · ${planLabel}`;
+    }
     $('#days').innerHTML = state.days.map((items,i) => {
       const day = i < (tripCount() || 0) ? T.dateAt(tr.start,i) : '';
       const placesCount = items.filter(item => !T.isMeal(item)).length;
@@ -643,8 +650,32 @@
       state.day=Math.min(state.day,next.length-1);
       const ok=commit();
       feedback(ok ? `旅程已儲存${count ? `，共 ${count} 天` : ''}。` : '瀏覽器未能儲存；目前的變更只保留到重新整理或關閉頁面為止。');
-      renderPlan(); updateTripPreview();
+      if (!seasonalTabManual && trip.start) activeSeasonalTab = defaultSeasonalTabForMonth(Number(trip.start.slice(5, 7)) || (new Date().getMonth() + 1));
+      renderPlan(); updateTripPreview(); renderSeasonalRadar();
     };
+    for (const btn of document.querySelectorAll('[data-quick-days]')) {
+      btn.addEventListener('click', () => {
+        const targetDays = Number(btn.dataset.quickDays);
+        if (!Number.isInteger(targetDays) || targetDays < 1 || targetDays > T.MAX_DAYS) return;
+        const city = browseCity || currentCity() || cities[0]?.name_zh_hant || '東京';
+        if (state.days.slice(targetDays).some(d => d.length)) {
+          return toast(`第 ${targetDays + 1} 天以後已有地點，請先清空或用下方「套用旅程設定」確認調整。`);
+        }
+        const nextDays = Array.from({length: targetDays}, (_, i) => state.days[i] || []);
+        state.days = nextDays;
+        state.day = Math.min(state.day, targetDays - 1);
+        state.trip.start = ''; state.trip.end = '';
+        state.trip.cityPlan = [{city, days: targetDays}];
+        if (!heroChosenCity) {
+          heroChosenCity = city; browseCity = city; shownCity = city;
+          renderBoardingPass(heroChosenCity, true);
+          renderHeroPostcards(heroChosenCity);
+        }
+        syncFormFromState();
+        commit(`已快速建立 ${city} ${targetDays} 天行程！`);
+        renderPlan(); renderSeasonalRadar(); filterChanged();
+      });
+    }
     const onTripInput = event => {
       dismiss();
       updateTotal(); updateTripPreview();
@@ -827,6 +858,7 @@
       const id = e.target.closest('[data-seasonal-tab]')?.dataset.seasonalTab;
       if (!id) return;
       activeSeasonalTab = id;
+      seasonalTabManual = true;
       renderSeasonalRadar();
     });
     $('#seasonalPanel')?.addEventListener('click', async e => {
@@ -1128,7 +1160,9 @@
     if (!tabsEl || !panelEl || !seasonalData?.categories?.length) return;
     const cats = seasonalData.categories;
     const current = cats.find(c => c.id === activeSeasonalTab) || cats[0];
-    const nowMonth = new Date().getMonth() + 1;
+    const tripStart = state?.trip?.start || '';
+    const hasTripMonth = /^\d{4}-\d{2}-\d{2}$/.test(tripStart);
+    const nowMonth = hasTripMonth ? Number(tripStart.slice(5, 7)) : (new Date().getMonth() + 1);
     const selectedCityObj = browseCity ? cityByName.get(browseCity) : null;
     const selectedCid = selectedCityObj?.id || '';
     const catInSeason = cat => cat.id === 'concerts' || isMonthsActiveNow(cat.active_months || [], nowMonth);
@@ -1139,6 +1173,9 @@
       return `<button type="button" class="button quiet seasonal-tab${activeSeason ? '' : ' is-off-season'}" data-seasonal-tab="${esc(cat.id)}" aria-pressed="${cat.id === current.id}">${esc(cat.icon)} ${esc(cat.title.replace(/（.*?）/g,''))}${tabStatus}</button>`;
     }).join('');
 
+    const monthBanner = hasTripMonth
+      ? `<p class="seasonal-month-note">📅 已依你設定的出發月份（${nowMonth} 月）自動判斷當季與非本季</p>`
+      : '';
     const currentInSeason = catInSeason(current);
     const offSeasonBanner = !currentInSeason
       ? `<p class="seasonal-off-banner">⏸️ <strong>非本季 · 提前規劃參考</strong>（${esc(current.off_season_note || '目前非主要季節，資料保留供提前訂機票規劃參考')}）</p>`
@@ -1151,112 +1188,131 @@
       return `<li class="concert-live-item"><span class="concert-date">${esc(item.date_display || item.start_date || '')}</span><div class="concert-main"><strong>${esc(item.title)}</strong><span class="fine">${cName ? `${esc(cName)} · ` : ''}${esc(item.venue || '')}（${esc(item.source || '')}）</span></div>${item.url ? external(item.url, '官網／售票 ↗', 'button quiet seasonal-btn') : ''}</li>`;
     }).join('')}</ul>`;
 
-    // Destination-linked CONCRETE spotlight (ZERO unrelated filler spots!)
-    let citySpotlightHtml = '';
-    if (selectedCityObj) {
-      const cname = selectedCityObj.name_zh_hant;
-      const cProvider = selectedCityObj.map_provider || 'google';
-      const cMapLabel = selectedCityObj.map_provider_label || 'Google Maps';
-      if (current.id === 'autumn' || current.id === 'sakura') {
-        const matchedWin = (current.city_windows || []).find(w => w.city_id === selectedCid);
-        if (!matchedWin) {
-          citySpotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 目前目的地：${esc(cname)}</span><span class="seasonal-off-pill">無此季節活動</span></div><p class="fine" style="margin:.4rem 0 0">${cname === '沖繩' && current.id === 'autumn' ? '沖繩屬亞熱帶氣候，沒有日本本島紅葉季；若想賞楓可參考下方京都、東京、北海道或首爾。' : `目前未收錄${esc(cname)}此項季節情報，可參考下方其他城市。`}</p></div>`;
-        } else {
-          const winActive = isWindowActiveNow(matchedWin.peak_window, nowMonth);
-          const statusPill = winActive
-            ? '<span class="seasonal-now-pill">本季／即將登場</span>'
-            : `<span class="seasonal-off-pill">非本季 · 提前規劃參考（例年 ${esc(matchedWin.peak_window)}）</span>`;
-          const spots = matchedWin.spots || [];
-          const spotCards = spots.map(sp => {
-            const p = sp.place_id ? byId.get(sp.place_id) : null;
-            const saved = p && state?.saved?.includes(p.id);
-            const mapHref = T.search(p ? p.map_query : `${sp.name} ${cname}`, cProvider);
-            return `<article class="radar-spot${winActive ? '' : ' is-muted'}">
-              ${p?.image?.url ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt="">` : ''}
-              <div class="radar-spot-body">
-                <strong>${esc(sp.name)}</strong>
-                <span class="fine">${esc(sp.area || cname)}</span>
-                ${sp.window ? `<span class="radar-spot-note">${esc(sp.window)}</span>` : ''}
-                <div class="radar-spot-actions">
-                  ${p ? `<button type="button" class="button quiet radar-save${saved ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-pressed="${Boolean(saved)}">${saved ? '♥' : '♡'}</button><button type="button" class="button primary seasonal-btn" data-radar-add="${esc(p.id)}">＋ 加入行程</button>` : external(mapHref, `在 ${cMapLabel} 查看 ↗`, 'button quiet seasonal-btn')}
-                </div>
-              </div>
-            </article>`;
-          }).join('');
-          citySpotlightHtml = `<div class="panel seasonal-for-city${winActive ? '' : ' is-off-card'}"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 ${esc(cname)}去哪看${current.id === 'autumn' ? '紅葉' : '櫻花'}</span>${statusPill}</div><p class="fine"><strong>例年最佳期：${esc(matchedWin.peak_window)}</strong> — ${esc(matchedWin.highlights)}</p>${spotCards ? `<div class="radar-spot-grid">${spotCards}</div>` : ''}${matchedWin.official_region_url ? `<div class="seasonal-card-actions" style="margin-top:.65rem">${external(matchedWin.official_region_url, `查${cname}官方即時花況／轉色進度 ↗`, 'button quiet seasonal-btn')}</div>` : ''}</div>`;
-        }
-      } else if (current.id === 'fireworks') {
-        const matchedEvs = (current.events || []).filter(ev => ev.city_id === selectedCid || (ev.linked_cities || []).includes(selectedCid));
-        if (!matchedEvs.length) {
-          citySpotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 目前目的地：${esc(cname)}</span><span class="seasonal-off-pill">暫無固定大型花火</span></div><p class="fine" style="margin:.4rem 0 0">目前未收錄${esc(cname)}固定大型煙火大會；可參考下方全日本 12 大經典場次，或直接點上方 Walkerplus 官方行事曆查詢。</p></div>`;
-        } else {
-          const evCards = matchedEvs.map(ev => {
-            const evActive = isMonthsActiveNow(ev.months || [], nowMonth);
-            const evPill = evActive ? '<span class="seasonal-now-pill">本季／即將登場</span>' : `<span class="seasonal-off-pill">非本季 · 提前規劃參考（${esc(ev.typical_month)}）</span>`;
-            const mapUrl = ev.map_query ? T.search(ev.map_query, cProvider) : '';
-            return `<article class="panel seasonal-card${evActive ? ' is-selected' : ' is-off-card'}"><div class="seasonal-card-head"><h4>${esc(ev.name)}</h4>${evPill}</div><p class="fine">${esc(ev.region)} · ${esc(ev.scale)}</p><p><strong>搶席／卡位：</strong>${esc(ev.booking_tip)}</p><p><strong>散場避塞：</strong>${esc(ev.transit_tip)}</p>${mapUrl ? `<div class="seasonal-card-actions">${external(mapUrl, '看會場地圖 ↗', 'button quiet seasonal-btn')}</div>` : ''}</article>`;
-          }).join('');
-          citySpotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 ${esc(cname)}與近郊去哪看煙火</span></div><div class="seasonal-grid" style="margin-top:.6rem">${evCards}</div></div>`;
-        }
-      } else if (current.id === 'concerts') {
-        const cityConcerts = allLiveConcerts.filter(item => item.city_id === selectedCid);
-        const cityVenues = (current.venues || []).filter(v => v.city_id === selectedCid);
-        if (cityConcerts.length) {
-          citySpotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 ${esc(cname)}近期具體演唱會（共 ${cityConcerts.length} 檔）</span>${liveCat?.synced_at ? `<span class="fine">官方場館日曆同步：${esc(liveCat.synced_at)}</span>` : ''}</div>${renderConcertRows(cityConcerts.slice(0, 10))}</div>`;
-        } else {
-          citySpotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 目前目的地：${esc(cname)}</span><span class="seasonal-off-pill">${cityVenues.length ? '近期場館日曆未列出新檔期' : '無巨蛋級主力巡演場館'}</span></div><p class="fine" style="margin:.4rem 0 0">${cityVenues.length ? `${esc(cname)}場館（${cityVenues.map(v => esc(v.name)).join('、')}）本月暫未抓到公開新演出，可直接點上方 e+ / ぴあ / LiveFans 查詢，或看下方其他日韓城市近期演出。` : `${esc(cname)}非日韓大型巨蛋巡演主力站（通常集中於東京、大阪、名古屋、福岡、北海道、首爾），下方可看所有日韓近期確認開唱名單。`}</p></div>`;
-        }
+    const renderWindowCards = list => `<div class="seasonal-grid">${list.map(w => {
+      const hasCity = cityById.has(w.city_id);
+      const winActive = isWindowActiveNow(w.peak_window, nowMonth);
+      const activeBadge = winActive ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '<span class="seasonal-off-pill">非本季 · 提前規劃參考</span>';
+      return `<article class="panel seasonal-card${winActive ? '' : ' is-off-card'}"><div class="seasonal-card-head"><h4>${esc(w.city)}</h4><span class="seasonal-window">${esc(w.peak_window)}</span>${activeBadge}</div><p>${esc(w.highlights)}</p><div class="seasonal-card-actions">${w.official_region_url ? external(w.official_region_url, '查官方實況 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(w.city_id)}">去排${esc(cityById.get(w.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+    }).join('')}</div>`;
+
+    const renderFireworksCards = list => `<div class="seasonal-grid">${list.map(ev => {
+      const hasCity = cityById.has(ev.city_id);
+      const evActive = isMonthsActiveNow(ev.months || [], nowMonth);
+      const activeBadge = evActive ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '<span class="seasonal-off-pill">非本季 · 提前規劃參考</span>';
+      const mapUrl = ev.map_query ? T.search(ev.map_query, cityById.get(ev.city_id)?.map_provider || 'google') : '';
+      return `<article class="panel seasonal-card${evActive ? '' : ' is-off-card'}"><div class="seasonal-card-head"><h4>${esc(ev.name)}</h4><span class="seasonal-window">${esc(ev.typical_month)}</span>${activeBadge}</div><p class="fine">${esc(ev.region)} · ${esc(ev.scale)}</p><p><strong>搶席／卡位：</strong>${esc(ev.booking_tip)}</p><p><strong>散場避塞：</strong>${esc(ev.transit_tip)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看會場地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(ev.city_id)}">去排${esc(cityById.get(ev.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+    }).join('')}</div>`;
+
+    const renderVenueCards = list => `<div class="seasonal-grid">${list.map(v => {
+      const hasCity = cityById.has(v.city_id);
+      const vProvider = cityById.get(v.city_id)?.map_provider || 'google';
+      const mapUrl = v.map_query ? T.search(v.map_query, vProvider) : '';
+      return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span></div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, vProvider==='naver'?'在 Naver Map 看場館 ↗':'看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+    }).join('')}</div>`;
+
+    const officialLinksHtml = (current.official_links || []).length
+      ? `<div class="seasonal-link-row">${current.official_links.map(l => `<a class="seasonal-official-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(l.name)} ↗</strong><span>${esc(l.note || '')}</span></a>`).join('')}</div>`
+      : '';
+    const tipsListHtml = (current.tips || []).length
+      ? `<ul class="seasonal-live-list" style="margin-top:.65rem">${current.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`
+      : '';
+
+    // Case A: No city selected yet -> super compact collapsed view
+    if (!selectedCityObj) {
+      let allDrawerBody = '';
+      if (current.id === 'concerts') {
+        allDrawerBody = `${allLiveConcerts.length ? renderConcertRows(allLiveConcerts.slice(0, 12)) : ''}<div style="margin-top:.75rem">${renderVenueCards(current.venues || [])}</div>`;
+      } else if (Array.isArray(current.city_windows)) {
+        allDrawerBody = renderWindowCards(current.city_windows);
+      } else if (Array.isArray(current.events)) {
+        allDrawerBody = renderFireworksCards(current.events);
       }
-    } else {
-      citySpotlightHtml = '<p class="fine seasonal-link-hint">💡 在上方先選好目的地，這裡會直接列出該城市<strong>具體去哪看紅葉／櫻花／煙火</strong>，以及<strong>該城近期具體誰開演唱會</strong>。</p>';
+      panelEl.innerHTML = `${monthBanner}${offSeasonBanner}
+        <p class="fine seasonal-link-hint">💡 在上方先選目的地，這裡只會展開<strong>該城具體去哪看紅葉／櫻花／煙火與誰開演唱會</strong>，其他城市自動折疊起來。</p>
+        <details class="seasonal-drawer"><summary><span>▸ 展開瀏覽全部日韓城市情報與官方入口</span><span class="fine">全部 11 城</span></summary>${officialLinksHtml}<div style="margin-top:.7rem">${allDrawerBody}</div>${tipsListHtml}</details>`;
+      return;
     }
 
-    const officialHtml = (current.official_links || []).length
-      ? `<div class="seasonal-officials"><p class="filter-label">官方即時預報／售票查詢入口</p><div class="seasonal-link-row">${current.official_links.map(l => `<a class="seasonal-official-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(l.name)} ↗</strong><span>${esc(l.note || '')}</span></a>`).join('')}</div></div>`
-      : '';
+    // Case B: Destination selected -> ONLY expand selected city, fold everything else!
+    const cname = selectedCityObj.name_zh_hant;
+    const cProvider = selectedCityObj.map_provider || 'google';
+    const cMapLabel = selectedCityObj.map_provider_label || 'Google Maps';
+    let spotlightHtml = '';
+    let venueDrawerHtml = '';
+    let otherCitiesDrawerHtml = '';
 
-    const liveHtml = current.id === 'concerts' && allLiveConcerts.length
-      ? `<div class="panel seasonal-live-box"><div class="seasonal-card-head"><p class="filter-label" style="margin:0">🎤 日韓近期全部確認演唱會一覽（東京・大阪・名古屋・札幌・首爾）</p><span class="seasonal-window">${esc(liveCat?.cadence_label || '全年每月自動更新')}</span>${liveCat?.synced_at ? `<span class="fine">更新：${esc(liveCat.synced_at)}</span>` : ''}</div>${renderConcertRows(allLiveConcerts.slice(0, 18))}</div>`
-      : '';
-
-    const prioritizeSelected = arr => selectedCid
-      ? [...arr].sort((a, b) => Number(b.city_id === selectedCid || (b.linked_cities || []).includes(selectedCid)) - Number(a.city_id === selectedCid || (a.linked_cities || []).includes(selectedCid)))
-      : arr;
-
-    let cardsHtml = '';
-    if (Array.isArray(current.city_windows) && current.city_windows.length) {
-      cardsHtml = `<div class="seasonal-grid">${prioritizeSelected(current.city_windows).map(w => {
-        const hasCity = cityById.has(w.city_id);
-        const isSel = selectedCid && w.city_id === selectedCid;
-        const winActive = isWindowActiveNow(w.peak_window, nowMonth);
-        const activeBadge = winActive ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '<span class="seasonal-off-pill">非本季 · 提前規劃參考</span>';
-        const selBadge = isSel ? '<span class="seasonal-selected-pill">目前所選</span>' : '';
-        return `<article class="panel seasonal-card${isSel ? ' is-selected' : ''}${winActive ? '' : ' is-off-card'}"><div class="seasonal-card-head"><h4>${esc(w.city)}</h4><span class="seasonal-window">${esc(w.peak_window)}</span>${selBadge}${activeBadge}</div><p>${esc(w.highlights)}</p><div class="seasonal-card-actions">${w.official_region_url ? external(w.official_region_url, '查官方實況 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(w.city_id)}">去排${esc(cityById.get(w.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
-      }).join('')}</div>`;
-    } else if (Array.isArray(current.events) && current.events.length) {
-      cardsHtml = `<div class="seasonal-grid">${prioritizeSelected(current.events).map(ev => {
-        const hasCity = cityById.has(ev.city_id);
-        const isSel = selectedCid && (ev.city_id === selectedCid || (ev.linked_cities || []).includes(selectedCid));
-        const evActive = isMonthsActiveNow(ev.months || [], nowMonth);
-        const activeBadge = evActive ? '<span class="seasonal-now-pill">本季／即將登場</span>' : '<span class="seasonal-off-pill">非本季 · 提前規劃參考</span>';
-        const selBadge = isSel ? '<span class="seasonal-selected-pill">目前所選</span>' : '';
-        const mapUrl = ev.map_query ? T.search(ev.map_query, cityById.get(ev.city_id)?.map_provider || 'google') : '';
-        return `<article class="panel seasonal-card${isSel ? ' is-selected' : ''}${evActive ? '' : ' is-off-card'}"><div class="seasonal-card-head"><h4>${esc(ev.name)}</h4><span class="seasonal-window">${esc(ev.typical_month)}</span>${selBadge}${activeBadge}</div><p class="fine">${esc(ev.region)} · ${esc(ev.scale)}</p><p><strong>搶席／卡位：</strong>${esc(ev.booking_tip)}</p><p><strong>散場避塞：</strong>${esc(ev.transit_tip)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, '看會場地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(ev.city_id)}">去排${esc(cityById.get(ev.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
-      }).join('')}</div>`;
-    } else if (Array.isArray(current.venues) && current.venues.length) {
-      cardsHtml = `<div class="seasonal-grid">${prioritizeSelected(current.venues).map(v => {
-        const hasCity = cityById.has(v.city_id);
-        const isSel = selectedCid && v.city_id === selectedCid;
-        const selBadge = isSel ? '<span class="seasonal-selected-pill">目前所選</span>' : '';
-        const vProvider = cityById.get(v.city_id)?.map_provider || 'google';
-        const mapUrl = v.map_query ? T.search(v.map_query, vProvider) : '';
-        return `<article class="panel seasonal-card${isSel ? ' is-selected' : ''}"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span>${selBadge}</div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, vProvider==='naver'?'在 Naver Map 看場館 ↗':'看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
-      }).join('')}</div>`;
+    if (current.id === 'autumn' || current.id === 'sakura') {
+      const matchedWin = (current.city_windows || []).find(w => w.city_id === selectedCid);
+      const otherWins = (current.city_windows || []).filter(w => w.city_id !== selectedCid);
+      if (!matchedWin) {
+        spotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 ${esc(cname)}</span><span class="seasonal-off-pill">無此季節活動</span></div><p class="fine" style="margin:.4rem 0 0">${cname === '沖繩' && current.id === 'autumn' ? '沖繩屬亞熱帶氣候，沒有日本本島紅葉季；想賞楓可點下方展開其他城市。' : `目前未收錄${esc(cname)}此項季節情報，可點下方展開其他城市。`}</p></div>`;
+      } else {
+        const winActive = isWindowActiveNow(matchedWin.peak_window, nowMonth);
+        const statusPill = winActive
+          ? '<span class="seasonal-now-pill">本季／即將登場</span>'
+          : `<span class="seasonal-off-pill">非本季 · 提前規劃參考（例年 ${esc(matchedWin.peak_window)}）</span>`;
+        const spots = matchedWin.spots || [];
+        const spotCards = spots.map(sp => {
+          const p = sp.place_id ? byId.get(sp.place_id) : null;
+          const saved = p && state?.saved?.includes(p.id);
+          const mapHref = T.search(p ? p.map_query : `${sp.name} ${cname}`, cProvider);
+          return `<article class="radar-spot${winActive ? '' : ' is-muted'}">
+            ${p?.image?.url ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt="">` : ''}
+            <div class="radar-spot-body">
+              <strong>${esc(sp.name)}</strong>
+              <span class="fine">${esc(sp.area || cname)}</span>
+              ${sp.window ? `<span class="radar-spot-note">${esc(sp.window)}</span>` : ''}
+              <div class="radar-spot-actions">
+                ${p ? `<button type="button" class="button quiet radar-save${saved ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-pressed="${Boolean(saved)}">${saved ? '♥' : '♡'}</button><button type="button" class="button primary seasonal-btn" data-radar-add="${esc(p.id)}">＋ 加入行程</button>` : external(mapHref, `在 ${cMapLabel} 查看 ↗`, 'button quiet seasonal-btn')}
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+        spotlightHtml = `<div class="panel seasonal-for-city${winActive ? '' : ' is-off-card'}"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 ${esc(cname)}去哪看${current.id === 'autumn' ? '紅葉' : '櫻花'}</span>${statusPill}</div><p class="fine"><strong>例年最佳期：${esc(matchedWin.peak_window)}</strong> — ${esc(matchedWin.highlights)}</p>${spotCards ? `<div class="radar-spot-grid">${spotCards}</div>` : ''}${matchedWin.official_region_url ? `<div class="seasonal-card-actions" style="margin-top:.65rem">${external(matchedWin.official_region_url, `查${cname}官方即時花況／轉色進度 ↗`, 'button quiet seasonal-btn')}</div>` : ''}</div>`;
+      }
+      if (otherWins.length) {
+        otherCitiesDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看其他日韓城市（${otherWins.slice(0, 4).map(w => esc(w.city)).join('・')}等 ${otherWins.length} 城）</span><span class="fine">預設折疊</span></summary>${renderWindowCards(otherWins)}</details>`;
+      }
+    } else if (current.id === 'fireworks') {
+      const matchedEvs = (current.events || []).filter(ev => ev.city_id === selectedCid || (ev.linked_cities || []).includes(selectedCid));
+      const otherEvs = (current.events || []).filter(ev => !(ev.city_id === selectedCid || (ev.linked_cities || []).includes(selectedCid)));
+      if (!matchedEvs.length) {
+        spotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 ${esc(cname)}</span><span class="seasonal-off-pill">暫無固定大型花火</span></div><p class="fine" style="margin:.4rem 0 0">目前未收錄${esc(cname)}固定大型煙火大會；可點下方展開其他城市場次或查 Walkerplus 官方行事曆。</p></div>`;
+      } else {
+        const sortedEvs = [...matchedEvs].sort((a, b) => Number(isMonthsActiveNow(b.months || [], nowMonth)) - Number(isMonthsActiveNow(a.months || [], nowMonth)));
+        spotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎯 ${esc(cname)}與近郊煙火大會（${sortedEvs.length} 場）</span></div><div style="margin-top:.6rem">${renderFireworksCards(sortedEvs)}</div></div>`;
+      }
+      if (otherEvs.length) {
+        otherCitiesDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看其他城市煙火大會（共 ${otherEvs.length} 場）</span><span class="fine">預設折疊</span></summary>${renderFireworksCards(otherEvs)}</details>`;
+      }
+    } else if (current.id === 'concerts') {
+      const cityConcerts = allLiveConcerts.filter(item => item.city_id === selectedCid);
+      const otherConcerts = allLiveConcerts.filter(item => item.city_id !== selectedCid);
+      const cityVenues = (current.venues || []).filter(v => v.city_id === selectedCid);
+      const otherVenues = (current.venues || []).filter(v => v.city_id !== selectedCid);
+      if (cityConcerts.length) {
+        const firstFive = cityConcerts.slice(0, 5);
+        const rest = cityConcerts.slice(5);
+        const moreDrawer = rest.length
+          ? `<details class="seasonal-sub-drawer"><summary>▸ 展開其餘 ${rest.length} 檔${esc(cname)}演唱會</summary>${renderConcertRows(rest)}</details>`
+          : '';
+        spotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 ${esc(cname)}近期具體演唱會（共 ${cityConcerts.length} 檔）</span>${liveCat?.synced_at ? `<span class="fine">場館日曆同步：${esc(liveCat.synced_at)}</span>` : ''}</div>${renderConcertRows(firstFive)}${moreDrawer}</div>`;
+      } else {
+        spotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 ${esc(cname)}</span><span class="seasonal-off-pill">${cityVenues.length ? '近期日曆未列新檔期' : '無巨蛋級主力巡演場館'}</span></div><p class="fine" style="margin:.4rem 0 0">${cityVenues.length ? `${esc(cname)}（${cityVenues.map(v => esc(v.name)).join('、')}）本月暫無新增公開檔期，可展開下方看其他城市或直接查官方票務。` : `${esc(cname)}非日韓巨蛋巡演主力站（通常集中於東京、大阪、名古屋、福岡、北海道、首爾），可點下方展開其他城市演出。`}</p></div>`;
+      }
+      if (cityVenues.length) {
+        venueDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看${esc(cname)}場館散場避塞攻略（${cityVenues.length} 座巨蛋／Arena）</span><span class="fine">交通＆住宿</span></summary>${renderVenueCards(cityVenues)}</details>`;
+      }
+      if (otherConcerts.length || otherVenues.length) {
+        otherCitiesDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看其他日韓城市演唱會與場館（${otherConcerts.length} 檔演出・${otherVenues.length} 座場館）</span><span class="fine">預設折疊</span></summary>${otherConcerts.length ? renderConcertRows(otherConcerts.slice(0, 15)) : ''}<div style="margin-top:.75rem">${renderVenueCards(otherVenues)}</div></details>`;
+      }
     }
-    const tipsHtml = (current.tips || []).length
-      ? `<div class="panel seasonal-tips"><p class="filter-label">行前實戰提醒</p><ul>${current.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`
+
+    const resourcesDrawerHtml = (officialLinksHtml || tipsListHtml)
+      ? `<details class="seasonal-drawer"><summary><span>▸ 官方即時預報／售票入口與行前實戰提醒</span><span class="fine">官網直連</span></summary>${officialLinksHtml}${tipsListHtml}</details>`
       : '';
-    panelEl.innerHTML = `<p class="fine seasonal-subtitle">${esc(current.subtitle || '')}</p>${offSeasonBanner}${citySpotlightHtml}${officialHtml}${liveHtml}${cardsHtml}${tipsHtml}`;
+
+    panelEl.innerHTML = `${monthBanner}${offSeasonBanner}${spotlightHtml}${venueDrawerHtml}${otherCitiesDrawerHtml}${resourcesDrawerHtml}`;
   }
   async function init() {
     const readCatalog = async file => {
@@ -1297,9 +1353,11 @@
     }
     browseCity = matchedCity?.name_zh_hant || (T.hasUserData(state) ? (T.cityPlan(state.trip)[0]?.city || cities[0]?.name_zh_hant || '') : '');
     heroChosenCity = browseCity;
-    // Discovery comes first on mobile; keep the complete setup form inside My Itinerary.
-    $('#tripSettings').append($('#start'));
-    $('#start').hidden=false;
+    // Trip settings now live directly after Step 2 postcards in natural planning order.
+    if (matchMedia('(max-width: 33.99rem)').matches) {
+      const ts = $('#tripSettings');
+      if (ts && !T.hasUserData(state)) ts.open = false;
+    }
     const sharedState = decodedShare ? T.restoreState(decodedShare, catalog) : null;
     if (incomingToken) {
       const clean = new URL(location.href);
