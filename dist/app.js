@@ -26,7 +26,10 @@
   };
   const fmt = value => value.replace('T',' ');
   const form = $('#tripForm');
-  let mainTag = '', secondaryTag = '', searchQuery = '', areaFilter = '', accessFilter = '';
+  let mainTag = '', secondaryTag = '', searchQuery = '', areaFilter = '', accessFilter = '', practicalFilter = '';
+  const TOOLBOX_KEY = 'etg_toolbox_v1';
+  let activeToolTab = 'tax';
+  let toolboxState = null;
   let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
   let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set();
 
@@ -121,7 +124,16 @@
   }
   function renderFilters() {
     for (const button of $('#filters').children) button.setAttribute('aria-pressed', String(button.dataset.tag === mainTag));
-    $('#resetFilters').hidden = !(mainTag || searchQuery || areaFilter || accessFilter);
+    const pBar = $('#practicalFilters');
+    if (pBar) {
+      const isBusan = cityInfo(browseCity).id === 'busan';
+      if (!isBusan && practicalFilter === 'busan_pass') practicalFilter = '';
+      for (const button of pBar.children) {
+        if (button.dataset.practical === 'busan_pass') button.hidden = !isBusan;
+        button.setAttribute('aria-pressed', String(button.dataset.practical === practicalFilter));
+      }
+    }
+    $('#resetFilters').hidden = !(mainTag || searchQuery || areaFilter || accessFilter || practicalFilter);
     const select = $('#secondaryTag');
     select.disabled = !mainTag;
     for (const option of select.options) option.disabled = Boolean(mainTag && option.value === mainTag);
@@ -130,14 +142,25 @@
     if ($('#searchInput').value !== searchQuery) $('#searchInput').value = searchQuery;
     const access = $('#accessFilters');
     if (access) { access.hidden = !cityInfo(browseCity).show_access_badge; for (const button of access.children) button.setAttribute('aria-pressed', String(button.dataset.access === accessFilter)); }
-    const activeCount = [areaFilter, accessFilter, secondaryTag].filter(Boolean).length;
+    const activeCount = [areaFilter, accessFilter, secondaryTag, practicalFilter].filter(Boolean).length;
     const count = $('#moreFiltersCount');
     if (count) count.textContent = activeCount ? `（已選 ${activeCount}）` : '';
     const more = $('#moreFilters');
     if (more) more.open = matchMedia('(min-width: 34rem)').matches || activeCount > 0;
   }
+  function matchesPractical(p) {
+    if (!practicalFilter) return true;
+    const pr = p.practical || {};
+    if (practicalFilter === 'rainy_day') return Boolean(pr.rainy_day);
+    if (practicalFilter === 'solo_friendly') return pr.solo_friendly !== false;
+    if (practicalFilter === 'accessible') return pr.accessible !== false;
+    if (practicalFilter === 'no_cash_only') return !pr.cash_only;
+    if (practicalFilter === 'busan_pass') return pr.busan_pass === 'free';
+    return true;
+  }
   function matchingPlaces() {
-    const found = T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter).filter(p => !accessFilter || p.access_mode === accessFilter);
+    const found = T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter)
+      .filter(p => (!accessFilter || p.access_mode === accessFilter) && matchesPractical(p));
     return rankingSort === 'popularity' ? found.slice().sort((a,b) => (bloggerRanking[b.id]?.score || 0) - (bloggerRanking[a.id]?.score || 0)) : found;
   }
   function popularityBadge(place) {
@@ -202,16 +225,28 @@
       : `已顯示 ${visible} / ${found.length} 個地點`;
     const list = $('#cards');
     const start = append ? list.childElementCount : 0;
+    const renderPracticalHtml = p => {
+      const pr = p.practical || {};
+      const badges = [];
+      if (pr.cash_only) badges.push('<span class="practical-badge is-cash">⚠️ 建議備現金</span>');
+      if (pr.busan_pass === 'free') badges.push(`<span class="practical-badge is-pass">🎟️ 釜山 Pass 免費${pr.busan_pass_value_krw ? `（原價 ₩${Number(pr.busan_pass_value_krw).toLocaleString('en-US')}）` : ''}</span>`);
+      if (pr.rainy_day) badges.push('<span class="practical-badge is-rainy">☔ 雨天備案</span>');
+      const phoneBtn = pr.jeju_phone
+        ? `<div class="jeju-phone-row"><button type="button" class="button quiet jeju-phone-btn" data-copy-text="${esc(pr.jeju_phone)}" data-copy-label="已複製濟州導航電話：${esc(pr.jeju_phone)}">📞 複製導航電話 ${esc(pr.jeju_phone)}</button></div>`
+        : '';
+      return `${badges.length ? `<div class="practical-badges">${badges.join('')}</div>` : ''}${phoneBtn}`;
+    };
     const cards = found.slice(start,visible).map(p => `<article class="card" data-place="${p.id}">
       <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='real' ? '地點實景' : '示意圖'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle${state.saved.includes(p.id) ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
       ${p.image?.pending_reason ? '<p class="fine">待補真實圖</p>' : ''}
       <div class="card-body"><p class="card-place">${esc(p.area)}</p><h4 tabindex="-1">${esc(p.name_zh_hant)}</h4><p>${esc(p.reason)}</p>
       <div class="tags">${(p.tags || []).map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div></div>
       ${popularityBadge(p)}
+      ${renderPracticalHtml(p)}
       ${p.seasonal_note ? `<p class="seasonal-badge">${esc(p.seasonal_note)}</p>` : ''}
       <p class="fine">建議停留 ${p.stay_minutes} 分鐘</p>
       ${cityInfo(p.city).show_access_badge && p.access_mode ? (()=>{ const note = p.access_mode==='driving' ? (p.access_note || '').replace(/^建議自駕(?:前往)?[，、\s]*/, '') : (p.access_note || ''); return `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${note ? ` · ${esc(note)}` : ''}</p>`; })() : ''}
-      <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
+      <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.practical?.payment_note ? `<br>付款：${esc(p.practical.payment_note)}` : ''}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
       <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
         <div class="source-links">${mapProvider(p.city)==='naver' ? external(T.search(p.map_query,'naver'),'在 Naver Map 查看') : ''}${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}</div></details>
       <div class="card-add"><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
@@ -224,7 +259,7 @@
     if (append) list.children[start]?.querySelector('h4')?.focus({preventScroll:true});
   }
   function filterChanged() {
-    visibleLimit = (mainTag || searchQuery || areaFilter) ? BATCH : featured().length;
+    visibleLimit = (mainTag || searchQuery || areaFilter || practicalFilter) ? BATCH : featured().length;
     renderFilters(); renderCards();
   }
   function renderFlight(flights) {
@@ -778,7 +813,25 @@
       if (value === undefined) return;
       accessFilter = value; filterChanged();
     });
-    $('#resetFilters').addEventListener('click', () => { mainTag = ''; secondaryTag = ''; searchQuery = ''; areaFilter = ''; filterChanged(); $('#filters button').focus(); });
+    $('#practicalFilters')?.addEventListener('click', event => {
+      const value = event.target.closest('[data-practical]')?.dataset.practical;
+      if (!value) return;
+      practicalFilter = practicalFilter === value ? '' : value;
+      filterChanged();
+    });
+    document.addEventListener('click', async event => {
+      const copyBtn = event.target.closest('[data-copy-text]');
+      if (!copyBtn) return;
+      const text = copyBtn.dataset.copyText || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(copyBtn.dataset.copyLabel || `已複製：${text}`);
+      } catch {
+        toast(`請手動複製：${text}`);
+      }
+    });
+    $('#resetFilters').addEventListener('click', () => { mainTag = ''; secondaryTag = ''; searchQuery = ''; areaFilter = ''; accessFilter = ''; practicalFilter = ''; filterChanged(); $('#filters button').focus(); });
     document.querySelector('.sort-toggle').addEventListener('click', event => {
       const mode = event.target.closest('[data-ranking-sort]')?.dataset.rankingSort;
       if (!['editorial','popularity'].includes(mode)) return;
@@ -1028,8 +1081,10 @@
     });
     $('#clearAllSiteData').addEventListener('click', () => {
       if (!confirm('確定要清除本站在這台瀏覽器的所有行程、收藏與備份嗎？此動作無法復原。')) return;
-      try { localStorage.removeItem(KEY); localStorage.removeItem(`${KEY}-prev`); localStorage.removeItem('tabibiyori-v1'); }
+      try { localStorage.removeItem(KEY); localStorage.removeItem(`${KEY}-prev`); localStorage.removeItem('tabibiyori-v1'); localStorage.removeItem(TOOLBOX_KEY); }
       catch { return toast('無法清除瀏覽器資料。'); }
+      toolboxState = defaultToolboxState();
+      renderToolbox();
       state = T.restoreState(null, catalog);
       syncFormFromState();
       renderPlan();
@@ -1207,7 +1262,13 @@
       const hasCity = cityById.has(v.city_id);
       const vProvider = cityById.get(v.city_id)?.map_provider || 'google';
       const mapUrl = v.map_query ? T.search(v.map_query, vProvider) : '';
-      return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span></div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p><div class="seasonal-card-actions">${mapUrl ? external(mapUrl, vProvider==='naver'?'在 Naver Map 看場館 ↗':'看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
+      const hasExtra = (v.retreat_routes && v.retreat_routes.length) || v.late_night_food || v.locker_tip;
+      const extraHtml = hasExtra ? `<div class="venue-retreat-box">
+        ${(v.retreat_routes && v.retreat_routes.length) ? `<div><strong>🏃 追星散場撤退路線：</strong><ul>${v.retreat_routes.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+        ${v.late_night_food ? `<div><strong>🍜 深夜宵夜（22:30 後）：</strong>${esc(v.late_night_food)}</div>` : ''}
+        ${v.locker_tip ? `<div><strong>🧳 大型寄物櫃攻略：</strong>${esc(v.locker_tip)}</div>` : ''}
+      </div>` : '';
+      return `<article class="panel seasonal-card"><div class="seasonal-card-head"><h4>${esc(v.name)}</h4><span class="seasonal-window">${esc(v.capacity)}</span></div><p class="fine"><strong>最近車站：</strong>${esc(v.nearest_station)}</p><p><strong>散場避塞：</strong>${esc(v.exit_tip)}</p><p class="fine"><strong>推薦住宿：</strong>${esc(v.stay_area)}</p>${extraHtml}<div class="seasonal-card-actions">${mapUrl ? external(mapUrl, vProvider==='naver'?'在 Naver Map 看場館 ↗':'看場館地圖 ↗', 'button quiet seasonal-btn') : ''}${hasCity ? `<button type="button" class="button primary seasonal-btn" data-radar-city="${esc(v.city_id)}">去排${esc(cityById.get(v.city_id).name_zh_hant)}行程 →</button>` : ''}</div></article>`;
     }).join('')}</div>`;
 
     const officialLinksHtml = (current.official_links || []).length
@@ -1229,7 +1290,7 @@
       }
       panelEl.innerHTML = `${monthBanner}${offSeasonBanner}
         <p class="fine seasonal-link-hint">💡 在上方先選目的地，這裡只會展開<strong>該城具體去哪看紅葉／櫻花／煙火與誰開演唱會</strong>，其他城市自動折疊起來。</p>
-        <details class="seasonal-drawer"><summary><span>▸ 展開瀏覽全部日韓城市情報與官方入口</span><span class="fine">全部 11 城</span></summary>${officialLinksHtml}<div style="margin-top:.7rem">${allDrawerBody}</div>${tipsListHtml}</details>`;
+        <details class="seasonal-drawer"><summary><span>▸ 展開瀏覽全部日韓城市情報與官方入口</span><span class="fine">全部 ${cities.length} 城</span></summary>${officialLinksHtml}<div style="margin-top:.7rem">${allDrawerBody}</div>${tipsListHtml}</details>`;
       return;
     }
 
@@ -1313,6 +1374,249 @@
       : '';
 
     panelEl.innerHTML = `${monthBanner}${offSeasonBanner}${spotlightHtml}${venueDrawerHtml}${otherCitiesDrawerHtml}${resourcesDrawerHtml}`;
+  }
+  function defaultToolboxState() {
+    return {
+      taxCountry: 'JP',
+      taxAmount: 11000,
+      taxCategory: 'general',
+      taxFeePct: 0,
+      rates: { JPY: 0.215, KRW: 0.0235 },
+      members: ['我', '旅伴 A'],
+      expenses: [],
+      busanPlan: '24h',
+      busanSelected: ['busan-21', 'busan-20', 'busan-02', 'busan-12'],
+    };
+  }
+  function loadToolboxState() {
+    const base = defaultToolboxState();
+    try {
+      const raw = JSON.parse(localStorage.getItem(TOOLBOX_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        return {
+          ...base,
+          ...raw,
+          rates: { ...base.rates, ...(raw.rates || {}) },
+          members: Array.isArray(raw.members) && raw.members.length ? raw.members.slice(0, 12) : base.members,
+          expenses: Array.isArray(raw.expenses) ? raw.expenses.slice(0, 200) : [],
+          busanSelected: Array.isArray(raw.busanSelected) ? raw.busanSelected : base.busanSelected,
+        };
+      }
+    } catch {}
+    return base;
+  }
+  function saveToolboxState() {
+    try { localStorage.setItem(TOOLBOX_KEY, JSON.stringify(toolboxState)); } catch {}
+  }
+  async function renderToolbox() {
+    const panel = $('#toolboxPanel'), tabs = $('#toolboxTabs');
+    const TT = window.TravelTools;
+    if (!panel || !tabs || !TT) return;
+    if (!toolboxState) toolboxState = loadToolboxState();
+    for (const btn of tabs.querySelectorAll('[data-tool-tab]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.toolTab === activeToolTab));
+    }
+
+    if (activeToolTab === 'tax') {
+      const isKr = toolboxState.taxCountry === 'KR';
+      const res = TT.calculateTaxFree({
+        country: toolboxState.taxCountry,
+        amount: toolboxState.taxAmount,
+        category: toolboxState.taxCategory,
+        feePct: toolboxState.taxFeePct,
+      });
+      const rate = isKr ? toolboxState.rates.KRW : toolboxState.rates.JPY;
+      const refundTwd = Math.round(res.netRefund * rate);
+      const finalTwd = Math.round(res.finalCost * rate);
+      const sym = isKr ? '₩' : '¥';
+      panel.innerHTML = `
+        <div class="filters" role="group" aria-label="退稅國家">
+          <button type="button" class="button quiet" data-tax-country="JP" aria-pressed="${!isKr}">🇯🇵 日本（2026/11 機場新制）</button>
+          <button type="button" class="button quiet" data-tax-country="KR" aria-pressed="${isKr}">🇰🇷 韓國（現場即退／機場）</button>
+        </div>
+        <div class="tool-grid" style="margin-top:.75rem">
+          <label>單店含稅消費金額（${isKr ? '韓元 KRW' : '日圓 JPY'}）
+            <input type="number" id="taxAmountInput" min="0" step="${isKr ? '1000' : '500'}" value="${esc(toolboxState.taxAmount)}">
+          </label>
+          ${!isKr ? `<label>商品稅率類別
+            <select id="taxCatSelect">
+              <option value="general"${toolboxState.taxCategory === 'general' ? ' selected' : ''}>一般商品／藥妝／服飾（10%）</option>
+              <option value="food"${toolboxState.taxCategory === 'food' ? ' selected' : ''}>外帶食品・伴手禮（8%）</option>
+            </select>
+          </label>
+          <label>百貨退稅手續費率（%，多數藥妝為 0%）
+            <input type="number" id="taxFeeInput" min="0" max="5" step="0.1" value="${esc(toolboxState.taxFeePct)}">
+          </label>` : ''}
+        </div>
+        <div class="tool-card-result ${res.eligible ? 'is-worth' : 'is-warn'}">
+          <div class="seasonal-card-head">
+            <strong>${esc(res.ruleBadge)}</strong>
+            <span class="fine">門檻：${esc(res.minThresholdLabel)}</span>
+          </div>
+          <div class="tool-kpi-row">
+            <div class="tool-kpi"><span>預估退稅金額</span><strong>${sym}${res.netRefund.toLocaleString('en-US')}（約 NT$${refundTwd.toLocaleString('en-US')}）</strong></div>
+            <div class="tool-kpi"><span>退稅後實付</span><strong>${sym}${res.finalCost.toLocaleString('en-US')}（約 NT$${finalTwd.toLocaleString('en-US')}）</strong></div>
+          </div>
+          <ul class="tool-notices">${res.notices.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        </div>`;
+      return;
+    }
+
+    if (activeToolTab === 'split') {
+      const settled = TT.settleExpenses({
+        members: toolboxState.members,
+        expenses: toolboxState.expenses,
+        rates: toolboxState.rates,
+      });
+      const defaultCur = cityInfo(browseCity).country_code === 'KR' ? 'KRW' : 'JPY';
+      panel.innerHTML = `
+        <p class="fine" style="margin-top:0">取代付費分帳 App：免登入就能混記日幣／韓元／台幣公費，自動算出最少轉帳次數，一鍵貼進 LINE 群組結清。</p>
+        <div class="split-members-row">
+          <span class="fine">同行旅伴：</span>
+          ${toolboxState.members.map(m => `<span class="member-pill">${esc(m)}${toolboxState.members.length > 2 ? `<button type="button" data-del-member="${esc(m)}" aria-label="移除 ${esc(m)}">×</button>` : ''}</span>`).join('')}
+          <input type="text" id="newMemberInput" placeholder="新增旅伴暱稱" maxlength="16" style="max-width:140px">
+          <button type="button" class="button quiet" id="addMemberBtn">＋ 加人</button>
+        </div>
+        <div class="tool-grid">
+          <label>參考匯率：1 日圓 = 台幣<input type="number" id="rateJpyInput" step="0.001" min="0.01" value="${esc(toolboxState.rates.JPY)}"></label>
+          <label>參考匯率：1 韓元 = 台幣<input type="number" id="rateKrwInput" step="0.0005" min="0.001" value="${esc(toolboxState.rates.KRW)}"></label>
+        </div>
+        <form id="splitExpenseForm" class="tool-grid" style="margin-top:.8rem">
+          <label>消費項目（例：一蘭拉麵、包車）<input type="text" id="expTitle" maxlength="40" placeholder="例如：炭火烤肉" required></label>
+          <label>先墊錢的人<select id="expPayer">${toolboxState.members.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}</select></label>
+          <label>幣別<select id="expCurrency"><option value="JPY"${defaultCur === 'JPY' ? ' selected' : ''}>日圓 JPY (¥)</option><option value="KRW"${defaultCur === 'KRW' ? ' selected' : ''}>韓元 KRW (₩)</option><option value="TWD">台幣 TWD (NT$)</option></select></label>
+          <label>金額<input type="number" id="expAmount" min="1" step="any" placeholder="例如 6000" required></label>
+          <button type="submit" class="button primary">＋ 記一筆公費</button>
+        </form>
+        ${toolboxState.expenses.length ? `<ul class="split-expense-list">${toolboxState.expenses.map((e, idx) => `
+          <li class="split-expense-item">
+            <span><strong>${esc(e.title)}</strong> · ${esc(e.payer)} 先付 ${e.currency === 'JPY' ? '¥' : e.currency === 'KRW' ? '₩' : 'NT$'}${Number(e.amount).toLocaleString('en-US')}</span>
+            <button type="button" class="button quiet" data-del-expense="${idx}" style="min-height:32px;padding:.2rem .55rem">刪除</button>
+          </li>`).join('')}</ul>` : '<p class="fine" style="margin:.75rem 0 0">尚未記帳；新增第一筆公費後，這裡會即時顯示最少轉帳結算方式。</p>'}
+        <div class="tool-card-result ${settled.transfers.length ? 'is-worth' : ''}">
+          <div class="tool-kpi-row">
+            <div class="tool-kpi"><span>公費總計</span><strong>約 NT$${settled.totalTwd.toLocaleString('en-US')}</strong></div>
+            <div class="tool-kpi"><span>每人平均</span><strong>約 NT$${toolboxState.members.length ? Math.round(settled.totalTwd / toolboxState.members.length).toLocaleString('en-US') : 0}</strong></div>
+          </div>
+          ${settled.transfers.length
+            ? `<ul class="tool-notices">${settled.transfers.map(t => `<li><strong>${esc(t.from)}</strong> 轉給 <strong>${esc(t.to)}</strong>：<strong>NT$${t.amountTwd.toLocaleString('en-US')}</strong></li>`).join('')}</ul>`
+            : '<p class="fine" style="margin:0">目前帳目已平，無須轉帳。</p>'}
+          <div class="plan-actions" style="margin-top:.55rem">
+            <button type="button" class="button primary" id="copySplitLine"${toolboxState.expenses.length ? '' : ' disabled'}>📋 複製 LINE 結帳明細</button>
+            <button type="button" class="button quiet" id="clearSplitBtn"${toolboxState.expenses.length ? '' : ' disabled'}>清空記帳</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (activeToolTab === 'busanpass') {
+      if (!loadedCities.has('busan') && cityById.has('busan')) {
+        panel.innerHTML = '<p class="fine">正在載入釜山免費入場景點清單…</p>';
+        await loadCity('busan');
+      }
+      const busanFree = places.filter(p => p.city_id === 'busan' && p.practical?.busan_pass === 'free' && (p.practical?.busan_pass_value_krw || 0) > 0);
+      const selectedSet = new Set(toolboxState.busanSelected || []);
+      const chosenSpots = busanFree.filter(p => selectedSet.has(p.id)).map(p => ({ id: p.id, name_zh_hant: p.name_zh_hant, valueKrw: p.practical.busan_pass_value_krw }));
+      const evalRes = TT.evaluateBusanPass(chosenSpots, toolboxState.busanPlan);
+      panel.innerHTML = `
+        <p class="fine" style="margin-top:0">勾選你想去的 Visit Busan Pass 免費入場景點，立即試算 24H／48H／BIG 3／BIG 5 買哪張最划算！</p>
+        <div class="filters" role="group" aria-label="釜山 Pass 方案">
+          ${TT.BUSAN_PASS_PLANS.map(pl => `<button type="button" class="button quiet" data-busan-plan="${esc(pl.id)}" aria-pressed="${pl.id === toolboxState.busanPlan}">${esc(pl.label)}（₩${pl.priceKrw.toLocaleString('en-US')}）</button>`).join('')}
+        </div>
+        <div class="pass-spot-grid">
+          ${busanFree.map(p => `<label class="pass-spot-item"><input type="checkbox" data-busan-spot="${esc(p.id)}"${selectedSet.has(p.id) ? ' checked' : ''}><div><strong>${esc(p.name_zh_hant)}</strong><span>單買原價 ₩${Number(p.practical.busan_pass_value_krw).toLocaleString('en-US')} · ${esc(p.area)}</span></div></label>`).join('')}
+        </div>
+        <div class="tool-card-result ${evalRes.worthIt ? 'is-worth' : 'is-warn'}">
+          <div class="seasonal-card-head">
+            <strong>${evalRes.worthIt ? '🎉 划算回本！直接買這張就對了' : '⚠️ 還沒回本，再多排 1–2 個免費地標或改單買'}</strong>
+            <span class="fine">已採計 ${evalRes.countedSpots.length} 處</span>
+          </div>
+          <div class="tool-kpi-row">
+            <div class="tool-kpi"><span>景點單買總原價</span><strong>₩${evalRes.totalValueKrw.toLocaleString('en-US')}</strong></div>
+            <div class="tool-kpi"><span>${esc(evalRes.plan.label)}卡費</span><strong>₩${evalRes.plan.priceKrw.toLocaleString('en-US')}</strong></div>
+            <div class="tool-kpi"><span>${evalRes.worthIt ? '現省金額' : '距離回本差額'}</span><strong>${evalRes.worthIt ? '+' : ''}₩${Math.abs(evalRes.savingsKrw).toLocaleString('en-US')}（約 NT$${Math.abs(evalRes.savingsTwd).toLocaleString('en-US')}）</strong></div>
+          </div>
+        </div>`;
+    }
+  }
+  function bindToolbox() {
+    const tabs = $('#toolboxTabs'), panel = $('#toolboxPanel');
+    if (!tabs || !panel) return;
+    tabs.addEventListener('click', event => {
+      const t = event.target.closest('[data-tool-tab]')?.dataset.toolTab;
+      if (!t) return;
+      activeToolTab = t;
+      renderToolbox();
+    });
+    panel.addEventListener('click', async event => {
+      if (!toolboxState) toolboxState = loadToolboxState();
+      const tc = event.target.closest('[data-tax-country]')?.dataset.taxCountry;
+      if (tc) {
+        toolboxState.taxCountry = tc;
+        toolboxState.taxAmount = tc === 'KR' ? 50000 : 11000;
+        saveToolboxState(); renderToolbox(); return;
+      }
+      const bp = event.target.closest('[data-busan-plan]')?.dataset.busanPlan;
+      if (bp) { toolboxState.busanPlan = bp; saveToolboxState(); renderToolbox(); return; }
+      if (event.target.closest('#addMemberBtn')) {
+        const inp = $('#newMemberInput');
+        const name = (inp?.value || '').trim();
+        if (name && !toolboxState.members.includes(name) && toolboxState.members.length < 12) {
+          toolboxState.members.push(name);
+          saveToolboxState(); renderToolbox();
+        }
+        return;
+      }
+      const delM = event.target.closest('[data-del-member]')?.dataset.delMember;
+      if (delM && toolboxState.members.length > 2) {
+        toolboxState.members = toolboxState.members.filter(m => m !== delM);
+        saveToolboxState(); renderToolbox(); return;
+      }
+      const delE = event.target.closest('[data-del-expense]')?.dataset.delExpense;
+      if (delE !== undefined) {
+        toolboxState.expenses.splice(Number(delE), 1);
+        saveToolboxState(); renderToolbox(); return;
+      }
+      if (event.target.closest('#clearSplitBtn')) {
+        toolboxState.expenses = [];
+        saveToolboxState(); renderToolbox(); toast('已清空公費記帳。'); return;
+      }
+      if (event.target.closest('#copySplitLine')) {
+        const settled = window.TravelTools.settleExpenses({ members: toolboxState.members, expenses: toolboxState.expenses, rates: toolboxState.rates });
+        const txt = window.TravelTools.formatSplitForLine(settled, browseCity ? `${browseCity}行程` : '日韓自由行');
+        try { await navigator.clipboard.writeText(txt); toast('已複製 LINE 結帳明細！'); }
+        catch { toast('請手動複製結帳明細。'); }
+      }
+    });
+    panel.addEventListener('change', event => {
+      if (!toolboxState) toolboxState = loadToolboxState();
+      const t = event.target;
+      if (t.id === 'taxAmountInput') { toolboxState.taxAmount = Math.max(0, Number(t.value) || 0); saveToolboxState(); renderToolbox(); }
+      else if (t.id === 'taxCatSelect') { toolboxState.taxCategory = t.value; saveToolboxState(); renderToolbox(); }
+      else if (t.id === 'taxFeeInput') { toolboxState.taxFeePct = Math.max(0, Math.min(5, Number(t.value) || 0)); saveToolboxState(); renderToolbox(); }
+      else if (t.id === 'rateJpyInput') { const v = Number(t.value); if (v > 0) { toolboxState.rates.JPY = v; saveToolboxState(); renderToolbox(); } }
+      else if (t.id === 'rateKrwInput') { const v = Number(t.value); if (v > 0) { toolboxState.rates.KRW = v; saveToolboxState(); renderToolbox(); } }
+      else if (t.dataset.busanSpot) {
+        const s = new Set(toolboxState.busanSelected || []);
+        if (t.checked) s.add(t.dataset.busanSpot); else s.delete(t.dataset.busanSpot);
+        toolboxState.busanSelected = [...s];
+        saveToolboxState(); renderToolbox();
+      }
+    });
+    panel.addEventListener('submit', event => {
+      if (event.target.id !== 'splitExpenseForm') return;
+      event.preventDefault();
+      if (!toolboxState) toolboxState = loadToolboxState();
+      const title = ($('#expTitle')?.value || '').trim();
+      const payer = $('#expPayer')?.value || toolboxState.members[0];
+      const currency = $('#expCurrency')?.value || 'JPY';
+      const amount = Number($('#expAmount')?.value || 0);
+      if (!title || !(amount > 0)) return;
+      toolboxState.expenses.unshift({ title, payer, currency, amount });
+      saveToolboxState();
+      renderToolbox();
+      toast(`已記帳：${title}`);
+    });
   }
   async function init() {
     const readCatalog = async file => {
@@ -1401,7 +1705,7 @@
     renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderCards();
+    bind(); bindToolbox(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); renderCards();
     if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {

@@ -44,6 +44,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -92,6 +99,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -139,6 +153,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -186,6 +207,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -233,6 +261,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -280,6 +315,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -328,6 +370,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -376,6 +425,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -424,6 +480,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -471,6 +534,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -518,6 +588,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -566,6 +643,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -613,6 +697,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -660,6 +751,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -707,6 +805,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -754,6 +859,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -801,6 +913,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -847,6 +966,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -894,6 +1020,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -941,6 +1074,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -988,6 +1128,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1036,6 +1183,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1083,6 +1237,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1130,6 +1291,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1178,6 +1346,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1225,6 +1400,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -1272,6 +1454,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1319,6 +1508,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1367,6 +1563,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1415,6 +1618,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1462,6 +1672,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -1509,6 +1726,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -1556,6 +1780,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1603,6 +1834,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1650,6 +1888,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -1697,6 +1942,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1745,6 +1997,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1793,6 +2052,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1840,6 +2106,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1887,6 +2160,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1934,6 +2214,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -1981,6 +2268,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -2028,6 +2322,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -2075,6 +2376,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -2122,6 +2430,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -2169,6 +2484,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": true,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -2216,6 +2538,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": true,
+      "solo_friendly": true
     }
   },
   {
@@ -2263,6 +2592,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -2310,6 +2646,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": false,
+      "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   },
   {
@@ -2357,6 +2700,13 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "practical": {
+      "cash_only": true,
+      "payment_note": "攤位／參拜多只收現金，請備妥零錢",
+      "rainy_day": false,
+      "accessible": false,
+      "solo_friendly": true
     }
   }
 ]

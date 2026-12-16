@@ -1068,6 +1068,196 @@
         "autumn": "古宮銀杏楓葉",
         "winter": "冬季滑雪"
       }
+    },
+    {
+      "id": "busan",
+      "name_zh_hant": "釜山",
+      "country_code": "KR",
+      "country_zh_hant": "韓國",
+      "timezone_label": "韓國時間",
+      "map_provider": "naver",
+      "map_provider_label": "Naver Map",
+      "nearby_food_suffix": "맛집",
+      "default_transport": [
+        "transit",
+        "walking",
+        "driving"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚇 地鐵／公車可達",
+      "airports": [
+        {
+          "code": "PUS",
+          "label": "金海國際機場 PUS",
+          "query": "김해국제공항"
+        }
+      ],
+      "hotel_areas": [
+        "西面（交通樞紐）",
+        "海雲台・冬柏",
+        "廣安里海景",
+        "南浦洞・札嘎其",
+        "釜山站周邊",
+        "其他"
+      ],
+      "featured_ids": [
+        "busan-01",
+        "busan-02",
+        "busan-08",
+        "busan-21",
+        "busan-35",
+        "busan-39"
+      ],
+      "blogger_search_terms": [
+        "釜山"
+      ],
+      "places_file": "./busan-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "busan-01",
+          "busan-02",
+          "busan-03"
+        ],
+        "文青散步": [
+          "busan-04",
+          "busan-07",
+          "busan-09"
+        ],
+        "逛街購物": [
+          "busan-12",
+          "busan-16",
+          "busan-22"
+        ],
+        "美食街區": [
+          "busan-06",
+          "busan-08",
+          "busan-23"
+        ],
+        "夜景・展望台": [
+          "busan-02",
+          "busan-08",
+          "busan-10"
+        ],
+        "美術館・展覽": [
+          "busan-13",
+          "busan-14",
+          "busan-30"
+        ],
+        "親子景點": [
+          "busan-01",
+          "busan-03",
+          "busan-05"
+        ],
+        "動漫・遊戲": [
+          "busan-46"
+        ]
+      },
+      "en_code": "BUSAN",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h15",
+      "hero_spot": "海雲台膠囊列車",
+      "seasonal_picks": {
+        "spring": "南川洞・海雲台賞櫻",
+        "summer": "海雲台廣安里夏海",
+        "autumn": "梵魚寺紅葉・釜山煙火節",
+        "winter": "海景汗蒸幕・冬柏花"
+      }
+    },
+    {
+      "id": "jeju",
+      "name_zh_hant": "濟州",
+      "country_code": "KR",
+      "country_zh_hant": "韓國",
+      "timezone_label": "韓國時間",
+      "map_provider": "naver",
+      "map_provider_label": "Naver Map",
+      "nearby_food_suffix": "맛집",
+      "default_transport": [
+        "driving",
+        "transit",
+        "walking"
+      ],
+      "show_access_badge": true,
+      "transit_access_label": "🚌 公車可達",
+      "airports": [
+        {
+          "code": "CJU",
+          "label": "濟州國際機場 CJU",
+          "query": "제주국제공항"
+        }
+      ],
+      "hotel_areas": [
+        "濟州市區・蓮洞・機場",
+        "涯月・挾才（西濟州）",
+        "咸德・城山（東濟州）",
+        "中文觀光區（南濟州）",
+        "西歸浦市區",
+        "其他"
+      ],
+      "featured_ids": [
+        "jeju-01",
+        "jeju-13",
+        "jeju-16",
+        "jeju-27",
+        "jeju-31",
+        "jeju-38"
+      ],
+      "blogger_search_terms": [
+        "濟州"
+      ],
+      "places_file": "./jeju-places.json",
+      "ranked_by_tag": {
+        "經典景點": [
+          "jeju-04",
+          "jeju-05",
+          "jeju-06"
+        ],
+        "文青散步": [
+          "jeju-03",
+          "jeju-05",
+          "jeju-07"
+        ],
+        "逛街購物": [
+          "jeju-01",
+          "jeju-03",
+          "jeju-08"
+        ],
+        "美食街區": [
+          "jeju-01",
+          "jeju-02",
+          "jeju-08"
+        ],
+        "夜景・展望台": [
+          "jeju-04",
+          "jeju-06",
+          "jeju-35"
+        ],
+        "美術館・展覽": [
+          "jeju-16",
+          "jeju-23",
+          "jeju-30"
+        ],
+        "親子景點": [
+          "jeju-12",
+          "jeju-16",
+          "jeju-20"
+        ],
+        "動漫・遊戲": [
+          "jeju-12",
+          "jeju-20",
+          "jeju-31"
+        ]
+      },
+      "en_code": "JEJU",
+      "tz_offset": "+1 小時",
+      "flight_time": "2h05",
+      "hero_spot": "城山日出峰",
+      "seasonal_picks": {
+        "spring": "油菜花＆王櫻花季",
+        "summer": "果凍海玩水・繡球花",
+        "autumn": "紫芒粉黛亂子草",
+        "winter": "山茶花・柑橘採果"
+      }
     }
   ]
 }

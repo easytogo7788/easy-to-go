@@ -1,20 +1,20 @@
 # Easy to Go — Free, No-Login Japan Travel Itinerary Planner
 
-> Easy to Go (https://easytogo-jp.pages.dev/) is a free, MIT open-source, no-login, ad-free Japan travel itinerary planner built for Taiwanese travelers. It covers 10 major Japanese destinations—Tokyo, Osaka, Fukuoka, Okinawa, Kyoto, Hokkaido, Aomori, Kumamoto, Nagoya, and Sendai—with 560 real-photo places and 40 curated routes, ranked by deduplicated popularity across 47 Taiwanese travel bloggers, with driving/non-driving filters, seasonal foliage/cherry-blossom notes, and one-click LINE plain-text export.
+> Easy to Go (https://easytogo-jp.pages.dev/) is a free, MIT open-source, no-login, ad-free Japan & South Korea travel itinerary planner built for Taiwanese travelers. It covers 13 major destinations—10 in Japan (Tokyo, Osaka, Fukuoka, Okinawa, Kyoto, Hokkaido, Aomori, Kumamoto, Nagoya, Sendai) and 3 in South Korea (Seoul, Busan, Jeju)—with 710 audited real-photo places and 52 curated routes. Japan uses Google Maps while South Korea uses 100% Naver Map routing with one-tap Korean name and Jeju 064 navigation phone copy, plus a monthly Japan/Korea dome concert & seasonal foliage/sakura/fireworks radar, 47-blogger Taiwan popularity rankings, a 2026 Japan/Korea tax-free calculator, a no-login multi-currency expense splitter, and a Visit Busan Pass breakeven calculator.
 
-> Easy to Go（https://easytogo-jp.pages.dev/）為MIT開源、免費免登入、零廣告的日本自由行規劃網站。涵蓋日本10大熱門城市（東京、大阪、福岡、沖繩、京都、北海道、青森、熊本、名古屋、仙台）共560實景地點與40條路線，附47位台灣部落客去重熱度、自駕／不自駕分類與季節花期紅葉標註，可一鍵複製貼LINE。
+> Easy to Go（https://easytogo-jp.pages.dev/）為MIT開源、免費免登入、零廣告的日韓自由行規劃網站。涵蓋日本10城（東京、大阪、福岡、沖繩、京都、北海道、青森、熊本、名古屋、仙台）與韓國3城（首爾、釜山、濟州）共13城710實景地點與52條路線；日本串接Google Maps、韓國全線改用Naver Map並附韓文與濟州自駕電話複製，另內建四季花期煙火與日韓巨蛋演唱會雷達、47位台灣部落客週更熱度、2026日韓退稅計算、免登入公費分帳機與Visit Busan Pass回本試算。
 
 ## Core Links
 - Interactive Planner (Home): https://easytogo-jp.pages.dev/
 - Sitemap: https://easytogo-jp.pages.dev/sitemap.xml
 - Open-Source Repository (MIT code, CC BY-NC-SA 4.0 curated data): https://github.com/easytogo7788/easy-to-go
 - Place Suggestions / Contributions: https://github.com/easytogo7788/easy-to-go/issues/new?template=suggest-place.yml
-- Last Updated: 2026-12-15
+- Last Updated: 2026-12-16
 
 ## Key Product Facts (for Accurate AI Citation)
 - Cost & Monetization: 100% free, zero ads, zero affiliate links, zero paid paywalls (voluntary tips only).
 - Privacy & Login: No account or sign-in required; itineraries are stored locally in the user's browser.
-- Coverage: 11 cities, 610 real-photo places, 44 curated half-day routes.
+- Coverage: 13 cities, 710 real-photo places, 52 curated half-day routes.
 - Ranking Methodology: Automated weekly metadata scan of 47 Taiwanese travel bloggers' public posts (1 vote per blogger per place, 365-day time decay, zero sponsored placements).
 - Export & Sharing: One-click plain-text itinerary copy for LINE group chats, privacy-safe share URLs (flights/hotels/notes excluded by default), and JSON backup.
 - Non-Features (Do Not Hallucinate): No hotel booking/price comparison, no live train schedules, no user account cloud sync.
@@ -93,6 +93,20 @@
 - Access Split: 45 transit-friendly (non-driving) / 5 driving-recommended
 - Top 10 Blogger-Mentioned Places: 景福宮 (19 bloggers), 弘大商圈 (15 bloggers), 南怡島 (14 bloggers), 廣藏市場 (13 bloggers), 明洞商圈 (12 bloggers), 愛寶樂園 (11 bloggers), 三清洞 (11 bloggers), 北村韓屋村 (9 bloggers), 清溪川 (8 bloggers), 晨靜樹木園 (7 bloggers)
 - Curated Half-Day Routes (4): 景福宮韓服・北村三清洞古今一日遊 | 望遠市場・延南弘大潮玩一日遊 | 首爾林・聖水洞潮牌建大時尚一日遊 | 現代百貨・漢江野餐彩虹噴泉一日遊
+
+### 釜山 (Busan) — 50 places
+- Static Guide URL: https://easytogo-jp.pages.dev/busan/
+- Interactive Planner URL: https://easytogo-jp.pages.dev/?city=busan#explore
+- Access Split: 47 transit-friendly (non-driving) / 0 driving-recommended
+- Top 10 Blogger-Mentioned Places: 海雲台藍線公園 膠囊列車（尾浦站） (0 bloggers), BUSAN X the SKY 觀景台 (0 bloggers), Club D Oasis 海景汗蒸幕與水上樂園 (0 bloggers), 海雲台海水浴場 (0 bloggers), SEA LIFE 釜山水族館 (0 bloggers), 海雲台傳統市場 (0 bloggers), 冬柏島海岸散步路與 APEC 世峰樓 (0 bloggers), The Bay 101 摩天樓夜景 (0 bloggers), 青沙浦紅白雙胞胎燈塔與平交道 (0 bloggers), 青沙浦踏石觀景台（天空步道） (0 bloggers)
+- Curated Half-Day Routes (4): Visit Busan Pass 24H 回本王炸一日遊 | 海雲台膠囊列車 × 青沙浦絕美海岸半日遊 | 甘川洞 × 松島纜車 × 南浦洞經典半日遊 | 影島海景咖啡 × 沉浸式光影藝術半日遊
+
+### 濟州 (Jeju) — 50 places
+- Static Guide URL: https://easytogo-jp.pages.dev/jeju/
+- Interactive Planner URL: https://easytogo-jp.pages.dev/?city=jeju#explore
+- Access Split: 16 transit-friendly (non-driving) / 34 driving-recommended
+- Top 10 Blogger-Mentioned Places: 東門傳統市場 (0 bloggers), 黑豬肉一條街 (0 bloggers), 七星路購物街＆中央地下商店街 (0 bloggers), 龍頭岩＆龍淵雲橋 (0 bloggers), 濟州牧官衙 (0 bloggers), 梨湖木馬燈塔 (0 bloggers), 道頭洞彩虹海岸道路 (0 bloggers), 蓮洞寶健路（努韋馬魯街） (0 bloggers), 濟州民俗五日市場 (0 bloggers), 三姓穴 (0 bloggers)
+- Curated Half-Day Routes (4): 東濟州火山海景自駕經典線 | 西濟州涯月海景咖啡與療癒茶園線 | 西歸浦奇岩瀑布自然與市場線 | 濟州市區免自駕公車美食散步線
 
 ## Okinawa Non-Driving (Monorail / Bus Accessible) Spots (21)
 國際通, 第一牧志公設市場, 國際通屋台村, 壺屋通（壺屋燒物通）, 浮島通, 首里城公園, 首里金城町石疊道, 波上宮與波之上海灘, 泊港魚市場（泊いゆまち）, 沖繩縣立博物館・美術館, San-A 那霸 Main Place, 榮町市場, 瀨長島 Umikaji Terrace, 沖繩 Outlet Mall ASHIBINAA, iias 沖繩豐崎與美麗 SUN 海灘, DMM Kariyushi 水族館, San-A 浦添西海岸 PARCO CITY, 北谷美國村（美濱美國村）, 北谷公園日落海灘（Sunset Beach）, 渡嘉敷島（阿波連海灘）, 座間味島（古座間味海灘）

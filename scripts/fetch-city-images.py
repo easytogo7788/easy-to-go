@@ -122,6 +122,8 @@ CITY_SCENIC_FALLBACKS = {
     "nagoya": ["Nagoya Castle", "Atsuta Shrine", "Osu Kannon", "Inuyama Castle", "Shirakawa-go", "Takayama Gifu"],
     "sendai": ["Matsushima Miyagi", "Sendai Castle", "Zuihoden", "Yamadera Yamagata", "Ginzan Onsen", "Zao Miyagi"],
     "seoul": ["Gyeongbokgung", "Bukchon Hanok", "N Seoul Tower", "Myeongdong Seoul", "Cheonggyecheon", "Suwon Hwaseong"],
+    "busan": ["Haeundae Beach Busan", "Gwangan Bridge Busan", "Gamcheon Culture Village", "Haedong Yonggungsa", "Busan Tower", "Jagalchi Market Busan"],
+    "jeju": ["Seongsan Ilchulbong", "Hallasan Jeju", "Jeongbang Waterfall", "Jusangjeollidae Jeju", "Udo Island Jeju", "Hamdeok Beach Jeju"],
 }
 
 CITY_ENGLISH = {
@@ -132,6 +134,8 @@ CITY_ENGLISH = {
     "nagoya": "Nagoya",
     "sendai": "Sendai",
     "seoul": "Seoul",
+    "busan": "Busan",
+    "jeju": "Jeju",
 }
 
 QUERY_CACHE = {}
@@ -181,9 +185,10 @@ def resolve_wiki_hints(query, cid=""):
     en_part = re.sub(r"[\uAC00-\uD7A3]+", "", query).strip()
     ko_part = " ".join(re.findall(r"[\uAC00-\uD7A30-9]+", query)).strip()
     probes = []
-    if has_hangul or cid == "seoul":
+    if has_hangul or cid in ("seoul", "busan", "jeju"):
+        city_en = CITY_ENGLISH.get(cid, "Korea")
         if en_part and len(en_part) >= 3:
-            probes.append((ENWIKI_API, f"{en_part} Seoul", True))
+            probes.append((ENWIKI_API, f"{en_part} {city_en}".strip(), True))
             probes.append((ENWIKI_API, en_part, True))
         if ko_part:
             probes.append((KOWIKI_API, ko_part, False))
@@ -321,6 +326,11 @@ def choose(place, query, used_originals, lock):
             search_queue.append(f'filetype:bitmap "{clean_en}"')
             search_queue.append(f"filetype:bitmap {clean_en} {city_en}".strip())
     search_queue.append(f'filetype:bitmap "{query}"')
+    en_only = re.sub(r"[\uAC00-\uD7A3]+", "", query).strip()
+    if en_only and len(en_only) >= 3 and en_only != query:
+        search_queue.append(f"filetype:bitmap {en_only}")
+        if city_en and city_en.lower() not in en_only.lower():
+            search_queue.append(f"filetype:bitmap {en_only} {city_en}")
     search_queue.append(f"filetype:bitmap {query} {place.get('city', '')}".strip())
     first_part = re.split(r"[ ・\s（(]+", place.get("map_query", ""))[0].strip()
     if len(first_part) >= 2 and first_part != query:
@@ -334,9 +344,9 @@ def choose(place, query, used_originals, lock):
                 return picked, q
 
     # 3. Scenic city fallback (never generic Chuo-ku / hospital / office!)
-    for fallback in CITY_SCENIC_FALLBACKS.get(cid, [city_en or place.get("city", "Japan")]):
+    for fallback in list(CITY_SCENIC_FALLBACKS.get(cid, [])) + ([city_en] if city_en else []):
         toks = [x.lower() for x in fallback.split() if len(x) > 2]
-        for offset in (0, 50, 100):
+        for offset in (0, 50, 100, 150):
             picked = pick_unique(commons_search(f"filetype:bitmap {fallback}", offset), toks, used_originals, lock)
             if picked:
                 return picked, f"fallback:{fallback}"

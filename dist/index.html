@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8f3">
-  <title>日本・首爾自由行行程規劃｜Easy to Go 個人旅行筆記</title>
-  <meta name="description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本10城＋韓國首爾共610個實景地點與44條路線，日本串接 Google Maps、韓國串接 Naver Map，附四季紅葉櫻花煙火演唱會雷達與47位台灣部落客熱度。">
+  <title>日韓自由行行程規劃（日本10城・首爾・釜山・濟州）｜Easy to Go 個人旅行筆記</title>
+  <meta name="description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本10城＋韓國首爾・釜山・濟州共13城710個實景地點與52條路線，韓國全站改用 Naver Map，附四季花期煙火演唱會雷達、2026日韓退稅與免登入公費分帳機。">
   <link rel="canonical" href="https://easytogo-jp.pages.dev/">
-  <meta property="og:title" content="日本・首爾自由行行程規劃｜Easy to Go 個人旅行筆記">
-  <meta property="og:description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本10城＋首爾共610實景地點、44條路線，韓國專屬 Naver Map 路線、四季花期煙火演唱會雷達，排好一鍵貼 LINE。">
+  <meta property="og:title" content="日韓自由行行程規劃（日本10城・首爾・釜山・濟州）｜Easy to Go 個人旅行筆記">
+  <meta property="og:description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本10城＋韓國首爾・釜山・濟州共710實景地點與52條路線，韓國專屬 Naver Map＋複製韓文／濟州自駕電話、退稅計算與免登入公費分帳。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://easytogo-jp.pages.dev/">
   <meta property="og:image" content="https://easytogo-jp.pages.dev/assets/og-cover.jpg">
@@ -22,6 +22,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Easy to Go｜個人旅行筆記","url":"https://easytogo-jp.pages.dev/","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"免費免登入、零廣告的日本與韓國首爾自由行排程工具，收錄東京、大阪、京都、北海道、福岡、沖繩、青森、熊本、名古屋、仙台與首爾共11城610個實景地點與44條路線；日本串接Google Maps、韓國改用Naver Map，並內建四季紅葉櫻花煙火與日本演唱會場館情報雷達。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"使用 Easy to Go 規劃日本與首爾自由行需要登入帳號嗎？個人資料安全嗎？","acceptedAnswer":{"@type":"Answer","text":"完全免費、免註冊、免登入，也沒有廣告追蹤或業配置入。所有地點挑選與行程排列都在你的瀏覽器端完成，不會要求填寫個資或上傳帳號資料，打開網頁就能直接排行程。"}},{"@type":"Question","name":"去韓國首爾排行程時，地圖路線是用 Google Maps 還是 Naver Map？","acceptedAnswer":{"@type":"Answer","text":"韓國首爾全線採用 Naver Map（不使用在韓國導航受限的 Google Maps），每個首爾地點、下一站導航與附近美食搜尋都直接串接 Naver Map 並附一鍵複製韓文地名按鈕；日本 10 城則繼續使用 Google Maps。"}},{"@type":"Question","name":"去沖繩、北海道、九州、東北或首爾不租車自駕，可以用 Easy to Go 安排行程嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。沖繩、福岡、北海道、青森、熊本、名古屋、仙台與首爾皆清楚標註「大眾運輸可達」與「建議自駕／包車」地點，一鍵就能篩選；即使不租車，也能用半日路線順暢串聯核心景點。"}},{"@type":"Question","name":"網站上的「台灣部落客熱度」與「四季／演唱會雷達」是怎麼更新的？","acceptedAnswer":{"@type":"Answer","text":"熱度統計每週自動掃描 47 位台灣旅遊部落客公開文章並去重計算，不含商業業配；四季花期（紅葉／櫻花／煙火）於當季每週同步並直連 tenki.jp、Weathernews、Walkerplus 官網，日本演唱會動態每月自動更新並整理 12 大巨蛋與 Arena 散場攻略。"}},{"@type":"Question","name":"排好行程表後，要怎麼快速分享到 LINE 給旅伴看？","acceptedAnswer":{"@type":"Answer","text":"點選頁面上的「複製文字行程」，系統會把你選好的地點整理成乾淨好讀的純文字行程表。直接貼到 LINE 群組或記事本就能一起討論與保存，同行旅伴完全不需要註冊帳號或下載任何 App。"}}]}]}</script>
   <script defer src="site-config.js"></script>
   <script defer src="trip-utils.js"></script>
+  <script defer src="travel-tools.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -137,6 +138,13 @@
       <p id="filterHint">選一個想玩的主題，或先瀏覽編輯精選。偏好加分只調整排序，不會排除符合主題的地點。</p>
       <p class="filter-label" id="mainTagLabel">想玩什麼（單選）</p>
       <div class="filters" id="filters" role="group" aria-labelledby="mainTagLabel"></div>
+      <div class="filters practical-filters" id="practicalFilters" role="group" aria-label="實戰防雷快速篩選">
+        <button type="button" data-practical="rainy_day" aria-pressed="false">☔ 雨天備案</button>
+        <button type="button" data-practical="solo_friendly" aria-pressed="false">🧍 獨旅友善</button>
+        <button type="button" data-practical="accessible" aria-pressed="false">🛗 長輩／推車友善</button>
+        <button type="button" data-practical="no_cash_only" aria-pressed="false">💳 免現金優先</button>
+        <button type="button" data-practical="busan_pass" aria-pressed="false" hidden>🎟️ 釜山 Pass 免費</button>
+      </div>
       <div class="filter-controls">
         <label>關鍵字搜尋<input type="search" id="searchInput" placeholder="搜尋地點、區域或別名（如道顿堀、拉面）" maxlength="50"></label>
       </div>
@@ -160,7 +168,7 @@
     </section>
     <section class="planner section" id="planner" aria-labelledby="plan-title" tabindex="-1"><div class="wrap">
       <p class="eyebrow">05 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
-      <p>日本行程串接 Google Maps、韓國首爾串接 Naver Map 查路線與附近美食；本站不提供即時交通或路程時間。</p>
+      <p>日本行程串接 Google Maps、韓國（首爾・釜山・濟州）全站改用 Naver Map 並附韓文／濟州自駕電話複製；本站不提供即時交通或路程時間。</p>
       <section class="panel saved-panel" id="savedPanel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
       <div class="panel share-banner" id="shareBanner" role="region" aria-label="匯入分享行程" hidden>
         <p id="shareBannerText"></p>
@@ -222,6 +230,21 @@
         <p class="feedback" id="storageWarning" role="alert" hidden></p>
       </div>
     </div></section>
+    <section class="wrap section toolbox-section" id="toolbox" aria-labelledby="toolbox-title">
+      <div class="results-head" style="margin-top:0">
+        <div>
+          <p class="eyebrow">06 / TRAVEL TOOLBOX</p>
+          <h2 id="toolbox-title" style="margin-bottom:.15rem">日韓旅途實用工具箱</h2>
+        </div>
+        <span class="fine">免登入・資料僅存本機瀏覽器</span>
+      </div>
+      <div id="toolboxTabs" class="filters toolbox-tabs" role="group" aria-label="旅途工具切換">
+        <button type="button" class="button quiet" data-tool-tab="tax" aria-pressed="true">🧾 2026 日韓退稅計算</button>
+        <button type="button" class="button quiet" data-tool-tab="split" aria-pressed="false">💰 免登入公費分帳機</button>
+        <button type="button" class="button quiet" data-tool-tab="busanpass" aria-pressed="false">🎟️ 釜山 Pass 回本試算</button>
+      </div>
+      <div id="toolboxPanel" class="panel toolbox-panel"></div>
+    </section>
   </main>
   <section class="wrap section seo-home-extras" aria-labelledby="guide-links-title">
     <p class="eyebrow">CITY GUIDES &amp; FAQ</p>
@@ -238,6 +261,8 @@
       <a class="button quiet" href="nagoya/">名古屋攻略</a>
       <a class="button quiet" href="sendai/">仙台攻略</a>
       <a class="button quiet" href="seoul/">🇰🇷 首爾攻略</a>
+      <a class="button quiet" href="busan/">🇰🇷 釜山攻略</a>
+      <a class="button quiet" href="jeju/">🇰🇷 濟州攻略</a>
       <a class="button quiet" href="seasonal/">🍁 四季・煙火・演唱會雷達</a>
     </nav>
     <div class="seo-faq-list">
@@ -249,13 +274,13 @@
     </div>
   </section>
   <footer class="wrap site-footer">
-    <p>Easy to Go · 個人旅行筆記｜日本 10 城＋韓國首爾，零廣告、零業配、免登入的免費開源工具</p>
-    <p>本站免登入、無廣告追蹤；行程與收藏預設只存在這台瀏覽器。</p>
+    <p>Easy to Go · 個人旅行筆記｜日本 10 城＋韓國首爾・釜山・濟州，零廣告、零業配、免登入的免費開源工具</p>
+    <p>本站免登入、無廣告追蹤；行程、收藏與分帳資料預設只存在這台瀏覽器。</p>
     <button type="button" class="button quiet" id="clearAllSiteData">清除本站全部資料</button>
     <div id="footerLinks" class="footer-links"></div>
   </footer>
   </div>
-  <div class="plan-dock"><div class="wrap dock-inner"><a href="#explore">探索</a><a href="#seasonal">雷達</a><a href="#savedPanel">收藏 <span id="savedDockCount">0</span></a><a class="jump-plan" href="#planner">行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a></div></div>
+  <div class="plan-dock"><div class="wrap dock-inner"><a href="#explore">探索</a><a href="#seasonal">雷達</a><a href="#toolbox">工具</a><a href="#savedPanel">收藏 <span id="savedDockCount">0</span></a><a class="jump-plan" href="#planner">行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

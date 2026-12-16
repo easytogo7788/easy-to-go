@@ -5,8 +5,8 @@ require('../dist/trip-utils.js');
 const T = globalThis.TripUtils;
 const cities = require('../dist/cities.json').cities;
 
-test('cities.json is the eleven-city source of truth and public catalog has 610 places', () => {
-  assert.deepEqual(cities.map(city=>city.id), ['tokyo','osaka','fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul']);
+test('cities.json is the thirteen-city source of truth and public catalog has 710 places', () => {
+  assert.deepEqual(cities.map(city=>city.id), ['tokyo','osaka','fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul','busan','jeju']);
   let total = 0;
   for (const city of cities) {
     for (const key of ['name_zh_hant','country_code','timezone_label','places_file','airports','hotel_areas','featured_ids','ranked_by_tag','blogger_search_terms']) assert.ok(city[key], `${city.id}:${key}`);
@@ -14,13 +14,15 @@ test('cities.json is the eleven-city source of truth and public catalog has 610 
     total += places.length;
     assert.ok(places.every(place=>place.city_id===city.id && place.city===city.name_zh_hant));
   }
-  assert.equal(total,610);
-  for (const cid of ['fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul']) {
+  assert.equal(total,710);
+  for (const cid of ['fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul','busan','jeju']) {
     assert.equal(require(`../dist/${cid}-places.json`).length,50, `${cid} has 50 places`);
   }
-  const seoul = cities.find(c => c.id === 'seoul');
-  assert.equal(seoul.map_provider, 'naver');
-  assert.equal(seoul.country_code, 'KR');
+  for (const krId of ['seoul','busan','jeju']) {
+    const c = cities.find(x => x.id === krId);
+    assert.equal(c.map_provider, 'naver');
+    assert.equal(c.country_code, 'KR');
+  }
 });
 
 test('Korea (Naver Map) routes and search never generate Google Maps URLs', () => {

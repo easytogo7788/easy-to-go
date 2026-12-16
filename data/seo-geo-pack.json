@@ -338,8 +338,62 @@
           "a": "完全不需要，Easy to Go 維持免費開源、免登入且零廣告業配，景點熱度來自 47 位台灣部落客去重統計，排好直接貼 LINE 就能用。"
         }
       ]
+    },
+    "busan": {
+      "title": "釜山自由行行程規劃（50實景地點＋Visit Busan Pass 回本試算）｜Easy to Go",
+      "description": "免費免登入、零廣告的釜山自由行排程工具。收錄海雲台膠囊列車、X the SKY、甘川洞、廣安里、松島纜車、影島等 50 實景地點與 4 條路線，全站改用 Naver Map 並內建 Visit Busan Pass 24H/48H/BIG 3/BIG 5 回本試算。",
+      "h1": "釜山自由行行程規劃：50 個實景地點、4 條路線與 Visit Busan Pass 回本試算",
+      "intro": "為台灣旅人整理的釜山免登入自由行工具，精選海雲台、青沙浦、廣安里、南浦洞、甘川洞與影島 50 個實景地標，全面串接 Naver Map 並標註 16 處 Visit Busan Pass 免費入場景點與原價韓元，快速試算回本最划算方案。",
+      "keywords": [
+        "釜山自由行行程規劃",
+        "Visit Busan Pass 回本試算",
+        "海雲台膠囊列車路線",
+        "釜山 Naver Map 導航",
+        "釜山五天四夜自由行"
+      ],
+      "faqs": [
+        {
+          "q": "Visit Busan Pass（釜山通行證）24H、48H、BIG 3 買哪張最划算？",
+          "a": "Easy to Go 標註了 16 個釜山 Pass 免費入場景點與單買原價（如釜山樂天世界、Skyline Luge、X the SKY、Club D Oasis、Spa Land 等），並內建一鍵回本試算器，勾選想去的點立刻算出省多少韓元與台幣。"
+        },
+        {
+          "q": "釜山景點要怎麼用 Naver Map 導航？",
+          "a": "本站釜山 50 個景點皆直接串接 Naver Map 連結，並附韓英雙語地名與一鍵複製韓文按鈕，避免 Google Maps 在韓國無法步行與公車導航的問題。"
+        },
+        {
+          "q": "不自駕去釜山影島、甘川洞或海雲台方便嗎？",
+          "a": "可以，每張卡片都標明地鐵站出口、公車轉乘或建議改叫計程車的實戰提醒，並附 4 條串聯好的半日／一日路線直接套用。"
+        }
+      ]
+    },
+    "jeju": {
+      "title": "濟州島自由行行程規劃（50實景地點＋自駕電話號碼一鍵複製）｜Easy to Go",
+      "description": "免費免登入、零廣告的濟州島自由行排程工具。收錄城山日出峰、牛島、涯月咖啡街、咸德、西歸浦與東門市場等 50 實景地點與 4 條路線，全站串接 Naver Map 並附 064 車載導航電話一鍵複製。",
+      "h1": "濟州島自由行行程規劃：50 個實景地點、東西南分區自駕路線與 064 導航電話",
+      "intro": "專為台灣旅人設計的濟州島免登入排程工具，依東濟州、西濟州、南濟州西歸浦與濟州市區分區收錄 50 個實景地點，除全站 Naver Map 導航外，更直接整理 064 開頭韓國租車導航電話號碼，上車一鍵複製輸入超省心。",
+      "keywords": [
+        "濟州島自由行行程規劃",
+        "濟州島自駕導航電話",
+        "濟州東線西線南線路線",
+        "濟州島 Naver Map",
+        "濟州島不自駕公車美食"
+      ],
+      "faqs": [
+        {
+          "q": "濟州島租車自駕時，怎麼快速輸入韓國車載導航？",
+          "a": "韓國租車車機最穩的方式是直接輸入景點的 064 開頭電話號碼。Easy to Go 已整理濟州主要景點與市場的 064 電話，點卡片上的「複製導航電話」即可直接使用，並搭配 Naver Map 輔助。"
+        },
+        {
+          "q": "濟州島太大，東濟州、西濟州與西歸浦怎麼分天排才順路？",
+          "a": "建議每天鎖定單一區塊（東線城山牛島、西線涯月挾才、南線西歸浦瀑布與市區東門市場），本站內建 4 條分區路線可直接整條加入行程。"
+        },
+        {
+          "q": "不開車也能去濟州島自由行嗎？",
+          "a": "可以，透過「公車可達」篩選即可先挑出濟州市區、東門市場、七星路與主要公車幹線直達景點，或搭配市區線＋一日包車組合。"
+        }
+      ]
     }
   },
-  "llms_summary_zh": "Easy to Go（https://easytogo-jp.pages.dev/）為MIT開源、免費免登入、零廣告的日本自由行規劃網站。涵蓋日本10大熱門城市（東京、大阪、福岡、沖繩、京都、北海道、青森、熊本、名古屋、仙台）共560實景地點與40條路線，附47位台灣部落客去重熱度、自駕／不自駕分類與季節花期紅葉標註，可一鍵複製貼LINE。",
-  "llms_summary_en": "Easy to Go (https://easytogo-jp.pages.dev/) is a free, MIT open-source, no-login, ad-free Japan travel itinerary planner built for Taiwanese travelers. It covers 10 major Japanese destinations—Tokyo, Osaka, Fukuoka, Okinawa, Kyoto, Hokkaido, Aomori, Kumamoto, Nagoya, and Sendai—with 560 real-photo places and 40 curated routes, ranked by deduplicated popularity across 47 Taiwanese travel bloggers, with driving/non-driving filters, seasonal foliage/cherry-blossom notes, and one-click LINE plain-text export."
+  "llms_summary_zh": "Easy to Go（https://easytogo-jp.pages.dev/）為MIT開源、免費免登入、零廣告的日韓自由行規劃網站。涵蓋日本10城（東京、大阪、福岡、沖繩、京都、北海道、青森、熊本、名古屋、仙台）與韓國3城（首爾、釜山、濟州）共13城710實景地點與52條路線；日本串接Google Maps、韓國全線改用Naver Map並附韓文與濟州自駕電話複製，另內建四季花期煙火與日韓巨蛋演唱會雷達、47位台灣部落客週更熱度、2026日韓退稅計算、免登入公費分帳機與Visit Busan Pass回本試算。",
+  "llms_summary_en": "Easy to Go (https://easytogo-jp.pages.dev/) is a free, MIT open-source, no-login, ad-free Japan & South Korea travel itinerary planner built for Taiwanese travelers. It covers 13 major destinations—10 in Japan (Tokyo, Osaka, Fukuoka, Okinawa, Kyoto, Hokkaido, Aomori, Kumamoto, Nagoya, Sendai) and 3 in South Korea (Seoul, Busan, Jeju)—with 710 audited real-photo places and 52 curated routes. Japan uses Google Maps while South Korea uses 100% Naver Map routing with one-tap Korean name and Jeju 064 navigation phone copy, plus a monthly Japan/Korea dome concert & seasonal foliage/sakura/fireworks radar, 47-blogger Taiwan popularity rankings, a 2026 Japan/Korea tax-free calculator, a no-login multi-currency expense splitter, and a Visit Busan Pass breakeven calculator."
 }
