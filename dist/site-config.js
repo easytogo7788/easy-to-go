@@ -3,6 +3,6 @@
   'use strict';
   root.SiteConfig = Object.freeze({
     repoUrl: 'https://github.com/easytogo7788/easy-to-go',
-    tipUrl: ''
+    tipUrl: 'https://easytogo-shop.fourthwall.com/pages/donations'
   });
 })(globalThis);

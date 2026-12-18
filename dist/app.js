@@ -28,8 +28,10 @@
   const form = $('#tripForm');
   let mainTag = '', secondaryTag = '', searchQuery = '', areaFilter = '', accessFilter = '', practicalFilter = '';
   const TOOLBOX_KEY = 'etg_toolbox_v1';
+  const PRETRIP_KEY = 'etg_pretrip_v1';
   let activeToolTab = 'tax';
   let toolboxState = null;
+  let pretripData = null, pretripTab = 'checklist', pretripCountry = 'ALL', pretripSeason = 'winter', pretripChecked = new Set(), pbMah = 20000, pbVolt = 3.7;
   let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
   let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set();
 
@@ -1081,10 +1083,12 @@
     });
     $('#clearAllSiteData').addEventListener('click', () => {
       if (!confirm('確定要清除本站在這台瀏覽器的所有行程、收藏與備份嗎？此動作無法復原。')) return;
-      try { localStorage.removeItem(KEY); localStorage.removeItem(`${KEY}-prev`); localStorage.removeItem('tabibiyori-v1'); localStorage.removeItem(TOOLBOX_KEY); }
+      try { localStorage.removeItem(KEY); localStorage.removeItem(`${KEY}-prev`); localStorage.removeItem('tabibiyori-v1'); localStorage.removeItem(TOOLBOX_KEY); localStorage.removeItem(PRETRIP_KEY); }
       catch { return toast('無法清除瀏覽器資料。'); }
       toolboxState = defaultToolboxState();
+      pretripChecked = new Set();
       renderToolbox();
+      updatePretripBadge();
       state = T.restoreState(null, catalog);
       syncFormFromState();
       renderPlan();
@@ -1618,6 +1622,150 @@
       toast(`已記帳：${title}`);
     });
   }
+  function loadPretripChecked() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PRETRIP_KEY) || '[]');
+      if (Array.isArray(arr)) return new Set(arr.filter(x => typeof x === 'string'));
+    } catch {}
+    return new Set();
+  }
+  function savePretripChecked() {
+    try { localStorage.setItem(PRETRIP_KEY, JSON.stringify([...pretripChecked])); } catch {}
+    updatePretripBadge();
+  }
+  function seasonForMonth(month) {
+    if ([3, 4, 5].includes(month)) return 'spring';
+    if ([6, 7, 8].includes(month)) return 'summer';
+    if ([9, 10, 11].includes(month)) return 'autumn';
+    return 'winter';
+  }
+  function updatePretripBadge() {
+    const badge = $('#pretripBadge');
+    if (!badge || !pretripData) return;
+    const total = (pretripData.checklist_groups || []).reduce((n, g) => n + (g.items || []).length, 0);
+    const done = pretripChecked.size;
+    badge.hidden = done === 0;
+    badge.textContent = `${done}/${total}`;
+  }
+  function renderPretripModal() {
+    const body = $('#pretripBody'), tabs = $('#pretripTabs');
+    if (!body || !tabs || !pretripData) return;
+    for (const b of tabs.querySelectorAll('[data-pretrip-tab]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.pretripTab === pretripTab));
+    }
+    if (pretripTab === 'checklist') {
+      const pb = pretripData.powerbank_rules || {};
+      const wh = Math.round((pbMah * pbVolt) / 100) / 10;
+      const maxWh = pb.max_wh_strict || 100;
+      const pbOk = wh > 0 && wh <= maxWh;
+      const groupsHtml = (pretripData.checklist_groups || []).map(g => {
+        const items = (g.items || []).filter(it => pretripCountry === 'ALL' || it.country === 'ALL' || it.country === pretripCountry);
+        if (!items.length) return '';
+        return `<section class="check-group"><h3>${esc(g.title)}</h3>${items.map(it => {
+          const checked = pretripChecked.has(it.id);
+          const banCls = /禁|地雷|嚴格/.test(it.tag || '') ? ' is-ban' : '';
+          const cBadge = it.country === 'KR' ? '<span class="check-tag is-kr">🇰🇷 韓國必看</span>' : it.country === 'JP' ? '<span class="check-tag is-jp">🇯🇵 日本必看</span>' : '';
+          return `<label class="check-item${checked ? ' is-done' : ''}">
+            <input type="checkbox" data-check-id="${esc(it.id)}"${checked ? ' checked' : ''}>
+            <div class="check-item-main">
+              <div class="check-item-top"><strong>${esc(it.label)}</strong>${it.tag ? `<span class="check-tag${banCls}">${esc(it.tag)}</span>` : ''}${cBadge}</div>
+              <span class="fine">${esc(it.tip || '')}</span>
+            </div>
+          </label>`;
+        }).join('')}</section>`;
+      }).join('');
+      const allCount = (pretripData.checklist_groups || []).reduce((n, g) => n + (g.items || []).length, 0);
+      body.innerHTML = `
+        <div class="filters" role="group" aria-label="篩選國家提醒">
+          <button type="button" class="button quiet" data-pt-country="ALL" aria-pressed="${pretripCountry === 'ALL'}">全部（日韓通用）</button>
+          <button type="button" class="button quiet" data-pt-country="JP" aria-pressed="${pretripCountry === 'JP'}">🇯🇵 只看日本＋通用</button>
+          <button type="button" class="button quiet" data-pt-country="KR" aria-pressed="${pretripCountry === 'KR'}">🇰🇷 只看韓國＋通用</button>
+          <button type="button" class="button quiet" id="resetPretripCheck" style="margin-left:auto">重置勾選（${pretripChecked.size}/${allCount}）</button>
+        </div>
+        <div class="pb-calc-box">
+          <strong>⚡ ${esc(pb.rule_title || '2026–2027 行動電源 Wh 秒查機')}</strong>
+          <p class="fine" style="margin:0">${esc(pb.summary || '')}</p>
+          <div class="pb-calc-row">
+            <label>電量（mAh）<input type="number" id="pbMahInput" min="1000" max="60000" step="1000" value="${esc(pbMah)}"></label>
+            <label>額定電壓（V，常見 3.7V）<input type="number" id="pbVoltInput" min="3" max="12" step="0.1" value="${esc(pbVolt)}"></label>
+          </div>
+          <div class="pb-result ${pbOk ? 'ok' : 'bad'}">
+            ${pbOk ? `✅ 約 ${wh} Wh（≤ ${maxWh} Wh）可手提隨身帶上機！${esc(pb.max_count_tip || '')}` : `🚫 約 ${wh} Wh（超過 ${maxWh} Wh 上限）2027 新規多數日韓航線禁止攜帶，請換小顆！`}
+          </div>
+        </div>
+        ${groupsHtml}`;
+      return;
+    }
+
+    const guides = pretripData.outfit_guides || [];
+    const active = guides.find(g => g.season === pretripSeason) || guides[0];
+    if (!active) return;
+    const tips = active.city_tips || {};
+    body.innerHTML = `
+      <div class="filters" role="group" aria-label="選擇旅遊季節">
+        ${guides.map(g => `<button type="button" class="button quiet" data-pt-season="${esc(g.season)}" aria-pressed="${g.season === active.season}">${esc(g.label)}</button>`).join('')}
+      </div>
+      <article class="outfit-card">
+        <div class="seasonal-card-head">
+          <h3 style="margin:0">${esc(active.label)} · ${esc(active.formula_title)}</h3>
+        </div>
+        <div class="outfit-warn">⚠️ <strong>室內外溫差提醒：</strong>${esc(active.indoor_warning)}</div>
+        <ul class="outfit-layers">${(active.layers || []).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+        <div class="outfit-city-grid">
+          ${tips.city_walk ? `<div class="outfit-city-tile"><strong>🏙️ 都會暴走區</strong><span>${esc(tips.city_walk)}</span></div>` : ''}
+          ${tips.windy_sea ? `<div class="outfit-city-tile"><strong>🌊 海風強勁區</strong><span>${esc(tips.windy_sea)}</span></div>` : ''}
+          ${tips.cold_snow ? `<div class="outfit-city-tile"><strong>❄️ 低溫／降雪區</strong><span>${esc(tips.cold_snow)}</span></div>` : ''}
+        </div>
+      </article>`;
+  }
+  function bindPretrip() {
+    const btn = $('#openPretripCheck'), modal = $('#pretripModal'), closeBtn = $('#closePretripCheck'), tabs = $('#pretripTabs'), body = $('#pretripBody');
+    if (!btn || !modal) return;
+    btn.addEventListener('click', () => {
+      const cc = cityInfo(browseCity).country_code;
+      if (cc === 'JP' || cc === 'KR') pretripCountry = cc;
+      const tripStart = state?.trip?.start || '';
+      const m = /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? Number(tripStart.slice(5, 7)) : (new Date().getMonth() + 1);
+      pretripSeason = seasonForMonth(m);
+      renderPretripModal();
+      modal.showModal();
+    });
+    closeBtn?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+    tabs?.addEventListener('click', event => {
+      const t = event.target.closest('[data-pretrip-tab]')?.dataset.pretripTab;
+      if (!t) return;
+      pretripTab = t;
+      renderPretripModal();
+    });
+    body?.addEventListener('click', event => {
+      const c = event.target.closest('[data-pt-country]')?.dataset.ptCountry;
+      if (c) { pretripCountry = c; renderPretripModal(); return; }
+      const s = event.target.closest('[data-pt-season]')?.dataset.ptSeason;
+      if (s) { pretripSeason = s; renderPretripModal(); return; }
+      if (event.target.closest('#resetPretripCheck')) {
+        pretripChecked = new Set();
+        savePretripChecked();
+        renderPretripModal();
+        toast('已重置行前清單勾選。');
+      }
+    });
+    body?.addEventListener('change', event => {
+      const t = event.target;
+      if (t.dataset.checkId) {
+        if (t.checked) pretripChecked.add(t.dataset.checkId);
+        else pretripChecked.delete(t.dataset.checkId);
+        savePretripChecked();
+        renderPretripModal();
+      } else if (t.id === 'pbMahInput') {
+        pbMah = Math.max(1000, Number(t.value) || 20000);
+        renderPretripModal();
+      } else if (t.id === 'pbVoltInput') {
+        pbVolt = Math.max(3, Math.min(20, Number(t.value) || 3.7));
+        renderPretripModal();
+      }
+    });
+  }
   async function init() {
     const readCatalog = async file => {
       const response = await fetch(file);
@@ -1627,9 +1775,12 @@
     const readRanking = async () => { try { const response = await fetch('./blogger-rankings.json'); return response.ok ? response.json() : {}; } catch { return {}; } };
     const readSeasonal = async () => { try { const response = await fetch('./seasonal-events.json'); return response.ok ? response.json() : null; } catch { return null; } };
     const readSeasonalLive = async () => { try { const response = await fetch('./seasonal-live.json'); return response.ok ? response.json() : null; } catch { return null; } };
-    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive()]);
+    const readPretrip = async () => { try { const response = await fetch('./pretrip-check.json'); return response.ok ? response.json() : null; } catch { return null; } };
+    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson, pretripJson] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive(),readPretrip()]);
     seasonalData = seasonalJson;
     seasonalLive = seasonalLiveJson;
+    pretripData = pretripJson;
+    pretripChecked = loadPretripChecked();
     activeSeasonalTab = defaultSeasonalTabForMonth(new Date().getMonth() + 1);
     cities = Array.isArray(cityData?.cities) ? cityData.cities : [];
     cityByName = new Map(cities.map(city=>[city.name_zh_hant,city])); cityById = new Map(cities.map(city=>[city.id,city]));
@@ -1705,7 +1856,7 @@
     renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); bindToolbox(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); renderCards();
+    bind(); bindToolbox(); bindPretrip(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
     if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {

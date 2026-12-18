@@ -30,7 +30,10 @@
   <div id="top"></div>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="#top"><img class="brand-logo" src="assets/logo-192.png" width="32" height="32" alt=""> Easy to Go</a>
-    <div class="planning-status" role="status"><strong id="planningStatus">正在規劃</strong> · <span id="planningCity">尚未選擇目的地</span></div>
+    <div class="header-right">
+      <button type="button" class="pretrip-chip" id="openPretripCheck" aria-haspopup="dialog" aria-controls="pretripModal" title="四季體感穿搭與 2026–2027 行前通關防雷清單">🎒 <span>行前準備 Check</span><em id="pretripBadge" hidden></em></button>
+      <div class="planning-status" role="status"><strong id="planningStatus">正在規劃</strong> · <span id="planningCity">尚未選擇目的地</span></div>
+    </div>
   </div></header>
   <main>
     <section class="hero wrap" aria-labelledby="title">
@@ -281,6 +284,20 @@
   </footer>
   </div>
   <div class="plan-dock"><div class="wrap dock-inner"><a href="#explore">探索</a><a href="#seasonal">雷達</a><a href="#toolbox">工具</a><a href="#savedPanel">收藏 <span id="savedDockCount">0</span></a><a class="jump-plan" href="#planner">行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a></div></div>
+  <dialog id="pretripModal" class="pretrip-modal" aria-labelledby="pretripModalTitle">
+    <div class="pretrip-modal-head">
+      <div>
+        <p class="eyebrow" style="margin:0 0 .1rem">PRE-TRIP CHECK</p>
+        <h2 id="pretripModalTitle" style="margin:0;font-size:1.25rem">🎒 行前準備 Check</h2>
+      </div>
+      <button type="button" class="button quiet pretrip-close" id="closePretripCheck" aria-label="關閉行前準備">✕</button>
+    </div>
+    <div id="pretripTabs" class="filters pretrip-tabs" role="group" aria-label="行前準備切換">
+      <button type="button" class="button quiet" data-pretrip-tab="checklist" aria-pressed="true">✅ 必帶與通關防雷清單</button>
+      <button type="button" class="button quiet" data-pretrip-tab="outfit" aria-pressed="false">🧥 四季體感穿搭指南</button>
+    </div>
+    <div id="pretripBody" class="pretrip-modal-body"></div>
+  </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
