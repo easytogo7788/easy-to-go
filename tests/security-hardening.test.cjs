@@ -55,5 +55,5 @@ test('Cloudflare Pages security headers are present and CSP is enforced for Umam
   }
   assert.doesNotMatch(headers, /Content-Security-Policy-Report-Only/);
   assert.match(headers, /script-src 'self' https:\/\/cloud\.umami\.is;/);
-  assert.match(headers, /connect-src 'self' https:\/\/cloud\.umami\.is https:\/\/api-gateway\.umami\.dev;/);
+  assert.match(headers, /connect-src 'self' https:\/\/cloud\.umami\.is https:\/\/gateway\.umami\.is https:\/\/api-gateway\.umami\.dev;/);
 });
