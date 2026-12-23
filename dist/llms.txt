@@ -23,89 +23,89 @@
 ### 東京 (Tokyo) — 80 places
 - Static Guide URL: https://easytogo-jp.pages.dev/tokyo/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=tokyo#explore
-- Top 10 Blogger-Mentioned Places: 東京晴空塔 (35 bloggers), 表參道（林蔭大道） (27 bloggers), SHIBUYA SKY (27 bloggers), 淺草寺 (26 bloggers), 東京華納兄弟哈利波特影城 (26 bloggers), 東京鐵塔 (26 bloggers), 秋葉原電器街 (21 bloggers), 明治神宮 (21 bloggers), 目黑川（中目黑段） (17 bloggers), teamLab Planets TOKYO (16 bloggers)
+- Top 10 Blogger-Mentioned Places: 東京晴空塔 (24 bloggers), 表參道（林蔭大道） (20 bloggers), SHIBUYA SKY (17 bloggers), 淺草寺 (16 bloggers), 東京華納兄弟哈利波特影城 (15 bloggers), 東京鐵塔 (15 bloggers), 明治神宮 (14 bloggers), 秋葉原電器街 (14 bloggers), 目黑川（中目黑段） (13 bloggers), 新宿御苑 (11 bloggers)
 - Curated Half-Day Routes (4): 淺草老街散步，一路走到晴空塔 | 原宿森林到澀谷高空的黃金半日 | 新宿都會反差萌，庭園到深夜橫丁 | 築地早午餐開局，質感漫遊銀座東京站
 
 ### 大阪 (Osaka) — 80 places
 - Static Guide URL: https://easytogo-jp.pages.dev/osaka/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=osaka#explore
-- Top 10 Blogger-Mentioned Places: 日本環球影城 (30 bloggers), 心齋橋筋商店街 (29 bloggers), HARUKAS 300 展望台 (22 bloggers), 道頓堀戎橋與河岸 (21 bloggers), 大阪城天守閣 (19 bloggers), 黑門市場 (17 bloggers), 通天閣 (17 bloggers), 海遊館 (12 bloggers), 勝尾寺 (10 bloggers), 梅田藍天大廈空中庭園展望台 (10 bloggers)
+- Top 10 Blogger-Mentioned Places: 日本環球影城 (22 bloggers), 心齋橋筋商店街 (20 bloggers), HARUKAS 300 展望台 (19 bloggers), 道頓堀戎橋與河岸 (17 bloggers), 大阪城天守閣 (16 bloggers), 通天閣 (14 bloggers), 黑門市場 (13 bloggers), 梅田藍天大廈空中庭園展望台 (9 bloggers), 大阪城公園外苑 (9 bloggers), 海遊館 (9 bloggers)
 - Curated Half-Day Routes (4): 難波到心齋橋，從獅子神社逛到霓虹夜 | 梅田新舊交會，老屋咖啡走到梅北夜景 | 大阪城水岸散步，走進復古中之島 | 天王寺到新世界，摩天高空接昭和串炸
 
 ### 福岡 (Fukuoka) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/fukuoka/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=fukuoka#explore
 - Access Split: 46 transit-friendly (non-driving) / 4 driving-recommended
-- Top 10 Blogger-Mentioned Places: 福岡塔 (18 bloggers), 太宰府天滿宮 (18 bloggers), 博多運河城（拉麵競技場） (17 bloggers), 櫛田神社 (14 bloggers), 天神地下街 (14 bloggers), 柳川遊船（水鄉泛舟） (11 bloggers), 大濠公園 (10 bloggers), 太宰府天滿宮表參道 (10 bloggers), 九州國立博物館 (6 bloggers), 門司港懷舊區（JR門司港站・藍翼門司） (5 bloggers)
+- Top 10 Blogger-Mentioned Places: 博多運河城（拉麵競技場） (13 bloggers), 福岡塔 (12 bloggers), 太宰府天滿宮 (11 bloggers), 櫛田神社 (10 bloggers), 天神地下街 (10 bloggers), 大濠公園 (7 bloggers), 太宰府天滿宮表參道 (7 bloggers), 門司港懷舊區（JR門司港站・藍翼門司） (5 bloggers), 柳川遊船（水鄉泛舟） (5 bloggers), 旦過市場（魚町銀天街周邊） (3 bloggers)
 - Curated Half-Day Routes (4): 博多・中洲川端經典散步 | 天神・大名・大濠公園文青半日 | 太宰府・柳川一日輕旅 | 門司港懷舊半日
 
 ### 沖繩 (Okinawa) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/okinawa/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=okinawa#explore
 - Access Split: 21 transit-friendly (non-driving) / 29 driving-recommended
-- Top 10 Blogger-Mentioned Places: 國際通 (30 bloggers), 沖繩美麗海水族館（海洋博公園） (20 bloggers), 萬座毛 (16 bloggers), 沖繩世界（玉泉洞・王國村） (14 bloggers), 永旺夢樂城沖繩來客夢（AEON MALL Okinawa Rycom） (12 bloggers), 名護鳳梨園 (11 bloggers), 殘波岬（殘波岬燈塔與公園） (11 bloggers), 北谷美國村（美濱美國村） (10 bloggers), DMM Kariyushi 水族館 (8 bloggers), 第一牧志公設市場 (8 bloggers)
+- Top 10 Blogger-Mentioned Places: 國際通 (19 bloggers), 沖繩美麗海水族館（海洋博公園） (13 bloggers), 萬座毛 (11 bloggers), 殘波岬（殘波岬燈塔與公園） (9 bloggers), 沖繩世界（玉泉洞・王國村） (7 bloggers), 永旺夢樂城沖繩來客夢（AEON MALL Okinawa Rycom） (6 bloggers), 琉球村 (6 bloggers), 第一牧志公設市場 (5 bloggers), 名護鳳梨園 (5 bloggers), 北谷美國村（美濱美國村） (4 bloggers)
 - Curated Half-Day Routes (4): 那霸單軌不自駕經典半日 | 南部海景・瀨長島・玉泉洞自駕線 | 中部美國村・港川・讀谷慢遊線 | 北部美麗海水族館・備瀨・古宇利島經典一日
 
 ### 京都 (Kyoto) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/kyoto/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=kyoto#explore
-- Top 10 Blogger-Mentioned Places: 清水寺 (17 bloggers), 錦市場 (9 bloggers), 八坂神社 (9 bloggers), 天橋立 (8 bloggers), 伏見稻荷大社 (7 bloggers), 東福寺 (7 bloggers), 金閣寺（鹿苑寺） (5 bloggers), 永觀堂（禪林寺） (4 bloggers), 南禪寺（水路閣・三門） (4 bloggers), 三十三間堂 (4 bloggers)
+- Top 10 Blogger-Mentioned Places: 清水寺 (12 bloggers), 錦市場 (7 bloggers), 八坂神社 (7 bloggers), 東福寺 (7 bloggers), 天橋立 (6 bloggers), 金閣寺（鹿苑寺） (5 bloggers), 伏見稻荷大社 (5 bloggers), 永觀堂（禪林寺） (4 bloggers), 天龍寺 (4 bloggers), 貴船神社 (3 bloggers)
 - Curated Half-Day Routes (4): 東山經典順坡散步：清水寺一路漫遊至祇園 | 嵐山竹林 × 金閣寺：搭嵐電串聯西京雙王牌 | 洛東文青美學慢旅：銀閣寺、哲學之道到岡崎美術館 | 南京都人氣爆棚一日：任天堂博物館 × 宇治抹茶聖地
 
 ### 北海道 (Hokkaido) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/hokkaido/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=hokkaido#explore
 - Access Split: 35 transit-friendly (non-driving) / 15 driving-recommended
-- Top 10 Blogger-Mentioned Places: 函館朝市 (15 bloggers), 小樽運河 (15 bloggers), 富田農場 (15 bloggers), 大通公園 (14 bloggers), 札幌電視塔 (12 bloggers), 白鬚瀑布 (12 bloggers), 白金青池 (12 bloggers), 森林精靈露台 (11 bloggers), 狸小路商店街 (10 bloggers), 金森紅磚倉庫 (10 bloggers)
+- Top 10 Blogger-Mentioned Places: 大通公園 (12 bloggers), 札幌電視塔 (12 bloggers), 小樽運河 (12 bloggers), 富田農場 (12 bloggers), 白鬚瀑布 (10 bloggers), 函館朝市 (10 bloggers), 森林精靈露台 (10 bloggers), 狸小路商店街 (9 bloggers), 白金青池 (9 bloggers), 登別地獄谷 (8 bloggers)
 - Curated Half-Day Routes (4): 札幌市區經典地標與百萬夜景一日遊 | 小樽港町懷舊漫步與天狗山夜景一日遊 | 函館海港美食、星形堡壘與百萬夜景一日遊 | 美瑛青池與富良野花海精靈木屋自駕一日遊
 
 ### 青森 (Aomori) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/aomori/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=aomori#explore
 - Access Split: 31 transit-friendly (non-driving) / 19 driving-recommended
-- Top 10 Blogger-Mentioned Places: 奧入瀨溪流 (16 bloggers), A-FACTORY (11 bloggers), 青森縣立美術館 (8 bloggers), 八食中心 (7 bloggers), 津輕藩睡魔村 (7 bloggers), 館鼻岸壁朝市 (7 bloggers), 十和田市現代美術館 (7 bloggers), 青森縣觀光物產館 ASPAM (6 bloggers), 城倉大橋 (6 bloggers), 蕪嶋神社 (5 bloggers)
+- Top 10 Blogger-Mentioned Places: 奧入瀨溪流 (7 bloggers), A-FACTORY (7 bloggers), 十和田市現代美術館 (7 bloggers), 館鼻岸壁朝市 (6 bloggers), 八食中心 (5 bloggers), 津輕藩睡魔村 (5 bloggers), 青森縣立美術館 (5 bloggers), 青森縣觀光物產館 ASPAM (4 bloggers), 城倉大橋 (4 bloggers), 蕪嶋神社 (3 bloggers)
 - Curated Half-Day Routes (4): 青森車站港畔徒步精華一日 | 弘前城下町洋館紅磚文青一日 | 八甲田至奧入瀨十和田湖絕景自駕 | 八戶海鮮炭烤與種差海岸山海一日
 
 ### 熊本 (Kumamoto) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/kumamoto/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=kumamoto#explore
 - Access Split: 22 transit-friendly (non-driving) / 28 driving-recommended
-- Top 10 Blogger-Mentioned Places: 熊本城 (21 bloggers), 高千穗峽（真名井瀑布） (15 bloggers), 水前寺成趣園 (8 bloggers), 上色見熊野座神社 (8 bloggers), 上下通商店街 (6 bloggers), 櫻之馬場 城彩苑 (6 bloggers), 大觀峰 (6 bloggers), 白川水源 (6 bloggers), 熊本熊廣場（Kumamon Square） (5 bloggers), 青井阿蘇神社 (5 bloggers)
+- Top 10 Blogger-Mentioned Places: 熊本城 (15 bloggers), 高千穗峽（真名井瀑布） (10 bloggers), 上色見熊野座神社 (6 bloggers), 白川水源 (5 bloggers), 水前寺成趣園 (4 bloggers), 大觀峰 (4 bloggers), 櫻之馬場 城彩苑 (4 bloggers), 黑川溫泉街 (3 bloggers), 上下通商店街 (2 bloggers), 阿蘇中岳火山口 (2 bloggers)
 - Curated Half-Day Routes (4): 熊本城下町與熊本熊市區經典一日遊 | 阿蘇火山口・草千里・大觀峰全景自駕一日遊 | 黑川溫泉秘湯・水簾瀑布・溪谷森呼吸一日遊 | 天草宇土海床路・野生海豚・世界遺產教會一日遊
 
 ### 名古屋 (Nagoya) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/nagoya/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=nagoya#explore
 - Access Split: 43 transit-friendly (non-driving) / 7 driving-recommended
-- Top 10 Blogger-Mentioned Places: 白川鄉合掌村 (21 bloggers), 大須商店街 (13 bloggers), 名古屋城 (13 bloggers), 新穗高纜車 (11 bloggers), 名花之里 (11 bloggers), 綠洲 21 (10 bloggers), 大須觀音 (10 bloggers), 吉卜力公園 (9 bloggers), 熱田神宮 (9 bloggers), 名古屋港水族館 (9 bloggers)
+- Top 10 Blogger-Mentioned Places: 白川鄉合掌村 (15 bloggers), 名古屋城 (10 bloggers), 名花之里 (9 bloggers), 大須商店街 (9 bloggers), 綠洲 21 (6 bloggers), 熱田神宮 (6 bloggers), 飛驒高山老街 (6 bloggers), FLIGHT OF DREAMS (5 bloggers), 吉卜力公園 (5 bloggers), 名古屋港水族館 (5 bloggers)
 - Curated Half-Day Routes (4): 名古屋市區經典必吃必逛一日遊 | 國寶犬山城＆城下町和服美食散策 | 名古屋港親子放電＆名驛高空夜景 | 飛驒高山老街＆白川鄉合掌村巡禮
 
 ### 仙台 (Sendai) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/sendai/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=sendai#explore
 - Access Split: 38 transit-friendly (non-driving) / 12 driving-recommended
-- Top 10 Blogger-Mentioned Places: 藏王樹冰（藏王纜車） (14 bloggers), 仙台朝市 (9 bloggers), 霞城公園 (8 bloggers), 藏王御釜 (7 bloggers), 銀山溫泉街 (6 bloggers), 鳴子峽 (5 bloggers), 仙台海洋森林水族館 (5 bloggers), 最上川遊船 (5 bloggers), 鳴子溫泉鄉 (4 bloggers), 藏王溫泉街 (4 bloggers)
+- Top 10 Blogger-Mentioned Places: 藏王樹冰（藏王纜車） (11 bloggers), 仙台朝市 (7 bloggers), 藏王御釜 (5 bloggers), 霞城公園 (5 bloggers), 仙台海洋森林水族館 (4 bloggers), 藏王溫泉街 (3 bloggers), 五大堂 (3 bloggers), 銀山溫泉街 (3 bloggers), 田代島（貓島） (2 bloggers), 三井Outlet Park仙台港 (2 bloggers)
 - Curated Half-Day Routes (4): 仙台伊達經典與市區美食一日遊 | 日本三景松島與鹽釜海鮮一日遊 | 宮城藏王火山湖與萌狐自駕一日遊 | 山形奇岩山寺與大正浪漫銀山溫泉一日遊
 
 ### 首爾 (Seoul) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/seoul/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=seoul#explore
 - Access Split: 45 transit-friendly (non-driving) / 5 driving-recommended
-- Top 10 Blogger-Mentioned Places: 景福宮 (19 bloggers), 弘大商圈 (15 bloggers), 南怡島 (14 bloggers), 廣藏市場 (13 bloggers), 明洞商圈 (12 bloggers), 愛寶樂園 (11 bloggers), 三清洞 (11 bloggers), 北村韓屋村 (9 bloggers), 清溪川 (8 bloggers), 晨靜樹木園 (7 bloggers)
+- Top 10 Blogger-Mentioned Places: 景福宮 (11 bloggers), 弘大商圈 (10 bloggers), 廣藏市場 (8 bloggers), 明洞商圈 (7 bloggers), 三清洞 (7 bloggers), 愛寶樂園 (6 bloggers), 南怡島 (6 bloggers), 東大門設計廣場 DDP (4 bloggers), 北村韓屋村 (4 bloggers), 石村湖 (4 bloggers)
 - Curated Half-Day Routes (4): 景福宮韓服・北村三清洞古今一日遊 | 望遠市場・延南弘大潮玩一日遊 | 首爾林・聖水洞潮牌建大時尚一日遊 | 現代百貨・漢江野餐彩虹噴泉一日遊
 
 ### 釜山 (Busan) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/busan/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=busan#explore
 - Access Split: 47 transit-friendly (non-driving) / 0 driving-recommended
-- Top 10 Blogger-Mentioned Places: 海雲台藍線公園 膠囊列車（尾浦站） (0 bloggers), BUSAN X the SKY 觀景台 (0 bloggers), Club D Oasis 海景汗蒸幕與水上樂園 (0 bloggers), 海雲台海水浴場 (0 bloggers), SEA LIFE 釜山水族館 (0 bloggers), 海雲台傳統市場 (0 bloggers), 冬柏島海岸散步路與 APEC 世峰樓 (0 bloggers), The Bay 101 摩天樓夜景 (0 bloggers), 青沙浦紅白雙胞胎燈塔與平交道 (0 bloggers), 青沙浦踏石觀景台（天空步道） (0 bloggers)
+- Top 10 Blogger-Mentioned Places: 松島海上纜車（釜山 Air Cruise） (8 bloggers), 甘川洞文化村 (6 bloggers), 札嘎其市場（海鮮大樓與烤魚街） (6 bloggers), BIFF 廣場 (6 bloggers), 海東龍宮寺 (6 bloggers), 機張市場（松葉蟹海鮮街） (5 bloggers), 海雲台海水浴場 (5 bloggers), 海雲台傳統市場 (4 bloggers), SEA LIFE 釜山水族館 (4 bloggers), 梵魚寺 (2 bloggers)
 - Curated Half-Day Routes (4): Visit Busan Pass 24H 回本王炸一日遊 | 海雲台膠囊列車 × 青沙浦絕美海岸半日遊 | 甘川洞 × 松島纜車 × 南浦洞經典半日遊 | 影島海景咖啡 × 沉浸式光影藝術半日遊
 
 ### 濟州 (Jeju) — 50 places
 - Static Guide URL: https://easytogo-jp.pages.dev/jeju/
 - Interactive Planner URL: https://easytogo-jp.pages.dev/?city=jeju#explore
 - Access Split: 16 transit-friendly (non-driving) / 34 driving-recommended
-- Top 10 Blogger-Mentioned Places: 東門傳統市場 (0 bloggers), 黑豬肉一條街 (0 bloggers), 七星路購物街＆中央地下商店街 (0 bloggers), 龍頭岩＆龍淵雲橋 (0 bloggers), 濟州牧官衙 (0 bloggers), 梨湖木馬燈塔 (0 bloggers), 道頭洞彩虹海岸道路 (0 bloggers), 蓮洞寶健路（努韋馬魯街） (0 bloggers), 濟州民俗五日市場 (0 bloggers), 三姓穴 (0 bloggers)
+- Top 10 Blogger-Mentioned Places: 城山日出峰 (5 bloggers), 山茶花之丘 (3 bloggers), 濟州神話世界 (3 bloggers), 涉地可支 (3 bloggers), 泰迪熊博物館 (2 bloggers), 史努比庭園 (1 bloggers), 黑豬肉一條街 (1 bloggers), 濟州牧官衙 (1 bloggers), 三姓穴 (1 bloggers), 挾才海水浴場 (1 bloggers)
 - Curated Half-Day Routes (4): 東濟州火山海景自駕經典線 | 西濟州涯月海景咖啡與療癒茶園線 | 西歸浦奇岩瀑布自然與市場線 | 濟州市區免自駕公車美食散步線
 
 ## Okinawa Non-Driving (Monorail / Bus Accessible) Spots (21)
