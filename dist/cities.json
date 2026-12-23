@@ -92,13 +92,14 @@
       "en_code": "TOKYO",
       "tz_offset": "+1 小時",
       "flight_time": "3h10",
-      "hero_spot": "淺草寺",
+      "hero_spot": "東京鐵塔夜景",
       "seasonal_picks": {
         "spring": "目黑川賞櫻",
         "summer": "隅田川花火",
         "autumn": "神宮外苑銀杏",
         "winter": "冬季燈飾"
-      }
+      },
+      "hero_image": "assets/covers/tokyo.webp"
     },
     {
       "id": "osaka",
@@ -190,13 +191,14 @@
       "en_code": "OSAKA",
       "tz_offset": "+1 小時",
       "flight_time": "2h35",
-      "hero_spot": "梅田空中庭園",
+      "hero_spot": "大阪城天守閣",
       "seasonal_picks": {
         "spring": "大阪城夜櫻",
         "summer": "淀川花火",
         "autumn": "箕面賞楓",
         "winter": "御堂筋燈光秀"
-      }
+      },
+      "hero_image": "assets/covers/osaka.webp"
     },
     {
       "id": "fukuoka",
@@ -282,13 +284,14 @@
       "en_code": "FUKUOKA",
       "tz_offset": "+1 小時",
       "flight_time": "2h10",
-      "hero_spot": "博多站",
+      "hero_spot": "博多豚骨拉麵",
       "seasonal_picks": {
         "spring": "舞鶴公園賞櫻",
         "summer": "筑後川花火",
         "autumn": "秋月城賞楓",
         "winter": "屋台季"
-      }
+      },
+      "hero_image": "assets/covers/fukuoka.webp"
     },
     {
       "id": "okinawa",
@@ -376,13 +379,14 @@
       "en_code": "OKINAWA",
       "tz_offset": "+1 小時",
       "flight_time": "1h25",
-      "hero_spot": "國際通",
+      "hero_spot": "沖繩翡翠沙灘",
       "seasonal_picks": {
         "spring": "海炎祭花火",
         "summer": "離島海灘",
         "autumn": "溫暖海風",
         "winter": "冬季賞鯨"
-      }
+      },
+      "hero_image": "assets/covers/okinawa.webp"
     },
     {
       "id": "kyoto",
@@ -473,13 +477,14 @@
       "en_code": "KYOTO",
       "tz_offset": "+1 小時",
       "flight_time": "2h35",
-      "hero_spot": "清水寺",
+      "hero_spot": "伏見稻荷千本鳥居",
       "seasonal_picks": {
         "spring": "哲學之道賞櫻",
         "summer": "鴨川納涼床",
         "autumn": "東山夜楓",
         "winter": "冬日寺院"
-      }
+      },
+      "hero_image": "assets/covers/kyoto.webp"
     },
     {
       "id": "hokkaido",
@@ -578,13 +583,14 @@
       "en_code": "HOKKAIDO",
       "tz_offset": "+1 小時",
       "flight_time": "3h50",
-      "hero_spot": "大通公園",
+      "hero_spot": "小樽運河雪夜",
       "seasonal_picks": {
         "spring": "五稜郭櫻花",
         "summer": "富良野薰衣草",
         "autumn": "層雲峽楓紅",
         "winter": "札幌雪祭"
-      }
+      },
+      "hero_image": "assets/covers/hokkaido.webp"
     },
     {
       "id": "aomori",
@@ -677,13 +683,14 @@
       "en_code": "AOMORI",
       "tz_offset": "+1 小時",
       "flight_time": "3h40",
-      "hero_spot": "睡魔之家",
+      "hero_spot": "青森睡魔祭燈籠",
       "seasonal_picks": {
         "spring": "弘前櫻花花筏",
         "summer": "青森睡魔祭",
         "autumn": "奧入瀨楓紅",
         "winter": "八甲田樹冰"
-      }
+      },
+      "hero_image": "assets/covers/aomori.webp"
     },
     {
       "id": "kumamoto",
@@ -771,13 +778,14 @@
       "en_code": "KUMAMOTO",
       "tz_offset": "+1 小時",
       "flight_time": "2h00",
-      "hero_spot": "熊本城",
+      "hero_spot": "熊本熊 Kumamon",
       "seasonal_picks": {
         "spring": "熊本城櫻花",
         "summer": "阿蘇大草原",
         "autumn": "菊池溪谷楓葉",
         "winter": "黑川溫泉"
-      }
+      },
+      "hero_image": "assets/covers/kumamoto.webp"
     },
     {
       "id": "nagoya",
@@ -865,13 +873,14 @@
       "en_code": "NAGOYA",
       "tz_offset": "+1 小時",
       "flight_time": "2h50",
-      "hero_spot": "名古屋城",
+      "hero_spot": "名古屋城金鯱天守",
       "seasonal_picks": {
         "spring": "名古屋城賞櫻",
         "summer": "中部避暑",
         "autumn": "香嵐溪紅葉",
         "winter": "合掌村點燈"
-      }
+      },
+      "hero_image": "assets/covers/nagoya.webp"
     },
     {
       "id": "sendai",
@@ -959,13 +968,14 @@
       "en_code": "SENDAI",
       "tz_offset": "+1 小時",
       "flight_time": "3h20",
-      "hero_spot": "仙台城跡",
+      "hero_spot": "白石川堤櫻花・藏王連峰",
       "seasonal_picks": {
         "spring": "一目千本櫻",
         "summer": "仙台七夕祭",
         "autumn": "鳴子峽賞楓",
         "winter": "藏王樹冰"
-      }
+      },
+      "hero_image": "assets/covers/sendai.webp"
     },
     {
       "id": "seoul",
@@ -1061,13 +1071,14 @@
       "en_code": "SEOUL",
       "tz_offset": "+1 小時",
       "flight_time": "2h25",
-      "hero_spot": "景福宮",
+      "hero_spot": "N 首爾塔夜景",
       "seasonal_picks": {
         "spring": "汝矣島賞櫻",
         "summer": "漢江夏夜",
         "autumn": "古宮銀杏楓葉",
         "winter": "冬季滑雪"
-      }
+      },
+      "hero_image": "assets/covers/seoul.webp"
     },
     {
       "id": "busan",
@@ -1155,13 +1166,14 @@
       "en_code": "BUSAN",
       "tz_offset": "+1 小時",
       "flight_time": "2h15",
-      "hero_spot": "海雲台膠囊列車",
+      "hero_spot": "甘川洞彩色山城",
       "seasonal_picks": {
         "spring": "南川洞・海雲台賞櫻",
         "summer": "海雲台廣安里夏海",
         "autumn": "梵魚寺紅葉・釜山煙火節",
         "winter": "海景汗蒸幕・冬柏花"
-      }
+      },
+      "hero_image": "assets/covers/busan.webp"
     },
     {
       "id": "jeju",
@@ -1251,13 +1263,14 @@
       "en_code": "JEJU",
       "tz_offset": "+1 小時",
       "flight_time": "2h05",
-      "hero_spot": "城山日出峰",
+      "hero_spot": "城山日出峰海景",
       "seasonal_picks": {
         "spring": "油菜花＆王櫻花季",
         "summer": "果凍海玩水・繡球花",
         "autumn": "紫芒粉黛亂子草",
         "winter": "山茶花・柑橘採果"
-      }
+      },
+      "hero_image": "assets/covers/jeju.webp"
     }
   ]
 }

@@ -445,6 +445,7 @@
     const postmarkYm = `${now.getFullYear()} · ${String(now.getMonth() + 1).padStart(2, '0')}`;
     const seasonText = c?.seasonal_picks?.[currentSeasonKey()] || '四季皆宜';
     const spotLabel = c?.hero_spot || c?.name_zh_hant || '';
+    const boardingPassImage = c?.hero_image || (c ? `assets/locations/${c.id}-01.webp` : '');
     passEl.className = `bp-pass ${c ? (cc === 'KR' ? 'kr' : 'jp') : 'empty'}`;
     passEl.innerHTML = `
       <div class="bp-main">
@@ -463,7 +464,7 @@
         <div class="bp-barcode" aria-hidden="true"></div>
       </div>
       <div class="bp-stub">
-        <figure class="bp-polaroid">${c ? `<img src="assets/locations/${esc(c.id)}-01.webp" alt="${esc(spotLabel)}"><figcaption>${esc(spotLabel)}</figcaption>` : '<div class="blank">等你決定<br>下一站</div><figcaption>&nbsp;</figcaption>'}</figure>
+        <figure class="bp-polaroid">${c ? `<img src="${esc(boardingPassImage)}" alt="${esc(spotLabel)}"><figcaption>${esc(spotLabel)}</figcaption>` : '<div class="blank">等你決定<br>下一站</div><figcaption>&nbsp;</figcaption>'}</figure>
         ${c ? `<div class="bp-postmark"><span><b>${esc(c.en_code || c.id.toUpperCase())}</b>EASY TO GO<br>${esc(postmarkYm)}</span></div>` : ''}
       </div>`;
     if (animate && c) {
