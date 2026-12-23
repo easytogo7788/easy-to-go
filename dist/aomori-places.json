@@ -24,7 +24,7 @@
     "seasonal_note": "🏮 青森睡魔祭 8月2日–7日",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANebuta_house_Wa-Ratsuse_%2C_%E3%81%AD%E3%81%B6%E3%81%9F%E3%81%AE%E5%AE%B6_%E3%83%AF%E3%83%BB%E3%83%A9%E3%83%83%E3%82%BB_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nebuta_house_Wa-Ratsuse_%2C_%E3%81%AD%E3%81%B6%E3%81%9F%E3%81%AE%E5%AE%B6_%E3%83%AF%E3%83%BB%E3%83%A9%E3%83%83%E3%82%BB_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Nebuta_house_Wa-Ratsuse_%2C_%E3%81%AD%E3%81%B6%E3%81%9F%E3%81%AE%E5%AE%B6_%E3%83%AF%E3%83%BB%E3%83%A9%E3%83%83%E3%82%BB_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -49,9 +49,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR青森站東口 步 1 分｜出站即見紅建築",
+      "closed_best_time": "8/9–10及跨年休｜平日上午最空",
+      "budget": "門票 ¥620",
+      "booking_level": "free",
+      "booking_note": "現場購票免預約",
+      "must_do_tip": "沒遇祭典也能近看巨型睡魔與敲太鼓；順逛旁A-FACTORY買蘋果派"
     }
   },
   {
@@ -79,7 +87,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAomori_20210813092033_%2851812244458%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aomori_20210813092033_%2851812244458%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Aomori_20210813092033_%2851812244458%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "inunami",
       "license": "CC BY 2.0",
@@ -104,7 +112,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -133,7 +141,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAomori_20210813092255_%2851812866980%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aomori_20210813092255_%2851812866980%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Aomori_20210813092255_%2851812866980%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "inunami",
       "license": "CC BY 2.0",
@@ -158,7 +166,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -188,7 +196,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHakkoda_Maru_198808.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hakkoda_Maru_198808.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Hakkoda_Maru_198808.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hahifuheho",
       "license": "CC0",
@@ -213,7 +221,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -243,7 +251,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%9D%92%E6%A3%AE%E7%9C%8C%E8%A6%B3%E5%85%89%E7%89%A9%E7%94%A3%E9%A4%A8%E3%82%A2%E3%82%B9%E3%83%91%E3%83%A0_-_panoramio_%281%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E6%A3%AE%E7%9C%8C%E8%A6%B3%E5%85%89%E7%89%A9%E7%94%A3%E9%A4%A8%E3%82%A2%E3%82%B9%E3%83%91%E3%83%A0_-_panoramio_%281%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%E9%9D%92%E6%A3%AE%E7%9C%8C%E8%A6%B3%E5%85%89%E7%89%A9%E7%94%A3%E9%A4%A8%E3%82%A2%E3%82%B9%E3%83%91%E3%83%A0_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "くろふね",
       "license": "CC BY 3.0",
@@ -297,7 +305,7 @@
     "seasonal_note": "🏮 青森睡魔祭海上煙火 8月7日",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAomori_Bay_Bridge_near_A-FACTORY_with_dramatic_cloudscape%2C_Aomori_Japan_2026_02_17_1648.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aomori_Bay_Bridge_near_A-FACTORY_with_dramatic_cloudscape%2C_Aomori_Japan_2026_02_17_1648.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Aomori_Bay_Bridge_near_A-FACTORY_with_dramatic_cloudscape%2C_Aomori_Japan_2026_02_17_1648.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "The Nature Box",
       "license": "CC BY 4.0",
@@ -352,7 +360,7 @@
     "seasonal_note": "❄️ 雪中青森犬 12月–3月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A140913_Aomori_Museum_of_Art_Japan02bs3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:140913_Aomori_Museum_of_Art_Japan02bs3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/140913_Aomori_Museum_of_Art_Japan02bs3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -377,9 +385,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR新青森站搭巴士 10 分｜自駕免費停",
+      "closed_best_time": "第2及4週一休｜開館 09:30 最順",
+      "budget": "常設展 ¥700（特展另計）",
+      "booking_level": "free",
+      "booking_note": "現場買票｜熱門特展需先訂",
+      "must_do_tip": "奈良美智青森犬在戶外，積雪時可能關閉步道只能隔窗拍；可順看森之子"
     }
   },
   {
@@ -407,7 +423,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASannai-Maruyama_site_%2C_%E4%B8%89%E5%86%85%E4%B8%B8%E5%B1%B1%E9%81%BA%E8%B7%A1_-_panoramio_%2817%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sannai-Maruyama_site_%2C_%E4%B8%89%E5%86%85%E4%B8%B8%E5%B1%B1%E9%81%BA%E8%B7%A1_-_panoramio_%2817%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Sannai-Maruyama_site_%2C_%E4%B8%89%E5%86%85%E4%B8%B8%E5%B1%B1%E9%81%BA%E8%B7%A1_-_panoramio_%2817%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -462,7 +478,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMichi_no_eki_Asamushi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Michi_no_eki_Asamushi.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Michi_no_eki_Asamushi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Drivephotographer",
       "license": "CC0",
@@ -487,7 +503,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -516,7 +532,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAsamushi_Aquarium_Aomori_Japan02n.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Asamushi_Aquarium_Aomori_Japan02n.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Asamushi_Aquarium_Aomori_Japan02n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -570,7 +586,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAomori_city_hall.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aomori_city_hall.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Aomori_city_hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Drivephotographer",
       "license": "CC0",
@@ -595,7 +611,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -625,7 +641,7 @@
     "seasonal_note": "🌸 弘前櫻花 4月下旬–5月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHirosaki_Park_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hirosaki_Park_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Hirosaki_Park_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ocavis Leechroot",
       "license": "CC BY 3.0",
@@ -653,6 +669,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR弘前站搭土手町百圓巴士 15 分",
+      "closed_best_time": "冬季本丸免費｜賞櫻 07:00 前拍",
+      "budget": "公園免費｜本丸 ¥320",
+      "booking_level": "free",
+      "booking_note": "免預約｜櫻花季住宿極搶手",
+      "must_do_tip": "4月下旬護城河花筏是天花板美景；天守閣正石垣修復曳屋中造型少見"
     }
   },
   {
@@ -680,7 +704,7 @@
     "seasonal_note": "🍁 紅葉 10月下旬–11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AFujita_Memorial_Japanese_Garden_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fujita_Memorial_Japanese_Garden_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Fujita_Memorial_Japanese_Garden_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Feri88",
       "license": "CC BY 3.0",
@@ -705,7 +729,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -735,7 +759,7 @@
     "seasonal_note": "🍎 採蘋果體驗 8月–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A2008-06-04_tortoise_in_a_park_in_Hirosaki%2C_Aomori.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2008-06-04_tortoise_in_a_park_in_Hirosaki%2C_Aomori.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/2008-06-04_tortoise_in_a_park_in_Hirosaki%2C_Aomori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "sodai gomi",
       "license": "CC BY 2.0",
@@ -789,7 +813,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%90%89%E9%87%8E%E7%94%BA%E7%85%89%E7%93%A6%E5%80%89%E5%BA%AB%E5%A4%96%E8%A6%B3%E5%86%99%E7%9C%9F01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E9%87%8E%E7%94%BA%E7%85%89%E7%93%A6%E5%80%89%E5%BA%AB%E5%A4%96%E8%A6%B3%E5%86%99%E7%9C%9F01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/%E5%90%89%E9%87%8E%E7%94%BA%E7%85%89%E7%93%A6%E5%80%89%E5%BA%AB%E5%A4%96%E8%A6%B3%E5%86%99%E7%9C%9F01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "れんがそうこ部",
       "license": "CC0",
@@ -814,7 +838,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -844,7 +868,7 @@
     "seasonal_note": "🏮 弘前睡魔祭 8月1日–7日",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATsugaruhan_Neputamura_Hirosaki_Aomori_pref_Japan02s5.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tsugaruhan_Neputamura_Hirosaki_Aomori_pref_Japan02s5.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tsugaruhan_Neputamura_Hirosaki_Aomori_pref_Japan02s5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -899,7 +923,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAomori_blossoms_%2852086812509%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aomori_blossoms_%2852086812509%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Aomori_blossoms_%2852086812509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Raita Futo from Tokyo, Japan",
       "license": "CC BY 2.0",
@@ -924,7 +948,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -953,7 +977,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_old_Hirosaki_city_library_%E6%97%A7%E5%BC%98%E5%89%8D%E5%B8%82%E7%AB%8B%E5%9B%B3%E6%9B%B8%E9%A4%A8_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_old_Hirosaki_city_library_%E6%97%A7%E5%BC%98%E5%89%8D%E5%B8%82%E7%AB%8B%E5%9B%B3%E6%9B%B8%E9%A4%A8_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/The_old_Hirosaki_city_library_%E6%97%A7%E5%BC%98%E5%89%8D%E5%B8%82%E7%AB%8B%E5%9B%B3%E6%9B%B8%E9%A4%A8_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ktanaka",
       "license": "CC BY 3.0",
@@ -978,7 +1002,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1007,21 +1031,21 @@
     "seasonal_note": "🍁 紅葉 10月下旬–11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHirosaki_Castle_sakura_blossoms_%2852085533372%29.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hirosaki_Castle_sakura_blossoms_%2852085533372%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Raita Futo from Tokyo, Japan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 5959,
-      "original_height": 3973,
-      "subject": "弘前最勝院五重塔（區域景觀參考）：Hirosaki Castle sakura blossoms (52085533372).jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Horyu-ji06s3200.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Horyu-ji06s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 2142,
+      "original_height": 3200,
+      "subject": "弘前最勝院五重塔：Horyu-ji06s3200.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/aomori-19.webp",
-      "bytes": 81016,
+      "bytes": 42590,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1061,7 +1085,7 @@
     "seasonal_note": "🌸 櫻花林蔭道 4月下旬–5月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AIwakiyama_Shrine_shameihyo.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Iwakiyama_Shrine_shameihyo.jpeg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Iwakiyama_Shrine_shameihyo.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "nnh",
       "license": "Public domain",
@@ -1086,7 +1110,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1116,7 +1140,7 @@
     "seasonal_note": "🍁 庭園紅葉 10月下旬–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeibien_Hirakawa_Aomori_pref_Japan04s3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seibien_Hirakawa_Aomori_pref_Japan04s3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Seibien_Hirakawa_Aomori_pref_Japan04s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -1171,7 +1195,7 @@
     "seasonal_note": "🌾 稻田藝術 6月–10月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJapan%2C_Aomori-_downtown_Inakadate_2016.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Japan%2C_Aomori-_downtown_Inakadate_2016.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Japan%2C_Aomori-_downtown_Inakadate_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ministry of Land, Infrastructure, Transport and Tourism of Japan",
       "license": "CC BY 4.0",
@@ -1225,7 +1249,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATakahashi-ke_Jyutaku_Shuoku.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Takahashi-ke_Jyutaku_Shuoku.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Takahashi-ke_Jyutaku_Shuoku.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Suikotei",
       "license": "CC BY 4.0",
@@ -1250,7 +1274,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1279,7 +1303,7 @@
     "seasonal_note": "🌸 湖畔櫻花 4月下旬–5月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATsurunomaiBridge.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TsurunomaiBridge.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/TsurunomaiBridge.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ippukucho",
       "license": "CC BY 3.0",
@@ -1333,7 +1357,7 @@
     "seasonal_note": "❄️ 雪中千本鳥居 12月–3月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAomori-1%2C000_toriis_of_Takayama_Inari-jinja_Shrine-m.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aomori-1%2C000_toriis_of_Takayama_Inari-jinja_Shrine-m.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Aomori-1%2C000_toriis_of_Takayama_Inari-jinja_Shrine-m.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "keey",
       "license": "CC BY 4.0",
@@ -1388,7 +1412,7 @@
     "seasonal_note": "🏮 立佞武多祭 8月4日–8日",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATachi_Neputa-no-yakata_%2C_%E7%AB%8B%E4%BD%9E%E6%AD%A6%E5%A4%9A%E3%81%AE%E9%A4%A8_-_panoramio_%285%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tachi_Neputa-no-yakata_%2C_%E7%AB%8B%E4%BD%9E%E6%AD%A6%E5%A4%9A%E3%81%AE%E9%A4%A8_-_panoramio_%285%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Tachi_Neputa-no-yakata_%2C_%E7%AB%8B%E4%BD%9E%E6%AD%A6%E5%A4%9A%E3%81%AE%E9%A4%A8_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -1443,7 +1467,7 @@
     "seasonal_note": "❄️ 津輕鐵道暖爐列車 12月–3月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsamu_Dazai_Memorial_Hall_%22Shayokan%22_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osamu_Dazai_Memorial_Hall_%22Shayokan%22_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Osamu_Dazai_Memorial_Hall_%22Shayokan%22_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Feri88",
       "license": "CC BY 3.0",
@@ -1468,7 +1492,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1497,7 +1521,7 @@
     "seasonal_note": "🍁 紅葉 10月中旬–10月下旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOirase_Mountain_Stream_-_Towada%2C_Aomori_-_DSC00907.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Oirase_Mountain_Stream_-_Towada%2C_Aomori_-_DSC00907.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Oirase_Mountain_Stream_-_Towada%2C_Aomori_-_DSC00907.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -1522,9 +1546,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "自駕佳｜JR青森站搭JR巴士約 2 小時",
+      "closed_best_time": "全年無休｜10月下旬賞楓早去",
+      "budget": "免費｜租電輔車約 ¥3,000+",
+      "booking_level": "recommended",
+      "booking_note": "JR巴士與賞楓季租車必先訂",
+      "must_do_tip": "別走完全程14公里，精華在石戶到雲井瀑布；租電動腳踏車騎超省力"
     }
   },
   {
@@ -1551,7 +1583,7 @@
     "seasonal_note": "🍁 紅葉 10月中旬–10月下旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ALake_Towada_%2C_%E5%8D%81%E5%92%8C%E7%94%B0%E6%B9%96_-_panoramio_%281%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Towada_%2C_%E5%8D%81%E5%92%8C%E7%94%B0%E6%B9%96_-_panoramio_%281%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Lake_Towada_%2C_%E5%8D%81%E5%92%8C%E7%94%B0%E6%B9%96_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -1605,7 +1637,7 @@
     "seasonal_note": "🍁 紅葉 10月中旬–10月下旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASnowy_corridor_%2C_%E9%9B%AA%E3%81%AE%E5%9B%9E%E5%BB%8A_-_panoramio_%282%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Snowy_corridor_%2C_%E9%9B%AA%E3%81%AE%E5%9B%9E%E5%BB%8A_-_panoramio_%282%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Snowy_corridor_%2C_%E9%9B%AA%E3%81%AE%E5%9B%9E%E5%BB%8A_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -1660,7 +1692,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AFat_House%2C_Fat_Car_by_Erwin_Wurm_-_Towada_Art_Center_-_Towada%2C_Aomori_-_DSC00821.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fat_House%2C_Fat_Car_by_Erwin_Wurm_-_Towada_Art_Center_-_Towada%2C_Aomori_-_DSC00821.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Fat_House%2C_Fat_Car_by_Erwin_Wurm_-_Towada_Art_Center_-_Towada%2C_Aomori_-_DSC00821.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -1685,7 +1717,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1714,7 +1746,7 @@
     "seasonal_note": "🌸 櫻花街道 4月中旬–4月下旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AChiyoda%2C_Tokyo%2C_102-0000%2C_Japan_%28CAPELLA_C10_SP_GEO_HH_20241129051822_20241129051846%29.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chiyoda%2C_Tokyo%2C_102-0000%2C_Japan_%28CAPELLA_C10_SP_GEO_HH_20241129051822_20241129051846%29.png",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Chiyoda%2C_Tokyo%2C_102-0000%2C_Japan_%28CAPELLA_C10_SP_GEO_HH_20241129051822_20241129051846%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Capella Space",
       "license": "CC BY 4.0",
@@ -1739,7 +1771,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1768,7 +1800,7 @@
     "seasonal_note": "❄️ 樹冰 1月–2月／🍁 紅葉 10月上旬–中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHakkoda_Ropeway_%2C_%E5%85%AB%E7%94%B2%E7%94%B0%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%83%BC_-_panoramio_%2810%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hakkoda_Ropeway_%2C_%E5%85%AB%E7%94%B2%E7%94%B0%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%83%BC_-_panoramio_%2810%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Hakkoda_Ropeway_%2C_%E5%85%AB%E7%94%B2%E7%94%B0%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%83%BC_-_panoramio_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -1796,6 +1828,14 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "自駕免費停｜青森站搭JR巴士 60 分",
+      "closed_best_time": "11月中檢修休｜09:00 頭班車",
+      "budget": "纜車來回 ¥2,500",
+      "booking_level": "free",
+      "booking_note": "免預約｜強風極易停駛先查",
+      "must_do_tip": "冬季風雪大停駛率超高，出發前必看官網運轉狀態；1–2月樹冰最壯觀"
     }
   },
   {
@@ -1822,7 +1862,7 @@
     "seasonal_note": "🍁 紅葉 10月中旬–10月下旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AView_from_Jyouga_kura_oohashi%28big_bridge%29_%2C_%E5%9F%8E%E3%83%B6%E5%80%89%E5%A4%A7%E6%A9%8B%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_-_panoramio_%282%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_from_Jyouga_kura_oohashi%28big_bridge%29_%2C_%E5%9F%8E%E3%83%B6%E5%80%89%E5%A4%A7%E6%A9%8B%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_-_panoramio_%282%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/View_from_Jyouga_kura_oohashi%28big_bridge%29_%2C_%E5%9F%8E%E3%83%B6%E5%80%89%E5%A4%A7%E6%A9%8B%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -1847,7 +1887,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -1875,7 +1915,7 @@
     "seasonal_note": "❄️ 豪雪名湯 12月–4月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%85%B8%E3%83%B6%E6%B9%AF%E6%B8%A9%E6%B3%89_Sukayu_onsen_%28Hot_Spring%29_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E3%83%B6%E6%B9%AF%E6%B8%A9%E6%B3%89_Sukayu_onsen_%28Hot_Spring%29_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/%E9%85%B8%E3%83%B6%E6%B9%AF%E6%B8%A9%E6%B3%89_Sukayu_onsen_%28Hot_Spring%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "iloverjoa",
       "license": "CC BY 3.0",
@@ -1900,7 +1940,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -1929,21 +1969,21 @@
     "seasonal_note": "🍁 紅葉朝燒 10月中旬–11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANight_sakura_in_Hirosaki_Castle_%2852086813359%29.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Night_sakura_in_Hirosaki_Castle_%2852086813359%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Raita Futo from Tokyo, Japan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 5845,
-      "original_height": 3897,
-      "subject": "蔦沼與蔦七沼（區域景觀參考）：Night sakura in Hirosaki Castle (52086813359).jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tsuta_Numa_-_panoramio.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Tsuta_Numa_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Koichi Shibata",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_width": 3872,
+      "original_height": 2592,
+      "subject": "蔦沼與蔦七沼：Tsuta Numa - panoramio.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/aomori-36.webp",
-      "bytes": 106506,
+      "bytes": 67470,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1954,7 +1994,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -1984,7 +2024,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%85%AB%E9%A3%9F%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC20210403-P1170393.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E9%A3%9F%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC20210403-P1170393.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/%E5%85%AB%E9%A3%9F%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC20210403-P1170393.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "くろふね",
       "license": "CC BY 4.0",
@@ -2012,6 +2052,14 @@
       "rainy_day": true,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR八戶站搭100圓巴士 10 分｜免費停",
+      "closed_best_time": "每週三公休｜11:00 前進七厘村",
+      "budget": "餐費約 ¥2,500–4,500",
+      "booking_level": "free",
+      "booking_note": "七厘村現場登記免預約",
+      "must_do_tip": "先在七厘村付炭火費再去市場買生蠔扇貝現烤，記得買八戶仙貝湯配"
     }
   },
   {
@@ -2038,7 +2086,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHachinohe-Miroku-yokocyo01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hachinohe-Miroku-yokocyo01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Hachinohe-Miroku-yokocyo01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "house-nasu",
       "license": "CC BY 2.5",
@@ -2092,7 +2140,7 @@
     "seasonal_note": "🌅 週日朝市 3月中旬–12月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%85%AB%E6%88%B8%E9%A4%A8%E9%BC%BB%E5%B2%B8%E5%A3%81%E6%9C%9D%E5%B8%8220221127-P1007148.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%88%B8%E9%A4%A8%E9%BC%BB%E5%B2%B8%E5%A3%81%E6%9C%9D%E5%B8%8220221127-P1007148.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/%E5%85%AB%E6%88%B8%E9%A4%A8%E9%BC%BB%E5%B2%B8%E5%A3%81%E6%9C%9D%E5%B8%8220221127-P1007148.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "くろふね",
       "license": "CC BY 4.0",
@@ -2117,7 +2165,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2146,7 +2194,7 @@
     "seasonal_note": "🐦 黑尾鷗繁殖 3月–8月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKabushima7.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kabushima7.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Kabushima7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ippukucho",
       "license": "CC BY 3.0",
@@ -2201,7 +2249,7 @@
     "seasonal_note": "🌼 日光黃萓花海 6月–7月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATanesashi_Beach_02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tanesashi_Beach_02.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Tanesashi_Beach_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hill Yeh from Taichung, Taiwan",
       "license": "CC BY 2.0",
@@ -2226,7 +2274,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -2255,7 +2303,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATanesashiBeachFromAshigezakiObservatory.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TanesashiBeachFromAshigezakiObservatory.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/TanesashiBeachFromAshigezakiObservatory.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ippukucho",
       "license": "CC BY 3.0",
@@ -2280,7 +2328,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -2309,7 +2357,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A151101_Misawa_Aviation_%26_Science_Museum%2C_Aomori_Japan02s3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:151101_Misawa_Aviation_%26_Science_Museum%2C_Aomori_Japan02s3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/151101_Misawa_Aviation_%26_Science_Museum%2C_Aomori_Japan02s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -2334,7 +2382,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2363,7 +2411,7 @@
     "seasonal_note": "🍁 紅葉 10月中旬–11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJuniko_%28%E5%8D%81%E4%BA%8C%E6%B9%96%29_%283784975430%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Juniko_%28%E5%8D%81%E4%BA%8C%E6%B9%96%29_%283784975430%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Juniko_%28%E5%8D%81%E4%BA%8C%E6%B9%96%29_%283784975430%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Chi King",
       "license": "CC BY 2.0",
@@ -2388,7 +2436,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2417,7 +2465,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AFurofushi-onsen_in_the_evening.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Furofushi-onsen_in_the_evening.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Furofushi-onsen_in_the_evening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "おにく",
       "license": "CC0",
@@ -2442,7 +2490,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2471,7 +2519,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGono_line_20221230132435_%2852646760584%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gono_line_20221230132435_%2852646760584%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Gono_line_20221230132435_%2852646760584%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "inunami",
       "license": "CC BY 2.0",
@@ -2524,7 +2572,7 @@
     "seasonal_note": "⛩️ 開山期間 5月1日–10月31日",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABodaiji%2C_Mount_Osore_-_Mutsu%2C_Aomori_-_DSC00281.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bodaiji%2C_Mount_Osore_-_Mutsu%2C_Aomori_-_DSC00281.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Bodaiji%2C_Mount_Osore_-_Mutsu%2C_Aomori_-_DSC00281.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -2549,7 +2597,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2578,7 +2626,7 @@
     "seasonal_note": "🐟 大間黑鮪魚季 8月–1月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ACape_Oma_20231031.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cape_Oma_20231031.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Cape_Oma_20231031.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Viy4092",
       "license": "CC BY 4.0",
@@ -2631,7 +2679,7 @@
     "seasonal_note": "⛴️ 觀光船運行 4月下旬–10月下旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHotokegaura_%28%E4%BB%8F%E3%83%B6%E6%B5%A6%29_-_panoramio_%282%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hotokegaura_%28%E4%BB%8F%E3%83%B6%E6%B5%A6%29_-_panoramio_%282%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Hotokegaura_%28%E4%BB%8F%E3%83%B6%E6%B5%A6%29_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Feri88",
       "license": "CC BY 3.0",
@@ -2685,7 +2733,7 @@
     "seasonal_note": "🐴 園區開放 4月–11月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%B0%BB%E5%B1%8B%E5%B4%8E_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%B0%BB%E5%B1%8B%E5%B4%8E_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/%E5%B0%BB%E5%B1%8B%E5%B4%8E_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "くろふね",
       "license": "CC BY 3.0",

@@ -1,0 +1,37 @@
+name: 投稿日韓美照
+description: 分享可公開使用的日韓旅行照片，協助補齊景點實拍。
+title: "[美照投稿] "
+labels: ["photo-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝投稿。請只提供你擁有授權、可依 CC BY 4.0 使用的照片與來源連結。
+  - type: input
+    id: location
+    attributes:
+      label: 城市與景點
+      placeholder: 例如：東京・淺草寺
+    validations:
+      required: true
+  - type: input
+    id: image_url
+    attributes:
+      label: 圖片連結
+      description: 請提供可公開存取的原始圖片或相簿連結。
+    validations:
+      required: true
+  - type: input
+    id: attribution
+    attributes:
+      label: 作者署名與導流連結
+      description: 請填寫希望顯示的署名與公開個人頁面連結。
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 授權確認
+      options:
+        - label: 我確認擁有這張照片的授權，並同意以 CC BY 4.0 使用與署名。
+          required: true

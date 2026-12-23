@@ -172,6 +172,17 @@
   function countAreas(items, byId) {
     return new Set(items.filter(item=>!isMeal(item) && !isCustom(item)).map(item=>byId.get(item.id)?.planning_area).filter(Boolean)).size;
   }
+  function mergeRouteStops(dayItems, routeStops, mode = 'append') {
+    const routeIds = new Set((routeStops || []).map(stop => stop?.id).filter(Boolean));
+    const present = new Set((dayItems || []).map(item => item?.id).filter(Boolean));
+    const missing = (routeStops || []).filter(stop => stop?.id && !present.has(stop.id));
+    if (mode !== 'reorder') return [...(dayItems || []), ...missing.map(stop => ({id:stop.id, mins:stop.mins}))];
+    const firstRouteIndex = (dayItems || []).findIndex(item => routeIds.has(item?.id));
+    const outside = (dayItems || []).filter(item => !routeIds.has(item?.id));
+    const orderedRoute = (routeStops || []).filter(stop => stop?.id).map(stop => ({id:stop.id, mins:stop.mins}));
+    const at = firstRouteIndex < 0 ? outside.length : Math.min(firstRouteIndex, outside.length);
+    return [...outside.slice(0, at), ...orderedRoute, ...outside.slice(at)];
+  }
   function validSplit(tokyo, osaka, total) {
     const integer = v => /^(0|[1-9]\d*)$/.test(String(v));
     return Number.isInteger(total) && total>=1 && total<=MAX_DAYS && integer(tokyo) && integer(osaka) && Number(tokyo)+Number(osaka)===total;
@@ -465,5 +476,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

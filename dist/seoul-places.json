@@ -22,7 +22,7 @@
     "seasonal_note": "🍁 銀杏紅葉 10月下旬–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAnother_Gyeongbokgung_Building_%281509812218%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Another_Gyeongbokgung_Building_%281509812218%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Francisco Anzola",
       "license": "CC BY 2.0",
@@ -47,9 +47,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數可刷卡・WOWPASS，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "地鐵3號線景福宮站 5 號出口即達",
+      "closed_best_time": "週二公休｜09:00 開門或換崗秀",
+      "budget": "門票 ₩3,000｜穿韓服免費",
+      "booking_level": "free",
+      "booking_note": "現場買票｜夜間開放需搶票",
+      "must_do_tip": "穿韓服免門票，10點與14點交接儀式必看；慶會樓拍倒影最美"
     }
   },
   {
@@ -76,7 +84,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABukchon_Hanok_Village_05.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_05.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Bukchon_Hanok_Village_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bgag",
       "license": "CC0",
@@ -101,9 +109,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "地鐵3號線安國站 2 號出口 步 10 分",
+      "closed_best_time": "全年無休｜紅區限 10:00–17:00",
+      "budget": "免費參觀",
+      "booking_level": "free",
+      "booking_note": "免預約｜嚴守紅區宵禁時段",
+      "must_do_tip": "核心紅區17點後至隔日10點禁入違者罰10萬韓元！是住宅區切記小聲"
     }
   },
   {
@@ -130,7 +146,7 @@
     "seasonal_note": "🍁 銀杏大道 10月下旬–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AP00250516_085446162_%EC%82%BC%EC%B2%AD%EB%8F%99%EC%A3%BC%EB%AF%BC%EC%84%BC%ED%84%B0.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:P00250516_085446162_%EC%82%BC%EC%B2%AD%EB%8F%99%EC%A3%BC%EB%AF%BC%EC%84%BC%ED%84%B0.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/P00250516_085446162_%EC%82%BC%EC%B2%AD%EB%8F%99%EC%A3%BC%EB%AF%BC%EC%84%BC%ED%84%B0.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "안우석",
       "license": "CC0",
@@ -155,7 +171,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -184,7 +200,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AView_of_Ikseon-dong_from_National_Tax_Service_Jongno_District_Office.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Ikseon-dong_from_National_Tax_Service_Jongno_District_Office.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/View_of_Ikseon-dong_from_National_Tax_Service_Jongno_District_Office.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "오모군",
       "license": "CC BY 3.0",
@@ -237,7 +253,7 @@
     "seasonal_note": "🍁 秘苑楓紅 10月下旬–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AChangdeokgung_-_panoramio_%283%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_-_panoramio_%283%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Changdeokgung_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Alexey Komarov",
       "license": "CC BY 3.0",
@@ -291,7 +307,7 @@
     "seasonal_note": "🍁 德壽宮銀杏紅葉 10月下旬–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADeoksugung_Palace_and_Seoul_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_and_Seoul_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Deoksugung_Palace_and_Seoul_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Schölla Schwarz",
       "license": "CC BY 3.0",
@@ -319,6 +335,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "地鐵1／2號線市廳站 2 號出口 步 2 分",
+      "closed_best_time": "宮內週一休｜10月下旬銀杏最美",
+      "budget": "石牆路免費｜宮內 ₩1,000",
+      "booking_level": "free",
+      "booking_note": "免預約，自由散步",
+      "must_do_tip": "秋日銀杏大道超浪漫；順上貞洞展望台13樓免費俯瞰德壽宮全景最推"
     }
   },
   {
@@ -345,21 +369,21 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGyeongbokgung_Palace_at_Night.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Gyeongbokgung_Palace_at_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Lunisaa",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 3840,
-      "original_height": 2160,
-      "subject": "通仁市場・西村（區域景觀參考）：Gyeongbokgung Palace at Night.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Tongin_Market_11_%2812920681183%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Korea_Tongin_Market_11_%2812920681183%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Republic of  Korea from Seoul, Republic of Korea",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original_width": 5059,
+      "original_height": 3173,
+      "subject": "通仁市場・西村：Korea Tongin Market 11 (12920681183).jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-07.webp",
-      "bytes": 24168,
+      "bytes": 37722,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -370,7 +394,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數可刷卡・WOWPASS，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -399,7 +423,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGwangjang_Market%2C_Seoul_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gwangjang_Market%2C_Seoul_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Gwangjang_Market%2C_Seoul_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bgag",
       "license": "CC0",
@@ -453,7 +477,7 @@
     "seasonal_note": "🎄 聖誕燈飾秀 11月中旬–12月底",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMyeongdong_2012-05-03.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Myeongdong_2012-05-03.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Myeongdong_2012-05-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ume-y",
       "license": "CC BY 2.0",
@@ -478,7 +502,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數可刷卡・WOWPASS，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -507,7 +531,7 @@
     "seasonal_note": "🌸 南山櫻花步道 4月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeoul_Tower%2C_Seoul.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Tower%2C_Seoul.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Seoul_Tower%2C_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "TWNB",
       "license": "CC0",
@@ -561,7 +585,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAt_Namdaemun_Market_in_Jung-gu%2C_Seoul_on_the_morning_of_23rd_candidates_for_the_Seoul_mayor_Park_Young-sun_%28Interview%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Namdaemun_Market_in_Jung-gu%2C_Seoul_on_the_morning_of_23rd_candidates_for_the_Seoul_mayor_Park_Young-sun_%28Interview%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/At_Namdaemun_Market_in_Jung-gu%2C_Seoul_on_the_morning_of_23rd_candidates_for_the_Seoul_mayor_Park_Young-sun_%28Interview%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "고려",
       "license": "CC BY 4.0",
@@ -586,7 +610,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數可刷卡・WOWPASS，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -616,7 +640,7 @@
     "seasonal_note": "✨ 首爾光之慶典 12月冬季",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADongDaemun_Design_Plaza_%28%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90_%28DDP%29%29%2C_Seoul%2C_South_Korea_%28Unsplash_aNSniQXO424%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DongDaemun_Design_Plaza_%28%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90_%28DDP%29%29%2C_Seoul%2C_South_Korea_%28Unsplash_aNSniQXO424%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/DongDaemun_Design_Plaza_%28%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90_%28DDP%29%29%2C_Seoul%2C_South_Korea_%28Unsplash_aNSniQXO424%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Tycho Atsma tychoa",
       "license": "CC0",
@@ -641,7 +665,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -671,7 +695,7 @@
     "seasonal_note": "🏮 首爾燈籠節 12月–1月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ACheonggyecheon%2C_Seoul_-_Cheonggyecheon2320.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon%2C_Seoul_-_Cheonggyecheon2320.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Cheonggyecheon%2C_Seoul_-_Cheonggyecheon2320.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -696,7 +720,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "部分攤位建議備韓元現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -725,7 +749,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeoul_CBD_along_Euljiro_near_Lotte_Hotel_Seoul.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_CBD_along_Euljiro_near_Lotte_Hotel_Seoul.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Seoul_CBD_along_Euljiro_near_Lotte_Hotel_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "DtSeoul",
       "license": "CC0",
@@ -750,7 +774,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -780,21 +804,21 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHannam-dong_1939.png",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Hannam-dong_1939.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "AnonymousUnknown author",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 808,
-      "original_height": 521,
-      "subject": "梨泰院・漢南洞：Hannam-dong 1939.png",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Itaewon_2.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Itaewon_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4600,
+      "original_height": 3070,
+      "subject": "梨泰院・漢南洞：Itaewon 2.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-15.webp",
-      "bytes": 44202,
+      "bytes": 65766,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -834,7 +858,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMuseums_of_Seoul_-_SeoulMuseums2380.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Museums_of_Seoul_-_SeoulMuseums2380.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Museums_of_Seoul_-_SeoulMuseums2380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -889,7 +913,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADosan_Memorial_Park_-_Seoul%2C_South_Korea_-_DSC00413.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dosan_Memorial_Park_-_Seoul%2C_South_Korea_-_DSC00413.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Dosan_Memorial_Park_-_Seoul%2C_South_Korea_-_DSC00413.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -914,7 +938,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -944,7 +968,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A202606158R_Seoul.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:202606158R_Seoul.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/202606158R_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Coperacchio",
       "license": "CC0",
@@ -969,7 +993,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "部分攤位建議備韓元現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -999,7 +1023,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMarket_restaurant_in_Seoul%2C_Korea_-_DSC00698.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Market_restaurant_in_Seoul%2C_Korea_-_DSC00698.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Market_restaurant_in_Seoul%2C_Korea_-_DSC00698.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -1024,7 +1048,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1054,7 +1078,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20260829_%EB%A7%88%ED%8F%AC%EA%B5%AC_%ED%99%8D%EB%8C%80%EB%A1%9C%EB%93%9C4.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20260829_%EB%A7%88%ED%8F%AC%EA%B5%AC_%ED%99%8D%EB%8C%80%EB%A1%9C%EB%93%9C4.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/20260829_%EB%A7%88%ED%8F%AC%EA%B5%AC_%ED%99%8D%EB%8C%80%EB%A1%9C%EB%93%9C4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Striker9498",
       "license": "CC0",
@@ -1079,9 +1103,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "地鐵2號線弘大入口站 9 號出口即達",
+      "closed_best_time": "全年無休｜16:00 逛到夜間看街演",
+      "budget": "餐飲逛街 ₩30,000+",
+      "booking_level": "free",
+      "booking_note": "免預約｜名店烤肉用CatchTable",
+      "must_do_tip": "延南洞文創咖啡廳比主街好逛；晚上看街頭熱舞，小心路邊搭訕推銷"
     }
   },
   {
@@ -1108,7 +1140,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAREX_Hongik_University_Station_platform.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AREX_Hongik_University_Station_platform.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/AREX_Hongik_University_Station_platform.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "R151trains",
       "license": "CC0",
@@ -1133,7 +1165,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1162,21 +1194,21 @@
     "seasonal_note": "🌸 延南洞櫻花 4月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%EC%97%B0%EB%82%A8%EC%98%A5%ED%83%91%EC%97%90%EC%84%9C_%EB%B3%B4%EC%9D%B4%EB%8A%94_%EC%A0%84%EB%A7%9D_1.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/%EC%97%B0%EB%82%A8%EC%98%A5%ED%83%91%EC%97%90%EC%84%9C_%EB%B3%B4%EC%9D%B4%EB%8A%94_%EC%A0%84%EB%A7%9D_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "hyoyuni",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 773,
-      "original_height": 580,
-      "subject": "延南洞・京義線林蔭道：연남옥탑에서 보이는 전망 1.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_%28near_Hongdae%2C_1%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_%28near_Hongdae%2C_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Christian Bolz (크리스티안 볼츠)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4160,
+      "original_height": 2340,
+      "subject": "延南洞・京義線林蔭道：Gyeonguiseon Forest Trail Park and Ttaeng-ttaeng Street in Seoul (near Hongdae, ",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-22.webp",
-      "bytes": 51790,
+      "bytes": 72672,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1187,7 +1219,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1215,7 +1247,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AA_man_driving_a_motorcycle_loaded_with_newspapers_in_Seoul_South_Korea.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_man_driving_a_motorcycle_loaded_with_newspapers_in_Seoul_South_Korea.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/A_man_driving_a_motorcycle_loaded_with_newspapers_in_Seoul_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Misei sen",
       "license": "CC BY 4.0",
@@ -1240,7 +1272,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "部分攤位建議備韓元現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1270,7 +1302,7 @@
     "seasonal_note": "🍁 梨大校園銀杏 10月下旬–11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A2019-09-15_Ewha_Womans_University.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2019-09-15_Ewha_Womans_University.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2019-09-15_Ewha_Womans_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "LWYang",
       "license": "CC BY 2.0",
@@ -1325,7 +1357,7 @@
     "seasonal_note": "🌸 合井櫻花巷 4月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20260829_%EB%A7%88%ED%8F%AC%EA%B5%AC_%ED%99%8D%EB%8C%80%EB%A1%9C%EB%93%9C5.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20260829_%EB%A7%88%ED%8F%AC%EA%B5%AC_%ED%99%8D%EB%8C%80%EB%A1%9C%EB%93%9C5.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/20260829_%EB%A7%88%ED%8F%AC%EA%B5%AC_%ED%99%8D%EB%8C%80%EB%A1%9C%EB%93%9C5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Striker9498",
       "license": "CC0",
@@ -1350,7 +1382,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1379,21 +1411,21 @@
     "seasonal_note": "🌾 紫芒與粉黛亂子草 10月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGyeongbok_Palace_%EA%B2%BD%EB%B3%B5%EA%B6%81_%283119193250%29.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Gyeongbok_Palace_%EA%B2%BD%EB%B3%B5%EA%B6%81_%283119193250%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Honza Soukup from Czech Republic",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 3039,
-      "original_height": 2014,
-      "subject": "天空公園（區域景觀參考）：Gyeongbok Palace 경복궁 (3119193250).jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jangheung-gun_office.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Jangheung-gun_office.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "hyolee2",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_width": 3264,
+      "original_height": 2448,
+      "subject": "天空公園：Jangheung-gun office.JPG",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-26.webp",
-      "bytes": 17466,
+      "bytes": 46786,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1434,7 +1466,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%EC%84%B1%EC%88%98%EB%8F%99_260523_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EC%84%B1%EC%88%98%EB%8F%99_260523_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/%EC%84%B1%EC%88%98%EB%8F%99_260523_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Aspere",
       "license": "CC0",
@@ -1459,9 +1491,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "地鐵2號線聖水站 3／4 號出口 步 3 分",
+      "closed_best_time": "各店不定休｜平日 11:30 搶快閃店",
+      "budget": "餐飲購物 ₩30,000–80,000",
+      "booking_level": "recommended",
+      "booking_note": "熱門快閃店與餐廳用CatchTable",
+      "must_do_tip": "首爾最潮美妝香氛與快閃店戰區；馬鈴薯排骨湯與鹽麵包排隊避開午間"
     }
   },
   {
@@ -1488,7 +1528,7 @@
     "seasonal_note": "🌸 櫻花4月上旬 🍁 銀杏林11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASika_Deer_-_Seoul_Forest_%281%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sika_Deer_-_Seoul_Forest_%281%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sika_Deer_-_Seoul_Forest_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Drcbrothephotographer",
       "license": "CC BY 4.0",
@@ -1513,7 +1553,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1542,7 +1582,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGeithner_visit_to_Asia%2C_November_4-12%2C_2010_%285216208859%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Geithner_visit_to_Asia%2C_November_4-12%2C_2010_%285216208859%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Geithner_visit_to_Asia%2C_November_4-12%2C_2010_%285216208859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "U.S. Department of the Treasury",
       "license": "Public domain",
@@ -1567,7 +1607,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1596,7 +1636,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20200718_170548stores_and_buildings_in_South_Korea_IMG_4456.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20200718_170548stores_and_buildings_in_South_Korea_IMG_4456.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/20200718_170548stores_and_buildings_in_South_Korea_IMG_4456.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Choi Kwang-mo",
       "license": "CC0",
@@ -1621,7 +1661,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1650,7 +1690,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AU_S_7th_Fleet_Band_Performs_at_Seoul_Children%27s_Grand_Park_%289329962%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:U_S_7th_Fleet_Band_Performs_at_Seoul_Children%27s_Grand_Park_%289329962%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/U_S_7th_Fleet_Band_Performs_at_Seoul_Children%27s_Grand_Park_%289329962%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "U.S. Navy USNF-7F by Petty Officer 1st Class Belen Saldana",
       "license": "Public domain",
@@ -1704,7 +1744,7 @@
     "seasonal_note": "🎄 冬季聖誕遊行 11月–12月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ALotte_World_Scenery.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lotte_World_Scenery.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Lotte_World_Scenery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "한기애",
       "license": "CC BY 4.0",
@@ -1729,7 +1769,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數可刷卡・WOWPASS，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1759,7 +1799,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHappy_New_Year_%2825557794478%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Happy_New_Year_%2825557794478%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Happy_New_Year_%2825557794478%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hwan Hyeok Kim from Gwacheon, Korea Republic of",
       "license": "CC BY 2.0",
@@ -1813,7 +1853,7 @@
     "seasonal_note": "🌸 石村湖櫻花節 4月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AView_of_Seokchon_Lake.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Seokchon_Lake.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/View_of_Seokchon_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Simon Williams-Im",
       "license": "CC BY 2.0",
@@ -1838,7 +1878,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1868,21 +1908,21 @@
     "seasonal_note": "🎄 巨型金色聖誕樹 11月下旬–1月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ACoexmall02.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Coexmall02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Marcopolis at English Wikipedia",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 845,
-      "original_height": 634,
-      "subject": "星空圖書館 COEX Mall：Coexmall02.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teheran-ro_Yeongdong-daero_crossing_7.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Teheran-ro_Yeongdong-daero_crossing_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 6670,
+      "original_height": 4410,
+      "subject": "星空圖書館 COEX Mall：Teheran-ro Yeongdong-daero crossing 7.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-35.webp",
-      "bytes": 51210,
+      "bytes": 56378,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1922,7 +1962,7 @@
     "seasonal_note": "🏮 燃燈會彩色燈海 5月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASouth_Seoul.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:South_Seoul.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/South_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Brücke-Osteuropa",
       "license": "CC0",
@@ -1947,7 +1987,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "部分攤位建議備韓元現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1976,7 +2016,7 @@
     "seasonal_note": "🍁 林蔭銀杏 11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGarosu-gil.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garosu-gil.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Garosu-gil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "sellyourseoul",
       "license": "CC BY 2.0",
@@ -2001,7 +2041,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2031,21 +2071,21 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABukchon_Hanok_Village_03.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Bukchon_Hanok_Village_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bgag",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4914,
-      "original_height": 3276,
-      "subject": "狎鷗亭羅德奧・島山公園（區域景觀參考）：Bukchon Hanok Village 03.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Apgujeong.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Apgujeong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "jgmarcelino",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 3648,
+      "original_height": 2736,
+      "subject": "狎鷗亭羅德奧・島山公園：Apgujeong.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-38.webp",
-      "bytes": 55498,
+      "bytes": 50696,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2086,21 +2126,21 @@
     "seasonal_note": "🎄 室內聖誕村 11月–12月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A1953%EB%85%84_%EC%84%9C%EC%9A%B8_%EC%98%81%EB%9D%BD%EA%B5%90%ED%9A%8C_%EC%A3%BC%EB%B3%80.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/1953%EB%85%84_%EC%84%9C%EC%9A%B8_%EC%98%81%EB%9D%BD%EA%B5%90%ED%9A%8C_%EC%A3%BC%EB%B3%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "한국저작권위원회",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 2953,
-      "original_height": 1951,
-      "subject": "現代百貨 The Hyundai Seoul：1953년 서울 영락교회 주변.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Han_River_and_Yeouido.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Han_River_and_Yeouido.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "© M 93",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+      "original_width": 1204,
+      "original_height": 903,
+      "subject": "現代百貨 The Hyundai Seoul：Han River and Yeouido.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-39.webp",
-      "bytes": 54176,
+      "bytes": 22140,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2111,9 +2151,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數可刷卡・WOWPASS，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "地鐵5／9號線汝矣島站 3出口地下連通",
+      "closed_best_time": "每月休1個週一｜平日 10:30 進館",
+      "budget": "免費｜餐飲購物 ₩20,000+",
+      "booking_level": "recommended",
+      "booking_note": "藍瓶／倫敦貝果開門先抽候位",
+      "must_do_tip": "B2潮牌樓層超好買、5樓室內空中花園必拍；週末結帳與退稅排超久"
     }
   },
   {
@@ -2141,7 +2189,7 @@
     "seasonal_note": "🌸 汝矣島櫻花 4月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20250803_%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4_%EC%97%AC%EC%9D%98%EB%8F%84IFC%EB%AA%B0%28L1%29R%EC%A0%90.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20250803_%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4_%EC%97%AC%EC%9D%98%EB%8F%84IFC%EB%AA%B0%28L1%29R%EC%A0%90.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/20250803_%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4_%EC%97%AC%EC%9D%98%EB%8F%84IFC%EB%AA%B0%28L1%29R%EC%A0%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Striker9498",
       "license": "CC0",
@@ -2195,7 +2243,7 @@
     "seasonal_note": "⛲ 盤浦大橋彩虹噴泉 4月–10月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABanpo_Bridge_Fountain.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Banpo_Bridge_Fountain.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Banpo_Bridge_Fountain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bryan Dorrough",
       "license": "Public domain",
@@ -2248,7 +2296,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AStreet-night-city-crowd-cityscape-bazaar-market-shopping-public-space-metropolis-retail-shopping-mall-urban-area-human-settlement-121760.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Street-night-city-crowd-cityscape-bazaar-market-shopping-public-space-metropolis-retail-shopping-mall-urban-area-human-settlement-121760.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Street-night-city-crowd-cityscape-bazaar-market-shopping-public-space-metropolis-retail-shopping-mall-urban-area-human-settlement-121760.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Unknown authorUnknown author",
       "license": "CC0",
@@ -2302,7 +2350,7 @@
     "seasonal_note": "🌷 鬱金香4月 🍁 楓紅11月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20240115_%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C_%EB%B0%94%EC%9D%B4%ED%82%B9.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20240115_%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C_%EB%B0%94%EC%9D%B4%ED%82%B9.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/20240115_%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C_%EB%B0%94%EC%9D%B4%ED%82%B9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "YellowTurtle9",
       "license": "CC BY 4.0",
@@ -2356,21 +2404,21 @@
     "seasonal_note": "🌸 城牆櫻花 4月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AWomen_photographed_by_Shirley_Dawes_doing_laundry_at_Hwaseong_Fortress%E2%80%99s_Hwahongmun_in_Suwon%2C_South_Korea.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Women_photographed_by_Shirley_Dawes_doing_laundry_at_Hwaseong_Fortress%E2%80%99s_Hwahongmun_in_Suwon%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Shirley Dawes",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 640,
-      "original_height": 472,
-      "subject": "水原華城・行宮洞：Women photographed by Shirley Dawes doing laundry at Hwaseong Fortress’s Hwahongmun in Suwon, South Korea.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hwaseong_Fortress%2C_Suwon%2C_Gyeonggi-do%2C_Republic_of_Korea_%282%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Hwaseong_Fortress%2C_Suwon%2C_Gyeonggi-do%2C_Republic_of_Korea_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Lance Vanlewen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4096,
+      "original_height": 3072,
+      "subject": "水原華城・行宮洞：Hwaseong Fortress, Suwon, Gyeonggi-do, Republic of Korea (2).jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-44.webp",
-      "bytes": 42734,
+      "bytes": 72828,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2381,7 +2429,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2411,7 +2459,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AStarfield_Library_COEX_20240218.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Starfield_Library_COEX_20240218.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Starfield_Library_COEX_20240218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sean Young (@assanges)",
       "license": "CC BY 4.0",
@@ -2465,21 +2513,21 @@
     "seasonal_note": "🍁 銀杏水杉 10月下旬–11月中旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABukchon_Hanok_Village_01.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Bukchon_Hanok_Village_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bgag",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4898,
-      "original_height": 3265,
-      "subject": "南怡島（區域景觀參考）：Bukchon Hanok Village 01.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nami_island_winter.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nami_island_winter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Nami Island",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 1010,
+      "original_height": 1515,
+      "subject": "南怡島：Nami island winter.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-46.webp",
-      "bytes": 58834,
+      "bytes": 42734,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2519,7 +2567,7 @@
     "seasonal_note": "✨ 五色星光庭園展 12月–3月",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMusalla%2C_Seoul%2C_South_Korea_20191210_163833.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Musalla%2C_Seoul%2C_South_Korea_20191210_163833.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Musalla%2C_Seoul%2C_South_Korea_20191210_163833.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ahmed",
       "license": "CC BY 4.0",
@@ -2573,21 +2621,21 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABukchon_Hanok_Village_06.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Bukchon_Hanok_Village_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bgag",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4557,
-      "original_height": 3038,
-      "subject": "小法國村・義大利村（區域景觀參考）：Bukchon Hanok Village 06.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Petite_France_Gapyeong_2016-11-15_19_27_58_30883764212.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Petite_France_Gapyeong_2016-11-15_19_27_58_30883764212.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "陳 中昇",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original_width": 2364,
+      "original_height": 1773,
+      "subject": "小法國村・義大利村：Petite France Gapyeong 2016-11-15 19 27 58 30883764212.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/seoul-48.webp",
-      "bytes": 70400,
+      "bytes": 58354,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2598,7 +2646,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・WOWPASS（多數免備大額現金）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -2627,7 +2675,7 @@
     "seasonal_note": "🍁 溪谷楓紅 10月下旬–11月上旬",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%EA%B2%BD%EC%B6%98%EC%84%A0_%EC%97%B0%EC%84%A0%EC%95%88%EB%82%B4.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EC%B6%98%EC%84%A0_%EC%97%B0%EC%84%A0%EC%95%88%EB%82%B4.png",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/%EA%B2%BD%EC%B6%98%EC%84%A0_%EC%97%B0%EC%84%A0%EC%95%88%EB%82%B4.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "경춘철도주식회사",
       "license": "Public domain",
@@ -2680,7 +2728,7 @@
     "seasonal_note": "",
     "public_pick": true,
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AImjingak_pyunghwanuri.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Imjingak_pyunghwanuri.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Imjingak_pyunghwanuri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "한국문화관광연구원",
       "license": "CC0",

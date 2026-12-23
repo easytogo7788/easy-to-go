@@ -1,7 +1,7 @@
 {
   "entries": {
     "nagoya-01": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_castle_%2853895%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_castle_%2853895%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Nagoya_castle_%2853895%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Syced",
       "license": "CC0",
@@ -24,7 +24,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-02": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya-j%C5%8D_%28Nagoya_Naka-ku%29_Castle_hdsr_S5_0.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya-j%C5%8D_%28Nagoya_Naka-ku%29_Castle_hdsr_S5_0.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nagoya-j%C5%8D_%28Nagoya_Naka-ku%29_Castle_hdsr_S5_0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -47,7 +47,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-03": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%AB%E3%83%95%E3%82%A7%E3%83%89%E3%82%B7%E3%82%A7%E3%83%AB_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%AB%E3%83%95%E3%82%A7%E3%83%89%E3%82%B7%E3%82%A7%E3%83%AB_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/%E3%82%AB%E3%83%95%E3%82%A7%E3%83%89%E3%82%B7%E3%82%A7%E3%83%AB_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "kanesue",
       "license": "CC BY 3.0",
@@ -70,7 +70,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-04": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A0402_MIDLAND_SQUARE_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:0402_MIDLAND_SQUARE_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/0402_MIDLAND_SQUARE_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Roman Suzuki",
       "license": "CC BY 3.0",
@@ -93,21 +93,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-05": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_Station_1886.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Nagoya_Station_1886.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "内閣鐵道局",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 1784,
-      "original_height": 1110,
-      "subject": "名驛地下街（ESCA・Unimall）：Nagoya Station 1886.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ESCA_Shopping_Avenue.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/ESCA_Shopping_Avenue.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ARICA13",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_width": 3264,
+      "original_height": 2448,
+      "subject": "名驛地下街（ESCA・Unimall）：ESCA Shopping Avenue.JPG",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/nagoya-05.webp",
-      "bytes": 26890,
+      "bytes": 33638,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -116,7 +116,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-06": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_20150901091109_%2824192410662%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_20150901091109_%2824192410662%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Nagoya_20150901091109_%2824192410662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "inunami",
       "license": "CC BY 2.0",
@@ -139,21 +139,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-07": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_Castle_aerial_panorama.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Nagoya_Castle_aerial_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "BobTanGo",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 8192,
-      "original_height": 3318,
-      "subject": "則武之森（區域景觀參考）：Nagoya Castle aerial panorama.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Toyota_tecno_museum.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Toyota_tecno_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Bariston",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 6048,
+      "original_height": 4024,
+      "subject": "則武之森：Toyota tecno museum.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/nagoya-07.webp",
-      "bytes": 44868,
+      "bytes": 40460,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -162,7 +162,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-08": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%83%88%E3%83%A8%E3%82%BF%E3%83%86%E3%82%AF%E3%83%8E%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%83%88%E3%83%A8%E3%82%BF%E3%83%86%E3%82%AF%E3%83%8E%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/%E3%83%88%E3%83%A8%E3%82%BF%E3%83%86%E3%82%AF%E3%83%8E%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "alonfloc",
       "license": "CC BY 3.0",
@@ -185,7 +185,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-09": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya-Shikemichi-Sengen-Jinja-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya-Shikemichi-Sengen-Jinja-1.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Nagoya-Shikemichi-Sengen-Jinja-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Evelyn-rose",
       "license": "CC0",
@@ -208,7 +208,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-10": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATokugawa-en_%28Higashi-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tokugawa-en_%28Higashi-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Tokugawa-en_%28Higashi-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -231,7 +231,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-11": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_city_archives_%28Aichi%29_VLux5_hdsr_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_city_archives_%28Aichi%29_VLux5_hdsr_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Nagoya_city_archives_%28Aichi%29_VLux5_hdsr_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -254,7 +254,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-12": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%93%E3%83%AB%E3%83%82%E3%83%B3%E3%82%B0_%28137202253%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%93%E3%83%AB%E3%83%82%E3%83%B3%E3%82%B0_%28137202253%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/%E5%A4%A7%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%93%E3%83%AB%E3%83%82%E3%83%B3%E3%82%B0_%28137202253%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Flowizm ...",
       "license": "CC BY 2.0",
@@ -277,7 +277,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-13": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%C5%8Csu_Kannon_%28Naka-ku%2C_Nagoya%29_VLux5_hdsr_105.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C5%8Csu_Kannon_%28Naka-ku%2C_Nagoya%29_VLux5_hdsr_105.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/%C5%8Csu_Kannon_%28Naka-ku%2C_Nagoya%29_VLux5_hdsr_105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -300,7 +300,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-14": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMega_Kebab_%40_Osu.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mega_Kebab_%40_Osu.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Mega_Kebab_%40_Osu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Emran Kassim",
       "license": "CC BY 2.0",
@@ -323,7 +323,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-15": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_TV_Tower001.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_TV_Tower001.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Nagoya_TV_Tower001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Kansai explorer",
       "license": "CC BY 3.0",
@@ -346,7 +346,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-16": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOasis_21_%28Higashi-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Oasis_21_%28Higashi-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Oasis_21_%28Higashi-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -369,7 +369,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-17": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHisaya-odori-Park-9.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hisaya-odori-Park-9.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Hisaya-odori-Park-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Evelyn-rose",
       "license": "CC0",
@@ -392,7 +392,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-18": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AChubu_Nippon_Building%2C_in_2007.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chubu_Nippon_Building%2C_in_2007.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chubu_Nippon_Building%2C_in_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Lombroso",
       "license": "Public domain",
@@ -415,7 +415,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-19": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_City_Science_Museum_VLux5_hdsr_06.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_City_Science_Museum_VLux5_hdsr_06.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Nagoya_City_Science_Museum_VLux5_hdsr_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -438,7 +438,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-20": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASakae-STA_Platform3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sakae-STA_Platform3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Sakae-STA_Platform3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "MaedaAkihiko",
       "license": "CC0",
@@ -461,7 +461,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-21": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANittai-ji_%28Chikusa-ku%2C_Nagoya%29_VLux5_hdsr_02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nittai-ji_%28Chikusa-ku%2C_Nagoya%29_VLux5_hdsr_02.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Nittai-ji_%28Chikusa-ku%2C_Nagoya%29_VLux5_hdsr_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -484,7 +484,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-22": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A240614_Southern_three-banded_armadillo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:240614_Southern_three-banded_armadillo.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/240614_Southern_three-banded_armadillo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "名古屋太郎",
       "license": "CC BY 4.0",
@@ -507,7 +507,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-23": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAtsuta-jingu_Doyoden.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atsuta-jingu_Doyoden.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Atsuta-jingu_Doyoden.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Saigen Jiro",
       "license": "CC0",
@@ -530,7 +530,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-24": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMT-Jing%C5%AB-mae_Station_Taish%C5%8D_period.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MT-Jing%C5%AB-mae_Station_Taish%C5%8D_period.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/MT-Jing%C5%AB-mae_Station_Taish%C5%8D_period.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "名古屋鉄道",
       "license": "Public domain",
@@ -553,7 +553,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-25": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3APort_of_Nagoya_Public_Aquarium_%28Minato-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Port_of_Nagoya_Public_Aquarium_%28Minato-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Port_of_Nagoya_Public_Aquarium_%28Minato-ku%2C_Nagoya%29_VLux5_hdsr_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -576,7 +576,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-26": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ALEGOLAND_Japan_-_53399847487.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LEGOLAND_Japan_-_53399847487.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/LEGOLAND_Japan_-_53399847487.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "othree",
       "license": "CC BY 2.0",
@@ -599,7 +599,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-27": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASCMaglev_%26_Railway_Museum_-_2026-10_-_051.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SCMaglev_%26_Railway_Museum_-_2026-10_-_051.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/SCMaglev_%26_Railway_Museum_-_2026-10_-_051.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "PanierAvide",
       "license": "CC BY 4.0",
@@ -622,7 +622,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-28": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAichi_Tokoname02n4272.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aichi_Tokoname02n4272.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Aichi_Tokoname02n4272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -645,21 +645,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-29": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_Castle_Baba_240812.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Nagoya_Castle_Baba_240812.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Umako",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 5472,
-      "original_height": 3648,
-      "subject": "FLIGHT OF DREAMS（區域景觀參考）：Nagoya Castle Baba 240812.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ウィキ太郎(WikiTaro)",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original_width": 2048,
+      "original_height": 1536,
+      "subject": "FLIGHT OF DREAMS：Nagoya Station - View from the Main Building in Nagoya Campus of Aichi Universit",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/nagoya-29.webp",
-      "bytes": 90164,
+      "bytes": 68776,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -668,7 +668,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-30": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMeitetsu_Central_Japan_International_Airport_station_%2C_%E5%90%8D%E9%89%84_%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85_-_panoramio_%281%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Meitetsu_Central_Japan_International_Airport_station_%2C_%E5%90%8D%E9%89%84_%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85_-_panoramio_%281%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Meitetsu_Central_Japan_International_Airport_station_%2C_%E5%90%8D%E9%89%84_%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -691,7 +691,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-31": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AToyota_APM_Catbus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Toyota_APM_Catbus.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Toyota_APM_Catbus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "TTTNIS",
       "license": "CC0",
@@ -714,7 +714,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-32": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AInuyama_Castle_%28Inuyama_Aichi%29_VLux5_hdsr_06.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_%28Inuyama_Aichi%29_VLux5_hdsr_06.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Inuyama_Castle_%28Inuyama_Aichi%29_VLux5_hdsr_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -737,7 +737,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-33": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AWakayama_Castle19nt3200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wakayama_Castle19nt3200.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Wakayama_Castle19nt3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -760,21 +760,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-34": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya-j%C5%8D_%28Nagoya_Naka-ku%29_Castle_hdsr_S5_1.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Nagoya-j%C5%8D_%28Nagoya_Naka-ku%29_Castle_hdsr_S5_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 5328,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fushimiinari-taisha%2C_torii-2-1.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Fushimiinari-taisha%2C_torii-2-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Saigen Jiro",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_width": 6016,
       "original_height": 4000,
-      "subject": "三光稻荷神社（區域景觀參考）：Nagoya-jō (Nagoya Naka-ku) Castle hdsr S5 1.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "subject": "三光稻荷神社：Fushimiinari-taisha, torii-2-1.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/nagoya-34.webp",
-      "bytes": 77778,
+      "bytes": 39904,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -783,7 +783,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-35": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMeiji_Mura_20220718_58.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Meiji_Mura_20220718_58.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Meiji_Mura_20220718_58.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "先従隗始",
       "license": "CC0",
@@ -806,7 +806,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-36": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagashima_Spaland.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagashima_Spaland.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Nagashima_Spaland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Emran Kassim",
       "license": "CC BY 2.0",
@@ -829,7 +829,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-37": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagashima_Jazz_Dream_Outlets.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagashima_Jazz_Dream_Outlets.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Nagashima_Jazz_Dream_Outlets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Emran Kassim",
       "license": "CC BY 2.0",
@@ -852,7 +852,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-38": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANabana_no_Sato_%28Winter_Illumination%29%2C_Kuwana%2C_Mie%2C_Japan%2C_%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C%2C_%E4%B8%89%E9%87%8D%2C_%E4%B8%89%E9%87%8D%E7%9C%8C_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nabana_no_Sato_%28Winter_Illumination%29%2C_Kuwana%2C_Mie%2C_Japan%2C_%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C%2C_%E4%B8%89%E9%87%8D%2C_%E4%B8%89%E9%87%8D%E7%9C%8C_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Nabana_no_Sato_%28Winter_Illumination%29%2C_Kuwana%2C_Mie%2C_Japan%2C_%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C%2C_%E4%B8%89%E9%87%8D%2C_%E4%B8%89%E9%87%8D%E7%9C%8C_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "carloshonda",
       "license": "CC BY 3.0",
@@ -875,7 +875,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-39": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AToyota_Automobile_Museum_20210917_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Toyota_Automobile_Museum_20210917_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Toyota_Automobile_Museum_20210917_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "先従隗始",
       "license": "CC0",
@@ -898,7 +898,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-40": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%A6%99%E5%B5%90%E6%B8%93%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%83%E3%83%97_%28%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E8%B6%B3%E5%8A%A9%E7%94%BA%29_-_panoramio_-_gundam2345.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E5%B5%90%E6%B8%93%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%83%E3%83%97_%28%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E8%B6%B3%E5%8A%A9%E7%94%BA%29_-_panoramio_-_gundam2345.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/%E9%A6%99%E5%B5%90%E6%B8%93%E3%83%A9%E3%82%A4%E3%83%88%E3%82%A2%E3%83%83%E3%83%97_%28%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E8%B6%B3%E5%8A%A9%E7%94%BA%29_-_panoramio_-_gundam2345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "gundam2345",
       "license": "CC BY 3.0",
@@ -921,7 +921,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-41": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOkazaki_Castle_-_%E5%B2%A1%E5%B4%8E%E5%9F%8E_-_panoramio_%2816%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Okazaki_Castle_-_%E5%B2%A1%E5%B4%8E%E5%9F%8E_-_panoramio_%2816%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Okazaki_Castle_-_%E5%B2%A1%E5%B4%8E%E5%9F%8E_-_panoramio_%2816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -944,7 +944,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-42": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASanmachi_Takayama06ds3872.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sanmachi_Takayama06ds3872.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Sanmachi_Takayama06ds3872.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -967,7 +967,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-43": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMiyagawa_Asaichi_01.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Miyagawa_Asaichi_01.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Miyagawa_Asaichi_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Abasaa",
       "license": "Public domain",
@@ -990,7 +990,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-44": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOgi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -1013,7 +1013,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-45": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AShinhotaka_ropeway01s3200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shinhotaka_ropeway01s3200.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Shinhotaka_ropeway01s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -1036,7 +1036,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-46": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGero-onsen01s3200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gero-onsen01s3200.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Gero-onsen01s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -1059,21 +1059,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-47": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_Castle_Higashide_Maru_240812.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Nagoya_Castle_Higashide_Maru_240812.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Umako",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 5472,
-      "original_height": 3648,
-      "subject": "郡上八幡（區域景觀參考）：Nagoya Castle Higashide Maru 240812.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hozukyo_Station_seen_from_Sagano_Scenic_Railway_train_2016-08-26.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Hozukyo_Station_seen_from_Sagano_Scenic_Railway_train_2016-08-26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "pang yu liu from Taoyuan, TW",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original_width": 7854,
+      "original_height": 5238,
+      "subject": "郡上八幡：Hozukyo Station seen from Sagano Scenic Railway train 2016-08-26.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/nagoya-47.webp",
-      "bytes": 50420,
+      "bytes": 89018,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1082,7 +1082,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-48": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMagomejuku_%E9%A6%AC%E7%B1%A0%E5%AE%BF_aerial_panorama.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Magomejuku_%E9%A6%AC%E7%B1%A0%E5%AE%BF_aerial_panorama.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Magomejuku_%E9%A6%AC%E7%B1%A0%E5%AE%BF_aerial_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "BobTanGo",
       "license": "CC BY 4.0",
@@ -1105,7 +1105,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-49": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATsumago-juku_%E5%A6%BB%E7%B1%A0%E5%AE%BF_aerial_panorama.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tsumago-juku_%E5%A6%BB%E7%B1%A0%E5%AE%BF_aerial_panorama.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Tsumago-juku_%E5%A6%BB%E7%B1%A0%E5%AE%BF_aerial_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "BobTanGo",
       "license": "CC BY 4.0",
@@ -1128,7 +1128,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "nagoya-50": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AIse_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "雷太",
       "license": "CC BY 2.0",

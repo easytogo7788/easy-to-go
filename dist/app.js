@@ -4,6 +4,7 @@
   const KEY = 'easy-to-go-v1';
   const MAX_IMPORT_BYTES = 1024 * 1024;
   const TAGS = ['美食街區','逛街購物','文青散步','經典景點','夜景・展望台','動漫・遊戲','親子景點','美術館・展覽'];
+  const EDITORIAL_TAG = '__editorial__', BLOGGER_TAG = '__blogger__';
   const BATCH = 10;
   let visibleLimit = 6;
   const messages = {
@@ -25,15 +26,55 @@
     catch { return ''; }
   };
   const fmt = value => value.replace('T',' ');
+  const tripTemplate = $('#tripSettingsTemplate');
+  if (tripTemplate && !$('#tripSettings')) {
+    $('#tripSettingsMount')?.append(tripTemplate.content.cloneNode(true));
+    tripTemplate.remove();
+  }
   const form = $('#tripForm');
-  let mainTag = '', secondaryTag = '', searchQuery = '', areaFilter = '', accessFilter = '', practicalFilter = '';
+  let mainTag = EDITORIAL_TAG, secondaryTag = '', searchQuery = '', areaFilter = '', accessFilter = '', practicalFilter = '';
   const TOOLBOX_KEY = 'etg_toolbox_v1';
   const PRETRIP_KEY = 'etg_pretrip_v1';
   let activeToolTab = 'tax';
   let toolboxState = null;
+  let mustBuyData = null, mustBuyCountry = 'JP', mustBuyCat = '', mustBuyQuery = '';
   let pretripData = null, pretripTab = 'checklist', pretripCountry = 'ALL', pretripSeason = 'winter', pretripChecked = new Set(), pbMah = 20000, pbVolt = 3.7;
   let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
-  let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set();
+  let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set(), homepageP0 = null;
+  let hadStoredTrip = false, returnEditTracked = false, firstManualPickTracked = false;
+  function trackEvent(name) {
+    if (typeof window.umami?.track === 'function') window.umami.track(name);
+  }
+  function markTripEdited() {
+    if (hadStoredTrip && !returnEditTracked) {
+      trackEvent('return_edit');
+      returnEditTracked = true;
+    }
+  }
+  function initUmami() {
+    const cfg = globalThis.SiteConfig || {};
+    if (!String(cfg.umamiWebsiteId || '').trim() || !T.isHttpUrl(String(cfg.umamiScriptUrl || ''))) return;
+    if (document.querySelector('script[data-easy-to-go-umami]')) return;
+    const script = document.createElement('script');
+    script.defer = true;
+    script.src = String(cfg.umamiScriptUrl).trim();
+    script.dataset.websiteId = String(cfg.umamiWebsiteId).trim();
+    script.dataset.easyToGoUmami = 'true';
+    document.head.append(script);
+  }
+  function feedbackUrl(place = '') {
+    const cfg = globalThis.SiteConfig || {};
+    const raw = String(cfg.feedbackFormUrl || '').trim();
+    const repo = T.isHttpUrl(cfg.repoUrl) ? cfg.repoUrl.trim().replace(/\/+$/, '') : '';
+    const base = T.isHttpUrl(raw) ? raw : (repo ? `${repo}/issues/new/choose` : '');
+    if (!base) return '';
+    try {
+      const url = new URL(base, location.href);
+      url.searchParams.set('page', `${location.pathname}${location.hash}`);
+      if (place) url.searchParams.set('place', place);
+      return url.href;
+    } catch { return base; }
+  }
 
   function toast(text) {
     $('#toast').textContent = text;
@@ -135,9 +176,9 @@
         button.setAttribute('aria-pressed', String(button.dataset.practical === practicalFilter));
       }
     }
-    $('#resetFilters').hidden = !(mainTag || searchQuery || areaFilter || accessFilter || practicalFilter);
+    $('#resetFilters').hidden = !(TAGS.includes(mainTag) || searchQuery || areaFilter || accessFilter || practicalFilter);
     const select = $('#secondaryTag');
-    select.disabled = !mainTag;
+    select.disabled = !TAGS.includes(mainTag);
     for (const option of select.options) option.disabled = Boolean(mainTag && option.value === mainTag);
     select.value = secondaryTag;
     $('#areaFilter').value = areaFilter;
@@ -149,6 +190,12 @@
     if (count) count.textContent = activeCount ? `（已選 ${activeCount}）` : '';
     const more = $('#moreFilters');
     if (more) more.open = matchMedia('(min-width: 34rem)').matches || activeCount > 0;
+    const rankToggle = $('[data-ranking-sort]');
+    if (rankToggle) {
+      rankToggle.hidden = !TAGS.includes(mainTag);
+      rankToggle.setAttribute('aria-pressed', String(rankingSort === 'popularity'));
+      rankToggle.textContent = rankingSort === 'popularity' ? '改回編輯排序 ↕' : '按博主熱度排序 ↕';
+    }
   }
   function matchesPractical(p) {
     if (!practicalFilter) return true;
@@ -161,14 +208,20 @@
     return true;
   }
   function matchingPlaces() {
-    const found = T.rankPlaces(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter)
+    const topic = TAGS.includes(mainTag) ? mainTag : '';
+    const order = mainTag === EDITORIAL_TAG ? featured() : (ranked()[topic] || featured());
+    const found = T.rankPlaces(currentPlaces(),topic,secondaryTag,order,searchQuery,areaFilter)
       .filter(p => (!accessFilter || p.access_mode === accessFilter) && matchesPractical(p));
-    return rankingSort === 'popularity' ? found.slice().sort((a,b) => (bloggerRanking[b.id]?.score || 0) - (bloggerRanking[a.id]?.score || 0)) : found;
+    return (mainTag === BLOGGER_TAG || rankingSort === 'popularity') ? found.slice().sort((a,b) => (bloggerRanking[b.id]?.score || 0) - (bloggerRanking[a.id]?.score || 0)) : found;
   }
   function popularityBadge(place) {
     const rank = bloggerRanking[place.id];
-    if (rank?.recent_bloggers >= 3) return `<p class="popularity-badge hot">🔥 近一年 ${rank.recent_bloggers} 位台灣部落客提及</p>`;
-    if (rank?.total_bloggers >= 3) return `<p class="popularity-badge">📌 ${rank.total_bloggers} 位台灣部落客收錄推薦</p>`;
+    const total = Number(rank?.total_bloggers || rank?.unique_bloggers || 0);
+    const recent = Number(rank?.recent_bloggers || 0);
+    const date = String(rankingMeta.synced_at || '').slice(0,10);
+    const suffix = date ? `（同步 ${esc(date)}）` : '';
+    if (recent > 0 && recent !== total) return `<p class="popularity-badge hot">🔥 近一年 ${recent} 位台灣部落客推薦（累計 ${total} 位）${suffix}</p>`;
+    if (total >= 3) return `<p class="popularity-badge">📌 ${total} 位台灣部落客收錄推薦${suffix}</p>`;
     return '<p class="popularity-badge niche">✨ 小眾口袋推薦</p>';
   }
   function bloggerSources(place) {
@@ -184,7 +237,7 @@
     line.hidden = false;
   }
   function renderRoutes() {
-    const active = Boolean(browseCity) && !(mainTag || searchQuery || areaFilter);
+    const active = Boolean(browseCity) && !((TAGS.includes(mainTag)) || searchQuery || areaFilter);
     const section = $('#routesSection');
     section.hidden = !active;
     if (!active) return;
@@ -206,17 +259,22 @@
     if (!browseCity) {
       $('#resultTitle').textContent = '先選一個目的地城市';
       $('#resultCount').textContent = '尚未選擇';
-      $('#cards').innerHTML = '<div class="postcard-empty" style="grid-column:1 / -1">✈︎ 點選上方任一城市（日本或首爾），就能立刻查看該城市的精選路線與景點。</div>';
+      $('#cards').innerHTML = '<div class="postcard-empty" style="grid-column:1 / -1">✈︎ 請從上方選擇一座日韓城市。</div>';
       $('#showMore').hidden = true;
       return;
     }
     const found = matchingPlaces();
-    const dining = T.nearbyDiningMatches(currentPlaces(),mainTag,secondaryTag,ranked()[mainTag] || featured(),searchQuery,areaFilter);
+    const topic = TAGS.includes(mainTag) ? mainTag : '';
+    const dining = T.nearbyDiningMatches(currentPlaces(),topic,secondaryTag,ranked()[topic] || featured(),searchQuery,areaFilter);
     const otherCity = cities.find(city => city.name_zh_hant !== browseCity && loadedCities.has(city.id))?.name_zh_hant || '';
-    const other = otherCity ? T.rankPlaces(places.filter(p=>p.city===otherCity),mainTag,secondaryTag,(cityInfo(otherCity).ranked_by_tag || {})[mainTag] || cityInfo(otherCity).featured_ids || [],searchQuery,'') : [];
+    const other = otherCity ? T.rankPlaces(places.filter(p=>p.city===otherCity),topic,secondaryTag,(cityInfo(otherCity).ranked_by_tag || {})[topic] || cityInfo(otherCity).featured_ids || [],searchQuery,'') : [];
     const visible = Math.min(visibleLimit,found.length);
     const more = $('#showMore');
-    const heading = mainTag
+    const heading = mainTag === EDITORIAL_TAG
+      ? `${browseCity}編輯精選`
+      : mainTag === BLOGGER_TAG
+        ? `${browseCity}台灣博主熱推`
+      : mainTag
       ? `${mainTag}｜${ranked()[mainTag]?.length ? 'Top 10 編輯推薦' : '全部地點'}`
       : (searchQuery || areaFilter)
         ? `${areaFilter ? `${areaFilter}｜` : ''}搜尋結果`
@@ -238,19 +296,29 @@
         : '';
       return `${badges.length ? `<div class="practical-badges">${badges.join('')}</div>` : ''}${phoneBtn}`;
     };
+    const renderMicroHtml = p => {
+      const micro = p.micro;
+      if (!micro) return '';
+      const booking = {free:'🟢 免預約',recommended:'🟡 建議訂位',must_book:'🔴 必搶票'}[micro.booking_level] || '';
+      return `<div class="micro-decisions">${micro.station_exit ? `<span>🚇 ${esc(micro.station_exit)}</span>` : ''}${micro.closed_best_time ? `<span>🕒 ${esc(micro.closed_best_time)}</span>` : ''}${micro.budget ? `<span>💴 ${esc(micro.budget)}</span>` : ''}${booking ? `<span class="booking-badge ${esc(micro.booking_level)}">${booking}${micro.booking_note ? ` · ${esc(micro.booking_note)}` : ''}</span>` : ''}${micro.must_do_tip ? `<p>💡 ${esc(micro.must_do_tip)}</p>` : ''}</div>`;
+    };
+    const photoLink = p => (p.image?.kind === 'mood' || (p.tags || []).includes('美食街區'))
+      ? external(T.search(p.map_query || `${p.name_zh_hant} ${p.city}`, mapProvider(p.city)), '📸 看實拍', 'button quiet photo-proof-link') : '';
     const cards = found.slice(start,visible).map(p => `<article class="card" data-place="${p.id}">
-      <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='real' ? '地點實景' : '示意圖'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle${state.saved.includes(p.id) ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
+      <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='mood' ? '氛圍示意' : '地點實景'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle${state.saved.includes(p.id) ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
       ${p.image?.pending_reason ? '<p class="fine">待補真實圖</p>' : ''}
       <div class="card-body"><p class="card-place">${esc(p.area)}</p><h4 tabindex="-1">${esc(p.name_zh_hant)}</h4><p>${esc(p.reason)}</p>
       <div class="tags">${(p.tags || []).map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div></div>
       ${popularityBadge(p)}
       ${renderPracticalHtml(p)}
+      ${renderMicroHtml(p)}
       ${p.seasonal_note ? `<p class="seasonal-badge">${esc(p.seasonal_note)}</p>` : ''}
       <p class="fine">建議停留 ${p.stay_minutes} 分鐘</p>
       ${cityInfo(p.city).show_access_badge && p.access_mode ? (()=>{ const note = p.access_mode==='driving' ? (p.access_note || '').replace(/^建議自駕(?:前往)?[，、\s]*/, '') : (p.access_note || ''); return `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${note ? ` · ${esc(note)}` : ''}</p>`; })() : ''}
-      <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.practical?.payment_note ? `<br>付款：${esc(p.practical.payment_note)}` : ''}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}</p>
+      <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.practical?.payment_note ? `<br>付款：${esc(p.practical.payment_note)}` : ''}${p.practical?.weather_note ? `<br>天候：${esc(p.practical.weather_note)}` : ''}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}${(p.practical?.payment_note || p.practical?.accessible !== undefined) ? `<br><span class="fine">核驗日期：2026-12 · ${external(p.official_url || (cityInfo(p.city).country_code === 'KR' ? 'https://english.visitkorea.or.kr/' : 'https://www.japan.travel/en/plan/'), '官方旅遊／場館資訊 ↗', 'text-link')}</span>` : ''}</p>
+      ${photoLink(p)}
       <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
-        <div class="source-links">${mapProvider(p.city)==='naver' ? external(T.search(p.map_query,'naver'),'在 Naver Map 查看') : ''}${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}</div></details>
+        <div class="source-links">${mapProvider(p.city)==='naver' ? external(T.search(p.map_query,'naver'),'在 Naver Map 查看') : ''}${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}${feedbackUrl(p.id) ? external(feedbackUrl(p.id), '💬 資料有誤／哪裡不好用？', 'text-link') : ''}</div></details>
       <div class="card-add"><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
       </article>`).join('');
     const diningHtml = !append && dining.length ? `<section class="nearby-dining"><h4>附近用餐建議</h4><p class="fine">這些是景點附近的用餐提示，不是餐廳清單。</p>${dining.slice(0,BATCH).map(p=>`<p><strong>${esc(p.name_zh_hant)}</strong>：${esc(p.dining_hint || '')}</p>`).join('')}</section>` : '';
@@ -261,7 +329,7 @@
     if (append) list.children[start]?.querySelector('h4')?.focus({preventScroll:true});
   }
   function filterChanged() {
-    visibleLimit = (mainTag || searchQuery || areaFilter || practicalFilter) ? BATCH : featured().length;
+    visibleLimit = (TAGS.includes(mainTag) || mainTag === BLOGGER_TAG || searchQuery || areaFilter || practicalFilter) ? BATCH : featured().length;
     renderFilters(); renderCards();
   }
   function renderFlight(flights) {
@@ -300,13 +368,15 @@
   function renderSchedule(items, flights) {
     const areaCount = T.countAreas(items,byId);
     const warning = $('#areaWarning');
-    warning.hidden = areaCount <= 2;
-    warning.textContent = areaCount > 2 ? `今天跨了 ${areaCount} 個區域，可能較趕` : '';
+    const areas = items.filter(item => !T.isMeal(item) && !T.isCustom(item)).map(item => byId.get(item.id)?.planning_area).filter(Boolean);
+    const backtrack = areas.find((area, index) => index > 1 && area === areas[index - 2] && area !== areas[index - 1]);
+    warning.hidden = !(backtrack || areaCount > 2);
+    warning.textContent = backtrack ? `⚠️ 偵測到跨區折返（例：${areas.join(' → ')}），建議把同區景點排在一起` : areaCount > 2 ? `今天跨了 ${areaCount} 個區域，可能較趕` : '';
     const transition = state.day>0 && currentCity()!==T.dayCity(state.trip,state.day-1);
     const schedule = T.daySchedule(items,flights,{transferArrival:transition ? state.trip.transferArrival : ''});
     const {start,suggestions} = schedule;
     const arrival = flights.some(f=>f.type==='arrival' && f.clearance);
-    $('#scheduleEstimate').textContent = transition && !state.trip.transferArrival ? '交通待確認：城市移動日尚未設定抵達時間；以下僅作粗略估算。' : `粗略時段：從${arrival?'預計出關時間 ':''}${clockLabel(start)} 起算，只加總地點停留與已加入的用餐時間，不含交通、排隊與候位。`;
+    $('#scheduleEstimate').textContent = transition && !state.trip.transferArrival ? '交通待確認：城市移動日尚未設定抵達時間；以下為粗略節奏參考（不含交通與排隊）。' : `粗略節奏參考：從${arrival?'預計出關時間 ':''}${clockLabel(start)} 起算，只加總地點停留與已加入的用餐時間，不含交通與排隊。`;
     if (schedule.conflicts?.length) $('#areaWarning').textContent=`固定時間衝突：${schedule.conflicts.map(c=>`${c.name || '行程'}晚 ${c.lateBy} 分`).join('；')}`;
     const cityNow = currentCity(), providerNow = mapProvider(cityNow), mLabelNow = mapLabel(cityNow);
     const late = T.lateReturn(items,byId,T.cityHotel(state.trip,cityNow),suggestions.some(s=>s.kind==='night'),providerNow,cityInfo(cityNow).hotel_areas);
@@ -366,8 +436,8 @@
     const passEl = $('#heroPass');
     if (!passEl) return;
     const c = cityName ? cityByName.get(cityName) : null;
-    const isKr = c?.country_code === 'KR';
-    const flag = isKr ? '🇰🇷' : '🇯🇵';
+    const cc = c?.country_code || 'JP';
+    const flag = cc === 'KR' ? '🇰🇷' : '🇯🇵';
     const codes = (c?.airports || []).map(a => a.code);
     const mainCode = codes[0] || c?.id?.toUpperCase().slice(0, 3) || '???';
     const altCodes = codes.length > 1 ? ` · 或 ${codes.slice(1).join('/')}` : '';
@@ -375,7 +445,7 @@
     const postmarkYm = `${now.getFullYear()} · ${String(now.getMonth() + 1).padStart(2, '0')}`;
     const seasonText = c?.seasonal_picks?.[currentSeasonKey()] || '四季皆宜';
     const spotLabel = c?.hero_spot || c?.name_zh_hant || '';
-    passEl.className = `bp-pass ${c ? (isKr ? 'kr' : 'jp') : 'empty'}`;
+    passEl.className = `bp-pass ${c ? (cc === 'KR' ? 'kr' : 'jp') : 'empty'}`;
     passEl.innerHTML = `
       <div class="bp-main">
         <div class="bp-top"><span>BOARDING PASS · 登機證</span><b>${c ? `${flag} ${esc(c.country_zh_hant || '日本')}` : '目的地未定'}</b></div>
@@ -406,9 +476,9 @@
     if (!rail) return;
     const c = cityName ? cityByName.get(cityName) : null;
     if (!c) {
-      if (titleEl) titleEl.textContent = '目的地明信片';
+      if (titleEl) titleEl.textContent = '城市明信片・先逛氛圍';
       if (hintEl) hintEl.textContent = '選好目的地後，這裡會出現該城市的明信片。';
-      rail.innerHTML = '<div class="postcard-empty">✈︎ 先在上面選一個目的地</div>';
+      rail.innerHTML = '<div class="postcard-empty">✈︎ 選一座日韓城市，先逛它的旅行氛圍</div>';
       return;
     }
     const cityPlaces = places.filter(p => p.city === c.name_zh_hant && p.image?.url);
@@ -428,6 +498,35 @@
     }).join('') + `<button type="button" class="postcard more" data-more-city="${esc(c.name_zh_hant)}" style="animation-delay:${picks.length * 55}ms"><span><b>→</b><br>看更多${esc(c.name_zh_hant)}地點</span></button>`;
     rail.scrollTo({ left: 0 });
   }
+  function renderStarterTemplates() {
+    const box = $('#starterTemplates');
+    const templates = homepageP0?.starter_templates || [];
+    if (!box) return;
+    box.innerHTML = templates.length ? `<span class="starter-label">⚡ 新手 1 秒載入範本</span>${templates.map(t => `<button type="button" class="button quiet" data-starter-template="${esc(t.id)}" title="${esc(t.tagline || '')}">${esc(t.badge)}</button>`).join('')}` : '';
+  }
+  async function applyStarterTemplate(templateId) {
+    const template = (homepageP0?.starter_templates || []).find(item => item.id === templateId);
+    if (!template || !cityByName.has(template.city) || !Array.isArray(template.days)) return;
+    await loadCity(template.city_id);
+    const days = template.days.map(day => day.filter(id => byId.has(id)).map(id => ({id, mins: byId.get(id).stay_minutes})));
+    if (!days.length || days.some(day => !day.length)) return toast('範本資料尚未完整載入，請稍後再試。');
+    state.trip = {...state.trip, start:'', end:'', cityPlan:[{city:template.city, days:days.length}]};
+    state.days = days;
+    state.day = 0;
+    heroChosenCity = template.city;
+    browseCity = template.city;
+    shownCity = template.city;
+    areaFilter = ''; secondaryTag = ''; searchQuery = ''; practicalFilter = '';
+    syncFormFromState();
+    markTripEdited(); trackEvent('trip_start_template');
+    commit(`已載入「${template.badge}」${days.length} 日行程！`);
+    renderBoardingPass(template.city, true);
+    renderHeroPostcards(template.city);
+    renderPlan();
+    renderSeasonalRadar();
+    filterChanged();
+    $('#planner')?.scrollIntoView({behavior:'smooth', block:'start'});
+  }
   function syncBrowseCityUI() {
     for (const button of document.querySelectorAll('#citySwitcher [data-browse-city]')) {
       const active = button.dataset.browseCity === browseCity;
@@ -442,13 +541,9 @@
     }
     const heroCta = $('#heroCta');
     if (heroCta) {
-      if (heroChosenCity) {
-        heroCta.textContent = `開始排 ${heroChosenCity} 行程 →`;
-        heroCta.removeAttribute('aria-disabled');
-      } else {
-        heroCta.textContent = '先選一個目的地';
-        heroCta.setAttribute('aria-disabled', 'true');
-      }
+      heroCta.textContent = '⚡ 套用精選行程';
+      heroCta.href = '#routesSection';
+      heroCta.removeAttribute('aria-disabled');
     }
     const note = $('#browseCityNote');
     if (note && state) {
@@ -785,12 +880,13 @@
       feedback('已清除日期與航班資訊；城市天數與行程內容會保留。');
       syncFormFromState(); updateTripPreview(); renderPlan();
     });
-    $('#filters').innerHTML = TAGS.map(tag => `<button type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`).join('');
+    $('#filters').innerHTML = [`<button type="button" data-tag="${EDITORIAL_TAG}" aria-pressed="true">✨ 編輯精選</button>`, `<button type="button" data-tag="${BLOGGER_TAG}" aria-pressed="false">🔥 台灣博主熱推</button>`, ...TAGS.map(tag => `<button type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`)].join('');
     $('#filters').addEventListener('click', event => {
       const tag = event.target.closest('[data-tag]')?.dataset.tag;
-      if (!TAGS.includes(tag)) return;
-      mainTag = mainTag === tag ? '' : tag;
-      if (!mainTag || mainTag === secondaryTag) secondaryTag = '';
+      if (![EDITORIAL_TAG, BLOGGER_TAG, ...TAGS].includes(tag)) return;
+      mainTag = tag;
+      if (!TAGS.includes(mainTag) || mainTag === secondaryTag) secondaryTag = '';
+      rankingSort = mainTag === BLOGGER_TAG ? 'popularity' : 'editorial';
       filterChanged();
     });
     $('#secondaryTag').insertAdjacentHTML('beforeend', TAGS.map(tag => `<option value="${esc(tag)}">${esc(tag)}</option>`).join(''));
@@ -833,13 +929,14 @@
         toast(`請手動複製：${text}`);
       }
     });
-    $('#resetFilters').addEventListener('click', () => { mainTag = ''; secondaryTag = ''; searchQuery = ''; areaFilter = ''; accessFilter = ''; practicalFilter = ''; filterChanged(); $('#filters button').focus(); });
-    document.querySelector('.sort-toggle').addEventListener('click', event => {
+    $('#resetFilters').addEventListener('click', () => { mainTag = EDITORIAL_TAG; secondaryTag = ''; searchQuery = ''; areaFilter = ''; accessFilter = ''; practicalFilter = ''; rankingSort = 'editorial'; filterChanged(); $('#filters button').focus(); });
+    document.querySelector('[data-ranking-sort]')?.addEventListener('click', event => {
       const mode = event.target.closest('[data-ranking-sort]')?.dataset.rankingSort;
-      if (!['editorial','popularity'].includes(mode)) return;
-      rankingSort = mode;
-      for (const button of document.querySelectorAll('[data-ranking-sort]')) button.setAttribute('aria-pressed', String(button.dataset.rankingSort === mode));
-      visibleLimit = (mainTag || searchQuery || areaFilter) ? BATCH : featured().length;
+      if (mode !== 'popularity') return;
+      rankingSort = rankingSort === 'popularity' ? 'editorial' : 'popularity';
+      event.currentTarget.setAttribute('aria-pressed', String(rankingSort === 'popularity'));
+      event.currentTarget.textContent = rankingSort === 'popularity' ? '改回編輯排序 ↕' : '按博主熱度排序 ↕';
+      visibleLimit = (TAGS.includes(mainTag) || searchQuery || areaFilter) ? BATCH : featured().length;
       renderCards();
     });
     $('#showMore').addEventListener('click', () => { visibleLimit += BATCH; renderCards(true); });
@@ -865,7 +962,10 @@
         $('#addConflict').innerHTML=`<p><strong>回程航班衝突</strong>：第 ${target+1} 天有 12:00 前航班，${esc(p.name_zh_hant)}約需 ${p.stay_minutes} 分鐘。</p><div class="plan-actions"><button class="button quiet" data-conflict-save="${p.id}">先收藏</button><button class="button quiet" data-conflict-other="${p.id}">改排其他天</button><button class="button primary" data-conflict-add="${p.id}" data-conflict-day="${target}">仍加入這一天</button></div>`;
         showPrompt($('#addConflict')); return;
       }
-      state.days[target].push({id:p.id,mins:p.stay_minutes}); commit(`已加入第 ${target+1} 天。`); renderPlan();
+      state.days[target].push({id:p.id,mins:p.stay_minutes});
+      markTripEdited();
+      if (!firstManualPickTracked) { trackEvent('trip_start_pick'); firstManualPickTracked = true; }
+      commit(`已加入第 ${target+1} 天。`); renderPlan();
     };
     const showCityMismatch = p => {
       const target=state.day, targets=state.days.map((_,i)=>i).filter(i=>T.canPlaceOnDay(p,state.trip,i));
@@ -877,13 +977,22 @@
     const requestPlaceAdd = p => T.canPlaceOnDay(p,state.trip,state.day) ? addPlace(p,state.day) : showCityMismatch(p);
     const addRoute = (route,target,force=false) => {
       if (!route || route.city !== T.dayCity(state.trip,target)) return;
-      const pending = route.stop_ids.map(id=>byId.get(id)).filter(p=>p?.public_pick && !state.days[target].some(item=>item.id===p.id));
+      const routeStops = route.stop_ids.map(id=>byId.get(id)).filter(p=>p?.public_pick).map(p=>({id:p.id,mins:p.stay_minutes,name:p.name_zh_hant}));
+      const presentIds = new Set(state.days[target].map(item=>item.id));
+      const matched = routeStops.filter(stop=>presentIds.has(stop.id));
+      const pending = routeStops.filter(stop=>!presentIds.has(stop.id));
       if (!pending.length) return toast('這條路線的地點已都在這一天。');
+      if (!force && matched.length) {
+        const allNames = routeStops.map(stop=>stop.name).join(' → ');
+        $('#addConflict').innerHTML=`<p>當天已有「${esc(matched.map(stop=>stop.name).join('、'))}」，要按精選路線順路重排（${esc(allNames)}），還是保留原本順序、只把剩餘地點加在後面？</p><div class="plan-actions"><button class="button primary" data-route-merge="reorder" data-route-id="${esc(route.id)}" data-route-day="${target}">✨ 按精選路線順路重排</button><button class="button quiet" data-route-merge="append" data-route-id="${esc(route.id)}" data-route-day="${target}">保留原順序，只補剩餘地點</button></div>`;
+        showPrompt($('#addConflict')); return;
+      }
       if (!force && T.dayWarnings(T.flightForDay(state.trip,target),0).includes('early-departure')) {
         $('#addConflict').innerHTML=`<p><strong>回程航班衝突</strong>：第 ${target+1} 天有 12:00 前航班；這條路線有 ${pending.length} 個待加入地點。</p><div class="plan-actions"><button class="button quiet" data-conflict-route-save="${esc(route.id)}">先收藏整條路線</button><button class="button quiet" data-conflict-route-other="${esc(route.id)}">改排其他天</button><button class="button primary" data-conflict-route-add="${esc(route.id)}" data-conflict-day="${target}">仍整條加入</button></div>`;
         showPrompt($('#addConflict')); return;
       }
-      state.days[target].push(...pending.map(p=>({id:p.id,mins:p.stay_minutes})));
+      state.days[target].push(...pending.map(p=>({id:p.id,mins:p.mins})));
+      markTripEdited(); trackEvent('trip_start_template');
       commit(`已將「${route.title}」的 ${pending.length} 個地點加入第 ${target+1} 天。`); renderPlan();
     };
     const showRouteMismatch = route => {
@@ -946,13 +1055,6 @@
       if (!city) return;
       await setBrowseCity(city, {selectHero: true});
     });
-    $('#heroCta')?.addEventListener('click', e => {
-      if ($('#heroCta').getAttribute('aria-disabled') === 'true') {
-        e.preventDefault();
-        const picker = $('#heroStamps');
-        if (picker) { picker.classList.remove('is-hint'); void picker.offsetWidth; picker.classList.add('is-hint'); }
-      }
-    });
     $('#heroPostcards')?.addEventListener('click', e => {
       const save = e.target.closest('[data-save]')?.dataset.save;
       if (save) {
@@ -965,10 +1067,28 @@
         $('#explore')?.scrollIntoView({behavior:'smooth', block:'start'});
       }
     });
+    $('#starterTemplates')?.addEventListener('click', e => {
+      const id = e.target.closest('[data-starter-template]')?.dataset.starterTemplate;
+      if (id) applyStarterTemplate(id);
+    });
     $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave || e.target.closest('[data-saved-add]')?.dataset.savedAdd; if(!id)return; if(e.target.closest('[data-unsave]')){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} else requestPlaceAdd(byId.get(id)); });
     $('#routeCards').addEventListener('click', e => { const id=e.target.closest('[data-route-save]')?.dataset.routeSave || e.target.closest('[data-route-add]')?.dataset.routeAdd; const route=routes.find(item=>item.id===id); if(!route)return; if(e.target.closest('[data-route-save]')) savePlaces(route.stop_ids); else if(route.city===currentCity()) addRoute(route,state.day); else showRouteMismatch(route); });
     $('#cityMismatch').addEventListener('click',e=>{ const routeId=e.target.closest('[data-city-route-add]')?.dataset.cityRouteAdd || e.target.closest('[data-city-route-new-day]')?.dataset.cityRouteNewDay || e.target.closest('[data-city-route-save]')?.dataset.cityRouteSave; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-city-route-save]')) {$('#cityMismatch').hidden=true; return savePlaces(route.stop_ids);} let day=Number(e.target.closest('[data-city-route-add]')?.dataset.cityDay); if(e.target.closest('[data-city-route-new-day]')) day=addCityDay(route.city); if(day>=0){$('#cityMismatch').hidden=true; state.day=day; browseCity=currentCity(); addRoute(route,day);} return;} const newDayId=e.target.closest('[data-city-new-day]')?.dataset.cityNewDay; if(newDayId){const p=byId.get(newDayId); const idx=addCityDay(p?.city || browseCity); if(idx>=0){$('#cityMismatch').hidden=true; state.day=idx; browseCity=currentCity(); addPlace(p,idx,true);} return;} const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; $('#cityMismatch').hidden=true; savePlaces([saved],'已加入收藏。');} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
-    $('#addConflict').addEventListener('click',e=>{const routeId=e.target.closest('[data-conflict-route-save]')?.dataset.conflictRouteSave || e.target.closest('[data-conflict-route-other]')?.dataset.conflictRouteOther || e.target.closest('[data-conflict-route-add]')?.dataset.conflictRouteAdd; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-conflict-route-save]')) savePlaces(route.stop_ids); else if(e.target.closest('[data-conflict-route-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.dayCity(state.trip,i)===route.city); if(day>=0)addRoute(route,day,true); else savePlaces(route.stop_ids,'尚未有其他同城市天數，已收藏整條路線。');} else addRoute(route,Number(e.target.closest('[data-conflict-route-add]').dataset.conflictDay),true); $('#addConflict').hidden=true; return;} const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){savePlaces([id],'已加入收藏。');} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else savePlaces([id],'尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true;});
+    $('#addConflict').addEventListener('click', e => {
+      const merge = e.target.closest('[data-route-merge]');
+      if (!merge) return;
+      const route = routes.find(item => item.id === merge.dataset.routeId);
+      const day = Number(merge.dataset.routeDay);
+      if (route && Number.isInteger(day)) {
+        const stops = route.stop_ids.map(id => byId.get(id)).filter(p => p?.public_pick).map(p => ({id:p.id, mins:p.stay_minutes}));
+        state.days[day] = T.mergeRouteStops(state.days[day], stops, merge.dataset.routeMerge);
+        markTripEdited(); trackEvent('trip_start_template');
+        commit(`已依「${route.title}」${merge.dataset.routeMerge === 'reorder' ? '順路重排' : '補上剩餘地點'}。`);
+        renderPlan();
+      }
+      $('#addConflict').hidden = true;
+    });
+    $('#addConflict').addEventListener('click',e=>{const routeId=e.target.closest('[data-conflict-route-save]')?.dataset.conflictRouteSave || e.target.closest('[data-conflict-route-other]')?.dataset.conflictRouteOther || e.target.closest('[data-conflict-route-add]')?.dataset.conflictRouteAdd; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-conflict-route-save]')) savePlaces(route.stop_ids); else if(e.target.closest('[data-conflict-route-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.dayCity(state.trip,i)===route.city); if(day>=0)addRoute(route,day,true); else savePlaces(route.stop_ids,'尚未有其他同城市天數，已收藏整條路線。');} else addRoute(route,Number(e.target.closest('[data-conflict-route-add]').dataset.conflictDay),true); $('#addConflict').hidden=true; return;} const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){savePlaces([id],'已加入收藏。');} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else savePlaces([id],'尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true; return;});
     $('#days').addEventListener('click', event => {
       const button = event.target.closest('[data-day]');
       if (!button) return;
@@ -999,6 +1119,7 @@
         mins
       };
       state.days[state.day].push(stop);
+      markTripEdited();
       event.target.reset();
       $('#customMins').value = '60';
       commit(`已將「${stop.name}」加入第 ${state.day+1} 天。`);
@@ -1010,11 +1131,13 @@
       const token = T.encodeShare(state,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked});
       if (token.length > T.MAX_SHARE_LEN) return toast('這份行程內容太長，超過分享連結上限，請改用「匯出 JSON 備份」傳給旅伴。');
       const shareUrl = `${baseUrl}#share=${token}`;
+      trackEvent('share_link');
       copyText(shareUrl, '已複製分享連結！傳給手機或旅伴即可開啟。');
       showTipAfterShare();
     });
     $('#copyText').addEventListener('click', () => {
       if (!T.hasUserData(state)) return toast('目前還沒有行程內容可複製。');
+      trackEvent('share_line');
       copyText(T.formatItineraryText(state, byId,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked}), '已複製文字行程，可以直接貼到 LINE！');
       showTipAfterShare();
     });
@@ -1108,6 +1231,7 @@
       if (suggestMeal) return addMeal(suggestMeal,Number(button.closest('[data-schedule-slot]').dataset.scheduleSlot));
       if (remove !== undefined) {
         const [item] = items.splice(+remove,1);
+        markTripEdited();
         commit(T.isMeal(item) ? '已移除用餐時段。' : '已移除地點。'); renderPlan();
         ($(`#stops [data-remove="${Math.min(+remove, items.length-1)}"]`) || $(`#days [data-day="${state.day}"]`)).focus({preventScroll:true});
         return;
@@ -1164,9 +1288,15 @@
       for (const slot of document.querySelectorAll('[data-submit-place]')) {
         slot.innerHTML = external(`${repo}/issues/new?template=suggest-place.yml`, '投稿你喜歡的目的地', 'text-link');
       }
+      for (const slot of document.querySelectorAll('[data-submit-photo]')) {
+        const label = homepageP0?.copy_updates?.photo_contribute_cta || '📸 投稿日韓美照';
+        slot.innerHTML = ' · ' + external(`${repo}/issues/new?template=submit-photo.yml`, label, 'text-link');
+      }
     } else {
       items.push('<span class="footer-pill">GitHub 專案・合作聯絡（上線後開啟）</span>');
     }
+    const report = feedbackUrl();
+    if (report) items.push(external(report, '💬 資料有誤／哪裡不好用？', 'text-link'));
     if (tip) {
       items.push(`<a class="text-link footer-tip" href="${esc(tip)}" target="_blank" rel="noopener">☕ 請我們喝杯咖啡</a>`);
     }
@@ -1242,9 +1372,14 @@
 
     const liveCat = seasonalLive?.categories?.[current.id];
     const allLiveConcerts = Array.isArray(seasonalLive?.categories?.concerts?.items) ? seasonalLive.categories.concerts.items : [];
+    const today = new Date().toISOString().slice(0, 10);
+    const isUpcomingConcert = item => String(item.end_date || item.start_date || '') >= today;
+    const upcomingConcerts = allLiveConcerts.filter(isUpcomingConcert);
+    const endedConcerts = allLiveConcerts.filter(item => !isUpcomingConcert(item));
     const renderConcertRows = list => `<ul class="concert-live-list">${list.map(item => {
       const cName = cityById.get(item.city_id)?.name_zh_hant || '';
-      return `<li class="concert-live-item"><span class="concert-date">${esc(item.date_display || item.start_date || '')}</span><div class="concert-main"><strong>${esc(item.title)}</strong><span class="fine">${cName ? `${esc(cName)} · ` : ''}${esc(item.venue || '')}（${esc(item.source || '')}）</span></div>${item.url ? external(item.url, '官網／售票 ↗', 'button quiet seasonal-btn') : ''}</li>`;
+      const label = isUpcomingConcert(item) ? '即將舉辦' : '已結束';
+      return `<li class="concert-live-item"><span class="concert-date">${esc(item.date_display || item.start_date || '')}</span><div class="concert-main"><strong>${esc(item.title)}</strong><span class="fine">${cName ? `${esc(cName)} · ` : ''}${esc(item.venue || '')}（${esc(item.source || '')}）· ${label}</span></div>${item.url ? external(item.url, '官網／售票 ↗', 'button quiet seasonal-btn') : ''}</li>`;
     }).join('')}</ul>`;
 
     const renderWindowCards = list => `<div class="seasonal-grid">${list.map(w => {
@@ -1286,7 +1421,7 @@
     if (!selectedCityObj) {
       let allDrawerBody = '';
       if (current.id === 'concerts') {
-        allDrawerBody = `${allLiveConcerts.length ? renderConcertRows(allLiveConcerts.slice(0, 12)) : ''}<div style="margin-top:.75rem">${renderVenueCards(current.venues || [])}</div>`;
+        allDrawerBody = `${upcomingConcerts.length ? renderConcertRows(upcomingConcerts.slice(0, 12)) : '<p class="fine">近期尚無已確認場次。</p>'}${endedConcerts.length ? `<details class="seasonal-sub-drawer"><summary>▸ 查看已結束場次（${endedConcerts.length} 檔）</summary>${renderConcertRows(endedConcerts)}</details>` : ''}<div style="margin-top:.75rem">${renderVenueCards(current.venues || [])}</div>`;
       } else if (Array.isArray(current.city_windows)) {
         allDrawerBody = renderWindowCards(current.city_windows);
       } else if (Array.isArray(current.events)) {
@@ -1351,8 +1486,10 @@
         otherCitiesDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看其他城市煙火大會（共 ${otherEvs.length} 場）</span><span class="fine">預設折疊</span></summary>${renderFireworksCards(otherEvs)}</details>`;
       }
     } else if (current.id === 'concerts') {
-      const cityConcerts = allLiveConcerts.filter(item => item.city_id === selectedCid);
-      const otherConcerts = allLiveConcerts.filter(item => item.city_id !== selectedCid);
+      const cityConcerts = upcomingConcerts.filter(item => item.city_id === selectedCid);
+      const cityEnded = endedConcerts.filter(item => item.city_id === selectedCid);
+      const otherConcerts = upcomingConcerts.filter(item => item.city_id !== selectedCid);
+      const otherEnded = endedConcerts.filter(item => item.city_id !== selectedCid);
       const cityVenues = (current.venues || []).filter(v => v.city_id === selectedCid);
       const otherVenues = (current.venues || []).filter(v => v.city_id !== selectedCid);
       if (cityConcerts.length) {
@@ -1361,15 +1498,15 @@
         const moreDrawer = rest.length
           ? `<details class="seasonal-sub-drawer"><summary>▸ 展開其餘 ${rest.length} 檔${esc(cname)}演唱會</summary>${renderConcertRows(rest)}</details>`
           : '';
-        spotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 ${esc(cname)}近期具體演唱會（共 ${cityConcerts.length} 檔）</span>${liveCat?.synced_at ? `<span class="fine">場館日曆同步：${esc(liveCat.synced_at)}</span>` : ''}</div>${renderConcertRows(firstFive)}${moreDrawer}</div>`;
+        spotlightHtml = `<div class="panel seasonal-for-city"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 ${esc(cname)}即將舉辦演唱會（${cityConcerts.length} 檔）</span>${liveCat?.synced_at ? `<span class="fine">場館日曆同步：${esc(liveCat.synced_at)}</span>` : ''}</div>${renderConcertRows(firstFive)}${moreDrawer}${cityEnded.length ? `<details class="seasonal-sub-drawer"><summary>▸ 查看已結束場次（${cityEnded.length} 檔）</summary>${renderConcertRows(cityEnded)}</details>` : ''}</div>`;
       } else {
         spotlightHtml = `<div class="panel seasonal-for-city is-off-card"><div class="seasonal-card-head"><span class="seasonal-selected-pill">🎤 ${esc(cname)}</span><span class="seasonal-off-pill">${cityVenues.length ? '近期日曆未列新檔期' : '無巨蛋級主力巡演場館'}</span></div><p class="fine" style="margin:.4rem 0 0">${cityVenues.length ? `${esc(cname)}（${cityVenues.map(v => esc(v.name)).join('、')}）本月暫無新增公開檔期，可展開下方看其他城市或直接查官方票務。` : `${esc(cname)}非日韓巨蛋巡演主力站（通常集中於東京、大阪、名古屋、福岡、北海道、首爾），可點下方展開其他城市演出。`}</p></div>`;
       }
       if (cityVenues.length) {
         venueDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看${esc(cname)}場館散場避塞攻略（${cityVenues.length} 座巨蛋／Arena）</span><span class="fine">交通＆住宿</span></summary>${renderVenueCards(cityVenues)}</details>`;
       }
-      if (otherConcerts.length || otherVenues.length) {
-        otherCitiesDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看其他日韓城市演唱會與場館（${otherConcerts.length} 檔演出・${otherVenues.length} 座場館）</span><span class="fine">預設折疊</span></summary>${otherConcerts.length ? renderConcertRows(otherConcerts.slice(0, 15)) : ''}<div style="margin-top:.75rem">${renderVenueCards(otherVenues)}</div></details>`;
+      if (otherConcerts.length || otherEnded.length || otherVenues.length) {
+        otherCitiesDrawerHtml = `<details class="seasonal-drawer"><summary><span>▸ 查看其他日韓城市演唱會與場館（${otherConcerts.length} 檔即將舉辦・${otherVenues.length} 座場館）</span><span class="fine">預設折疊</span></summary>${otherConcerts.length ? renderConcertRows(otherConcerts.slice(0, 15)) : ''}${otherEnded.length ? `<details class="seasonal-sub-drawer"><summary>▸ 查看已結束場次（${otherEnded.length} 檔）</summary>${renderConcertRows(otherEnded)}</details>` : ''}<div style="margin-top:.75rem">${renderVenueCards(otherVenues)}</div></details>`;
       }
     }
 
@@ -1390,6 +1527,7 @@
       expenses: [],
       busanPlan: '24h',
       busanSelected: ['busan-21', 'busan-20', 'busan-02', 'busan-12'],
+      mustBuyChecked: [],
     };
   }
   function loadToolboxState() {
@@ -1404,6 +1542,7 @@
           members: Array.isArray(raw.members) && raw.members.length ? raw.members.slice(0, 12) : base.members,
           expenses: Array.isArray(raw.expenses) ? raw.expenses.slice(0, 200) : [],
           busanSelected: Array.isArray(raw.busanSelected) ? raw.busanSelected : base.busanSelected,
+          mustBuyChecked: Array.isArray(raw.mustBuyChecked) ? raw.mustBuyChecked : [],
         };
       }
     } catch {}
@@ -1462,6 +1601,7 @@
             <div class="tool-kpi"><span>退稅後實付</span><strong>${sym}${res.finalCost.toLocaleString('en-US')}（約 NT$${finalTwd.toLocaleString('en-US')}）</strong></div>
           </div>
           <ul class="tool-notices">${res.notices.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+          <p class="fine">核驗日期：2026-12 · <a class="text-link" href="${isKr ? 'https://www.customs.go.kr/english/cm/cntnts/cntntsView.do?mi=8034&cntntsId=2725' : 'https://www.mlit.go.jp/kankocho/tax-free/' }" target="_blank" rel="noopener noreferrer">官方規則 ↗</a></p>
         </div>`;
       return;
     }
@@ -1541,6 +1681,92 @@
             <div class="tool-kpi"><span>${evalRes.worthIt ? '現省金額' : '距離回本差額'}</span><strong>${evalRes.worthIt ? '+' : ''}₩${Math.abs(evalRes.savingsKrw).toLocaleString('en-US')}（約 NT$${Math.abs(evalRes.savingsTwd).toLocaleString('en-US')}）</strong></div>
           </div>
         </div>`;
+      return;
+    }
+
+    if (activeToolTab === 'mustbuy') {
+      const allItems = Array.isArray(mustBuyData?.items) ? mustBuyData.items : [];
+      if (!allItems.length) {
+        panel.innerHTML = '<p class="fine">正在載入日韓必買 60 樣清單…</p>';
+        return;
+      }
+      const countryItems = allItems.filter(it => it.country === mustBuyCountry);
+      const cats = [...new Set(countryItems.map(it => it.category))];
+      if (mustBuyCat && !cats.includes(mustBuyCat)) mustBuyCat = '';
+      const q = mustBuyQuery.trim().toLowerCase();
+      const filtered = countryItems.filter(it => {
+        if (mustBuyCat && it.category !== mustBuyCat) return false;
+        if (q && !`${it.name_zh} ${it.local_name} ${it.where_to_buy} ${it.tip} ${it.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const checkedSet = new Set(toolboxState.mustBuyChecked || []);
+      const checkedItems = countryItems.filter(it => checkedSet.has(it.id));
+      const checkedSum = checkedItems.reduce((sum, it) => sum + Number(it.ref_price || 0), 0);
+      const isKr = mustBuyCountry === 'KR';
+      const sym = isKr ? '₩' : '¥';
+      const rate = isKr ? toolboxState.rates.KRW : toolboxState.rates.JPY;
+      const taxRes = TT.calculateTaxFree({ country: mustBuyCountry, amount: checkedSum, category: 'general' });
+      const askPhrase = mustBuyData?.ask_templates?.[mustBuyCountry] || (isKr ? '저기요, 이 상품 어디에 있어요?' : 'すみません、この商品はどこにありますか？');
+      const jpCount = allItems.filter(it => it.country === 'JP').length;
+      const krCount = allItems.filter(it => it.country === 'KR').length;
+      const activeSearch = document.activeElement?.id === 'mustBuySearchInput';
+      const selPos = activeSearch ? document.activeElement.selectionStart : null;
+      panel.innerHTML = `
+        <p class="fine" style="margin-top:0">逛藥妝、Olive Young 或韓國藥局瞬間失憶？先勾選想買的清單自動算退稅進度，找不到直接按「🗣️ 給店員看大字卡」！</p>
+        <div class="filters" role="group" aria-label="必買清單國家">
+          <button type="button" class="button quiet" data-mustbuy-country="JP" aria-pressed="${!isKr}">🇯🇵 日本必買（${jpCount}）</button>
+          <button type="button" class="button quiet" data-mustbuy-country="KR" aria-pressed="${isKr}">🇰🇷 韓國必買（${krCount}）</button>
+          ${checkedItems.length ? `<button type="button" class="button quiet" id="clearMustBuyBtn" style="margin-left:auto">清空${isKr ? '韓國' : '日本'}已勾（${checkedItems.length}）</button>` : ''}
+        </div>
+        <div class="filters" role="group" aria-label="商品分類" style="margin-top:.5rem">
+          <button type="button" class="button quiet" data-mustbuy-cat="" aria-pressed="${!mustBuyCat}">全部分類（${countryItems.length}）</button>
+          ${cats.map(cat => `<button type="button" class="button quiet" data-mustbuy-cat="${esc(cat)}" aria-pressed="${mustBuyCat === cat}">${esc(cat)}</button>`).join('')}
+        </div>
+        <div class="tool-grid" style="margin-top:.65rem">
+          <label>搜尋商品關鍵字（例：合利他命、棉片、痘痘貼、伴手禮）
+            <input type="search" id="mustBuySearchInput" placeholder="輸入中文、日文或韓文…" value="${esc(mustBuyQuery)}">
+          </label>
+        </div>
+        <div class="tool-card-result ${checkedSum === 0 ? '' : (taxRes.eligible ? 'is-worth' : 'is-warn')}">
+          <div class="seasonal-card-head">
+            <strong>${checkedSum === 0 ? '🛍️ 勾選想買的商品，即時計算免稅湊單進度' : (taxRes.eligible ? `🎉 已達${isKr ? '韓國' : '日本'}退稅門檻！` : `🛒 距離${isKr ? '韓國 ₩15,000' : '日本未稅 ¥5,000'} 門檻還差約 ${sym}${taxRes.shortfall.toLocaleString('en-US')}`)}</strong>
+            <span class="fine">已勾選 ${checkedItems.length} 樣</span>
+          </div>
+          <div class="tool-kpi-row">
+            <div class="tool-kpi"><span>已勾預估總額</span><strong>${sym}${checkedSum.toLocaleString('en-US')}（約 NT$${Math.round(checkedSum * rate).toLocaleString('en-US')}）</strong></div>
+            <div class="tool-kpi"><span>預估可退稅</span><strong>${sym}${taxRes.netRefund.toLocaleString('en-US')}（約 NT$${Math.round(taxRes.netRefund * rate).toLocaleString('en-US')}）</strong></div>
+          </div>
+          ${checkedSum > 0 ? `<p class="fine" style="margin:0">${esc(taxRes.notices[0])}</p>` : ''}
+        </div>
+        <div class="mustbuy-grid">
+          ${filtered.length ? filtered.map(it => {
+            const picked = checkedSet.has(it.id);
+            return `<article class="mustbuy-card${picked ? ' is-picked' : ''}">
+              <label class="mustbuy-top">
+                <input type="checkbox" data-mustbuy-id="${esc(it.id)}"${picked ? ' checked' : ''}>
+                <div>
+                  <strong>${esc(it.name_zh)}</strong>
+                  <div class="mustbuy-local">${esc(it.local_name)}</div>
+                </div>
+              </label>
+              <p class="fine" style="margin:0">參考價 ${sym}${Number(it.ref_price || 0).toLocaleString('en-US')} · ${esc(it.where_to_buy)}</p>
+              <p class="fine" style="margin:0">${esc(it.tip)}</p>
+              <div class="mustbuy-foot">
+                <span class="check-tag${isKr ? ' is-kr' : ' is-jp'}">${esc(it.category)}</span>
+                <button type="button" class="button primary" style="min-height:34px;padding:.28rem .65rem;font-size:.82rem"
+                  data-bigcard-eyebrow="SHOW TO STORE STAFF"
+                  data-bigcard-title="給店員看大字卡"
+                  data-bigcard-phrase="${esc(askPhrase)}"
+                  data-bigcard-main="${esc(it.local_name)}"
+                  data-bigcard-sub="${esc(it.name_zh)} · ${esc(it.where_to_buy)}">🗣️ 給店員看大字卡</button>
+              </div>
+            </article>`;
+          }).join('') : '<p class="fine" style="grid-column:1 / -1">找不到符合關鍵字的商品，請換個詞或點「全部分類」。</p>'}
+        </div>`;
+      if (activeSearch) {
+        const inp = $('#mustBuySearchInput');
+        if (inp) { inp.focus({ preventScroll: true }); if (selPos !== null) inp.setSelectionRange(selPos, selPos); }
+      }
     }
   }
   function bindToolbox() {
@@ -1562,6 +1788,15 @@
       }
       const bp = event.target.closest('[data-busan-plan]')?.dataset.busanPlan;
       if (bp) { toolboxState.busanPlan = bp; saveToolboxState(); renderToolbox(); return; }
+      const mbc = event.target.closest('[data-mustbuy-country]')?.dataset.mustbuyCountry;
+      if (mbc) { mustBuyCountry = mbc; mustBuyCat = ''; mustBuyQuery = ''; renderToolbox(); return; }
+      const mbCatEl = event.target.closest('[data-mustbuy-cat]');
+      if (mbCatEl) { mustBuyCat = mbCatEl.dataset.mustbuyCat || ''; renderToolbox(); return; }
+      if (event.target.closest('#clearMustBuyBtn')) {
+        const dropIds = new Set((mustBuyData?.items || []).filter(it => it.country === mustBuyCountry).map(it => it.id));
+        toolboxState.mustBuyChecked = (toolboxState.mustBuyChecked || []).filter(id => !dropIds.has(id));
+        saveToolboxState(); renderToolbox(); toast('已清空該國必買勾選。'); return;
+      }
       if (event.target.closest('#addMemberBtn')) {
         const inp = $('#newMemberInput');
         const name = (inp?.value || '').trim();
@@ -1605,6 +1840,18 @@
         if (t.checked) s.add(t.dataset.busanSpot); else s.delete(t.dataset.busanSpot);
         toolboxState.busanSelected = [...s];
         saveToolboxState(); renderToolbox();
+      }
+      else if (t.dataset.mustbuyId) {
+        const s = new Set(toolboxState.mustBuyChecked || []);
+        if (t.checked) s.add(t.dataset.mustbuyId); else s.delete(t.dataset.mustbuyId);
+        toolboxState.mustBuyChecked = [...s];
+        saveToolboxState(); renderToolbox();
+      }
+    });
+    panel.addEventListener('input', event => {
+      if (event.target.id === 'mustBuySearchInput') {
+        mustBuyQuery = event.target.value;
+        renderToolbox();
       }
     });
     panel.addEventListener('submit', event => {
@@ -1685,6 +1932,7 @@
         <div class="pb-calc-box">
           <strong>⚡ ${esc(pb.rule_title || '2026–2027 行動電源 Wh 秒查機')}</strong>
           <p class="fine" style="margin:0">${esc(pb.summary || '')}</p>
+          <p class="fine" style="margin:0">核驗日期：2026-12 · <a class="text-link" href="https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/" target="_blank" rel="noopener noreferrer">IATA 鋰電池規則 ↗</a></p>
           <div class="pb-calc-row">
             <label>電量（mAh）<input type="number" id="pbMahInput" min="1000" max="60000" step="1000" value="${esc(pbMah)}"></label>
             <label>額定電壓（V，常見 3.7V）<input type="number" id="pbVoltInput" min="3" max="12" step="0.1" value="${esc(pbVolt)}"></label>
@@ -1718,18 +1966,50 @@
         </div>
       </article>`;
   }
+  function openPretripModal() {
+    const modal = $('#pretripModal');
+    if (!modal || !pretripData) return;
+    const cc = cityInfo(browseCity).country_code;
+    if (cc === 'JP' || cc === 'KR') pretripCountry = cc;
+    const tripStart = state?.trip?.start || '';
+    const m = /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? Number(tripStart.slice(5, 7)) : (new Date().getMonth() + 1);
+    pretripSeason = seasonForMonth(m);
+    renderPretripModal();
+    if (!modal.open) modal.showModal();
+  }
+  function bindBigCard() {
+    const modal = $('#bigCardModal'), closeBtn = $('#closeBigCard');
+    if (!modal) return;
+    closeBtn?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+    document.addEventListener('click', event => {
+      const btn = event.target.closest('[data-bigcard-main]');
+      if (!btn) return;
+      const main = btn.dataset.bigcardMain || '';
+      if (!main) return;
+      const eyebrow = btn.dataset.bigcardEyebrow || 'SHOW TO STAFF';
+      const title = btn.dataset.bigcardTitle || '給店員／司機看大字卡';
+      const phrase = btn.dataset.bigcardPhrase || '';
+      const sub = btn.dataset.bigcardSub || '';
+      if ($('#bigCardEyebrow')) $('#bigCardEyebrow').textContent = eyebrow;
+      if ($('#bigCardTitle')) $('#bigCardTitle').textContent = title;
+      const body = $('#bigCardBody');
+      if (body) {
+        body.innerHTML = `
+          ${phrase ? `<div class="bigcard-phrase">${esc(phrase)}</div>` : ''}
+          <div class="bigcard-main">${esc(main)}</div>
+          ${sub ? `<div class="bigcard-sub">${esc(sub)}</div>` : ''}
+          <div style="display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;margin-top:.35rem">
+            <button type="button" class="button quiet" data-copy-text="${esc(main)}" data-copy-label="已複製：${esc(main)}">📋 複製外文名稱</button>
+          </div>`;
+      }
+      if (!modal.open) modal.showModal();
+    });
+  }
   function bindPretrip() {
     const btn = $('#openPretripCheck'), modal = $('#pretripModal'), closeBtn = $('#closePretripCheck'), tabs = $('#pretripTabs'), body = $('#pretripBody');
     if (!btn || !modal) return;
-    btn.addEventListener('click', () => {
-      const cc = cityInfo(browseCity).country_code;
-      if (cc === 'JP' || cc === 'KR') pretripCountry = cc;
-      const tripStart = state?.trip?.start || '';
-      const m = /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? Number(tripStart.slice(5, 7)) : (new Date().getMonth() + 1);
-      pretripSeason = seasonForMonth(m);
-      renderPretripModal();
-      modal.showModal();
-    });
+    btn.addEventListener('click', openPretripModal);
     closeBtn?.addEventListener('click', () => modal.close());
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
     tabs?.addEventListener('click', event => {
@@ -1767,6 +2047,7 @@
     });
   }
   async function init() {
+    initUmami();
     const readCatalog = async file => {
       const response = await fetch(file);
       if (!response.ok) throw new Error(`Catalog ${file} HTTP ${response.status}`);
@@ -1776,10 +2057,19 @@
     const readSeasonal = async () => { try { const response = await fetch('./seasonal-events.json'); return response.ok ? response.json() : null; } catch { return null; } };
     const readSeasonalLive = async () => { try { const response = await fetch('./seasonal-live.json'); return response.ok ? response.json() : null; } catch { return null; } };
     const readPretrip = async () => { try { const response = await fetch('./pretrip-check.json'); return response.ok ? response.json() : null; } catch { return null; } };
-    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson, pretripJson] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive(),readPretrip()]);
+    const readMustBuy = async () => { try { const response = await fetch('./shopping-mustbuys.json'); return response.ok ? response.json() : null; } catch { return null; } };
+    const readHomepageP0 = async () => { try { const response = await fetch('./homepage-p0-pack.json'); return response.ok ? response.json() : null; } catch { return null; } };
+    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson, pretripJson, mustBuyJson, homepageP0Json] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive(),readPretrip(),readMustBuy(),readHomepageP0()]);
     seasonalData = seasonalJson;
     seasonalLive = seasonalLiveJson;
     pretripData = pretripJson;
+    mustBuyData = mustBuyJson;
+    homepageP0 = homepageP0Json;
+    const copy = homepageP0?.copy_updates || {};
+    if (copy.hero_subtitle && $('#heroSubtitle')) $('#heroSubtitle').textContent = copy.hero_subtitle;
+    for (const [id, text] of Object.entries({privacy:copy.tooltips?.privacy, ranking:copy.tooltips?.ranking, transit:copy.tooltips?.transit, share:copy.tooltips?.share})) {
+      for (const el of document.querySelectorAll(`#${id === 'privacy' ? 'privacyTooltip' : id === 'ranking' ? 'rankingTooltip' : id === 'transit' ? 'transitTooltip, #plannerTransitTooltip' : 'shareTooltip'}`)) if (text) el.textContent = text;
+    }
     pretripChecked = loadPretripChecked();
     activeSeasonalTab = defaultSeasonalTabForMonth(new Date().getMonth() + 1);
     cities = Array.isArray(cityData?.cities) ? cityData.cities : [];
@@ -1789,7 +2079,7 @@
     bloggerRanking = rankingData && typeof rankingData.rankings === 'object' ? rankingData.rankings : {};
     rankingMeta = rankingData && typeof rankingData === 'object' ? rankingData : {};
     let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('tabibiyori-v1')); }
+    try { saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('tabibiyori-v1')); hadStoredTrip = Boolean(saved && T.hasUserData(saved)); }
     catch { storageWarning('未能讀取先前的行程；本次會從空白行程開始。'); }
     const hashToken = location.hash.startsWith('#share=') ? location.hash.slice(7) : '';
     const queryToken = new URLSearchParams(location.search).get('plan') || '';
@@ -1806,13 +2096,9 @@
       await loadCity(matchedCity.id);
       if (!T.hasUserData(state)) state.trip.cityPlan = [{city: matchedCity.name_zh_hant, days: state.days.length}];
     }
-    browseCity = matchedCity?.name_zh_hant || (T.hasUserData(state) ? (T.cityPlan(state.trip)[0]?.city || cities[0]?.name_zh_hant || '') : '');
+    const defaultCity = cities.find(city => city.id === 'tokyo') || cities[0];
+    browseCity = matchedCity?.name_zh_hant || (T.hasUserData(state) ? (T.cityPlan(state.trip)[0]?.city || defaultCity?.name_zh_hant || '') : (defaultCity?.name_zh_hant || ''));
     heroChosenCity = browseCity;
-    // Trip settings now live directly after Step 2 postcards in natural planning order.
-    if (matchMedia('(max-width: 33.99rem)').matches) {
-      const ts = $('#tripSettings');
-      if (ts && !T.hasUserData(state)) ts.open = false;
-    }
     const sharedState = decodedShare ? T.restoreState(decodedShare, catalog) : null;
     if (incomingToken) {
       const clean = new URL(location.href);
@@ -1843,21 +2129,30 @@
         groups.get(key).push(city);
       }
       heroStamps.innerHTML = [...groups.entries()].map(([country, list]) => {
-        const isKr = list[0]?.country_code === 'KR';
-        const label = `<p class="hero-country-label">${isKr ? '🇰🇷' : '🇯🇵'} ${esc(country)}</p>`;
+        const cc = list[0]?.country_code || 'JP';
+        const flag = cc === 'KR' ? '🇰🇷' : '🇯🇵';
+        const cls = cc === 'KR' ? ' kr' : '';
+        const label = `<p class="hero-country-label">${flag} ${esc(country)}</p>`;
         const btns = list.map(city => {
           const code = city.airports?.[0]?.code || city.id.toUpperCase().slice(0, 3);
-          return `<button type="button" class="hero-dest${isKr ? ' kr' : ''}" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><small>${esc(code)}</small>${esc(city.name_zh_hant)}</button>`;
+          return `<button type="button" class="hero-dest${cls}" data-hero-city="${esc(city.name_zh_hant)}" aria-pressed="false"><small>${esc(code)}</small>${esc(city.name_zh_hant)}</button>`;
         }).join('');
         return `<div class="hero-country-group">${label}<div class="hero-dests">${btns}</div></div>`;
       }).join('');
     }
+    const qs = new URLSearchParams(location.search);
+    const toolParam = (qs.get('tool') || '').trim().toLowerCase();
+    if (['tax', 'split', 'busanpass', 'mustbuy'].includes(toolParam)) activeToolTab = toolParam;
+    const openParam = (qs.get('open') || '').trim().toLowerCase();
+    renderStarterTemplates();
     renderBoardingPass(heroChosenCity, false);
     renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); bindToolbox(); bindPretrip(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
-    if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
+    bind(); bindToolbox(); bindPretrip(); bindBigCard(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
+    if (openParam === 'pretrip') openPretripModal();
+    else if (['tax', 'split', 'busanpass', 'mustbuy'].includes(toolParam)) $('#toolbox')?.scrollIntoView({behavior:'smooth'});
+    else if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {
     $('#resultCount').textContent = '載入失敗';

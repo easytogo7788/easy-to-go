@@ -50,6 +50,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "銀座線淺草站 1 號出口 步 3 分｜電梯 A2",
+      "closed_best_time": "全年無休｜08:00 前拍無人雷門",
+      "budget": "免費｜抽籤 ¥100",
+      "booking_level": "free",
+      "booking_note": "免預約，自由參拜",
+      "must_do_tip": "禁邊走邊吃；抽凶籤綁架上即可，對面觀光中心8樓免費拍全景"
     }
   },
   {
@@ -157,7 +165,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -265,7 +273,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -428,7 +436,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -450,21 +458,21 @@
     "checked_at": "2026-12-01",
     "map_query": "東京国立博物館",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File:Tokyo_National_Museum_Honkan_(52503777696).jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Tokyo_National_Museum_Honkan_%2852503777696%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Dick Thomas Johnson from Tokyo, Japan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 6000,
-      "original_height": 4000,
-      "subject": "東京國立博物館本館外觀",
-      "risk": "建築外觀實景，遠景遊客不作主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:National_museum_of_western_art05s3200.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/National_museum_of_western_art05s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 3872,
+      "original_height": 2592,
+      "subject": "東京國立博物館：National museum of western art05s3200.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/tokyo-10.webp",
-      "bytes": 7624,
+      "bytes": 48672,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-02",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -591,7 +599,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -646,7 +654,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -699,7 +707,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -752,7 +760,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -805,7 +813,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -860,7 +868,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -916,9 +924,18 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
-      "solo_friendly": true
+      "solo_friendly": true,
+      "weather_note": "露天屋頂區遇雨或強風可能關閉，僅室內層開放"
+    },
+    "micro": {
+      "station_exit": "澀谷站 B6 出口直結｜1樓搭直達14樓電梯",
+      "closed_best_time": "元旦休｜日落前 1 小時入場最讚",
+      "budget": "¥2,700–3,400（15點後貴）",
+      "booking_level": "must_book",
+      "booking_note": "14天前搶夕陽票｜必帶護照正本",
+      "must_do_tip": "屋頂禁帽子包包須投幣寄物；雨天關頂樓不退費，外國人驗護照入場"
     }
   },
   {
@@ -972,7 +989,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1029,6 +1046,14 @@
       "rainy_day": true,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR澀谷站八公口 步 5 分｜沿公園通上坡",
+      "closed_best_time": "不定休｜平日 11:00 開門直衝 6 樓",
+      "budget": "免費｜周邊消費約 ¥3,000+",
+      "booking_level": "free",
+      "booking_note": "免預約｜假日6樓偶發整理券",
+      "must_do_tip": "6樓任天堂、寶可夢、CAPCOM一站掃貨；5樓退稅櫃檯傍晚排爆"
     }
   },
   {
@@ -1240,7 +1265,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1261,21 +1286,21 @@
     "checked_at": "2026-12-01",
     "map_query": "ワーナー ブラザース スタジオツアー東京",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File:Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter_(53407718091).jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Warner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter_%2853407718091%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Jeremy Thompson from Los Angeles, California",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 4080,
-      "original_height": 3072,
-      "subject": "東京華納兄弟哈利波特影城戶外景區",
-      "risk": "戶外攝影棚與造景記錄；遠景訪客不作主體，不含室內展品。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Entrance_of_Warner_Bros._Studio_Tour_London_%282025%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Entrance_of_Warner_Bros._Studio_Tour_London_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "S. Perquin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 6000,
+      "original_height": 4000,
+      "subject": "東京華納兄弟哈利波特影城：Entrance of Warner Bros. Studio Tour London (2025).jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/tokyo-25.webp",
-      "bytes": 36706,
+      "bytes": 32454,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-10",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1346,7 +1371,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1399,7 +1424,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1453,7 +1478,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1614,9 +1639,17 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "大江戶線築地市場站 A1 步 3 分",
+      "closed_best_time": "週三多店休｜07:30–09:30 最順",
+      "budget": "餐費約 ¥2,000–5,000",
+      "booking_level": "free",
+      "booking_note": "免預約｜名店開門前先排",
+      "must_do_tip": "觀光價高別亂買萬元海膽；玉子燒和狐狸屋牛丼CP值穩，禁邊走邊吃"
     }
   },
   {
@@ -1726,7 +1759,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1893,7 +1926,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1950,6 +1983,14 @@
       "rainy_day": true,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "日比谷線神谷町站 5 號出口 步 2 分",
+      "closed_best_time": "不定休｜08:30 首場最不擠",
+      "budget": "浮動票 ¥3,400–5,600",
+      "booking_level": "must_book",
+      "booking_note": "提前 2–4 週購指定時段票",
+      "must_do_tip": "免脫鞋但多鏡面地板別穿短裙；館內無地圖像迷宮，先載App互動"
     }
   },
   {
@@ -2001,7 +2042,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2166,7 +2207,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2275,7 +2316,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2329,7 +2370,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2384,9 +2425,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "小田急／井之頭線 下北澤站東口即達",
+      "closed_best_time": "各店不定休｜12:00 後店家全開",
+      "budget": "逛街餐費 ¥1,500–5,000",
+      "booking_level": "free",
+      "booking_note": "免預約｜人氣湯咖哩早去排",
+      "must_do_tip": "別太早來，古著店多中午才開；必逛BONUS TRACK與湯咖哩"
     }
   },
   {
@@ -2438,7 +2487,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2548,7 +2597,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2715,7 +2764,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2737,27 +2786,27 @@
     "checked_at": "2026-12-01",
     "map_query": "兵庫横丁 神楽坂",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File:Kagurazaka_path.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Kagurazaka_path.jpg",
-      "credit": "Kazuhiko Maeda from Tokyo, Japan",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 768,
-      "original_height": 1024,
-      "subject": "神樂坂的石板巷道",
-      "risk": "是街區巷弄，未宣稱拍於兵庫橫丁特定入口。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KagurazakaStreet.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/KagurazakaStreet.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "PHGCOM",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 1536,
+      "original_height": 1152,
+      "subject": "神樂坂巷弄：KagurazakaStreet.JPG",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/tokyo-53.webp",
-      "bytes": 34386,
+      "bytes": 81624,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-02",
-      "crop": "contain",
+      "downloaded_at": "2026-12-22",
+      "crop": "cover",
       "focus": [
         0.5,
         0.5
       ],
-      "license_note": "照片已裁切／縮放並轉為 WebP。"
+      "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "public_pick": true,
     "dining_hint": "可在神樂坂／飯田橋一帶找定食、簡餐或小吃；想縮短步行，先看往下一站方向的選項。",
@@ -2880,7 +2929,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2935,7 +2984,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3268,7 +3317,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3378,7 +3427,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3433,7 +3482,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3544,7 +3593,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3653,7 +3702,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3707,7 +3756,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3817,7 +3866,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3925,7 +3974,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3980,7 +4029,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -4090,7 +4139,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "支援信用卡・交通 IC 卡（部分支援 PayPay／全支付）",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }

@@ -1,7 +1,7 @@
 {
   "entries": {
     "kyoto-01": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKiyomizu-dera_panorama.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_panorama.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kiyomizu-dera_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -24,7 +24,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-02": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKyoto_-_Nineizaka_%2851472101182%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kyoto_-_Nineizaka_%2851472101182%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Kyoto_-_Nineizaka_%2851472101182%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Raita Futo from Tokyo, Japan",
       "license": "CC BY 2.0",
@@ -47,21 +47,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-03": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%28Five-story_pagoda_of_Yasaka_Pagoda%2C_Japan%29_-_DPLA_-_88d7b1045c71043d3c05460eba8ad19e.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/%28Five-story_pagoda_of_Yasaka_Pagoda%2C_Japan%29_-_DPLA_-_88d7b1045c71043d3c05460eba8ad19e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Carlquist, Sherwin John, 1930-2021",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 1500,
-      "original_height": 1500,
-      "subject": "法觀寺・八坂之塔：(Five-story pagoda of Yasaka Pagoda, Japan) - DPLA - 88d7b1045c71043d3c05460eba8ad19e.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera%2C_Kyoto%2C_November_2016_-01.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Martin Falbisoner",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 5852,
+      "original_height": 3601,
+      "subject": "法觀寺・八坂之塔：Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/kyoto-03.webp",
-      "bytes": 7830,
+      "bytes": 67718,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -70,7 +70,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-04": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AK%C5%8Ddaiji_Temple_sakura_blossoms_%2851473589829%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:K%C5%8Ddaiji_Temple_sakura_blossoms_%2851473589829%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/K%C5%8Ddaiji_Temple_sakura_blossoms_%2851473589829%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Raita Futo from Tokyo, Japan",
       "license": "CC BY 2.0",
@@ -93,7 +93,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-05": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKyoto%EF%BC%BFyasakajinja%EF%BC%BFshamon.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kyoto%EF%BC%BFyasakajinja%EF%BC%BFshamon.png",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Kyoto%EF%BC%BFyasakajinja%EF%BC%BFshamon.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Baz5AHuPWBR",
       "license": "CC0",
@@ -116,7 +116,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-06": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHanamikoji-dori.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hanamikoji-dori.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Hanamikoji-dori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "xiquinhosilva",
       "license": "CC BY 2.0",
@@ -139,21 +139,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-07": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AGionmachi_Kitagawa%2C_Higashiyama_Ward%2C_Kyoto%2C_Kyoto_Prefecture_605-0073%2C_Japan_-_panoramio_%285%29.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Gionmachi_Kitagawa%2C_Higashiyama_Ward%2C_Kyoto%2C_Kyoto_Prefecture_605-0073%2C_Japan_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "kajikawa",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "original_width": 2592,
-      "original_height": 1936,
-      "subject": "祇園白川・巽橋：Gionmachi Kitagawa, Higashiyama Ward, Kyoto, Kyoto Prefecture 605-0073, Japan - panoramio (5).jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:150124_Gion_Kyoto_Japan01s3.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/150124_Gion_Kyoto_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 6000,
+      "original_height": 4000,
+      "subject": "祇園白川・巽橋：150124 Gion Kyoto Japan01s3.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/kyoto-07.webp",
-      "bytes": 25438,
+      "bytes": 40812,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -162,7 +162,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-08": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_tourism_%E4%B8%AD%E4%BA%AC%E5%8D%80_Nakagyo-ku_%E5%BB%BA%E4%BB%81%E5%AF%BA_Kennin-ji_Temple_June_2026_N13P_100.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_tourism_%E4%B8%AD%E4%BA%AC%E5%8D%80_Nakagyo-ku_%E5%BB%BA%E4%BB%81%E5%AF%BA_Kennin-ji_Temple_June_2026_N13P_100.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_tourism_%E4%B8%AD%E4%BA%AC%E5%8D%80_Nakagyo-ku_%E5%BB%BA%E4%BB%81%E5%AF%BA_Kennin-ji_Temple_June_2026_N13P_100.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "HAGAT hOMSZE",
       "license": "CC0",
@@ -185,7 +185,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-09": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATempel_van_Sanjiu_Sangendo_in_Kyoto_met_op_de_voorgrond_een_man_met_een_draagstok_Sanjiu_Sangendo%2C_Kioto._%28titel_op_object%29%2C_RP-F-F01206-AM.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tempel_van_Sanjiu_Sangendo_in_Kyoto_met_op_de_voorgrond_een_man_met_een_draagstok_Sanjiu_Sangendo%2C_Kioto._%28titel_op_object%29%2C_RP-F-F01206-AM.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Tempel_van_Sanjiu_Sangendo_in_Kyoto_met_op_de_voorgrond_een_man_met_een_draagstok_Sanjiu_Sangendo%2C_Kioto._%28titel_op_object%29%2C_RP-F-F01206-AM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Rijksmuseum",
       "license": "CC0",
@@ -208,7 +208,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-10": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AA166_Japan_Kyoto_Customer_in_the_Nishiki_Galery_Market_%284764437764%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A166_Japan_Kyoto_Customer_in_the_Nishiki_Galery_Market_%284764437764%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/A166_Japan_Kyoto_Customer_in_the_Nishiki_Galery_Market_%284764437764%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "DANIEL JULIE from Paris, France",
       "license": "CC BY 2.0",
@@ -231,7 +231,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-11": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3APontocho_alleyway_%2848743678216%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pontocho_alleyway_%2848743678216%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Pontocho_alleyway_%2848743678216%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "shankar s. from Poona (pune), India, India",
       "license": "CC BY 2.0",
@@ -254,7 +254,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-12": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%AB%98%E7%80%AC%E5%B7%9D2583.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E7%80%AC%E5%B7%9D2583.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/%E9%AB%98%E7%80%AC%E5%B7%9D2583.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Mariemon at jp Wikipedia",
       "license": "CC BY 3.0",
@@ -277,7 +277,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-13": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%8E%9F%E6%96%99%E6%B3%A8%E5%85%A5_%2831837647022%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E6%96%99%E6%B3%A8%E5%85%A5_%2831837647022%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/%E5%8E%9F%E6%96%99%E6%B3%A8%E5%85%A5_%2831837647022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Harald Johnsen",
       "license": "CC BY 2.0",
@@ -300,7 +300,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-14": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_Japan_%E5%9B%9B%E6%A2%9D_Shijo_Street_%E4%BA%AC%E9%83%BD_Kyoto_Takashimaya_Shopping_Mall_floors_n_directory_sign_June_2026_N13P_03.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E5%9B%9B%E6%A2%9D_Shijo_Street_%E4%BA%AC%E9%83%BD_Kyoto_Takashimaya_Shopping_Mall_floors_n_directory_sign_June_2026_N13P_03.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/JP_%E6%97%A5%E6%9C%AC_Japan_%E5%9B%9B%E6%A2%9D_Shijo_Street_%E4%BA%AC%E9%83%BD_Kyoto_Takashimaya_Shopping_Mall_floors_n_directory_sign_June_2026_N13P_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "TKdows 2026",
       "license": "CC0",
@@ -323,7 +323,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-15": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABuildings_along_the_Kamo_River_500px_photo_%28189848335%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buildings_along_the_Kamo_River_500px_photo_%28189848335%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Buildings_along_the_Kamo_River_500px_photo_%28189848335%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Chi King",
       "license": "CC BY 3.0",
@@ -346,7 +346,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-16": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANijo_castle%2C_Kioto_LCCN2009633081.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nijo_castle%2C_Kioto_LCCN2009633081.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Nijo_castle%2C_Kioto_LCCN2009633081.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Batchelder, John Davis, 1872-1958, collector",
       "license": "Public domain",
@@ -369,7 +369,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-17": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKyoto_International_Manga_Museum_%287900208022%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kyoto_International_Manga_Museum_%287900208022%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Kyoto_International_Manga_Museum_%287900208022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Party Lin",
       "license": "CC BY 2.0",
@@ -392,7 +392,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-18": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%BA%AC%E9%83%BD%E9%A7%85%E3%83%93%E3%83%AB%EF%BC%881997%E5%B9%B4%E5%BB%BA%E7%AF%89%EF%BC%89500px_photo_%28188687489%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E9%A7%85%E3%83%93%E3%83%AB%EF%BC%881997%E5%B9%B4%E5%BB%BA%E7%AF%89%EF%BC%89500px_photo_%28188687489%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/%E4%BA%AC%E9%83%BD%E9%A7%85%E3%83%93%E3%83%AB%EF%BC%881997%E5%B9%B4%E5%BB%BA%E7%AF%89%EF%BC%89500px_photo_%28188687489%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Chi King",
       "license": "CC BY 3.0",
@@ -415,7 +415,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-19": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKyoto_Tower_5.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kyoto_Tower_5.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kyoto_Tower_5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Brücke-Osteuropa",
       "license": "CC0",
@@ -438,7 +438,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-20": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20181110_Fushimi_Inari_shrine_11.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20181110_Fushimi_Inari_shrine_11.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/20181110_Fushimi_Inari_shrine_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Balon Greyjoy",
       "license": "CC0",
@@ -461,7 +461,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-21": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATofuku-ji%2C_Kyoto_-_Tofukuji6597.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tofuku-ji%2C_Kyoto_-_Tofukuji6597.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Tofuku-ji%2C_Kyoto_-_Tofukuji6597.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -484,7 +484,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-22": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASho_Kannon_Toji.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sho_Kannon_Toji.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Sho_Kannon_Toji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ogawa Kazumasa",
       "license": "Public domain",
@@ -507,7 +507,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-23": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJR_West_223-2000_W18_Kyoto_Railway_Museum.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JR_West_223-2000_W18_Kyoto_Railway_Museum.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/JR_West_223-2000_W18_Kyoto_Railway_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hahifuheho",
       "license": "CC0",
@@ -530,7 +530,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-24": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKYOTO_AQUARIUM01-r.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KYOTO_AQUARIUM01-r.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/KYOTO_AQUARIUM01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Oilstreet",
       "license": "CC BY 2.5",
@@ -553,7 +553,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-25": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%BC%8F%E8%A6%8B%E5%8D%81%E7%9F%B3%E8%88%9F%E4%B9%97%E8%88%B9%E5%A0%B4_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%BC%8F%E8%A6%8B%E5%8D%81%E7%9F%B3%E8%88%9F%E4%B9%97%E8%88%B9%E5%A0%B4_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%E4%BC%8F%E8%A6%8B%E5%8D%81%E7%9F%B3%E8%88%9F%E4%B9%97%E8%88%B9%E5%A0%B4_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "kajikawa",
       "license": "CC BY 3.0",
@@ -576,7 +576,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-26": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_JAPAN_%E4%BA%AC%E9%83%BD_KYOTO_%E6%97%A5%E8%90%BD_SUNSET_%E6%B8%A1%E6%9C%88%E6%A9%8B_Togetsukyo_June_2026_SS21G5_03.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_JAPAN_%E4%BA%AC%E9%83%BD_KYOTO_%E6%97%A5%E8%90%BD_SUNSET_%E6%B8%A1%E6%9C%88%E6%A9%8B_Togetsukyo_June_2026_SS21G5_03.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/JP_%E6%97%A5%E6%9C%AC_JAPAN_%E4%BA%AC%E9%83%BD_KYOTO_%E6%97%A5%E8%90%BD_SUNSET_%E6%B8%A1%E6%9C%88%E6%A9%8B_Togetsukyo_June_2026_SS21G5_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "GeyatGar 668 200001",
       "license": "CC0",
@@ -599,7 +599,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-27": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AArashiyama_%288740640475%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arashiyama_%288740640475%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Arashiyama_%288740640475%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Takeshi Kuboki from Amagasaki, Japan",
       "license": "CC BY 2.0",
@@ -622,7 +622,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-28": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATenry%C5%AB_Shisei-zenji_%28Ukyo-Ku_Kyoto%29_temple_hdsr_S5_04.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tenry%C5%AB_Shisei-zenji_%28Ukyo-Ku_Kyoto%29_temple_hdsr_S5_04.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Tenry%C5%AB_Shisei-zenji_%28Ukyo-Ku_Kyoto%29_temple_hdsr_S5_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -645,7 +645,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-29": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASaga-Arashiyama_Station%2C_ekisha.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saga-Arashiyama_Station%2C_ekisha.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Saga-Arashiyama_Station%2C_ekisha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Saigen Jiro",
       "license": "CC0",
@@ -668,7 +668,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-30": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJojakkoji_-_Kyoto_-_DSC06148.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jojakkoji_-_Kyoto_-_DSC06148.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Jojakkoji_-_Kyoto_-_DSC06148.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -691,7 +691,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-31": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKinkaku-ji_%40_Kyoto_%2813310395985%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_%40_Kyoto_%2813310395985%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kinkaku-ji_%40_Kyoto_%2813310395985%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Guilhem Vellut from Annecy, France",
       "license": "CC BY 2.0",
@@ -714,7 +714,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-32": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABuda_preso_em_Ryoanji_-_Buda_locked_at_Ryoanji_temple_%287276703136%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buda_preso_em_Ryoanji_-_Buda_locked_at_Ryoanji_temple_%287276703136%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Buda_preso_em_Ryoanji_-_Buda_locked_at_Ryoanji_temple_%287276703136%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Cesar I. Martins from Jundiai, Brazil",
       "license": "CC BY 2.0",
@@ -737,7 +737,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-33": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANinna-ji_%2C_%E4%BB%81%E5%92%8C%E5%AF%BA_-_panoramio_%2826%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ninna-ji_%2C_%E4%BB%81%E5%92%8C%E5%AF%BA_-_panoramio_%2826%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Ninna-ji_%2C_%E4%BB%81%E5%92%8C%E5%AF%BA_-_panoramio_%2826%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -760,7 +760,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-34": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKitano-tenmangu_%28Kamigyo-ku_Kyoto%29_Tenjin-san_hdsr_Shrine_S5_05.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kitano-tenmangu_%28Kamigyo-ku_Kyoto%29_Tenjin-san_hdsr_Shrine_S5_05.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Kitano-tenmangu_%28Kamigyo-ku_Kyoto%29_Tenjin-san_hdsr_Shrine_S5_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -783,7 +783,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-35": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASaih%C5%8D-ji_%28Nishikyo_Kyoto%29_hdsr_Garden_S5_17.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saih%C5%8D-ji_%28Nishikyo_Kyoto%29_hdsr_Garden_S5_17.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Saih%C5%8D-ji_%28Nishikyo_Kyoto%29_hdsr_Garden_S5_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -806,7 +806,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-36": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%85%88%E7%85%A7%E5%AF%BA%EF%BC%88%E9%8A%80%E9%96%A3%E5%AF%BA%EF%BC%896_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%85%88%E7%85%A7%E5%AF%BA%EF%BC%88%E9%8A%80%E9%96%A3%E5%AF%BA%EF%BC%896_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/%E6%85%88%E7%85%A7%E5%AF%BA%EF%BC%88%E9%8A%80%E9%96%A3%E5%AF%BA%EF%BC%896_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "baggio4ever",
       "license": "CC BY 3.0",
@@ -829,7 +829,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-37": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATetsugaku-no-michi_-_Philosopher%27s_Walk_-_Kyoto.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tetsugaku-no-michi_-_Philosopher%27s_Walk_-_Kyoto.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Tetsugaku-no-michi_-_Philosopher%27s_Walk_-_Kyoto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Gzzz",
       "license": "CC BY 4.0",
@@ -852,7 +852,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-38": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANanzen-ji_Temple_%E5%8D%97%E7%A6%85%E5%AF%BA1_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nanzen-ji_Temple_%E5%8D%97%E7%A6%85%E5%AF%BA1_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Nanzen-ji_Temple_%E5%8D%97%E7%A6%85%E5%AF%BA1_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "baggio4ever",
       "license": "CC BY 3.0",
@@ -875,7 +875,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-39": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%8B%E9%A7%84%E7%AE%B1_2014-12_%E5%86%AC_%2816077832492%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8B%E9%A7%84%E7%AE%B1_2014-12_%E5%86%AC_%2816077832492%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/%E4%B8%8B%E9%A7%84%E7%AE%B1_2014-12_%E5%86%AC_%2816077832492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Morgan Calliope",
       "license": "CC BY 2.0",
@@ -898,7 +898,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-40": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHeian_Jingu_%E5%B9%B3%E5%AE%89%E7%A5%9E%E5%AE%AE_%28KYOTO-JAPAN%29_%284950800107%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Heian_Jingu_%E5%B9%B3%E5%AE%89%E7%A5%9E%E5%AE%AE_%28KYOTO-JAPAN%29_%284950800107%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Heian_Jingu_%E5%B9%B3%E5%AE%89%E7%A5%9E%E5%AE%AE_%28KYOTO-JAPAN%29_%284950800107%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Chi King",
       "license": "CC BY 2.0",
@@ -921,7 +921,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-41": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKyoto_Municipal_Museum_of_Art_-_Mar_27%2C_2024.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kyoto_Municipal_Museum_of_Art_-_Mar_27%2C_2024.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Kyoto_Municipal_Museum_of_Art_-_Mar_27%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Nori Norisa",
       "license": "CC BY 2.0",
@@ -944,21 +944,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-42": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AShimogamo-jinja_%283346437218%29.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Shimogamo-jinja_%283346437218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "m_nietzsche",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 800,
-      "original_height": 600,
-      "subject": "下鴨神社（糺之森）：Shimogamo-jinja (3346437218).jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Silver_Pavilion_%28Ginkaku%29_20260921.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Silver_Pavilion_%28Ginkaku%29_20260921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4862,
+      "original_height": 3647,
+      "subject": "下鴨神社（糺之森）：Silver Pavilion (Ginkaku) 20260921.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/kyoto-42.webp",
-      "bytes": 34820,
+      "bytes": 68030,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -967,7 +967,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-43": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABy%C5%8Dd%C5%8D-in_%28UJI%2C_Kyoto%29_hdsr_Temple_S5_148.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:By%C5%8Dd%C5%8D-in_%28UJI%2C_Kyoto%29_hdsr_Temple_S5_148.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/By%C5%8Dd%C5%8D-in_%28UJI%2C_Kyoto%29_hdsr_Temple_S5_148.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -990,21 +990,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-44": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AColorful_details_of_the_Three-storied_Pagoda%2C_Kiyomizu-dera%2C_Kyoto%2C_2016.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Colorful_details_of_the_Three-storied_Pagoda%2C_Kiyomizu-dera%2C_Kyoto%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "DimiTalen",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 5628,
-      "original_height": 3742,
-      "subject": "平等院表參道（宇治抹茶街區）（區域景觀參考）：Colorful details of the Three-storied Pagoda, Kiyomizu-dera, Kyoto, 2016.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Starbucks_Coffee_uji-byodo-in_omotesando.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Starbucks_Coffee_uji-byodo-in_omotesando.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "あずきごはん",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4032,
+      "original_height": 3024,
+      "subject": "平等院表參道（宇治抹茶街區）：Starbucks Coffee uji-byodo-in omotesando.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/kyoto-44.webp",
-      "bytes": 62364,
+      "bytes": 66102,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-15",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1013,7 +1013,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-45": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANintendo_%E3%83%8B%E3%83%B3%E3%83%86%E3%83%B3%E3%83%89%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E7%9D%80%E3%81%84%E3%81%9F%EF%BC%81_%2855578677986%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nintendo_%E3%83%8B%E3%83%B3%E3%83%86%E3%83%B3%E3%83%89%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E7%9D%80%E3%81%84%E3%81%9F%EF%BC%81_%2855578677986%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Nintendo_%E3%83%8B%E3%83%B3%E3%83%86%E3%83%B3%E3%83%89%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E7%9D%80%E3%81%84%E3%81%9F%EF%BC%81_%2855578677986%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Nori Norisa",
       "license": "CC BY 4.0",
@@ -1036,7 +1036,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-46": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E8%B2%B4%E8%88%B9%E7%A5%9E%E7%A4%BE%E5%91%A8%E8%BE%BA%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E8%B2%B4%E8%88%B9%E7%A5%9E%E7%A4%BE%E5%91%A8%E8%BE%BA%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/%E8%B2%B4%E8%88%B9%E7%A5%9E%E7%A4%BE%E5%91%A8%E8%BE%BA%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "くろふね",
       "license": "CC BY 3.0",
@@ -1059,7 +1059,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-47": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKuramadera_%E9%9E%8D%E9%A6%AC%E5%AF%BA_%28KYOTO-JAPAN%29_%284951364738%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kuramadera_%E9%9E%8D%E9%A6%AC%E5%AF%BA_%28KYOTO-JAPAN%29_%284951364738%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Kuramadera_%E9%9E%8D%E9%A6%AC%E5%AF%BA_%28KYOTO-JAPAN%29_%284951364738%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Chi King",
       "license": "CC BY 2.0",
@@ -1082,7 +1082,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-48": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E7%91%A0%E7%92%83%E5%85%89%E9%99%A2%E5%85%A5%E5%8F%A3%E4%BB%98%E8%BF%91_on_20241008.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E7%91%A0%E7%92%83%E5%85%89%E9%99%A2%E5%85%A5%E5%8F%A3%E4%BB%98%E8%BF%91_on_20241008.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%E7%91%A0%E7%92%83%E5%85%89%E9%99%A2%E5%85%A5%E5%8F%A3%E4%BB%98%E8%BF%91_on_20241008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Imoyokan-scratch",
       "license": "CC BY 4.0",
@@ -1105,7 +1105,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-49": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAmanohashidate_View_Land04n4592.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amanohashidate_View_Land04n4592.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Amanohashidate_View_Land04n4592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -1128,7 +1128,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "kyoto-50": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AIne-ura_2018_3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ine-ura_2018_3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ine-ura_2018_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "AsPJT",
       "license": "CC0",

@@ -2,8 +2,8 @@
 """Enrich all city place catalogs with verified practical travel metadata.
 
 Adds optional `practical` fields (`cash_only`, `payment_note`, `solo_friendly`,
-`rainy_day`, `accessible`) to places that don't already define them (like
-Busan/Jeju which come pre-populated), preserving all existing fields verbatim.
+`rainy_day`, `accessible`) while re-evaluating the strict rain-plan flag on
+every run, preserving all unrelated fields verbatim.
 """
 from __future__ import annotations
 
@@ -23,13 +23,18 @@ STRICT_CASH_ONLY_RE = re.compile(
     re.I,
 )
 RAINY_YES_RE = re.compile(
-    r"美術館|博物館|水族館|百貨|商場|購物中心|地下街|室內|巨蛋|科學館|海洋館|汗蒸幕|溫泉|體驗館|劇院|圖書館|咖啡|書店|市場|Outlet|PARCO|Loft|Don Quijote|唐吉訶德|AEON|三越|伊勢丹|高島屋|阪急|現代百貨|樂天世界大廈|COEX|teamLab|吉卜力大倉庫|拉麵博物館|合味道|海遊館|美麗海水族館",
+    r"美術館|博物館|水族館|百貨|購物中心|地下街|室內展|室內溫泉|汗蒸幕|科學館|海洋館|體驗館|劇院|圖書館|teamLab|吉卜力大倉庫|拉麵博物館|合味道|海遊館|美麗海水族館|東京都廳展望室|HARUKAS 300|AER 31|BUSAN X the SKY|PARCO|Loft|Don Quijote|唐吉訶德|AEON|三越|伊勢丹|高島屋|阪急|現代百貨|COEX",
     re.I,
 )
 RAINY_NO_RE = re.compile(
-    r"公園|山|湖|溪流|瀑布|海灘|海水浴場|海岸|展望台|夜景|大橋|老街|散步|步道|峽谷|庭園|城跡|牧場|農場|花田|神社|寺|島|纜車|戶外|SHIBUYA SKY|天空樹外|街區|韓屋村|文化村",
+    r"公園|山|湖|溪流|瀑布|海灘|海水浴場|海岸|展望台|夜景|大橋|老街|散步|步道|峽谷|庭園|城跡|牧場|農場|花田|神社|寺|島|纜車|戶外|SHIBUYA SKY|東京晴空塔|東京鐵塔|福岡塔|函館山|龍頭山|街區|韓屋村|文化村|動物園|環球影城|樂天世界|長島|小法國村|Eco Land|屋台|夜市|商店街|遊船|膠囊列車|城堡|露天|海上|市場外|魚市場",
     re.I,
 )
+COVERED_MARKET_RE = re.compile(
+    r"心齋橋筋|錦市場|黑門市場|天神橋筋|大須商店街|廣藏市場|東門市場|第一牧志公設市場|八食中心|柳橋市場|仲卸魚市場",
+    re.I,
+)
+MIXED_WEATHER_RE = re.compile(r"SHIBUYA SKY|梅田藍天大廈空中庭園|樂天百貨.*空中花園|膠囊列車", re.I)
 HARD_ACCESS_RE = re.compile(
     r"階梯|登頂|爬山|健行|峽谷|瀑布|坡道|陡坡|洞窟|鍾乳洞|鐘乳洞|天守閣|千本鳥居|二年坂|三年坂|山寺|藏王|八甲田|奧入瀨|地獄谷|阿蘇火山|高千穗|北村韓屋|梨花洞|甘川|白淺灘|太宗台|城山日出峰|漢拏山|萬丈窟|柱狀節理|涉地可支",
     re.I,
@@ -71,16 +76,15 @@ def infer_practical(place: dict, country_code: str) -> dict:
                 else "支援信用卡・WOWPASS（多數免備大額現金）"
             )
 
-    if "rainy_day" not in existing:
-        is_indoor_tag = "美術館・展覽" in tags or "逛街購物" in tags
-        has_yes = bool(RAINY_YES_RE.search(blob))
-        has_no = bool(RAINY_NO_RE.search(blob))
-        if has_yes and not ("公園" in (place.get("name_zh_hant") or "") or "展望" in (place.get("name_zh_hant") or "") and "SKY" in (place.get("name_zh_hant") or "")):
-            existing["rainy_day"] = True
-        elif is_indoor_tag and not has_no:
-            existing["rainy_day"] = True
-        else:
-            existing["rainy_day"] = False
+    # Re-evaluate every release: this flag is deliberately strict. A venue is a
+    # rain plan only when the whole visit is indoors or under a continuous roof.
+    has_yes = bool(RAINY_YES_RE.search(blob))
+    has_no = bool(RAINY_NO_RE.search(blob))
+    covered_market = bool(COVERED_MARKET_RE.search(blob))
+    existing["rainy_day"] = bool((has_yes or covered_market) and not has_no)
+    if MIXED_WEATHER_RE.search(blob):
+        existing["rainy_day"] = False
+        existing["weather_note"] = "露天屋頂區遇雨或強風可能關閉，僅室內層開放"
 
     if "accessible" not in existing:
         existing["accessible"] = not bool(HARD_ACCESS_RE.search(blob))

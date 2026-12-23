@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -35,12 +36,73 @@ def json_ld_script(obj: Any) -> str:
     return f'<script type="application/ld+json">{raw}</script>'
 
 
+def update_homepage_seo(
+    cities: list[dict[str, Any]],
+    city_places: dict[str, list[dict[str, Any]]],
+    routes: list[dict[str, Any]],
+    seasonal: dict[str, Any],
+) -> None:
+    """Keep the deployable homepage copy, JSON-LD and visible FAQ on one data source."""
+    path = DIST / "index.html"
+    source = path.read_text(encoding="utf-8")
+    jp = [c for c in cities if c.get("country_code") == "JP"]
+    kr = [c for c in cities if c.get("country_code") == "KR"]
+    total_places = sum(len(city_places.get(c["id"], [])) for c in cities)
+    venues = next((cat.get("venues") or [] for cat in seasonal.get("categories") or [] if cat.get("id") == "concerts"), [])
+    city_names = "、".join(c.get("name_zh_hant", "") for c in cities)
+    coverage = f"日本 {len(jp)} 城＋韓國 {len(kr)} 城共 {len(cities)} 城、{total_places} 個實景地點、{len(routes)} 條路線、{len(venues)} 座日韓巨蛋／Arena"
+    description = f"免費免登入、零廣告的日韓自由行排程工具。收錄{coverage}，附四季花期煙火演唱會雷達、日韓退稅、必買問店員卡與免登入公費分帳。"
+    title = f"日韓自由行行程規劃（日本{len(jp)}城・韓國{len(kr)}城）｜Easy to Go 個人旅行筆記"
+    faqs = [
+        ("Easy to Go 收錄哪些城市、地點與路線？", f"目前收錄{coverage}；城市包含{city_names}。每座城市皆可直接瀏覽精選地點、半日路線並加入自己的行程。"),
+        ("使用 Easy to Go 規劃日韓自由行需要登入帳號嗎？", "完全免費、免註冊、免登入，也沒有廣告追蹤。行程與收藏預設只存在你的瀏覽器中。"),
+        ("韓國地圖路線使用 Google Maps 還是 Naver Map？", "首爾、釜山與濟州全線採用 Naver Map；日本城市使用 Google Maps，方便直接開啟地點搜尋與導航。"),
+        ("網站上的台灣博主熱度與演唱會雷達如何查看？", f"主站可切換台灣博主熱推排序並瀏覽四季與演唱會雷達；目前整理 {len(venues)} 座日韓巨蛋／Arena 的散場資訊。"),
+        ("排好行程後如何分享給旅伴？", "可複製文字行程或分享連結給旅伴；分享前可選擇是否包含航班、住宿與自訂備註。"),
+    ]
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": "Easy to Go｜個人旅行筆記",
+                "url": f"{SITE_URL}/",
+                "applicationCategory": "TravelApplication",
+                "operatingSystem": "Any",
+                "inLanguage": "zh-Hant",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
+                "description": description,
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+            },
+        ],
+    }
+    source = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", source, count=1, flags=re.S)
+    source = re.sub(r'(<meta name="description" content=")[^"]*(">)', lambda m: m.group(1) + esc(description) + m.group(2), source, count=1)
+    source = re.sub(r'(<meta property="og:description" content=")[^"]*(">)', lambda m: m.group(1) + esc(description) + m.group(2), source, count=1)
+    source = re.sub(r'(<meta property="og:title" content=")[^"]*(">)', lambda m: m.group(1) + esc(title) + m.group(2), source, count=1)
+    twitter = f'<meta name="twitter:description" content="{esc(description)}">'
+    if 'name="twitter:description"' in source:
+        source = re.sub(r'(<meta name="twitter:description" content=")[^"]*(">)', lambda m: m.group(1) + esc(description) + m.group(2), source, count=1)
+    else:
+        source = source.replace('<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:card" content="summary_large_image">\n  ' + twitter, 1)
+    source = re.sub(r'<script type="application/ld\+json">.*?</script>', json_ld_script(graph), source, count=1, flags=re.S)
+    faq_html = "\n      ".join(f'<details class="panel seo-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs)
+    source = re.sub(r'(<div class="seo-faq-list" id="homepageFaq">).*?(</div>\s*</section>)', lambda m: f'{m.group(1)}\n      {faq_html}\n    {m.group(2)}', source, count=1, flags=re.S)
+    source = re.sub(r'(<p id="footerCoverage">).*?(</p>)', lambda m: m.group(1) + esc(f'Easy to Go · 個人旅行筆記｜{coverage}，零廣告、免登入的免費開源工具') + m.group(2), source, count=1, flags=re.S)
+    path.write_text(source, encoding="utf-8")
+
+
 def build_city_page(
     city: dict[str, Any],
     all_cities: list[dict[str, Any]],
     places: list[dict[str, Any]],
     routes: list[dict[str, Any]],
     rankings: dict[str, Any],
+    ranking_meta: dict[str, Any],
     seo: dict[str, Any],
 ) -> str:
     cid = city["id"]
@@ -48,6 +110,15 @@ def build_city_page(
     canonical = f"{SITE_URL}/{cid}/"
     planner_url = f"../?city={cid}#explore"
     by_id = {p["id"]: p for p in places}
+    synced_date = str(ranking_meta.get("synced_at") or "")[:10]
+
+    def popularity_label(rank: dict[str, Any]) -> str:
+        total = int(rank.get("total_bloggers") or rank.get("unique_bloggers") or 0)
+        recent = int(rank.get("recent_bloggers") or 0)
+        suffix = f"（同步 {synced_date}）" if synced_date else ""
+        if recent > 0 and recent != total:
+            return f"近一年 {recent} 位台灣部落客推薦（累計 {total} 位）{suffix}"
+        return f"{total} 位台灣部落客收錄推薦{suffix}" if total > 0 else "編輯精選"
 
     title = seo.get("title") or f"{cname}自由行行程規劃｜{len(places)}實景景點｜Easy to Go"
     description = seo.get("description") or f"免登入排{cname}自由行，收錄 {len(places)} 個實景地點與精選半日路線。"
@@ -128,7 +199,9 @@ def build_city_page(
                 f'<h3>{esc(rt.get("title"))}</h3>'
                 f'<p>{esc(rt.get("summary"))}</p>'
                 f'<p class="fine"><strong>順遊路線：</strong>{esc(stops_txt)}</p>'
-                f'<p class="fine"><strong>適合誰：</strong>{esc(rt.get("best_for"))}</p>'
+                f'<p class="fine"><strong>適合誰：</strong>{esc(rt.get("fit_for"))}</p>'
+                f'<p class="fine"><strong>最佳時段：</strong>{esc(rt.get("best_time"))}</p>'
+                f'<p class="fine"><strong>小提醒：</strong>{esc(rt.get("tip"))}</p>'
                 f'</article>'
             )
         routes_html = (
@@ -143,8 +216,7 @@ def build_city_page(
     top_rows = []
     for idx, p in enumerate(top_places, 1):
         r = rankings.get(p["id"]) or {}
-        cnt = int(r.get("total_bloggers") or r.get("unique_bloggers") or 0)
-        pop = f"🔥 {cnt} 位部落客提及" if cnt > 0 else "編輯精選"
+        pop = f"🔥 {popularity_label(r)}" if r else "編輯精選"
         access_cell = ""
         if show_access:
             mode = p.get("access_mode")
@@ -386,6 +458,7 @@ def build_seasonal_page(
     )
     city_by_id = {c["id"]: c for c in all_cities}
     live_cats = (live or {}).get("categories") or {}
+    today = dt.date.today().isoformat()
 
     faqs = [
         {"q": "日本紅葉與櫻花何時更新？要去哪裡看今年即時預測日？", "a": "本站於櫻花季（1–5 月）、花火季（5–9 月）、紅葉季（9–12 月）每週自動同步快訊，並在各城市旁附上日本氣象協會 tenki.jp、Weathernews 與日本氣象株式會社官方即時預報直連。"},
@@ -429,16 +502,21 @@ def build_seasonal_page(
         live_items = live_cat.get("items") or []
         live_block = ""
         if live_items:
-            lis = "".join(
+            upcoming = [i for i in live_items if str(i.get("end_date") or i.get("start_date") or "") >= today]
+            ended = [i for i in live_items if i not in upcoming]
+            def concert_lis(items: list[dict[str, Any]], label: str) -> str:
+                return "".join(
                 f'<li><strong>{esc(i.get("date_display") or i.get("start_date") or i.get("published_at",""))}</strong> · '
                 f'<a href="{esc(i["url"])}" target="_blank" rel="noopener noreferrer">{esc(i["title"])}</a> '
-                f'<span class="fine">（{esc(i.get("venue") or i.get("source",""))}）</span></li>'
-                for i in live_items[:18]
-            )
+                f'<span class="fine">（{esc(i.get("venue") or i.get("source",""))} · {label}）</span></li>'
+                for i in items
+                )
+            upcoming_html = concert_lis(upcoming[:18], "即將舉辦") or "<li>近期尚無已確認場次。</li>"
+            ended_html = f'<details class="seasonal-sub-drawer"><summary>▸ 查看已結束場次（{len(ended)} 檔）</summary><ul class="seo-list">{concert_lis(ended, "已結束")}</ul></details>' if ended else ""
             live_block = (
                 f'<div class="panel seasonal-live-box">'
                 f'<h3>近期確認演出日曆（{esc(live_cat.get("cadence_label",""))} · {esc(live_cat.get("synced_at",""))}）</h3>'
-                f'<ul class="seo-list">{lis}</ul></div>'
+                f'<ul class="seo-list">{upcoming_html}</ul>{ended_html}</div>'
             )
 
         body_html = ""
@@ -545,7 +623,7 @@ def build_seasonal_page(
     </section>
     <section class="wrap section">
       <p class="eyebrow">ALL CITIES</p>
-      <h2>瀏覽 11 座城市靜態攻略</h2>
+      <h2>瀏覽 {len(all_cities)} 座城市靜態攻略</h2>
       <div class="plan-actions">{city_nav}</div>
     </section>
   </main>
@@ -581,19 +659,49 @@ def main() -> None:
         c_seo = (pack.get("cities") or {}).get(cid) or {}
         out_dir = DIST / cid
         out_dir.mkdir(parents=True, exist_ok=True)
-        html_doc = build_city_page(c, cities, city_places[cid], c_routes, rankings, c_seo)
+        html_doc = build_city_page(c, cities, city_places[cid], c_routes, rankings, rankings_doc, c_seo)
         (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
     # 1b. Seasonal & Events Radar static HTML page
     seasonal_path = DIST / "seasonal-events.json"
     has_seasonal = seasonal_path.is_file()
+    seasonal_doc = load_json(seasonal_path) if has_seasonal else {}
     if has_seasonal:
-        seasonal_doc = load_json(seasonal_path)
         live_path = DIST / "seasonal-live.json"
         live_doc = load_json(live_path) if live_path.is_file() else {}
         s_dir = DIST / "seasonal"
         s_dir.mkdir(parents=True, exist_ok=True)
         (s_dir / "index.html").write_text(build_seasonal_page(seasonal_doc, live_doc, cities), encoding="utf-8")
+
+    # Homepage schema, social descriptions and visible FAQ deliberately use the
+    # same counts as the generated city pages, so releases cannot drift.
+    update_homepage_seo(cities, city_places, routes_all, seasonal_doc)
+
+    # 1c. Special High-Search Standalone Guides + Tool-Intent Landing Pages
+    extra_pages: list[tuple[str, str, str]] = []  # (slug, title, summary)
+    special_path = ROOT / "data" / "special-guides.json"
+    if special_path.is_file():
+        special_guides = load_json(special_path).get("guides") or []
+        for g in special_guides:
+            slug = g["slug"]
+            g_dir = DIST / slug
+            g_dir.mkdir(parents=True, exist_ok=True)
+            g_dir_html = build_special_guide_page(g, cities)
+            (g_dir / "index.html").write_text(g_dir_html, encoding="utf-8")
+            extra_pages.append((slug, g["title"], g["description"]))
+
+    # 3 high-intent tool landing pages derived directly from live data
+    tool_guides = build_tool_landing_guides(
+        load_json(DIST / "pretrip-check.json") if (DIST / "pretrip-check.json").is_file() else {},
+        city_places.get("busan") or [],
+        seasonal_doc,
+    )
+    for tg in tool_guides:
+        slug = tg["slug"]
+        g_dir = DIST / slug
+        g_dir.mkdir(parents=True, exist_ok=True)
+        (g_dir / "index.html").write_text(build_special_guide_page(tg, cities), encoding="utf-8")
+        extra_pages.append((slug, tg["title"], tg["description"]))
 
     # 2. robots.txt
     robots = (
@@ -616,6 +724,7 @@ def main() -> None:
         (f"{SITE_URL}/", "weekly", "1.0"),
         *[(f"{SITE_URL}/{c['id']}/", "weekly", "0.9") for c in cities],
         *([(f"{SITE_URL}/seasonal/", "weekly", "0.9")] if has_seasonal else []),
+        *[(f"{SITE_URL}/{slug}/", "weekly", "0.85") for slug, _, _ in extra_pages],
     ]
     url_nodes = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
@@ -633,15 +742,245 @@ def main() -> None:
     llms = build_llms_txt(cities, city_places, routes_all, rankings, pack, today)
     if has_seasonal:
         llms += (
-            "\n## Seasonal & Events Radar (Autumn Foliage, Cherry Blossoms, Fireworks & Japan Concerts)\n"
+            "\n## Seasonal & Events Radar (Autumn Foliage, Cherry Blossoms, Fireworks & Japan/Korea Concerts)\n"
             f"- Full Static Guide: {SITE_URL}/seasonal/\n"
-            "- Covers: Autumn foliage (10 cities, tenki.jp/Weathernews), Cherry blossoms (11 Japan+Seoul cities), "
-            "12 iconic Japan fireworks festivals (Walkerplus), and 12 major Japan concert domes/arenas with exit transit guides & monthly live updates.\n"
-            "- Korea Navigation Note: Seoul uses Naver Map exclusively (https://map.naver.com/p/search/...) instead of Google Maps.\n"
+            "- Covers: Autumn foliage, cherry blossoms, fireworks festivals, and 15 major Japan & Korea concert domes/arenas with exit retreat routes & monthly live updates.\n"
+            "- Korea Navigation Note: Seoul, Busan & Jeju use Naver Map exclusively (https://map.naver.com/p/search/...) instead of Google Maps.\n"
         )
+    if extra_pages:
+        llms += "\n## Dedicated Practical Guides & Standalone Tool Entry Pages\n"
+        for slug, title, desc in extra_pages:
+            llms += f"- {title}: {SITE_URL}/{slug}/ — {desc}\n"
     (DIST / "llms.txt").write_text(llms, encoding="utf-8")
 
-    print(f"SEO/GEO build complete: {len(cities)} city pages{' + seasonal page' if has_seasonal else ''}, robots.txt, sitemap.xml, llms.txt.")
+    print(f"SEO/GEO build complete: {len(cities)} city pages{' + seasonal page' if has_seasonal else ''} + {len(extra_pages)} special guides, robots.txt, sitemap.xml, llms.txt.")
+
+
+def build_special_guide_page(g: dict[str, Any], all_cities: list[dict[str, Any]]) -> str:
+    slug = g["slug"]
+    canonical = f"{SITE_URL}/{slug}/"
+    cid = g.get("city_id") or "tokyo"
+    cta_href = g.get("cta_href") or f"../?city={cid}#explore"
+    cta_label = g.get("cta_label") or "打開 Easy to Go 互動工具 →"
+    title = g["title"]
+    h1 = g["h1"]
+    desc = g["description"]
+    lead = g.get("summary_lead") or desc
+    faqs = g.get("faqs") or []
+
+    graph: list[dict[str, Any]] = [
+        {
+            "@type": "Article",
+            "headline": h1,
+            "description": desc,
+            "url": canonical,
+            "inLanguage": "zh-Hant",
+            "publisher": {"@type": "Organization", "name": "Easy to Go", "url": f"{SITE_URL}/"},
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Easy to Go 首頁", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": h1, "item": canonical},
+            ],
+        },
+    ]
+    if faqs:
+        graph.append({
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                for f in faqs
+            ],
+        })
+    ld_json = json_ld_script({"@context": "https://schema.org", "@graph": graph})
+
+    photos_html = ""
+    if slug == "jp-tax-free-2026":
+        figs = []
+        for fname, cap in [
+            ("tax_kansai_airport_real.jpg", "關西國際機場航廈交通與出境資訊看板實景（CC BY 2.0）"),
+            ("tax_haneda_airport_real.jpg", "羽田機場航廈內免稅與行李寄放動線實景（CC BY 4.0）"),
+        ]:
+            if (DIST / "assets" / "guides" / fname).is_file():
+                figs.append(
+                    f'<figure class="panel" style="margin:0"><img src="../assets/guides/{esc(fname)}" width="800" height="450" style="width:100%;height:auto;border-radius:10px;display:block" loading="lazy" alt="{esc(cap)}"><figcaption class="fine" style="margin-top:.45rem">{esc(cap)}</figcaption></figure>'
+                )
+        if figs:
+            photos_html = f'<section class="wrap section"><p class="eyebrow">REAL SCENES</p><h2>日本機場航廈實景參考</h2><div class="seo-two-col">{"".join(figs)}</div></section>'
+
+    qt = g.get("quick_table") or {}
+    table_html = ""
+    if qt.get("headers") and qt.get("rows"):
+        ths = "".join(f"<th>{esc(h)}</th>" for h in qt["headers"])
+        trs = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in qt["rows"])
+        table_html = f'<section class="wrap section"><p class="eyebrow">QUICK COMPARISON</p><h2>{esc(qt.get("title", "核心速查表"))}</h2><div class="seo-table-wrap"><table class="seo-table"><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div></section>'
+
+    pitfalls_html = ""
+    if g.get("pitfalls"):
+        cards = "".join(f'<article class="panel"><h3>⚠️ {esc(p["title"])}</h3><p>{esc(p["detail"])}</p></article>' for p in g["pitfalls"])
+        pitfalls_html = f'<section class="wrap section"><p class="eyebrow">AVOID PITFALLS</p><h2>台灣旅人最常踩的實戰地雷</h2><div class="seo-two-col">{cards}</div></section>'
+
+    spots_html = ""
+    if g.get("spots"):
+        lis = "".join(
+            f'<li><strong>{esc(s["name"])}</strong>（{esc(s.get("best_time", ""))}）— {esc(s.get("tip", ""))}</li>'
+            for s in g["spots"]
+        )
+        spots_html = f'<section class="wrap section"><p class="eyebrow">KEY SPOTS &amp; ROUTES</p><h2>必看重點動線與實戰建議</h2><ol class="seo-directory">{lis}</ol></section>'
+
+    faq_html = ""
+    if faqs:
+        items = "".join(f'<details class="panel seo-faq" open><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in faqs)
+        faq_html = f'<section class="wrap section"><p class="eyebrow">FAQ</p><h2>常見問題</h2><div class="seo-faq-list">{items}</div></section>'
+
+    city_links = " ".join(f'<a class="button quiet" href="../{esc(c["id"])}/">{esc(c["name_zh_hant"])}攻略</a>' for c in all_cities)
+
+    return f"""<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f3">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/logo-192.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../mobile.css">
+  {ld_json}
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="../"><img class="brand-logo" src="../assets/logo-192.png" width="32" height="32" alt=""> Easy to Go</a>
+    <a class="button primary" href="{esc(cta_href)}">{esc(cta_label)}</a>
+  </div></header>
+  <main>
+    <section class="wrap section seo-hero">
+      <p class="eyebrow"><a class="text-link" href="../">Easy to Go 首頁</a> / 專題實戰攻略</p>
+      <h1>{esc(h1)}</h1>
+      <p class="seo-intro">{esc(lead)}</p>
+      <div class="plan-actions">
+        <a class="button primary" href="{esc(cta_href)}">{esc(cta_label)}</a>
+        <a class="button quiet" href="../#toolbox">打開退稅／分帳／必買工具箱</a>
+      </div>
+    </section>
+    {photos_html}
+    {table_html}
+    {pitfalls_html}
+    {spots_html}
+    {faq_html}
+    <section class="wrap section">
+      <p class="eyebrow">ALL CITIES</p>
+      <h2>瀏覽所有城市自由行攻略</h2>
+      <div class="plan-actions">{city_links}</div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Easy to Go · 免費開源、免登入、零廣告的個人旅行筆記</p>
+    <p class="fine"><a class="text-link" href="../">回到互動排程首頁</a> · <a class="text-link" href="../llms.txt">llms.txt</a> · <a class="text-link" href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 專案</a></p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def build_tool_landing_guides(pretrip: dict[str, Any], busan_places: list[dict[str, Any]], seasonal: dict[str, Any]) -> list[dict[str, Any]]:
+    guides: list[dict[str, Any]] = []
+    # 1. 100Wh Check landing page
+    pb = pretrip.get("powerbank_rules") or {}
+    guides.append({
+        "slug": "100wh-check",
+        "city_id": "tokyo",
+        "cta_href": "../?open=pretrip",
+        "cta_label": "打開 100Wh 秒查機與行前清單 →",
+        "title": "2027 行動電源 100Wh 計算機＆日韓搭機禁帶清單｜Easy to Go",
+        "h1": "2026–2027 行動電源 100Wh 上機規定、mAh 換算表與日韓安檢防雷",
+        "description": "免費免登入查行動電源能不能上飛機！2027/1/1 多家航空收緊至 100Wh 上限、機上全程禁充，附飛韓禁帶 EVE 與暖暖包規定。",
+        "summary_lead": pb.get("summary") or "2027 年起多家日韓航空行動電源上限收緊至 100Wh（約 27,000mAh / 3.7V），嚴禁託運、機上禁止充電，且機身須有清晰 Wh 或 mAh 標示。",
+        "quick_table": {
+            "title": "常見行動電源 mAh → Wh 速查對照表（以常見額定電壓 3.7V 計算）",
+            "headers": ["標示容量 (mAh)", "換算瓦時 (Wh)", "能否手提上機（2027 新規）", "注意事項"],
+            "rows": [
+                ["10,000 mAh", "37.0 Wh", "✅ 可手提（免申報）", "最安全尺寸，限隨身不可託運、不可放上方置物櫃"],
+                ["20,000 mAh", "74.0 Wh", "✅ 可手提（免申報）", "多數人主力規格，確認機身標示清楚無磨損"],
+                ["25,000 mAh", "92.5 Wh", "✅ 可手提（逼近上限）", "每人最多 2 顆，插孔建議絕緣並放夾鏈袋"],
+                ["30,000 mAh", "111.0 Wh", "🚫 超過 100Wh 上限", "2027 新規多數日韓航空禁帶，恐現場沒收報廢"],
+            ],
+        },
+        "pitfalls": [
+            {"title": "機身標示磨損或無印 Wh/mAh 直接沒收", "detail": "安檢人員無法現場口頭聽信容量，外殼字樣掉漆的舊行充極易直接丟垃圾桶，出發前務必肉眼確認標示清晰。"},
+            {"title": "飛韓國嚴禁攜帶日本 EVE 止痛藥與託運暖暖包", "detail": "EVE 含韓國列管成分入境恐遭沒收；赴韓拋棄式與充電式暖暖包一律禁止託運，須改放手提行李。"},
+        ],
+        "faqs": [
+            {"q": "行動電源 mAh 怎麼換算成 Wh？", "a": "公式為「mAh × 額定電壓 V ÷ 1000」。多數鋰電池電壓為 3.7V，例如 20,000mAh × 3.7 ÷ 1000 = 74Wh。"},
+            {"q": "在飛機上可以用行動電源幫手機充電嗎？", "a": "不行，2026–2027 多家日韓與國籍航空已規定航程中全面禁止使用行動電源或為行動電源充電，且須隨身保管不可放上方行李架。"},
+        ],
+    })
+
+    # 2. Visit Busan Pass landing page
+    free_spots = [p for p in busan_places if (p.get("practical") or {}).get("busan_pass") == "free" and (p.get("practical") or {}).get("busan_pass_value_krw", 0) > 0]
+    free_spots.sort(key=lambda p: -(p["practical"].get("busan_pass_value_krw") or 0))
+    guides.append({
+        "slug": "busan-pass",
+        "city_id": "busan",
+        "cta_href": "../?city=busan&tool=busanpass#toolbox",
+        "cta_label": "打開 Visit Busan Pass 回本試算機 →",
+        "title": "Visit Busan Pass 釜山通行證回本試算（24H/48H/BIG 3/BIG 5 原價表）｜Easy to Go",
+        "h1": "Visit Busan Pass 到底值不值得買？16 大免費地標原價表與回本試算",
+        "description": "免費免登入一鍵試算 Visit Busan Pass 24H（₩55,000）、48H（₩85,000）、BIG 3、BIG 5 回本金額，完整整理釜山樂天世界、X the SKY、Skyline Luge 單買票價。",
+        "summary_lead": "買 Visit Busan Pass 前先算清楚！24H 通票 ₩55,000 只要排進釜山樂天世界（₩47,000）＋ Skyline Luge（₩29,000）或 X the SKY（₩27,000）就能輕鬆倒賺，但若只去 2 個小景點反而會虧本。",
+        "quick_table": {
+            "title": f"Visit Busan Pass 熱門免費入場景點單買原價表（共 {len(free_spots)} 處）",
+            "headers": ["景點名稱", "區域", "單買原價（韓元）", "排程提醒"],
+            "rows": [
+                [p["name_zh_hant"], p.get("area", ""), f"₩{int(p['practical']['busan_pass_value_krw']):,}", p.get("planning_note", "")]
+                for p in free_spots[:12]
+            ],
+        },
+        "faqs": [
+            {"q": "Visit Busan Pass 可以搭海雲台天空膠囊列車嗎？", "a": "不行！釜山 Pass 免費包含的是「海岸列車（Beach Train）」，彩色天空膠囊列車仍須另行預約購票。"},
+            {"q": "24 小時通票怎麼開卡最划算？", "a": "開卡是從刷第一個景點起算滿 24 小時（跨兩天！），建議第一天早上 10:00 刷 Skyline Luge＋樂天世界＋X the SKY＋Spa Land，隔天早上 10:00 前還能再免費刷 1 個點。"},
+        ],
+    })
+
+    # 3. 15 Japan & Korea Concert Domes Exit Guide landing page
+    concert_cat = next((c for c in (seasonal.get("categories") or []) if c.get("id") == "concerts"), {})
+    venues = concert_cat.get("venues") or []
+    guides.append({
+        "slug": "dome-exit",
+        "city_id": "tokyo",
+        "cta_href": "../#seasonal",
+        "cta_label": "打開每月巨蛋演唱會雷達與行程規劃 →",
+        "title": "日韓 15 座巨蛋＆Arena 演唱會散場撤退路線、深夜宵夜與寄物櫃攻略｜Easy to Go",
+        "h1": "追星必存！日韓 15 座巨蛋與 Arena 散場逃生路線、宵夜與寄物櫃總整理",
+        "description": "收錄東京巨蛋、K-Arena 橫濱、京瓷巨蛋、名古屋巨蛋、PayPay 巨蛋、札幌巨蛋與首爾 KSPO/高尺/INSPIRE Arena 散場避塞車站與深夜宵夜攻略。",
+        "summary_lead": "看日韓巨蛋演唱會散場別傻傻擠最近車站！我們整理了日本與首爾共 15 座主要巨蛋／Arena 的反方向徒步撤退站點、22:30 後營業深夜宵夜區與大型行李寄物櫃避雷提醒。",
+        "quick_table": {
+            "title": f"日韓 {len(venues)} 大演唱會場館散場避塞速查表",
+            "headers": ["場館名稱", "容量", "散場撤退關鍵建議", "深夜宵夜與寄物提醒"],
+            "rows": [
+                [
+                    v["name"],
+                    v.get("capacity", ""),
+                    "；".join(v.get("retreat_routes") or [v.get("exit_tip", "")]),
+                    f"宵夜：{v.get('late_night_food', '車站周邊')}｜寄物：{v.get('locker_tip', '建議先放飯店')}",
+                ]
+                for v in venues
+            ],
+        },
+        "faqs": [
+            {"q": "東京巨蛋看完演唱會最不塞車的離場車站是哪一站？", "a": "避開 JR 水道橋站西口，改往南步行 8 分鐘到飯田橋站，或改搭都營三田線水道橋站／丸之內線後樂園站分流最快。"},
+            {"q": "首爾 INSPIRE Arena 看完演唱會怎麼回市區？", "a": "INSPIRE Arena 位於仁川永宗島無地鐵直達，散場計程車極難叫，強烈建議提前預約往弘大／首爾站的專車接駁，或當晚直接住雲西站周邊。"},
+        ],
+    })
+    return guides
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "entries": {
     "okinawa-01": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%97%A5%E6%9B%9C%E6%97%A5%E6%9C%9D%E3%81%AE%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_Naha_city_%22International%22_Street_Sunday_morning_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9B%9C%E6%97%A5%E6%9C%9D%E3%81%AE%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_Naha_city_%22International%22_Street_Sunday_morning_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/%E6%97%A5%E6%9B%9C%E6%97%A5%E6%9C%9D%E3%81%AE%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_Naha_city_%22International%22_Street_Sunday_morning_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hikomi Moneru",
       "license": "CC BY 3.0",
@@ -24,21 +24,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-02": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP-47_Naha_Makishi-Public-Market.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/JP-47_Naha_Makishi-Public-Market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Flickr user: jetalone / Hajime NAKANO Tokyo, Japan https://www.flickr.com/people/jetalone/",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 1280,
-      "original_height": 960,
-      "subject": "第一牧志公設市場（安全替代：第一牧志公設市場周邊的公共外觀／街景／景觀）：JP-47 Naha Makishi-Public-Market.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tenbusu_Naha01ss4272.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Tenbusu_Naha01ss4272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "663highland",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "original_width": 4272,
+      "original_height": 2848,
+      "subject": "第一牧志公設市場：Tenbusu Naha01ss4272.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/okinawa-02.webp",
-      "bytes": 54606,
+      "bytes": 49378,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -47,7 +47,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-03": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKokusaidori_Naha_Okinawa_Japan_%E6%B2%96%E7%B8%84_%E9%82%A3%E8%A6%87_%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kokusaidori_Naha_Okinawa_Japan_%E6%B2%96%E7%B8%84_%E9%82%A3%E8%A6%87_%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Kokusaidori_Naha_Okinawa_Japan_%E6%B2%96%E7%B8%84_%E9%82%A3%E8%A6%87_%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hiroki Ogawa",
       "license": "CC BY 3.0",
@@ -70,7 +70,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-04": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANaha_Tsuboya01n3200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Naha_Tsuboya01n3200.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Naha_Tsuboya01n3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -93,7 +93,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-05": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANaminoue-g%C5%AB_keidaisha.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Naminoue-g%C5%AB_keidaisha.jpeg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Naminoue-g%C5%AB_keidaisha.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "nnh",
       "license": "Public domain",
@@ -116,7 +116,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-06": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A202408_%E5%BE%9E%E9%A6%96%E9%87%8C%E5%9F%8E%E5%85%AC%E5%9C%92%E6%9A%B8%E6%9C%9B%E7%9A%84%E6%B2%96%E7%B9%A9%E5%B3%B6%E9%82%A3%E9%9C%B8%E5%9F%8E%E5%B8%82%E5%A4%A9%E9%9A%9B%E7%B7%9A.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:202408_%E5%BE%9E%E9%A6%96%E9%87%8C%E5%9F%8E%E5%85%AC%E5%9C%92%E6%9A%B8%E6%9C%9B%E7%9A%84%E6%B2%96%E7%B9%A9%E5%B3%B6%E9%82%A3%E9%9C%B8%E5%9F%8E%E5%B8%82%E5%A4%A9%E9%9A%9B%E7%B7%9A.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/202408_%E5%BE%9E%E9%A6%96%E9%87%8C%E5%9F%8E%E5%85%AC%E5%9C%92%E6%9A%B8%E6%9C%9B%E7%9A%84%E6%B2%96%E7%B9%A9%E5%B3%B6%E9%82%A3%E9%9C%B8%E5%9F%8E%E5%B8%82%E5%A4%A9%E9%9A%9B%E7%B7%9A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Junyu-K",
       "license": "CC BY 4.0",
@@ -139,7 +139,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-07": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKinjocho_ishidatami-michi_Shuri_Naha01n4272.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kinjocho_ishidatami-michi_Shuri_Naha01n4272.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Kinjocho_ishidatami-michi_Shuri_Naha01n4272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -162,7 +162,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-08": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%B3%A2%E4%B8%8A%E5%AE%AE_%2833348700543%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B3%A2%E4%B8%8A%E5%AE%AE_%2833348700543%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/%E6%B3%A2%E4%B8%8A%E5%AE%AE_%2833348700543%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "othree",
       "license": "CC BY 2.0",
@@ -185,7 +185,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-09": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANaha_Tomari_Port01s5s4272.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Naha_Tomari_Port01s5s4272.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Naha_Tomari_Port01s5s4272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -208,7 +208,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-10": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%B2%96%E7%B8%84%E7%9C%8C%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8%E3%83%BB%E7%BE%8E%E8%A1%93%E9%A4%A8%E5%A4%96%E5%81%B4%E9%80%9A%E8%B7%AF_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B2%96%E7%B8%84%E7%9C%8C%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8%E3%83%BB%E7%BE%8E%E8%A1%93%E9%A4%A8%E5%A4%96%E5%81%B4%E9%80%9A%E8%B7%AF_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%E6%B2%96%E7%B8%84%E7%9C%8C%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8%E3%83%BB%E7%BE%8E%E8%A1%93%E9%A4%A8%E5%A4%96%E5%81%B4%E9%80%9A%E8%B7%AF_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "KUNIO MIURA",
       "license": "CC BY 3.0",
@@ -231,7 +231,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-11": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AT_%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%82%A2_%E6%B2%96%E7%B8%84_by_DFS%E3%81%A8%E3%81%8A%E3%82%82%E3%82%8D%E3%81%BE%E3%81%A1%E9%A7%85.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:T_%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%82%A2_%E6%B2%96%E7%B8%84_by_DFS%E3%81%A8%E3%81%8A%E3%82%82%E3%82%8D%E3%81%BE%E3%81%A1%E9%A7%85.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/T_%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%82%A2_%E6%B2%96%E7%B8%84_by_DFS%E3%81%A8%E3%81%8A%E3%82%82%E3%82%8D%E3%81%BE%E3%81%A1%E9%A7%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "特急東海",
       "license": "CC0",
@@ -254,7 +254,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-12": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANippon_Okinaw_Naha_%E6%A0%84%E7%94%BA%E5%B8%82%E5%A0%B400.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nippon_Okinaw_Naha_%E6%A0%84%E7%94%BA%E5%B8%82%E5%A0%B400.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Nippon_Okinaw_Naha_%E6%A0%84%E7%94%BA%E5%B8%82%E5%A0%B400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "HmanJp",
       "license": "Public domain",
@@ -277,21 +277,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-13": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E8%B1%90%E8%A6%8B%E5%9F%8E%E5%B8%82_Tomigusuku_%E7%90%89%E7%90%83_Ryukyu_%E7%80%A8%E9%95%B7%E5%B3%B6_Senagajima_Umikaji_Terrace_view_%E6%A9%9F%E5%A0%B4%E8%B7%91%E9%81%93_Aport_Runway_n_%E6%9D%B1%E6%B5%B7_East_Sea_January_2025_R12S_101.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E8%B1%90%E8%A6%8B%E5%9F%8E%E5%B8%82_Tomigusuku_%E7%90%89%E7%90%83_Ryukyu_%E7%80%A8%E9%95%B7%E5%B3%B6_Senagajima_Umikaji_Terrace_view_%E6%A9%9F%E5%A0%B4%E8%B7%91%E9%81%93_Aport_Runway_n_%E6%9D%B1%E6%B5%B7_East_Sea_January_2025_R12S_101.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Naha Mama Pavilionz",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4000,
-      "original_height": 3000,
-      "subject": "瀨長島 Umikaji Terrace（安全替代：瀬長島周邊的公共外觀／街景／景觀）：JP 日本 Japan 沖繩 OKINAWA 豐見城市 Tomigusuku 琉球 Ryukyu 瀨長島 Senagajima Umikaji Terrace view 機場跑道 Aport Runway n 東海 East Sea January 2025 R12S 101.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Senagaisland_ANA.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Senagaisland_ANA.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "ja:User:Bunta1318",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "original_width": 2816,
+      "original_height": 2112,
+      "subject": "瀨長島 Umikaji Terrace：Senagaisland ANA.JPG",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/okinawa-13.webp",
-      "bytes": 28928,
+      "bytes": 40190,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -300,7 +300,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-14": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ARoadside_station_Toyosaki.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roadside_station_Toyosaki.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Roadside_station_Toyosaki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Kugel This photo was taken with Pentax Optio P70",
       "license": "Public domain",
@@ -323,21 +323,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-15": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AToyosaki_Aki_2021_1.png",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Toyosaki_Aki_2021_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "HoneyWorks OFFICIAL",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "original_width": 1200,
-      "original_height": 1040,
-      "subject": "iias 沖繩豐崎與美麗 SUN 海灘（安全替代：豊崎 沖縄周邊的公共外觀／街景／景觀）：Toyosaki Aki 2021 1.png",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nishizaki%2C_Itoman_from_breakwater_of_Toyosaki_Chura-Sun_Beach.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Nishizaki%2C_Itoman_from_breakwater_of_Toyosaki_Chura-Sun_Beach.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "そらみみ",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 3246,
+      "original_height": 2435,
+      "subject": "iias 沖繩豐崎與美麗 SUN 海灘：Nishizaki, Itoman from breakwater of Toyosaki Chura-Sun Beach.JPG",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/okinawa-15.webp",
-      "bytes": 9228,
+      "bytes": 25356,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -346,7 +346,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-16": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ARoadside_station_Toyosaki_%282%29.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roadside_station_Toyosaki_%282%29.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Roadside_station_Toyosaki_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Kugel This photo was taken with Pentax Optio P70",
       "license": "Public domain",
@@ -369,7 +369,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-17": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AItoman_Port_01.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Itoman_Port_01.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Itoman_Port_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Abasaa",
       "license": "Public domain",
@@ -392,7 +392,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-18": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%81%8A%E3%81%8D%E3%81%AA%E3%82%8F%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%81%8A%E3%81%8D%E3%81%AA%E3%82%8F%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/%E3%81%8A%E3%81%8D%E3%81%AA%E3%82%8F%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "funk bass",
       "license": "CC BY 3.0",
@@ -415,7 +415,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-19": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ACoast_near_Yamabare_%28%E5%B1%B1%E5%8E%9F%29_10.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Coast_near_Yamabare_%28%E5%B1%B1%E5%8E%9F%29_10.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Coast_near_Yamabare_%28%E5%B1%B1%E5%8E%9F%29_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Syced",
       "license": "CC0",
@@ -438,7 +438,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-20": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%AA%E3%82%AA%E3%82%A6%E3%83%8A%E3%82%AE%EF%BC%88%E6%B2%96%E7%B8%84%E5%B3%B6%EF%BC%89.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%AA%E3%82%AA%E3%82%A6%E3%83%8A%E3%82%AE%EF%BC%88%E6%B2%96%E7%B8%84%E5%B3%B6%EF%BC%89.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/%E3%82%AA%E3%82%AA%E3%82%A6%E3%83%8A%E3%82%AE%EF%BC%88%E6%B2%96%E7%B8%84%E5%B3%B6%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Ffish.asia",
       "license": "CC BY 4.0",
@@ -461,7 +461,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-21": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOkinawa_Nanjo_Cape_Chinen_park_hdsr_VLux5_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Okinawa_Nanjo_Cape_Chinen_park_hdsr_VLux5_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Okinawa_Nanjo_Cape_Chinen_park_hdsr_VLux5_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -484,7 +484,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-22": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeifautaki_Okinawa_Japan_%E6%B2%96%E7%B8%84_%E6%96%8E%E5%A0%B4%E5%BE%A1%E5%B6%BD_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seifautaki_Okinawa_Japan_%E6%B2%96%E7%B8%84_%E6%96%8E%E5%A0%B4%E5%BE%A1%E5%B6%BD_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Seifautaki_Okinawa_Japan_%E6%B2%96%E7%B8%84_%E6%96%8E%E5%A0%B4%E5%BE%A1%E5%B6%BD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hiroki Ogawa",
       "license": "CC BY 3.0",
@@ -507,7 +507,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-23": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASAN-A_URASOE_WEST_COAST_PARCO_CITY.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SAN-A_URASOE_WEST_COAST_PARCO_CITY.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/SAN-A_URASOE_WEST_COAST_PARCO_CITY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Recom",
       "license": "CC0",
@@ -530,7 +530,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-24": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E6%B5%A6%E6%B7%BB%E5%B8%82_Urasoe-city_February_2026_N13P_14.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E6%B5%A6%E6%B7%BB%E5%B8%82_Urasoe-city_February_2026_N13P_14.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E6%B5%A6%E6%B7%BB%E5%B8%82_Urasoe-city_February_2026_N13P_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "NORTLAUKAU 26088 JP",
       "license": "CC0",
@@ -553,7 +553,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-25": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AANA_Field_Urasoe.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ANA_Field_Urasoe.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/ANA_Field_Urasoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "国土地理院",
       "license": "CC BY 4.0",
@@ -576,7 +576,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-26": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANakamuraHouse.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NakamuraHouse.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/NakamuraHouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "No machine-readable author provided. Fg2 assumed (based on copyright claims).",
       "license": "Public domain",
@@ -599,21 +599,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-27": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMihama_Town_Resort_American_Village_1.JPG",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Mihama_Town_Resort_American_Village_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Abasaa",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 2048,
-      "original_height": 1536,
-      "subject": "北谷美國村（美濱美國村）（安全替代：美浜 沖縄周邊的公共外觀／街景／景觀）：Mihama Town Resort American Village 1.JPG",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1st_Okinawa_International_Movie_Festival_003.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/1st_Okinawa_International_Movie_Festival_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Readyforlara",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_width": 1502,
+      "original_height": 1002,
+      "subject": "北谷美國村（美濱美國村）：1st Okinawa International Movie Festival 003.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/okinawa-27.webp",
-      "bytes": 43216,
+      "bytes": 40856,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -622,7 +622,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-28": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%8C%97%E8%B0%B7%E7%94%BA%E7%A0%82%E8%BE%BA_%282010%E5%B9%B4%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E8%B0%B7%E7%94%BA%E7%A0%82%E8%BE%BA_%282010%E5%B9%B4%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/%E5%8C%97%E8%B0%B7%E7%94%BA%E7%A0%82%E8%BE%BA_%282010%E5%B9%B4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "国土地理院 空中写真 (国土地理院 2010/09/27 撮影 COK20101 -C1A -16 ) より加工",
       "license": "CC BY 4.0",
@@ -645,7 +645,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-29": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANakagusuku-Castle_Entrance.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nakagusuku-Castle_Entrance.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Nakagusuku-Castle_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "MaedaAkihiko",
       "license": "CC0",
@@ -668,7 +668,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-30": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%BA%A7%E5%96%9C%E5%91%B3%E5%9F%8E%E8%B7%A1_20130204_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%BA%A7%E5%96%9C%E5%91%B3%E5%9F%8E%E8%B7%A1_20130204_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/%E5%BA%A7%E5%96%9C%E5%91%B3%E5%9F%8E%E8%B7%A1_20130204_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "690 Noda",
       "license": "CC BY 3.0",
@@ -691,7 +691,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-31": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AYomitan_from_bus_120.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yomitan_from_bus_120.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Yomitan_from_bus_120.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Syced",
       "license": "CC0",
@@ -714,21 +714,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-32": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AIMG_%E6%AE%8B%E6%B3%A2%E5%B2%AC%E7%81%AF%E5%8F%B0.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/IMG_%E6%AE%8B%E6%B3%A2%E5%B2%AC%E7%81%AF%E5%8F%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Taiga.sato",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "original_width": 2451,
-      "original_height": 3677,
-      "subject": "殘波岬（殘波岬燈塔與公園）：IMG 残波岬灯台.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%AE%8B%E6%B3%A2%E3%83%93%E3%83%BC%E3%83%81_20130204.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/%E6%AE%8B%E6%B3%A2%E3%83%93%E3%83%BC%E3%83%81_20130204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "690 Noda",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2736,
+      "original_height": 1824,
+      "subject": "殘波岬（殘波岬燈塔與公園）：残波ビーチ 20130204.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/okinawa-32.webp",
-      "bytes": 1880,
+      "bytes": 28276,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -737,7 +737,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-33": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAllamanda_blanchetii_flower_in_Southeast_Botanical_Garden%2C_Okinawa.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Allamanda_blanchetii_flower_in_Southeast_Botanical_Garden%2C_Okinawa.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Allamanda_blanchetii_flower_in_Southeast_Botanical_Garden%2C_Okinawa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "M108t",
       "license": "CC BY 4.0",
@@ -760,7 +760,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-34": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHolothuria_edulis1.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Holothuria_edulis1.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Holothuria_edulis1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "François Michonneau",
       "license": "CC BY 3.0",
@@ -783,7 +783,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-35": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%B2%96%E7%B9%A9_Okinawa_%E6%81%A9%E7%B4%8D%E6%9D%91_Onna_%E7%90%89%E7%90%83%E6%9D%91_Ryukyu_Mura_name_sign_January_2026_N13P_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JP_%E6%B2%96%E7%B9%A9_Okinawa_%E6%81%A9%E7%B4%8D%E6%9D%91_Onna_%E7%90%89%E7%90%83%E6%9D%91_Ryukyu_Mura_name_sign_January_2026_N13P_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/JP_%E6%B2%96%E7%B9%A9_Okinawa_%E6%81%A9%E7%B4%8D%E6%9D%91_Onna_%E7%90%89%E7%90%83%E6%9D%91_Ryukyu_Mura_name_sign_January_2026_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "NORTLAUKAU 26088 JP",
       "license": "CC0",
@@ -806,7 +806,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-36": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%81%A9%E7%B4%8D%E3%81%AE%E9%A7%85.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%81%A9%E7%B4%8D%E3%81%AE%E9%A7%85.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/%E6%81%A9%E7%B4%8D%E3%81%AE%E9%A7%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Syced",
       "license": "CC0",
@@ -829,7 +829,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-37": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%87%E5%BA%A7%E6%AF%9B_%2815855318265%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%87%E5%BA%A7%E6%AF%9B_%2815855318265%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/%E4%B8%87%E5%BA%A7%E6%AF%9B_%2815855318265%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Jonathan Leung from Manchester, United Kingdom",
       "license": "CC BY 2.0",
@@ -852,7 +852,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-38": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABusena_Resort01ssb4272.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Busena_Resort01ssb4272.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Busena_Resort01ssb4272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -875,7 +875,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-39": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%90%8D%E8%AD%B7%E5%B8%82%E5%BD%B9%E6%89%80_20160122_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E8%AD%B7%E5%B8%82%E5%BD%B9%E6%89%80_20160122_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/%E5%90%8D%E8%AD%B7%E5%B8%82%E5%BD%B9%E6%89%80_20160122_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "690 Noda",
       "license": "CC BY 3.0",
@@ -898,7 +898,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-40": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANago_Banyan_tree.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nago_Banyan_tree.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Nago_Banyan_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Shig ISO from Fuchu,Tokyo, Japan",
       "license": "CC BY 2.0",
@@ -921,7 +921,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-41": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%BD%E3%83%BC%E3%82%AD%E3%81%9D%E3%81%B0%EF%BC%88%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0%E5%B0%82%E9%96%80%E3%82%84%E3%82%93%E3%81%B0%E3%82%8B%E3%83%BB%E6%9C%89%E6%A5%BD%E7%94%BA%E4%BA%A4%E9%80%9A%E4%BC%9A%E9%A4%A8%EF%BC%8920240608-P1043176.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%BD%E3%83%BC%E3%82%AD%E3%81%9D%E3%81%B0%EF%BC%88%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0%E5%B0%82%E9%96%80%E3%82%84%E3%82%93%E3%81%B0%E3%82%8B%E3%83%BB%E6%9C%89%E6%A5%BD%E7%94%BA%E4%BA%A4%E9%80%9A%E4%BC%9A%E9%A4%A8%EF%BC%8920240608-P1043176.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/%E3%82%BD%E3%83%BC%E3%82%AD%E3%81%9D%E3%81%B0%EF%BC%88%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0%E5%B0%82%E9%96%80%E3%82%84%E3%82%93%E3%81%B0%E3%82%8B%E3%83%BB%E6%9C%89%E6%A5%BD%E7%94%BA%E4%BA%A4%E9%80%9A%E4%BC%9A%E9%A4%A8%EF%BC%8920240608-P1043176.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "くろふね",
       "license": "CC BY 4.0",
@@ -944,21 +944,21 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-42": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%B5%B7%E6%B4%8B%E5%8D%9A%E5%85%AC%E5%9C%92_%2833170633664%29.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/%E6%B5%B7%E6%B4%8B%E5%8D%9A%E5%85%AC%E5%9C%92_%2833170633664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "othree",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 5184,
-      "original_height": 3456,
-      "subject": "沖繩美麗海水族館（海洋博公園）（安全替代：海洋博公園周邊的公共外觀／街景／景觀）：海洋博公園 (33170633664).jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Male_whale_shark_at_Georgia_Aquarium.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Male_whale_shark_at_Georgia_Aquarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Zac Wolf",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "original_width": 3456,
+      "original_height": 2304,
+      "subject": "沖繩美麗海水族館（海洋博公園）：Male whale shark at Georgia Aquarium.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/okinawa-42.webp",
-      "bytes": 28086,
+      "bytes": 36724,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -967,7 +967,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-43": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABise%2C_Motobu%2C_Kunigami_District%2C_Okinawa_Prefecture_905-0207%2C_Japan_-_panoramio_%281%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bise%2C_Motobu%2C_Kunigami_District%2C_Okinawa_Prefecture_905-0207%2C_Japan_-_panoramio_%281%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Bise%2C_Motobu%2C_Kunigami_District%2C_Okinawa_Prefecture_905-0207%2C_Japan_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Fumihiko Ueno",
       "license": "CC BY 3.0",
@@ -990,7 +990,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-44": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%BB%8A%E5%B8%B0%E4%BB%81%E5%9F%8E%E8%B7%A1_%28215250543%29.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%BB%8A%E5%B8%B0%E4%BB%81%E5%9F%8E%E8%B7%A1_%28215250543%29.jpeg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/%E4%BB%8A%E5%B8%B0%E4%BB%81%E5%9F%8E%E8%B7%A1_%28215250543%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Kazuhiro Tsugita",
       "license": "CC BY 3.0",
@@ -1013,7 +1013,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-45": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%8F%A4%E5%AE%87%E5%88%A9%E5%A4%A7%E6%A9%8B_%28147497347%29.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A4%E5%AE%87%E5%88%A9%E5%A4%A7%E6%A9%8B_%28147497347%29.jpeg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/%E5%8F%A4%E5%AE%87%E5%88%A9%E5%A4%A7%E6%A9%8B_%28147497347%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Kazuhiro Tsugita",
       "license": "CC BY 3.0",
@@ -1036,7 +1036,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-46": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%8F%A4%E5%AE%87%E5%88%A9%E5%B3%B6%E3%81%AE%E5%85%AC%E5%9C%92_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A4%E5%AE%87%E5%88%A9%E5%B3%B6%E3%81%AE%E5%85%AC%E5%9C%92_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/%E5%8F%A4%E5%AE%87%E5%88%A9%E5%B3%B6%E3%81%AE%E5%85%AC%E5%9C%92_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "hasano_jp",
       "license": "CC BY 3.0",
@@ -1059,7 +1059,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-47": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKouri-Beach.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kouri-Beach.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Kouri-Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "MaedaAkihiko",
       "license": "CC0",
@@ -1082,7 +1082,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-48": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASesoko_beach.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sesoko_beach.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sesoko_beach.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Snap55",
       "license": "CC BY 3.0",
@@ -1105,7 +1105,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-49": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAharen_port.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aharen_port.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Aharen_port.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Snap55",
       "license": "CC BY 3.0",
@@ -1128,7 +1128,7 @@
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
     },
     "okinawa-50": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAma_beach_in_Zamami_Island.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ama_beach_in_Zamami_Island.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ama_beach_in_Zamami_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hashi photo",
       "license": "CC BY 3.0",

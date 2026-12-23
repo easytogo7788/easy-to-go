@@ -5,7 +5,7 @@ require('../dist/trip-utils.js');
 const T = globalThis.TripUtils;
 const cities = require('../dist/cities.json').cities;
 
-test('cities.json is the thirteen-city source of truth and public catalog has 710 places', () => {
+test('cities.json is the thirteen-city Japan and Korea source of truth with 710 places', () => {
   assert.deepEqual(cities.map(city=>city.id), ['tokyo','osaka','fukuoka','okinawa','kyoto','hokkaido','aomori','kumamoto','nagoya','sendai','seoul','busan','jeju']);
   let total = 0;
   for (const city of cities) {

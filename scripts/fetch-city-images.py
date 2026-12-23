@@ -124,6 +124,7 @@ CITY_SCENIC_FALLBACKS = {
     "seoul": ["Gyeongbokgung", "Bukchon Hanok", "N Seoul Tower", "Myeongdong Seoul", "Cheonggyecheon", "Suwon Hwaseong"],
     "busan": ["Haeundae Beach Busan", "Gwangan Bridge Busan", "Gamcheon Culture Village", "Haedong Yonggungsa", "Busan Tower", "Jagalchi Market Busan"],
     "jeju": ["Seongsan Ilchulbong", "Hallasan Jeju", "Jeongbang Waterfall", "Jusangjeollidae Jeju", "Udo Island Jeju", "Hamdeok Beach Jeju"],
+    "bangkok": ["Wat Arun Bangkok", "Grand Palace Bangkok", "Wat Pho Bangkok", "Chao Phraya River Bangkok", "Siam Bangkok", "Yaowarat Chinatown Bangkok"],
 }
 
 CITY_ENGLISH = {
@@ -136,6 +137,7 @@ CITY_ENGLISH = {
     "seoul": "Seoul",
     "busan": "Busan",
     "jeju": "Jeju",
+    "bangkok": "Bangkok",
 }
 
 QUERY_CACHE = {}
@@ -192,6 +194,11 @@ def resolve_wiki_hints(query, cid=""):
             probes.append((ENWIKI_API, en_part, True))
         if ko_part:
             probes.append((KOWIKI_API, ko_part, False))
+    elif cid in ("bangkok", "chiangmai"):
+        en_only = re.sub(r"[\u0E00-\u0E7F]+", "", query).strip()
+        if en_only:
+            probes.append((ENWIKI_API, en_only, True))
+            probes.append((ENWIKI_API, f"{en_only} Bangkok", True))
     else:
         probes.append((JAWIKI_API, query, False))
     try:

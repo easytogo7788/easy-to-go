@@ -82,6 +82,14 @@
   assert(T.rankPlaces(samplePlaces, '', '', ['tokyo-01'], '', '澀谷・原宿・惠比壽')[0].id === 'tokyo-18', 'area filter matches 澀谷');
   assert(T.rankPlaces(samplePlaces, '美食街區', '', [], '築地', '東京站・銀座・築地').length === 1, 'combined tag + search + area works');
 
+  // 1a. Route merging keeps unrelated stops and honors curated order on reorder.
+  const routeStops = [{id:'tokyo-01',mins:45},{id:'tokyo-18',mins:90},{id:'tokyo-31',mins:75}];
+  const existingRouteDay = [{id:'custom-keep',custom:true,name:'飯店',mins:20},{id:'tokyo-18',mins:90},{id:'tokyo-01',mins:45}];
+  const appendedRoute = T.mergeRouteStops(existingRouteDay, routeStops, 'append');
+  assert(appendedRoute.map(x=>x.id).join(',') === 'custom-keep,tokyo-18,tokyo-01,tokyo-31', 'append route only adds missing stops');
+  const reorderedRoute = T.mergeRouteStops(existingRouteDay, routeStops, 'reorder');
+  assert(reorderedRoute.map(x=>x.id).join(',') === 'custom-keep,tokyo-01,tokyo-18,tokyo-31', 'reorder route keeps other stops and makes route contiguous');
+
   // 1b. Dateless day resizing keeps retained days and reports truncated items.
   const resized = T.resizeDays([[{id:'tokyo-01',mins:45}],[{id:'tokyo-18',mins:90}],[{id:'tokyo-31',mins:75}]], 1);
   assert(resized.days.length === 1 && resized.days[0][0].id === 'tokyo-01', 'resizeDays retains requested dateless days');

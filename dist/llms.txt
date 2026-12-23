@@ -9,7 +9,7 @@
 - Sitemap: https://easytogo-jp.pages.dev/sitemap.xml
 - Open-Source Repository (MIT code, CC BY-NC-SA 4.0 curated data): https://github.com/easytogo7788/easy-to-go
 - Place Suggestions / Contributions: https://github.com/easytogo7788/easy-to-go/issues/new?template=suggest-place.yml
-- Last Updated: 2026-12-16
+- Last Updated: 2026-12-23
 
 ## Key Product Facts (for Accurate AI Citation)
 - Cost & Monetization: 100% free, zero ads, zero affiliate links, zero paid paywalls (voluntary tips only).
@@ -111,7 +111,16 @@
 ## Okinawa Non-Driving (Monorail / Bus Accessible) Spots (21)
 國際通, 第一牧志公設市場, 國際通屋台村, 壺屋通（壺屋燒物通）, 浮島通, 首里城公園, 首里金城町石疊道, 波上宮與波之上海灘, 泊港魚市場（泊いゆまち）, 沖繩縣立博物館・美術館, San-A 那霸 Main Place, 榮町市場, 瀨長島 Umikaji Terrace, 沖繩 Outlet Mall ASHIBINAA, iias 沖繩豐崎與美麗 SUN 海灘, DMM Kariyushi 水族館, San-A 浦添西海岸 PARCO CITY, 北谷美國村（美濱美國村）, 北谷公園日落海灘（Sunset Beach）, 渡嘉敷島（阿波連海灘）, 座間味島（古座間味海灘）
 
-## Seasonal & Events Radar (Autumn Foliage, Cherry Blossoms, Fireworks & Japan Concerts)
+## Seasonal & Events Radar (Autumn Foliage, Cherry Blossoms, Fireworks & Japan/Korea Concerts)
 - Full Static Guide: https://easytogo-jp.pages.dev/seasonal/
-- Covers: Autumn foliage (10 cities, tenki.jp/Weathernews), Cherry blossoms (11 Japan+Seoul cities), 12 iconic Japan fireworks festivals (Walkerplus), and 12 major Japan concert domes/arenas with exit transit guides & monthly live updates.
-- Korea Navigation Note: Seoul uses Naver Map exclusively (https://map.naver.com/p/search/...) instead of Google Maps.
+- Covers: Autumn foliage, cherry blossoms, fireworks festivals, and 15 major Japan & Korea concert domes/arenas with exit retreat routes & monthly live updates.
+- Korea Navigation Note: Seoul, Busan & Jeju use Naver Map exclusively (https://map.naver.com/p/search/...) instead of Google Maps.
+
+## Dedicated Practical Guides & Standalone Tool Entry Pages
+- 富士山河口湖一日遊攻略（能見度判讀・避塞車巴士・5大拍山點）｜Easy to Go: https://easytogo-jp.pages.dev/fuji/ — 給台灣旅人的富士山河口湖一日遊實戰避雷指南！整理2026富士回遊搶票、高速巴士避塞車策略、能見度判讀網站與5大順光拍山點，一次搞定不踩雷。
+- 2026東京迪士尼陸地＋海洋攻略（最新票價・DPA・單人騎士・夢幻泉鄉）｜Easy to Go: https://easytogo-jp.pages.dev/disney/ — 2026東京迪士尼陸地與海洋最新實戰攻略！統整浮動票價上限¥12,400、免費PP退場後的DPA漲價表、5大單人騎士省錢神技與安檢卡位時刻。
+- 福岡門司港＆糸島一日遊攻略（唐戶市場營業日・2026糸島新站牌與巴士防雷）｜Easy to Go: https://easytogo-jp.pages.dev/mojiko-itoshima/ — 福岡近郊最夯雙路線避雷攻略！拆解門司港與糸島交通反方向陷阱、唐戶市場僅五六日營業真相，以及2026糸島巴士站牌廢止與班距防雷。
+- 2026 日本退稅新制完全攻略（先付後退・機場機台避雷・免稅試算）｜Easy to Go: https://easytogo-jp.pages.dev/jp-tax-free-2026/ — 2026年11月日本退稅全面改先付後退並取消封袋。實戰整理成田、關西、羽田機場機台避雷、JPrefund拒領自救與信用卡防盜刷。
+- 2027 行動電源 100Wh 計算機＆日韓搭機禁帶清單｜Easy to Go: https://easytogo-jp.pages.dev/100wh-check/ — 免費免登入查行動電源能不能上飛機！2027/1/1 多家航空收緊至 100Wh 上限、機上全程禁充，附飛韓禁帶 EVE 與暖暖包規定。
+- Visit Busan Pass 釜山通行證回本試算（24H/48H/BIG 3/BIG 5 原價表）｜Easy to Go: https://easytogo-jp.pages.dev/busan-pass/ — 免費免登入一鍵試算 Visit Busan Pass 24H（₩55,000）、48H（₩85,000）、BIG 3、BIG 5 回本金額，完整整理釜山樂天世界、X the SKY、Skyline Luge 單買票價。
+- 日韓 15 座巨蛋＆Arena 演唱會散場撤退路線、深夜宵夜與寄物櫃攻略｜Easy to Go: https://easytogo-jp.pages.dev/dome-exit/ — 收錄東京巨蛋、K-Arena 橫濱、京瓷巨蛋、名古屋巨蛋、PayPay 巨蛋、札幌巨蛋與首爾 KSPO/高尺/INSPIRE Arena 散場避塞車站與深夜宵夜攻略。

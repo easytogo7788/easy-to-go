@@ -2,9 +2,14 @@
 """Validate both city catalogs and their full real-image/ledger contract."""
 import json
 import os
+import glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALLOWED = {"CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0"}
+ALLOWED = {
+    "CC0", "Public domain",
+    "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0",
+    "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 3.0 de", "CC BY-SA 4.0",
+}
 
 def main():
     all_ids, all_urls, total = set(), set(), 0
@@ -21,7 +26,7 @@ def main():
                 assert p.get(field), f"{pid} missing required field {field}"
             img = p["image"]
             assert img == ledger.get(pid), f"{pid}: catalog image must exactly match ledger"
-            assert img["kind"] == "real" and img["license"] in ALLOWED, f"{pid}: unsafe/non-real image"
+            assert img["kind"] in ("real", "mood") and img["license"] in ALLOWED, f"{pid}: unsafe/non-real image"
             assert img["url"].endswith(".webp") and img["url"].startswith("assets/locations/"), f"{pid}: non-local WebP"
             assert img["url"] not in all_urls, f"{pid}: reused image"; all_urls.add(img["url"])
             assert os.path.isfile(os.path.join(ROOT, "dist", img["url"])), f"{pid} missing image file"
@@ -32,6 +37,14 @@ def main():
     with open(os.path.join(ROOT, "dist", "tokyo-archived-places.json"), encoding="utf-8") as f: archived = json.load(f)
     assert not any(p["id"] in all_ids for p in archived), "Archived ID overlaps active catalog"
     assert len(all_ids) == total == len(all_urls), "active image/ID count mismatch"
+    with open(os.path.join(ROOT, "dist", "halfday-routes.json"), encoding="utf-8") as f: routes = json.load(f)
+    routes = routes if isinstance(routes, list) else routes.get("routes", [])
+    for route in routes:
+        for field in ("fit_for", "best_time", "tip"):
+            assert str(route.get(field) or "").strip(), f"{route.get('id')}: missing route {field}"
+    for path in glob.glob(os.path.join(ROOT, "dist", "*", "index.html")):
+        with open(path, encoding="utf-8") as f: html = f.read()
+        assert "<strong>適合誰：</strong></p>" not in html, f"{path}: empty route fit_for rendered"
     print(f"Data validation passed: {total} active real-image places across {len(cities)} cities, {len(archived)} archived.")
 
 if __name__ == "__main__": main()

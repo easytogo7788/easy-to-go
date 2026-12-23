@@ -26,12 +26,12 @@
       "cash_only": false,
       "payment_note": "多數攤商支援刷卡，少數小攤建議備現金",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-752-3001"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKorean_seafood-Gejang_at_Dongmun_Market_in_Jeju-01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Korean_seafood-Gejang_at_Dongmun_Market_in_Jeju-01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Korean_seafood-Gejang_at_Dongmun_Market_in_Jeju-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Grete Howard at Flickr",
       "license": "CC BY 3.0",
@@ -52,6 +52,14 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "micro": {
+      "station_exit": "距機場車程 15 分｜停公營立體停車場",
+      "closed_best_time": "全年無休｜19:00 後逛 8 號門夜市",
+      "budget": "小吃約 ₩15,000–30,000",
+      "booking_level": "free",
+      "booking_note": "免預約｜多攤支援刷卡或現金",
+      "must_do_tip": "8號門夜市黑豬肉捲與鮑魚飯捲必吃；伴手禮橘子巧克力比價再買不吃虧"
     }
   },
   {
@@ -85,7 +93,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKorean_BBQ.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Korean_BBQ.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Korean_BBQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "eommina",
       "license": "CC0",
@@ -135,12 +143,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・部分品牌提供現場退稅",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AChilseong_Night_Market.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chilseong_Night_Market.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chilseong_Night_Market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Choi2451",
       "license": "CC0",
@@ -195,7 +203,7 @@
       "jeju_phone": "064-728-3918"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_City_-_Jejusi2522.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_City_-_Jejusi2522.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jeju_City_-_Jejusi2522.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -245,12 +253,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・T-money",
       "solo_friendly": true,
-      "rainy_day": false,
+      "rainy_day": true,
       "accessible": true,
       "jeju_phone": "064-710-6714"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJejumok-Gwana_01.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jejumok-Gwana_01.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Jejumok-Gwana_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Abasaa",
       "license": "Public domain",
@@ -305,21 +313,21 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan_Ilchulbong_03.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Seongsan_Ilchulbong_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bernard Gagnon",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4857,
-      "original_height": 3238,
-      "subject": "梨湖木馬燈塔（區域景觀參考）：Seongsan Ilchulbong 03.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jejuolle-route-17%282%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Jejuolle-route-17%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Jeju Olle Foundation",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 2231,
+      "original_height": 1600,
+      "subject": "梨湖木馬燈塔：Jejuolle-route-17(2).jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-06.webp",
-      "bytes": 58466,
+      "bytes": 26806,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -360,7 +368,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan_Ilchulbong_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Seongsan_Ilchulbong_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bernard Gagnon",
       "license": "CC0",
@@ -410,26 +418,26 @@
       "cash_only": false,
       "payment_note": "支援刷卡・多數店鋪可現場退稅",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan_Ilchulbong_02.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Seongsan_Ilchulbong_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bernard Gagnon",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 3698,
-      "original_height": 2141,
-      "subject": "蓮洞寶健路（努韋馬魯街）（區域景觀參考）：Seongsan Ilchulbong 02.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Asakawa-kannnondo-hoei.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Asakawa-kannnondo-hoei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "As6022014",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_width": 2592,
+      "original_height": 1944,
+      "subject": "蓮洞寶健路（努韋馬魯街）：Asakawa-kannnondo-hoei.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-08.webp",
-      "bytes": 66542,
+      "bytes": 47770,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -465,12 +473,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡，部分老奶奶農產攤位僅收現金",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-743-5985"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju%2C_assorted_-_Jeju2570.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju%2C_assorted_-_Jeju2570.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Jeju%2C_assorted_-_Jeju2570.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -525,7 +533,7 @@
       "jeju_phone": "064-722-3315"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASamseonghyeol-a.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Samseonghyeol-a.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Samseonghyeol-a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ja:User2:Gutoku2",
       "license": "CC BY 2.5",
@@ -580,21 +588,21 @@
       "jeju_phone": "064-710-7575"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan_Ilchulbong%2C_Jeju_Island.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Seongsan_Ilchulbong%2C_Jeju_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Justin De La Ornellas",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "original_width": 3008,
-      "original_height": 2000,
-      "subject": "漢拏樹木園＆樹木園夜市（區域景觀參考）：Seongsan Ilchulbong, Jeju Island.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8C%90%EA%B5%90_-_panoramio_%282%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/%ED%8C%90%EA%B5%90_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Seongrae Kim",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 5312,
+      "original_height": 2988,
+      "subject": "漢拏樹木園＆樹木園夜市：판교 - panoramio (2).jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-11.webp",
-      "bytes": 23752,
+      "bytes": 55618,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -635,7 +643,7 @@
       "jeju_phone": "064-745-1994"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKim_Jung-ju_presenting_in_2016.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kim_Jung-ju_presenting_in_2016.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kim_Jung-ju_presenting_in_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "nexoncomputermuseum",
       "license": "CC BY 3.0",
@@ -689,7 +697,7 @@
       "jeju_phone": "064-783-0959"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_Island_%2853854292246%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_Island_%2853854292246%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Jeju_Island_%2853854292246%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "David Lee from Redmond, WA, USA",
       "license": "CC BY 2.0",
@@ -710,6 +718,14 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "micro": {
+      "station_exit": "自駕停免費停車場｜201公車直達",
+      "closed_best_time": "每月第1週一休｜08:30 前或日出",
+      "budget": "登頂 ₩5,000｜下坡免費路線",
+      "booking_level": "free",
+      "booking_note": "現場購票免預約",
+      "must_do_tip": "懶得爬25分鐘階梯可走左側免費步道看海；下午2點山腳有免費海女表演"
     }
   },
   {
@@ -744,7 +760,7 @@
       "jeju_phone": "064-782-5671"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AUdo_Kier.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Udo_Kier.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Udo_Kier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Pat Castaldo from Portland, United States",
       "license": "CC BY 2.0",
@@ -799,7 +815,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_Island_%2853853396487%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_Island_%2853853396487%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Jeju_Island_%2853853396487%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "David Lee from Redmond, WA, USA",
       "license": "CC BY 2.0",
@@ -849,12 +865,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・線上電子憑證",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-780-0900"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeptember_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%2833%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%2833%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%2833%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "pictures Jettcom",
       "license": "CC BY 3.0",
@@ -875,6 +891,14 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "micro": {
+      "station_exit": "自駕免費停車｜距城山日出峰 10 分",
+      "closed_best_time": "全年無休｜平日 10:00 入館看秀",
+      "budget": "現場約 ₩45,000｜網買省3成",
+      "booking_level": "recommended",
+      "booking_note": "務必先網買電子票省很大",
+      "must_do_tip": "現場買原價超盤，KKday/Klook先買省超多！濟州最強雨天親子備案"
     }
   },
   {
@@ -909,7 +933,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHamdeok_Beach.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Hamdeok_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hong Da Hyeon",
       "license": "CC0",
@@ -964,21 +988,21 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATop_of_Seongsan_Ilchulbong.JPG",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Top_of_Seongsan_Ilchulbong.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Abasaa",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 2048,
-      "original_height": 1536,
-      "subject": "月汀里海邊咖啡街（區域景觀參考）：Top of Seongsan Ilchulbong.JPG",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_cafe_overlooking_woljeongri_beach_jeju.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Jeju_cafe_overlooking_woljeongri_beach_jeju.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sgroey",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4032,
+      "original_height": 3024,
+      "subject": "月汀里海邊咖啡街：Jeju cafe overlooking woljeongri beach jeju.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-18.webp",
-      "bytes": 38976,
+      "bytes": 55244,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1019,21 +1043,21 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan-ri%2C_Seongsan-eup%2C_Seogwipo-si%2C_Jeju-do%2C_South_Korea_-_panoramio.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Seongsan-ri%2C_Seongsan-eup%2C_Seogwipo-si%2C_Jeju-do%2C_South_Korea_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "song songroov",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "original_width": 5312,
-      "original_height": 2988,
-      "subject": "細花海邊（區域景觀參考）：Seongsan-ri, Seongsan-eup, Seogwipo-si, Jeju-do, South Korea - panoramio.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju-olle-trail-ribbons.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Jeju-olle-trail-ribbons.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_width": 1410,
+      "original_height": 1020,
+      "subject": "細花海邊：Jeju-olle-trail-ribbons.JPG",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-19.webp",
-      "bytes": 27722,
+      "bytes": 62810,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1069,12 +1093,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・線上電子票",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-805-1118"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagoya_Station_Christmas_Illumination_2009_Snoopy_%284158493037%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagoya_Station_Christmas_Illumination_2009_Snoopy_%284158493037%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Nagoya_Station_Christmas_Illumination_2009_Snoopy_%284158493037%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "rumpleteaser from Nagoya, Japan",
       "license": "CC BY 2.0",
@@ -1129,21 +1153,21 @@
       "jeju_phone": "064-802-8000"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan%2C_Jeju_Island.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Seongsan%2C_Jeju_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bernard Gagnon",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4032,
-      "original_height": 2268,
-      "subject": "生態樂園主題公園 Eco Land（區域景觀參考）：Seongsan, Jeju Island.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:IU_at_the_Est%C3%A9e_Lauder_launch_event%2C_26_February_2026_%2810%29.png",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/IU_at_the_Est%C3%A9e_Lauder_launch_event%2C_26_February_2026_%2810%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "티비텐",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_width": 1280,
+      "original_height": 1816,
+      "subject": "生態樂園主題公園 Eco Land：IU at the Estée Lauder launch event, 26 February 2026 (10).png",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-21.webp",
-      "bytes": 45754,
+      "bytes": 10486,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1178,12 +1202,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・T-money",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "jeju_phone": "064-710-7903"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AManjanggul_003.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Manjanggul_003.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Manjanggul_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "강형원",
       "license": "CC BY 4.0",
@@ -1232,12 +1256,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・線上電子票",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ARue_Jean_Dufy_%C3%A0_la_Boissi%C3%A8re%2C_hameau_de_Boussay.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rue_Jean_Dufy_%C3%A0_la_Boissi%C3%A8re%2C_hameau_de_Boussay.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Rue_Jean_Dufy_%C3%A0_la_Boissi%C3%A8re%2C_hameau_de_Boussay.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "DC",
       "license": "CC0",
@@ -1287,12 +1311,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・T-money",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-710-7912"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHaegeumgang%2C_Geoje-do_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Haegeumgang%2C_Geoje-do_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Haegeumgang%2C_Geoje-do_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Junezel",
       "license": "CC BY 2.0",
@@ -1347,7 +1371,7 @@
       "jeju_phone": "064-783-9900"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeptember_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%284%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%284%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "pictures Jettcom",
       "license": "CC BY 3.0",
@@ -1402,7 +1426,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeongsan_Jeju_Island_%EC%A0%9C%EC%A3%BC%EB%8F%84.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Jeju_Island_%EC%A0%9C%EC%A3%BC%EB%8F%84.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Seongsan_Jeju_Island_%EC%A0%9C%EC%A3%BC%EB%8F%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Justin De La Ornellas from China Town, Hawaii",
       "license": "CC BY 2.0",
@@ -1457,7 +1481,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADol_Hareubang_at_Hyeopjae_Beach.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dol_Hareubang_at_Hyeopjae_Beach.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Dol_Hareubang_at_Hyeopjae_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Original uploader was AjaxSmack at en.wikipedia",
       "license": "CC BY 2.5",
@@ -1478,6 +1502,14 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "micro": {
+      "station_exit": "自駕免費停車場｜202公車直達海邊",
+      "closed_best_time": "全年無休｜晴天上午 11:00 前退潮",
+      "budget": "免費｜遮陽傘租借另計",
+      "booking_level": "free",
+      "booking_note": "免預約｜7–8月才開放下水",
+      "must_do_tip": "濟州最美果凍海，晴天配飛揚島超夢幻；退潮白沙灘面積大最適合拍照"
     }
   },
   {
@@ -1512,7 +1544,7 @@
       "jeju_phone": "064-796-0001"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeptember_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%288%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%288%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_-_panoramio_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "pictures Jettcom",
       "license": "CC BY 3.0",
@@ -1567,7 +1599,7 @@
       "jeju_phone": "064-794-5312"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AO%27Sulloc_Tea_Fields%2C_Jeju_-_Osulloc2567.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields%2C_Jeju_-_Osulloc2567.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/O%27Sulloc_Tea_Fields%2C_Jeju_-_Osulloc2567.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -1617,12 +1649,12 @@
       "cash_only": false,
       "payment_note": "支援刷卡・線上電子票",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AExhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_03.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_03.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "HonysTorresArt",
       "license": "CC BY 4.0",
@@ -1677,7 +1709,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeogwang-ro%2C_Jeju-si%2C_Jeju-do%2C_South_Korea_-_panoramio_-_song_songroov.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seogwang-ro%2C_Jeju-si%2C_Jeju-do%2C_South_Korea_-_panoramio_-_song_songroov.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Seogwang-ro%2C_Jeju-si%2C_Jeju-do%2C_South_Korea_-_panoramio_-_song_songroov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "song songroov",
       "license": "CC BY 3.0",
@@ -1698,6 +1730,14 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "micro": {
+      "station_exit": "自駕佳距涯月15分｜備免費停車場",
+      "closed_best_time": "全年無休｜平日上午玩免久候",
+      "budget": "₩39,500 起（網購較省）",
+      "booking_level": "recommended",
+      "booking_note": "先網購便宜｜下載App看賽車片",
+      "must_do_tip": "一定要載官方App領免費賽車影片；面海飆車超爽，室內射擊場也很夠玩"
     }
   },
   {
@@ -1727,12 +1767,12 @@
       "cash_only": false,
       "payment_note": "全面支援刷卡",
       "solo_friendly": false,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABeaches_of_Jeju_-_JejuBeaches2458.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Beaches_of_Jeju_-_JejuBeaches2458.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Beaches_of_Jeju_-_JejuBeaches2458.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -1787,21 +1827,21 @@
       "jeju_phone": "064-792-0088"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AYeonbuk-ro%2C_Jeju-si%2C_Jeju-do%2C_South_Korea_-_panoramio.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Yeonbuk-ro%2C_Jeju-si%2C_Jeju-do%2C_South_Korea_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "song songroov",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alpenroos.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Alpenroos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "albert kok",
       "license": "CC BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "original_width": 3640,
-      "original_height": 2048,
-      "subject": "山茶花之丘（區域景觀參考）：Yeonbuk-ro, Jeju-si, Jeju-do, South Korea - panoramio.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "original_width": 2272,
+      "original_height": 1704,
+      "subject": "山茶花之丘：Alpenroos.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-33.webp",
-      "bytes": 49444,
+      "bytes": 82038,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1842,7 +1882,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A2_Jpg_%28214547135%29.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_Jpg_%28214547135%29.jpeg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/2_Jpg_%28214547135%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "M Min",
       "license": "CC BY 3.0",
@@ -1897,21 +1937,21 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AYongdamdong_in_jeju.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Yongdamdong_in_jeju.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Jeong seolah",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sinchang_Windmill_Coastal_Road_09.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Sinchang_Windmill_Coastal_Road_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "original_width": 4032,
       "original_height": 3024,
-      "subject": "新昌風車海岸道路（區域景觀參考）：Yongdamdong in jeju.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "subject": "新昌風車海岸道路：Sinchang Windmill Coastal Road 09.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-35.webp",
-      "bytes": 50694,
+      "bytes": 38458,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1947,26 +1987,26 @@
       "cash_only": false,
       "payment_note": "支援刷卡",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-792-8108"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_Stone_Park_02.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Jeju_Stone_Park_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bernard Gagnon",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 4032,
-      "original_height": 2268,
-      "subject": "本態博物館（區域景觀參考）：Jeju Stone Park 02.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EB%B3%B8%ED%83%9C%EB%B0%95%EB%AC%BC%EA%B4%80.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/%EB%B3%B8%ED%83%9C%EB%B0%95%EB%AC%BC%EA%B4%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "김나롱",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 1080,
+      "original_height": 1440,
+      "subject": "本態博物館：본태박물관.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-36.webp",
-      "bytes": 70226,
+      "bytes": 35100,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2007,7 +2047,7 @@
       "jeju_phone": "064-728-3985"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_Stone_Park_04.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_Stone_Park_04.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Jeju_Stone_Park_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bernard Gagnon",
       "license": "CC0",
@@ -2061,7 +2101,7 @@
       "jeju_phone": "064-794-2940"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASanbang_san_and_Yongmeori_Beach_%282025-01%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sanbang_san_and_Yongmeori_Beach_%282025-01%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Sanbang_san_and_Yongmeori_Beach_%282025-01%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sadopaul",
       "license": "CC BY 4.0",
@@ -2082,6 +2122,14 @@
         0.5
       ],
       "license_note": "照片已裁切／縮放為 640 × 360，並轉為 WebP。"
+    },
+    "micro": {
+      "station_exit": "自駕停收費或免費場｜202公車可達",
+      "closed_best_time": "視漲潮關閉｜出發前必查開放否",
+      "budget": "龍頭海岸 ₩2,000",
+      "booking_level": "free",
+      "booking_note": "現場買票｜遇大浪漲潮隨時關",
+      "must_do_tip": "龍頭海岸超容易因漲潮或大浪關閉！出發前先查官網或電話確認以免撲空"
     }
   },
   {
@@ -2116,21 +2164,21 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_Stone_Park_07.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Jeju_Stone_Park_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Bernard Gagnon",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 3296,
-      "original_height": 2197,
-      "subject": "松岳山環山步道（區域景觀參考）：Jeju Stone Park 07.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sagye_Beach_01.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Sagye_Beach_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 4032,
+      "original_height": 3024,
+      "subject": "松岳山環山步道：Sagye Beach 01.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-39.webp",
-      "bytes": 41572,
+      "bytes": 43524,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2166,26 +2214,26 @@
       "cash_only": false,
       "payment_note": "多數攤位支援刷卡，備少量現金更方便",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-762-1949"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeju_Island.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Jeju_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Robert Simmon, using Landsat data provided by the United States Geological Survey.",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "original_width": 3000,
-      "original_height": 2000,
-      "subject": "西歸浦每日偶來市場（區域景觀參考）：Jeju Island.jpg",
-      "risk": "採館舍外觀、入口廣場、相鄰公共街景或自然景觀；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seogwipo%2C_Jeju_Island%2C_South_Korea_November_2021_-_Dusk.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Seogwipo%2C_Jeju_Island%2C_South_Korea_November_2021_-_Dusk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_width": 4032,
+      "original_height": 3024,
+      "subject": "西歸浦每日偶來市場：Seogwipo, Jeju Island, South Korea November 2021 - Dusk.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/jeju-40.webp",
-      "bytes": 41430,
+      "bytes": 49560,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-16",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2226,7 +2274,7 @@
       "jeju_phone": "064-733-1528"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKorea-Jeju-Cheonjiyeon_Waterfall-01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Korea-Jeju-Cheonjiyeon_Waterfall-01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Korea-Jeju-Cheonjiyeon_Waterfall-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Martin Chen",
       "license": "CC BY 2.0",
@@ -2280,7 +2328,7 @@
       "jeju_phone": "064-733-1530"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJeongbang_Waterfall_01.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeongbang_Waterfall_01.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Jeongbang_Waterfall_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Abasaa",
       "license": "Public domain",
@@ -2334,7 +2382,7 @@
       "jeju_phone": "064-738-1393"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADaepo_Jusangjeolli_Cliff_02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_02.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Daepo_Jusangjeolli_Cliff_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bernard Gagnon",
       "license": "CC0",
@@ -2389,7 +2437,7 @@
       "jeju_phone": "064-739-1393"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ACheonjeyeon_Waterfall%2C_Jeju_-_Cheonjeyeon2555.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cheonjeyeon_Waterfall%2C_Jeju_-_Cheonjeyeon2555.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Cheonjeyeon_Waterfall%2C_Jeju_-_Cheonjeyeon2555.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "lumoplank",
       "license": "CC0",
@@ -2439,12 +2487,12 @@
       "cash_only": false,
       "payment_note": "免費參觀",
       "solo_friendly": true,
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "jeju_phone": "064-738-5000"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AYakcheonsa_1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yakcheonsa_1.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Yakcheonsa_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ChunjaeGirl (a flickr user)",
       "license": "CC BY 2.0",
@@ -2499,7 +2547,7 @@
       "jeju_phone": "064-760-3471"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASaeyeongyo_Bridge_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saeyeongyo_Bridge_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Saeyeongyo_Bridge_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bernard Gagnon",
       "license": "CC0",
@@ -2554,7 +2602,7 @@
       "jeju_phone": ""
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASeptember_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_Grand_Harbour_Fishes_alive_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_Grand_Harbour_Fishes_alive_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/September_Asia_Jeju_Island_Corea_Chinese_Sea_-_Master_Asia_Photography_2012_Grand_Harbour_Fishes_alive_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "pictures Jettcom",
       "license": "CC BY 3.0",
@@ -2609,7 +2657,7 @@
       "jeju_phone": "064-738-7600"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AUSCGC_Midgett_%28WMSL_757%29_and_Korea_Coast_Guard_attend_Welcoming_Ceremony_on_Jeju_Island%2C_South_Korea_%289827864%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USCGC_Midgett_%28WMSL_757%29_and_Korea_Coast_Guard_attend_Welcoming_Ceremony_on_Jeju_Island%2C_South_Korea_%289827864%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/USCGC_Midgett_%28WMSL_757%29_and_Korea_Coast_Guard_attend_Welcoming_Ceremony_on_Jeju_Island%2C_South_Korea_%289827864%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Austin Wiley",
       "license": "Public domain",
@@ -2663,7 +2711,7 @@
       "jeju_phone": "064-747-9950"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHallasan_slope_%282025-01%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hallasan_slope_%282025-01%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Hallasan_slope_%282025-01%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sadopaul",
       "license": "CC BY 4.0",
@@ -2717,7 +2765,7 @@
       "jeju_phone": "064-725-9950"
     },
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHallasan_northern_campground_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hallasan_northern_campground_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Hallasan_northern_campground_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "gary4now",
       "license": "CC BY 3.0",

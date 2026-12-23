@@ -1,0 +1,626 @@
+{
+  "tokyo-01": {
+    "station_exit": "銀座線淺草站 1 號出口 步 3 分｜電梯 A2",
+    "closed_best_time": "全年無休｜08:00 前拍無人雷門",
+    "budget": "免費｜抽籤 ¥100",
+    "booking_level": "free",
+    "booking_note": "免預約，自由參拜",
+    "must_do_tip": "禁邊走邊吃；抽凶籤綁架上即可，對面觀光中心8樓免費拍全景"
+  },
+  "tokyo-18": {
+    "station_exit": "澀谷站 B6 出口直結｜1樓搭直達14樓電梯",
+    "closed_best_time": "元旦休｜日落前 1 小時入場最讚",
+    "budget": "¥2,700–3,400（15點後貴）",
+    "booking_level": "must_book",
+    "booking_note": "14天前搶夕陽票｜必帶護照正本",
+    "must_do_tip": "屋頂禁帽子包包須投幣寄物；雨天關頂樓不退費，外國人驗護照入場"
+  },
+  "tokyo-20": {
+    "station_exit": "JR澀谷站八公口 步 5 分｜沿公園通上坡",
+    "closed_best_time": "不定休｜平日 11:00 開門直衝 6 樓",
+    "budget": "免費｜周邊消費約 ¥3,000+",
+    "booking_level": "free",
+    "booking_note": "免預約｜假日6樓偶發整理券",
+    "must_do_tip": "6樓任天堂、寶可夢、CAPCOM一站掃貨；5樓退稅櫃檯傍晚排爆"
+  },
+  "tokyo-31": {
+    "station_exit": "大江戶線築地市場站 A1 步 3 分",
+    "closed_best_time": "週三多店休｜07:30–09:30 最順",
+    "budget": "餐費約 ¥2,000–5,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜名店開門前先排",
+    "must_do_tip": "觀光價高別亂買萬元海膽；玉子燒和狐狸屋牛丼CP值穩，禁邊走邊吃"
+  },
+  "tokyo-37": {
+    "station_exit": "日比谷線神谷町站 5 號出口 步 2 分",
+    "closed_best_time": "不定休｜08:30 首場最不擠",
+    "budget": "浮動票 ¥3,400–5,600",
+    "booking_level": "must_book",
+    "booking_note": "提前 2–4 週購指定時段票",
+    "must_do_tip": "免脫鞋但多鏡面地板別穿短裙；館內無地圖像迷宮，先載App互動"
+  },
+  "tokyo-46": {
+    "station_exit": "小田急／井之頭線 下北澤站東口即達",
+    "closed_best_time": "各店不定休｜12:00 後店家全開",
+    "budget": "逛街餐費 ¥1,500–5,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜人氣湯咖哩早去排",
+    "must_do_tip": "別太早來，古著店多中午才開；必逛BONUS TRACK與湯咖哩"
+  },
+  "osaka-01": {
+    "station_exit": "JR大阪站中央北口 步 7 分｜走地下道",
+    "closed_best_time": "全年無休｜日落前 40 分入場",
+    "budget": "¥2,000｜周遊卡15點前免費",
+    "booking_level": "recommended",
+    "booking_note": "線上先買免排售票口",
+    "must_do_tip": "大阪周遊卡僅限15點前免費進，傍晚要付費；B1滝見小路可順吃豬排"
+  },
+  "osaka-11": {
+    "station_exit": "御堂筋線難波站 14 號出口 步 4 分",
+    "closed_best_time": "全年無休｜18:00 點燈後最美",
+    "budget": "免費｜小吃約 ¥1,500–3,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜水上觀光船需換票",
+    "must_do_tip": "拍固力果別擠戎橋上，下樓走河岸步道或進H&M二樓拍沒人頭遮擋"
+  },
+  "osaka-21": {
+    "station_exit": "堺筋線惠美須町站 3 號出口 步 3 分",
+    "closed_best_time": "全年無休｜平日 10:00 前較空",
+    "budget": "¥1,500｜溜滑梯另 ¥1,100",
+    "booking_level": "recommended",
+    "booking_note": "採時段預約制，傍晚常售完",
+    "must_do_tip": "票含室內外展望台；溜滑梯排逾30分可略過，新世界街拍配串炸最推"
+  },
+  "osaka-32": {
+    "station_exit": "谷町線谷町四丁目站 1-B 步 15 分",
+    "closed_best_time": "12/28–1/1休｜09:00 開門直衝",
+    "budget": "¥1,200（含豐臣石垣館）",
+    "booking_level": "recommended",
+    "booking_note": "先買電子票省去現場排購票",
+    "must_do_tip": "已漲至¥1,200且內為現代博物館；電梯常排爆，體力好直接走樓梯"
+  },
+  "osaka-51": {
+    "station_exit": "JR夢咲線環球城站 步 3 分｜直達大門",
+    "closed_best_time": "全年無休｜開門前 1 小時排隊",
+    "budget": "門票 ¥8,600–11,900+",
+    "booking_level": "must_book",
+    "booking_note": "提前 2 個月買門票與快通",
+    "must_do_tip": "想玩任天堂與咚奇剛沒買快通就要提早排開園抽整理券，先綁好官方App"
+  },
+  "osaka-53": {
+    "station_exit": "中央線大阪港站 1 號出口 步 5 分",
+    "closed_best_time": "1月休2天｜平日 10:00 或 17:00",
+    "budget": "浮動票 ¥2,700–3,500",
+    "booking_level": "recommended",
+    "booking_note": "官網先買指定時段免苦等",
+    "must_do_tip": "假日現場常要等2小時後場次；鯨鯊主水槽必看，傍晚點燈人少氣氛佳"
+  },
+  "fukuoka-01": {
+    "station_exit": "JR／地鐵博多站直結｜出站即逛",
+    "closed_best_time": "全年無休｜平日上午逛最順",
+    "budget": "免費｜餐飲購物 ¥2,000+",
+    "booking_level": "free",
+    "booking_note": "免預約｜名店餐廳早抽號",
+    "must_do_tip": "頂樓燕子杜廣場免費看火車；站內努努雞與明太子法國麵包必買"
+  },
+  "fukuoka-08": {
+    "station_exit": "七隈線櫛田神社前站 2 號出口 步 2 分",
+    "closed_best_time": "全年無休｜09:00 前清幽好拍",
+    "budget": "免費｜抽籤 ¥100",
+    "booking_level": "free",
+    "booking_note": "免預約，自由參拜",
+    "must_do_tip": "常設巨型飾山笠必拍，靈泉鶴井喝一口就好別貪喝，順逛川端通商店街"
+  },
+  "fukuoka-12": {
+    "station_exit": "空港線中洲川端站 1 號出口 步 5 分",
+    "closed_best_time": "週日多公休｜18:00 開攤先卡位",
+    "budget": "餐費約 ¥2,000–3,500",
+    "booking_level": "free",
+    "booking_note": "免預約｜現場排隊收現金多",
+    "must_do_tip": "觀光客超多價偏高且多低消一杯飲料；怕踩雷改逛天神屋台更在地"
+  },
+  "fukuoka-17": {
+    "station_exit": "空港線赤坂站 5 號出口 步 4 分",
+    "closed_best_time": "各店不定休｜13:00–17:00 最熱鬧",
+    "budget": "餐飲逛街 ¥2,000–6,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜人氣咖啡早去候位",
+    "must_do_tip": "潮流選物與咖啡廳密集區；Supreme與藍瓶在此，別太早來上午多未開"
+  },
+  "fukuoka-28": {
+    "station_exit": "空港線唐人町站 3 號出口 步 10 分",
+    "closed_best_time": "全年無休｜平日避開球賽日",
+    "budget": "免費｜餐飲約 ¥1,500–3,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜遇巨蛋賽事會爆滿",
+    "must_do_tip": "緊鄰福岡巨蛋與teamLab森林；遇球賽散場餐廳和地鐵必塞爆"
+  },
+  "fukuoka-43": {
+    "station_exit": "自駕佳｜西浦線巴士二見浦站｜付費停車",
+    "closed_best_time": "全年無休｜10:00 前或夕陽時段",
+    "budget": "免費｜停車 ¥300/時",
+    "booking_level": "free",
+    "booking_note": "免預約｜巴士班次少查時刻",
+    "must_do_tip": "假日拍白鳥居排隊半小時起跳；海風超大注意穿搭，搭公車不如報一日遊"
+  },
+  "okinawa-02": {
+    "station_exit": "單軌牧志站 步 9 分｜自駕停周邊付費",
+    "closed_best_time": "第4週日休｜11:00 前吃海鮮",
+    "budget": "餐費約 ¥2,000–5,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜1樓買海鮮2樓代煮",
+    "must_do_tip": "2樓代煮另收料理費，買龍蝦先問清總價；必吃豬肉蛋飯糰就在旁"
+  },
+  "okinawa-13": {
+    "station_exit": "自駕距機場15分｜赤嶺站搭免費接駁車",
+    "closed_best_time": "全年無休｜16:30 後看飛機夕陽",
+    "budget": "免費｜餐費 ¥1,500–2,500",
+    "booking_level": "recommended",
+    "booking_note": "幸福鬆餅建議提前線上訂位",
+    "must_do_tip": "幸福鬆餅現場排到懷疑人生，沒訂位不如逛小店看飛機起降配夕陽"
+  },
+  "okinawa-27": {
+    "station_exit": "自駕免費停車場多｜那霸搭120公車",
+    "closed_best_time": "全年無休｜17:00 逛到夜間點燈",
+    "budget": "免費｜餐飲購物 ¥2,000+",
+    "booking_level": "free",
+    "booking_note": "免預約｜週六晚有海邊煙火",
+    "must_do_tip": "摩天輪已拆除別再找了！傍晚沿落日海灘散步、逛彩繪牆與寶可夢塗鴉"
+  },
+  "okinawa-37": {
+    "station_exit": "自駕國道58號｜備大型免費停車場",
+    "closed_best_time": "全年無休｜上午順光拍象鼻岩",
+    "budget": "門票 ¥100",
+    "booking_level": "free",
+    "booking_note": "現場投幣購票免預約",
+    "must_do_tip": "步道繞一圈僅15分鐘，當順遊中繼點最剛好；海風強別撐傘"
+  },
+  "okinawa-42": {
+    "station_exit": "自駕停 P7 立體停車場最近｜免費",
+    "closed_best_time": "12月第1週三四休｜08:30 開館衝",
+    "budget": "門票 ¥2,180",
+    "booking_level": "recommended",
+    "booking_note": "先買電子票或便利商店優惠",
+    "must_do_tip": "黑潮之海餵食秀必看；水槽咖啡窗邊位須現場候位，戶外海豚秀免費"
+  },
+  "okinawa-45": {
+    "station_exit": "自駕最方便｜過橋前後皆有免費停車場",
+    "closed_best_time": "全年無休｜10:00–14:00 海最藍",
+    "budget": "免費｜蝦蝦飯約 ¥1,500",
+    "booking_level": "free",
+    "booking_note": "免預約｜蝦蝦飯假日早去排",
+    "must_do_tip": "晴天再來才有蒂芬妮藍海景；心型岩路滑難走，蝦蝦飯重蒜香必吃"
+  },
+  "kyoto-01": {
+    "station_exit": "京阪清水五條站 步 25 分｜搭計程車省力",
+    "closed_best_time": "全年無休｜06:00–07:30 獨享",
+    "budget": "門票 ¥500",
+    "booking_level": "free",
+    "booking_note": "現場買票｜賞楓賞櫻夜參另購",
+    "must_do_tip": "公車常擠不上，3人以上直接叫計程車；二三年坂9點後人滿為患"
+  },
+  "kyoto-10": {
+    "station_exit": "阪急烏丸／地鐵四條站 16出口 步 3 分",
+    "closed_best_time": "週三日多店休｜10:30–12:00 逛",
+    "budget": "小吃餐費 ¥1,500–3,500",
+    "booking_level": "free",
+    "booking_note": "免預約｜17點後陸續打烊",
+    "must_do_tip": "嚴禁邊走邊吃須在店旁吃完；觀光價偏高，推薦豆乳甜甜圈與玉子燒"
+  },
+  "kyoto-20": {
+    "station_exit": "JR稻荷站出站即達｜京阪線步 5 分",
+    "closed_best_time": "全年無休｜07:30 前拍空景鳥居",
+    "budget": "免費參拜",
+    "booking_level": "free",
+    "booking_note": "24小時開放免預約",
+    "must_do_tip": "別擠在入口千本鳥居，往上走20分過奧社奉拜所後人少超好拍"
+  },
+  "kyoto-26": {
+    "station_exit": "嵐電嵐山站即達｜JR嵯峨嵐山步 10 分",
+    "closed_best_time": "全年無休｜08:30 前先走竹林",
+    "budget": "免費｜餐飲小火車另計",
+    "booking_level": "recommended",
+    "booking_note": "小火車1個月前搶第5節富貴號",
+    "must_do_tip": "竹林小徑9點後全是人頭；%Arabica排超長，不如吃豆腐霜淇淋散步"
+  },
+  "kyoto-31": {
+    "station_exit": "京都站搭205公車至金閣寺道 步 3 分",
+    "closed_best_time": "全年無休｜09:00 開門或下午順光",
+    "budget": "門票 ¥500（送御守護符）",
+    "booking_level": "free",
+    "booking_note": "現場付現購票免預約",
+    "must_do_tip": "單行道動線40分鐘逛完，下午光線照金閣最閃亮，拍完可順逛龍安寺"
+  },
+  "kyoto-45": {
+    "station_exit": "近鐵小倉站東口 步 5 分｜JR小倉步 8 分",
+    "closed_best_time": "週二休｜搶上午場逛周邊貨最齊",
+    "budget": "門票 ¥3,300",
+    "booking_level": "must_book",
+    "booking_note": "3個月前抽選制｜嚴驗護照",
+    "must_do_tip": "館內大控制器限玩10枚金幣不夠玩；紀念品超容易完售，入館先買周邊"
+  },
+  "hokkaido-01": {
+    "station_exit": "地鐵大通站出站即達｜多個出口直通",
+    "closed_best_time": "全年無休｜早晨散步或夜間點燈",
+    "budget": "免費｜電視塔展望 ¥1,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜雪祭期間人潮爆滿",
+    "must_do_tip": "夏季必吃烤玉米配啤酒節、冬季看雪祭；拍電視塔全景站在3丁目最穩"
+  },
+  "hokkaido-18": {
+    "station_exit": "JR小樽站直走 步 10 分｜一路下坡",
+    "closed_best_time": "全年無休｜日落藍調點燈最美",
+    "budget": "免費｜遊船 ¥1,800–2,000",
+    "booking_level": "recommended",
+    "booking_note": "散步免費｜夜間遊船建議預訂",
+    "must_do_tip": "淺草橋人最多，往中央橋走更好拍；堺町通商店18點多打烊別太晚逛"
+  },
+  "hokkaido-24": {
+    "station_exit": "市電十字街站 步 10 分至纜車站",
+    "closed_best_time": "秋季檢修休｜日落前 45 分上山",
+    "budget": "纜車來回 ¥1,800",
+    "booking_level": "free",
+    "booking_note": "免預約｜旺季排纜車逾30分",
+    "must_do_tip": "4–11月傍晚禁自駕上山；山頂超冷風大，日落後1小時下山纜車排爆"
+  },
+  "hokkaido-30": {
+    "station_exit": "自駕佳｜JR美瑛站搭道北巴士 20 分",
+    "closed_best_time": "全年無休｜晴天上午 09:00 前",
+    "budget": "免費｜停車 ¥500",
+    "booking_level": "free",
+    "booking_note": "免預約｜冬季點燈跟團省事",
+    "must_do_tip": "陰雨天池水偏灰像水溝，挑大晴天來；冬天結冰被雪覆蓋要看夜間點燈"
+  },
+  "hokkaido-32": {
+    "station_exit": "自駕免費停｜夏JR薰衣草花田站步7分",
+    "closed_best_time": "全年無休｜7月中旬 08:30 前",
+    "budget": "免費｜哈密瓜霜淇淋 ¥500+",
+    "booking_level": "free",
+    "booking_note": "免預約｜7月花季塞車極嚴重",
+    "must_do_tip": "7月中旬薰衣草最盛開，其餘季節花少；薰衣草霜淇淋與旁哈密瓜必吃"
+  },
+  "hokkaido-37": {
+    "station_exit": "自駕停車免費｜JR旭川站搭巴士 40 分",
+    "closed_best_time": "4月及11月休園｜開園即進卡位",
+    "budget": "門票 ¥1,400（已漲價）",
+    "booking_level": "free",
+    "booking_note": "現場買票｜線上先買省排隊",
+    "must_do_tip": "12月中至3月積雪才有企鵝散步；11點場前半小時卡位，冬園15:30關"
+  },
+  "aomori-01": {
+    "station_exit": "JR青森站東口 步 1 分｜出站即見紅建築",
+    "closed_best_time": "8/9–10及跨年休｜平日上午最空",
+    "budget": "門票 ¥620",
+    "booking_level": "free",
+    "booking_note": "現場購票免預約",
+    "must_do_tip": "沒遇祭典也能近看巨型睡魔與敲太鼓；順逛旁A-FACTORY買蘋果派"
+  },
+  "aomori-07": {
+    "station_exit": "JR新青森站搭巴士 10 分｜自駕免費停",
+    "closed_best_time": "第2及4週一休｜開館 09:30 最順",
+    "budget": "常設展 ¥700（特展另計）",
+    "booking_level": "free",
+    "booking_note": "現場買票｜熱門特展需先訂",
+    "must_do_tip": "奈良美智青森犬在戶外，積雪時可能關閉步道只能隔窗拍；可順看森之子"
+  },
+  "aomori-12": {
+    "station_exit": "JR弘前站搭土手町百圓巴士 15 分",
+    "closed_best_time": "冬季本丸免費｜賞櫻 07:00 前拍",
+    "budget": "公園免費｜本丸 ¥320",
+    "booking_level": "free",
+    "booking_note": "免預約｜櫻花季住宿極搶手",
+    "must_do_tip": "4月下旬護城河花筏是天花板美景；天守閣正石垣修復曳屋中造型少見"
+  },
+  "aomori-28": {
+    "station_exit": "自駕佳｜JR青森站搭JR巴士約 2 小時",
+    "closed_best_time": "全年無休｜10月下旬賞楓早去",
+    "budget": "免費｜租電輔車約 ¥3,000+",
+    "booking_level": "recommended",
+    "booking_note": "JR巴士與賞楓季租車必先訂",
+    "must_do_tip": "別走完全程14公里，精華在石戶到雲井瀑布；租電動腳踏車騎超省力"
+  },
+  "aomori-33": {
+    "station_exit": "自駕免費停｜青森站搭JR巴士 60 分",
+    "closed_best_time": "11月中檢修休｜09:00 頭班車",
+    "budget": "纜車來回 ¥2,500",
+    "booking_level": "free",
+    "booking_note": "免預約｜強風極易停駛先查",
+    "must_do_tip": "冬季風雪大停駛率超高，出發前必看官網運轉狀態；1–2月樹冰最壯觀"
+  },
+  "aomori-37": {
+    "station_exit": "JR八戶站搭100圓巴士 10 分｜免費停",
+    "closed_best_time": "每週三公休｜11:00 前進七厘村",
+    "budget": "餐費約 ¥2,500–4,500",
+    "booking_level": "free",
+    "booking_note": "七厘村現場登記免預約",
+    "must_do_tip": "先在七厘村付炭火費再去市場買生蠔扇貝現烤，記得買八戶仙貝湯配"
+  },
+  "kumamoto-01": {
+    "station_exit": "熊本市電熊本城前站 步 10 分",
+    "closed_best_time": "12/29–31休｜09:00 開門涼爽",
+    "budget": "門票 ¥800",
+    "booking_level": "free",
+    "booking_note": "現場購票｜免費接駁車可搭",
+    "must_do_tip": "天守閣已修復開放且有冷氣電梯；空中特別通路拍地震石垣超震撼"
+  },
+  "kumamoto-18": {
+    "station_exit": "自駕付通行費｜阿蘇站搭產交巴士轉接駁",
+    "closed_best_time": "視毒氣臨時關閉｜上午能見度佳",
+    "budget": "通行費 ¥1,000／接駁 ¥800",
+    "booking_level": "free",
+    "booking_note": "免預約｜出發必查火口管制網",
+    "must_do_tip": "能否上火口全看當天警戒與毒氣風向，必查即時官網；氣喘者別硬上"
+  },
+  "kumamoto-19": {
+    "station_exit": "自駕停付費場｜阿蘇站搭產交巴士 30 分",
+    "closed_best_time": "全年無休｜晴天 10:00–15:00",
+    "budget": "免費｜停車 ¥500／騎馬另計",
+    "booking_level": "free",
+    "booking_note": "免預約｜騎馬現場排隊",
+    "must_do_tip": "火山口關閉時的最佳備案；草千里咖啡焙煎所邊看草原喝拿鐵超chill"
+  },
+  "kumamoto-30": {
+    "station_exit": "自駕最優｜熊本／福岡搭預約制高速巴士",
+    "closed_best_time": "各旅館輪休｜住一晚或平日午前",
+    "budget": "入湯手形 ¥1,500（泡3湯）",
+    "booking_level": "recommended",
+    "booking_note": "高速巴士與住宿必提早搶訂",
+    "must_do_tip": "買入湯手形可挑3間秘湯露天風呂；Patisserie Roku泡芙必吃"
+  },
+  "kumamoto-37": {
+    "station_exit": "自駕免費停車｜JR住吉站 步 15 分",
+    "closed_best_time": "全年無休｜漲潮傍晚夕陽最美",
+    "budget": "免費參觀",
+    "booking_level": "free",
+    "booking_note": "免預約｜務必先查宇土潮汐表",
+    "must_do_tip": "沒查潮汐表來滿潮看不到路、乾潮沒水景！旁邊吉貝爾雕像海賊迷必拍"
+  },
+  "kumamoto-49": {
+    "station_exit": "自駕停第1最近｜熊本搭預約巴士 3 小時",
+    "closed_best_time": "全年無休｜上午 09:00 順光划船",
+    "budget": "划船 ¥4,100–5,100／艘",
+    "booking_level": "must_book",
+    "booking_note": "划船提前 2 週搶官網時段",
+    "must_do_tip": "沒搶到划船現場幾乎沒位；遇大雨溪水暴漲會停航，流水麵可當體驗"
+  },
+  "nagoya-01": {
+    "station_exit": "名城線名古屋城站 7 號出口 步 5 分",
+    "closed_best_time": "12/29–1/1休｜09:00 入園少人",
+    "budget": "門票 ¥500",
+    "booking_level": "free",
+    "booking_note": "現場購票免預約",
+    "must_do_tip": "天守閣仍關閉整修進不去！精華在金碧輝煌的本丸御殿，進館須脫鞋"
+  },
+  "nagoya-14": {
+    "station_exit": "鶴舞線大須觀音站 2 號出口 步 3 分",
+    "closed_best_time": "週三部分店休｜11:30–17:00 逛",
+    "budget": "逛街餐費 ¥1,500–4,000",
+    "booking_level": "free",
+    "booking_note": "免預約，自由逛吃",
+    "must_do_tip": "像名古屋版淺草加秋葉原，古著與二手精品便宜好挖，李さん炸雞必吃"
+  },
+  "nagoya-23": {
+    "station_exit": "名鐵神宮前站 步 3 分｜地鐵熱田神宮西",
+    "closed_best_time": "全年無休｜09:00 前森林散步",
+    "budget": "免費｜寶物館 ¥500",
+    "booking_level": "free",
+    "booking_note": "免預約｜蓬萊軒開門前先抽號",
+    "must_do_tip": "境內宮きしめん寬麵配林蔭超讚；想吃蓬萊軒鰻魚飯要先去門口登記候位"
+  },
+  "nagoya-31": {
+    "station_exit": "Linimo愛地球博記念公園站直達",
+    "closed_best_time": "週二休｜搶 09:00 大倉庫首場",
+    "budget": "豪華券 ¥7,300–7,800",
+    "booking_level": "must_book",
+    "booking_note": "前2個月10日14點開搶｜無現場票",
+    "must_do_tip": "非遊樂園而是展館！買Premium才能進霍爾城堡，大倉庫排無臉男最久"
+  },
+  "nagoya-32": {
+    "station_exit": "名鐵犬山遊園站西口 步 15 分",
+    "closed_best_time": "12/29–31休｜09:00 開城直攻",
+    "budget": "門票 ¥550｜名鐵套票更省",
+    "booking_level": "free",
+    "booking_note": "免預約｜假日登天守排40分",
+    "must_do_tip": "日本最古現存木造天守，樓梯極陡別穿短裙；買犬山城下町套票超划算"
+  },
+  "nagoya-44": {
+    "station_exit": "名古屋／高山搭預約巴士｜自駕停村營場",
+    "closed_best_time": "全年無休｜10:00 前避團客",
+    "budget": "免費｜巴士往返約 ¥8,000+",
+    "booking_level": "must_book",
+    "booking_note": "高速巴士必先訂｜冬季點燈全預約",
+    "must_do_tip": "冬季點燈沒預約進不去別白跑！上城山展望台搭¥300接駁車省走雪坡"
+  },
+  "sendai-01": {
+    "station_exit": "盧葡兒仙台巴士仙台城跡站直達",
+    "closed_best_time": "全年無休｜10:00 前或傍晚看景",
+    "budget": "免費｜資料館 ¥700",
+    "booking_level": "free",
+    "booking_note": "免預約｜搭觀光巴士最省力",
+    "must_do_tip": "沒有天守閣別撲空，主要是拍伊達政宗騎馬像配市景，順喝毛豆奶昔"
+  },
+  "sendai-19": {
+    "station_exit": "JR仙石線松島海岸站 步 6 分至碼頭",
+    "closed_best_time": "全年無休｜平日 10:00–14:00",
+    "budget": "船票 ¥1,500（網訂常折）",
+    "booking_level": "recommended",
+    "booking_note": "官網先訂常享折扣免排隊",
+    "must_do_tip": "船上已禁餵海鷗別帶蝦味先！二樓綠席另加¥600視野較佳，順吃烤牡蠣"
+  },
+  "sendai-39": {
+    "station_exit": "自駕佳｜JR白石藏王搭巴士（班次少）",
+    "closed_best_time": "週三休｜開門 09:00 狐狸有活力",
+    "budget": "門票 ¥1,500（只收現金）",
+    "booking_level": "free",
+    "booking_note": "現場現金買票｜抱狐狸看場次",
+    "must_do_tip": "只收現金禁嬰兒車；別穿垂墜衣物會被咬，現場有動物氣味先有心理準備"
+  },
+  "sendai-45": {
+    "station_exit": "JR山形站搭巴士 45 分至藏王溫泉步 10 分",
+    "closed_best_time": "全年無休｜1–2月平日早班較不排",
+    "budget": "來回 ¥4,400–5,500+",
+    "booking_level": "must_book",
+    "booking_note": "7天前搶線上優先票省排1小時",
+    "must_do_tip": "旺季現場排纜車破1小時，多花錢買優先票超值；山頂零下15度必戴面罩"
+  },
+  "sendai-47": {
+    "station_exit": "JR仙山線山寺站 步 7 分至登山口",
+    "closed_best_time": "全年無休｜09:00 前登頂不曬不擠",
+    "budget": "入山費 ¥500",
+    "booking_level": "free",
+    "booking_note": "現場投幣付現免預約",
+    "must_do_tip": "千階來回約1.5小時，五大堂最美；冬季結冰必備防滑鞋，山下先寄行李"
+  },
+  "sendai-48": {
+    "station_exit": "JR大石田站搭巴士｜冬自駕停浪漫館轉乘",
+    "closed_best_time": "全年無休｜16:30 藍調點燈最夢幻",
+    "budget": "免費｜冬接駁往返 ¥700–1,200",
+    "booking_level": "must_book",
+    "booking_note": "冬季日歸接駁必網訂｜住宿半年搶",
+    "must_do_tip": "冬季日歸車禁入街須先訂接駁；溫泉宿半年前秒殺，咖哩麵包與豆腐必吃"
+  },
+  "seoul-01": {
+    "station_exit": "地鐵3號線景福宮站 5 號出口即達",
+    "closed_best_time": "週二公休｜09:00 開門或換崗秀",
+    "budget": "門票 ₩3,000｜穿韓服免費",
+    "booking_level": "free",
+    "booking_note": "現場買票｜夜間開放需搶票",
+    "must_do_tip": "穿韓服免門票，10點與14點交接儀式必看；慶會樓拍倒影最美"
+  },
+  "seoul-02": {
+    "station_exit": "地鐵3號線安國站 2 號出口 步 10 分",
+    "closed_best_time": "全年無休｜紅區限 10:00–17:00",
+    "budget": "免費參觀",
+    "booking_level": "free",
+    "booking_note": "免預約｜嚴守紅區宵禁時段",
+    "must_do_tip": "核心紅區17點後至隔日10點禁入違者罰10萬韓元！是住宅區切記小聲"
+  },
+  "seoul-06": {
+    "station_exit": "地鐵1／2號線市廳站 2 號出口 步 2 分",
+    "closed_best_time": "宮內週一休｜10月下旬銀杏最美",
+    "budget": "石牆路免費｜宮內 ₩1,000",
+    "booking_level": "free",
+    "booking_note": "免預約，自由散步",
+    "must_do_tip": "秋日銀杏大道超浪漫；順上貞洞展望台13樓免費俯瞰德壽宮全景最推"
+  },
+  "seoul-20": {
+    "station_exit": "地鐵2號線弘大入口站 9 號出口即達",
+    "closed_best_time": "全年無休｜16:00 逛到夜間看街演",
+    "budget": "餐飲逛街 ₩30,000+",
+    "booking_level": "free",
+    "booking_note": "免預約｜名店烤肉用CatchTable",
+    "must_do_tip": "延南洞文創咖啡廳比主街好逛；晚上看街頭熱舞，小心路邊搭訕推銷"
+  },
+  "seoul-27": {
+    "station_exit": "地鐵2號線聖水站 3／4 號出口 步 3 分",
+    "closed_best_time": "各店不定休｜平日 11:30 搶快閃店",
+    "budget": "餐飲購物 ₩30,000–80,000",
+    "booking_level": "recommended",
+    "booking_note": "熱門快閃店與餐廳用CatchTable",
+    "must_do_tip": "首爾最潮美妝香氛與快閃店戰區；馬鈴薯排骨湯與鹽麵包排隊避開午間"
+  },
+  "seoul-39": {
+    "station_exit": "地鐵5／9號線汝矣島站 3出口地下連通",
+    "closed_best_time": "每月休1個週一｜平日 10:30 進館",
+    "budget": "免費｜餐飲購物 ₩20,000+",
+    "booking_level": "recommended",
+    "booking_note": "藍瓶／倫敦貝果開門先抽候位",
+    "must_do_tip": "B2潮牌樓層超好買、5樓室內空中花園必拍；週末結帳與退稅排超久"
+  },
+  "busan-01": {
+    "station_exit": "地鐵2號線中洞站 7 號出口 步 15 分",
+    "closed_best_time": "全年無休｜日落前 30 分班次最搶",
+    "budget": "單程 ₩50,000–60,000/車",
+    "booking_level": "must_book",
+    "booking_note": "週二早6點搶4週後票｜不適用Pass",
+    "must_do_tip": "尾浦發車靠海側最美！回程搭海岸列車刷釜山Pass，順拍青沙浦平交道"
+  },
+  "busan-02": {
+    "station_exit": "地鐵2號線中洞站 7 號出口 步 10 分",
+    "closed_best_time": "全年無休｜日落前 1 小時上樓",
+    "budget": "₩29,000｜釜山Pass免費",
+    "booking_level": "free",
+    "booking_note": "現場換票免預約｜傍晚稍排隊",
+    "must_do_tip": "99樓有世界最高星巴克，窗邊位要碰運氣；與尾浦膠囊列車排同一天最順"
+  },
+  "busan-08": {
+    "station_exit": "地鐵2號線冬柏站 1 號出口 步 10 分",
+    "closed_best_time": "全年無休｜19:30–21:30 燈火全亮",
+    "budget": "免費拍｜炸魚薯條 ₩20,000+",
+    "booking_level": "free",
+    "booking_note": "免預約，自由拍照",
+    "must_do_tip": "拍水中倒影必往旁邊停車場空地走，自備礦泉水潑地拍；餐點普通可跳過"
+  },
+  "busan-21": {
+    "station_exit": "東海線奧西利亞站 步 15 分｜轉公車",
+    "closed_best_time": "全年無休｜平日上午玩免排纜車",
+    "budget": "2次約 ₩27,000｜釜山Pass含",
+    "booking_level": "free",
+    "booking_note": "現場換票｜釜山Pass含2次體驗",
+    "must_do_tip": "超好玩2次根本不夠，建議加購玩4條跑道；配釜山樂天世界與海東龍宮寺"
+  },
+  "busan-35": {
+    "station_exit": "地鐵1號線土城站 6出口轉小巴 10 分",
+    "closed_best_time": "全年無休｜09:00 前拍小王子免排",
+    "budget": "免費｜手翻書約 ₩15,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜搭小巴或計程車上山",
+    "must_do_tip": "與小王子合照常排半小時，早來才免等；山坡多必穿好走鞋，小心暈小巴"
+  },
+  "busan-39": {
+    "station_exit": "地鐵1號線南浦站 6出口轉公車 15 分",
+    "closed_best_time": "全年無休｜15:00–18:00 拍夕陽",
+    "budget": "免費｜海景咖啡 ₩7,000+",
+    "booking_level": "free",
+    "booking_note": "免預約｜網美咖啡廳假日排隊",
+    "must_do_tip": "海岸隧道必拍，建議順走下方絕影海岸步道；上坡樓梯多搭計程車更省力"
+  },
+  "jeju-01": {
+    "station_exit": "距機場車程 15 分｜停公營立體停車場",
+    "closed_best_time": "全年無休｜19:00 後逛 8 號門夜市",
+    "budget": "小吃約 ₩15,000–30,000",
+    "booking_level": "free",
+    "booking_note": "免預約｜多攤支援刷卡或現金",
+    "must_do_tip": "8號門夜市黑豬肉捲與鮑魚飯捲必吃；伴手禮橘子巧克力比價再買不吃虧"
+  },
+  "jeju-13": {
+    "station_exit": "自駕停免費停車場｜201公車直達",
+    "closed_best_time": "每月第1週一休｜08:30 前或日出",
+    "budget": "登頂 ₩5,000｜下坡免費路線",
+    "booking_level": "free",
+    "booking_note": "現場購票免預約",
+    "must_do_tip": "懶得爬25分鐘階梯可走左側免費步道看海；下午2點山腳有免費海女表演"
+  },
+  "jeju-16": {
+    "station_exit": "自駕免費停車｜距城山日出峰 10 分",
+    "closed_best_time": "全年無休｜平日 10:00 入館看秀",
+    "budget": "現場約 ₩45,000｜網買省3成",
+    "booking_level": "recommended",
+    "booking_note": "務必先網買電子票省很大",
+    "must_do_tip": "現場買原價超盤，KKday/Klook先買省超多！濟州最強雨天親子備案"
+  },
+  "jeju-27": {
+    "station_exit": "自駕免費停車場｜202公車直達海邊",
+    "closed_best_time": "全年無休｜晴天上午 11:00 前退潮",
+    "budget": "免費｜遮陽傘租借另計",
+    "booking_level": "free",
+    "booking_note": "免預約｜7–8月才開放下水",
+    "must_do_tip": "濟州最美果凍海，晴天配飛揚島超夢幻；退潮白沙灘面積大最適合拍照"
+  },
+  "jeju-31": {
+    "station_exit": "自駕佳距涯月15分｜備免費停車場",
+    "closed_best_time": "全年無休｜平日上午玩免久候",
+    "budget": "₩39,500 起（網購較省）",
+    "booking_level": "recommended",
+    "booking_note": "先網購便宜｜下載App看賽車片",
+    "must_do_tip": "一定要載官方App領免費賽車影片；面海飆車超爽，室內射擊場也很夠玩"
+  },
+  "jeju-38": {
+    "station_exit": "自駕停收費或免費場｜202公車可達",
+    "closed_best_time": "視漲潮關閉｜出發前必查開放否",
+    "budget": "龍頭海岸 ₩2,000",
+    "booking_level": "free",
+    "booking_note": "現場買票｜遇大浪漲潮隨時關",
+    "must_do_tip": "龍頭海岸超容易因漲潮或大浪關閉！出發前先查官網或電話確認以免撲空"
+  }
+}

@@ -22,7 +22,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%A2%85%E7%94%B0%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%93%E3%83%AB.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E7%94%B0%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%93%E3%83%AB.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/%E6%A2%85%E7%94%B0%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%93%E3%83%AB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "加茂川の民",
       "license": "CC0",
@@ -48,9 +48,18 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
-      "solo_friendly": true
+      "solo_friendly": true,
+      "weather_note": "露天屋頂區遇雨或強風可能關閉，僅室內層開放"
+    },
+    "micro": {
+      "station_exit": "JR大阪站中央北口 步 7 分｜走地下道",
+      "closed_best_time": "全年無休｜日落前 40 分入場",
+      "budget": "¥2,000｜周遊卡15點前免費",
+      "booking_level": "recommended",
+      "booking_note": "線上先買免排售票口",
+      "must_do_tip": "大阪周遊卡僅限15點前免費進，傍晚要付費；B1滝見小路可順吃豬排"
     }
   },
   {
@@ -76,7 +85,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHEP_FIVE_20260223.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HEP_FIVE_20260223.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/HEP_FIVE_20260223.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ノボホショコロトソ",
       "license": "CC BY 4.0",
@@ -102,7 +111,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -129,7 +138,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AToki-no-hiroba_Plaza%2C_Osaka_Station_%E6%99%82%E7%A9%BA%E3%81%AE%E5%BA%83%E5%A0%B4_-_Feb_17%2C_2014.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Toki-no-hiroba_Plaza%2C_Osaka_Station_%E6%99%82%E7%A9%BA%E3%81%AE%E5%BA%83%E5%A0%B4_-_Feb_17%2C_2014.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Toki-no-hiroba_Plaza%2C_Osaka_Station_%E6%99%82%E7%A9%BA%E3%81%AE%E5%BA%83%E5%A0%B4_-_Feb_17%2C_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "yagi-s",
       "license": "CC BY 2.0",
@@ -155,7 +164,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -182,7 +191,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA_GRAND_FRONT_OSAKA_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA_GRAND_FRONT_OSAKA_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA_GRAND_FRONT_OSAKA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "iloverjoa",
       "license": "CC BY 3.0",
@@ -208,7 +217,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -235,7 +244,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E5%A4%A7%E9%98%AA%E3%81%AE%E6%A7%98%E5%AD%901%282023%E5%B9%B412%E6%9C%88%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E5%A4%A7%E9%98%AA%E3%81%AE%E6%A7%98%E5%AD%901%282023%E5%B9%B412%E6%9C%88%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E5%A4%A7%E9%98%AA%E3%81%AE%E6%A7%98%E5%AD%901%282023%E5%B9%B412%E6%9C%88%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Greendacara",
       "license": "CC0",
@@ -289,7 +298,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97_Hankyu_Umeda_Main_Store_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97_Hankyu_Umeda_Main_Store_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97_Hankyu_Umeda_Main_Store_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "iloverjoa",
       "license": "CC BY 3.0",
@@ -343,7 +352,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E3%83%9B%E3%83%BC%E3%83%A0_%2815066986996%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%83%9B%E3%83%BC%E3%83%A0_%2815066986996%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/%E3%83%9B%E3%83%BC%E3%83%A0_%2815066986996%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "minoir from kyoto, japan",
       "license": "CC BY 2.0",
@@ -369,7 +378,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -397,7 +406,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOSAKA_STATION_CITY_at_night%2C23th_February_2015.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:OSAKA_STATION_CITY_at_night%2C23th_February_2015.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/OSAKA_STATION_CITY_at_night%2C23th_February_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Tokumeigakarinoaoshima",
       "license": "CC0",
@@ -423,7 +432,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -450,21 +459,21 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%AD%E5%B4%8E%E7%94%BA%E3%83%9B%E3%83%BC%E3%83%AB.jpeg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/%E4%B8%AD%E5%B4%8E%E7%94%BA%E3%83%9B%E3%83%BC%E3%83%AB.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "Edomother",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 640,
-      "original_height": 473,
-      "subject": "中崎町街區：中崎町ホール.jpeg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka-subway-T18-Tenjimbashisuji-6chome-station-platform.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Osaka-subway-T18-Tenjimbashisuji-6chome-station-platform.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "LERK",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "original_width": 2816,
+      "original_height": 2112,
+      "subject": "中崎町街區：Osaka-subway-T18-Tenjimbashisuji-6chome-station-platform.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/osaka-09.webp",
-      "bytes": 41520,
+      "bytes": 41998,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -476,7 +485,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -503,7 +512,7 @@
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOhatsu_Tenjin_%28Osaka_Kita-ku%29_Shrine_hdsr_S5_c01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ohatsu_Tenjin_%28Osaka_Kita-ku%29_Shrine_hdsr_S5_c01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Ohatsu_Tenjin_%28Osaka_Kita-ku%29_Shrine_hdsr_S5_c01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -529,7 +538,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -558,7 +567,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%28JPN-Osaka%29_Ebisubashi_2024-11-17.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%28JPN-Osaka%29_Ebisubashi_2024-11-17.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/%28JPN-Osaka%29_Ebisubashi_2024-11-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "S5A-0043",
       "license": "CC BY 4.0",
@@ -584,9 +593,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "御堂筋線難波站 14 號出口 步 4 分",
+      "closed_best_time": "全年無休｜18:00 點燈後最美",
+      "budget": "免費｜小吃約 ¥1,500–3,000",
+      "booking_level": "free",
+      "booking_note": "免預約｜水上觀光船需換票",
+      "must_do_tip": "拍固力果別擠戎橋上，下樓走河岸步道或進H&M二樓拍沒人頭遮擋"
     }
   },
   {
@@ -611,7 +628,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A2018_Shinsaibashi_Shopping_Arcade%2C_Shinsaibashi_%2843477561214%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018_Shinsaibashi_Shopping_Arcade%2C_Shinsaibashi_%2843477561214%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/2018_Shinsaibashi_Shopping_Arcade%2C_Shinsaibashi_%2843477561214%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Fabio Achilli from Milano, Italy",
       "license": "CC BY 2.0",
@@ -637,7 +654,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -664,7 +681,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKuromon_Market_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kuromon_Market_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Kuromon_Market_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "DVMG",
       "license": "CC BY 3.0",
@@ -718,7 +735,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADoutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%281%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Doutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%281%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Doutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "warabi hatogaya",
       "license": "CC BY 3.0",
@@ -744,7 +761,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -771,7 +788,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABronze_horse_statue_at_Namba_Yasaka_Shrine_-_2025.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bronze_horse_statue_at_Namba_Yasaka_Shrine_-_2025.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Bronze_horse_statue_at_Namba_Yasaka_Shrine_-_2025.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Wvdp",
       "license": "CC0",
@@ -797,7 +814,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -825,7 +842,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANanba_Parks_%2C_%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nanba_Parks_%2C_%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Nanba_Parks_%2C_%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -851,7 +868,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -879,7 +896,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADen-Den_Town%2C_Nipponbashi%2C_Osaka_-_Jul_12%2C_2023.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Den-Den_Town%2C_Nipponbashi%2C_Osaka_-_Jul_12%2C_2023.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Den-Den_Town%2C_Nipponbashi%2C_Osaka_-_Jul_12%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Clemens Vasters",
       "license": "CC BY 2.0",
@@ -905,7 +922,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -933,7 +950,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATakoyaki_and_tea_by_nozawana_in_Amerikamura%2C_Osaka.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Takoyaki_and_tea_by_nozawana_in_Amerikamura%2C_Osaka.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Takoyaki_and_tea_by_nozawana_in_Amerikamura%2C_Osaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "nozawana from Amerikamura, Shinsaibashi, Osaka",
       "license": "CC BY 2.0",
@@ -987,7 +1004,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADAIMARU_Shinsaibashi_store_Osaka_Japan01-r.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DAIMARU_Shinsaibashi_store_Osaka_Japan01-r.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/DAIMARU_Shinsaibashi_store_Osaka_Japan01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Oilstreet",
       "license": "CC BY 2.5",
@@ -1040,7 +1057,7 @@
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20190420osaka_03t.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20190420osaka_03t.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/20190420osaka_03t.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "内閣官房内閣広報室",
       "license": "CC BY 4.0",
@@ -1066,7 +1083,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1094,7 +1111,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%80%9A%E5%A4%A9%E9%96%A3_Tsutenkaku_Tower_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%80%9A%E5%A4%A9%E9%96%A3_Tsutenkaku_Tower_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%E9%80%9A%E5%A4%A9%E9%96%A3_Tsutenkaku_Tower_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "iloverjoa",
       "license": "CC BY 3.0",
@@ -1120,9 +1137,17 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "堺筋線惠美須町站 3 號出口 步 3 分",
+      "closed_best_time": "全年無休｜平日 10:00 前較空",
+      "budget": "¥1,500｜溜滑梯另 ¥1,100",
+      "booking_level": "recommended",
+      "booking_note": "採時段預約制，傍晚常售完",
+      "must_do_tip": "票含室內外展望台；溜滑梯排逾30分可略過，新世界街拍配串炸最推"
     }
   },
   {
@@ -1148,7 +1173,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJR%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E3%81%A8%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9_Tennoji_Sta._%5E_HARUKAS_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JR%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E3%81%A8%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9_Tennoji_Sta._%5E_HARUKAS_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/JR%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E3%81%A8%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9_Tennoji_Sta._%5E_HARUKAS_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "iloverjoa",
       "license": "CC BY 3.0",
@@ -1174,7 +1199,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1202,7 +1227,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATennoji_zoo_entrance.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tennoji_zoo_entrance.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Tennoji_zoo_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sakai Yayoi",
       "license": "CC0",
@@ -1228,7 +1253,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1255,7 +1280,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AZoo_%28Osaka_Tennoji-ku%29_Area_hdsr_S5_03.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zoo_%28Osaka_Tennoji-ku%29_Area_hdsr_S5_03.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Zoo_%28Osaka_Tennoji-ku%29_Area_hdsr_S5_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -1281,7 +1306,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1308,7 +1333,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKeitakuen%2C_Osaka_-_DSC05771.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Keitakuen%2C_Osaka_-_DSC05771.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Keitakuen%2C_Osaka_-_DSC05771.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Daderot",
       "license": "CC0",
@@ -1334,7 +1359,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1361,7 +1386,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A20250827_%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20250827_%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/20250827_%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Adece033090",
       "license": "CC BY 4.0",
@@ -1387,7 +1412,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1414,7 +1439,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AShitenno-ji_Temple_%40_Osaka_%2813382587705%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shitenno-ji_Temple_%40_Osaka_%2813382587705%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Shitenno-ji_Temple_%40_Osaka_%2813382587705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Guilhem Vellut from Annecy, France",
       "license": "CC BY 2.0",
@@ -1440,7 +1465,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1468,7 +1493,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AIsshinji_%28Osaka_Tennoji-ku%29_hdsr_Temple_S5_002.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Isshinji_%28Osaka_Tennoji-ku%29_hdsr_Temple_S5_002.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Isshinji_%28Osaka_Tennoji-ku%29_hdsr_Temple_S5_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -1494,7 +1519,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1522,7 +1547,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A3_Chome_Ebisuhigashi%2C_Naniwa-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_556-0002%2C_Japan_-_panoramio_%282%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:3_Chome_Ebisuhigashi%2C_Naniwa-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_556-0002%2C_Japan_-_panoramio_%282%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/3_Chome_Ebisuhigashi%2C_Naniwa-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_556-0002%2C_Japan_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ESU",
       "license": "CC BY 3.0",
@@ -1548,7 +1573,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1575,7 +1600,7 @@
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/%E5%BF%AB%E9%81%A9%E7%A9%BA%E9%96%93_%E3%82%B9%E3%83%91%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A7%E6%B8%A9%E6%B3%89_%2811378331165%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ChingHua Chung",
       "license": "CC BY 2.0",
@@ -1601,7 +1626,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1629,7 +1654,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka_castle_%2C_%E5%A4%A7%E9%98%AA%E5%9F%8E_-_panoramio_%2840%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka_castle_%2C_%E5%A4%A7%E9%98%AA%E5%9F%8E_-_panoramio_%2840%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Osaka_castle_%2C_%E5%A4%A7%E9%98%AA%E5%9F%8E_-_panoramio_%2840%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "z tanuki",
       "license": "CC BY 3.0",
@@ -1683,7 +1708,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka-jo_Castle_Evening_2024-07.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka-jo_Castle_Evening_2024-07.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Osaka-jo_Castle_Evening_2024-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Mr.ちゅらさん",
       "license": "CC0",
@@ -1709,9 +1734,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "谷町線谷町四丁目站 1-B 步 15 分",
+      "closed_best_time": "12/28–1/1休｜09:00 開門直衝",
+      "budget": "¥1,200（含豐臣石垣館）",
+      "booking_level": "recommended",
+      "booking_note": "先買電子票省去現場排購票",
+      "must_do_tip": "已漲至¥1,200且內為現代博物館；電梯常排爆，體力好直接走樓梯"
     }
   },
   {
@@ -1737,21 +1770,21 @@
     "public_pick": true,
     "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A140923_Osaka_Museum_of_History_Osaka_Japan01s3.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/140923_Osaka_Museum_of_History_Osaka_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "663highland",
-      "license": "CC BY 2.5",
-      "license_url": "https://creativecommons.org/licenses/by/2.5/",
-      "original_width": 2960,
-      "original_height": 4440,
-      "subject": "Kids Plaza Osaka 大阪兒童樂園：140923 Osaka Museum of History Osaka Japan01s3.jpg",
-      "risk": "以地點建築、街景或景觀為主；路人不作畫面主體。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Labyrinth_Ausstellungshalle.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Labyrinth_Ausstellungshalle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Labyrinth Kindermuseum gGmbH, Ulrich Sülflow",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+      "original_width": 2272,
+      "original_height": 1704,
+      "subject": "Kids Plaza Osaka 大阪兒童樂園：Labyrinth Ausstellungshalle.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/osaka-33.webp",
-      "bytes": 43252,
+      "bytes": 64844,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -1763,7 +1796,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1791,7 +1824,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka_Tenmangu_Shrine_2026.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka_Tenmangu_Shrine_2026.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Osaka_Tenmangu_Shrine_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sakai Yayoi",
       "license": "CC0",
@@ -1844,7 +1877,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATenjinbashisuji_Shopping_Street_-_Jul_14%2C_2011.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tenjinbashisuji_Shopping_Street_-_Jul_14%2C_2011.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Tenjinbashisuji_Shopping_Street_-_Jul_14%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Bytemarks",
       "license": "CC BY 2.0",
@@ -1870,7 +1903,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -1898,7 +1931,7 @@
     "public_pick": true,
     "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E4%BD%8F%E3%81%BE%E3%81%84%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%80%8C%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8%E3%80%8D_%2855089578247%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E4%BD%8F%E3%81%BE%E3%81%84%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%80%8C%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8%E3%80%8D_%2855089578247%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E4%BD%8F%E3%81%BE%E3%81%84%E3%81%AE%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%80%8C%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8%E3%80%8D_%2855089578247%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "nagi usano from Tokyo, Japan",
       "license": "CC BY 4.0",
@@ -1951,7 +1984,7 @@
     "public_pick": true,
     "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E9%80%A0%E5%B9%A3%E5%B1%80.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E5%B8%82%E9%80%A0%E5%B9%A3%E5%B1%80.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/%E5%A4%A7%E9%98%AA%E5%B8%82%E9%80%A0%E5%B9%A3%E5%B1%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sense2000",
       "license": "CC0",
@@ -1977,7 +2010,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2005,7 +2038,7 @@
     "public_pick": true,
     "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka---2025-02-15_073.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka---2025-02-15_073.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Osaka---2025-02-15_073.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "RuinDig/Yuki Uchida",
       "license": "CC BY 4.0",
@@ -2031,7 +2064,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2059,7 +2092,7 @@
     "public_pick": true,
     "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92%EF%BC%88%E5%A4%A7%E9%98%AA%E5%B8%82%EF%BC%89.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92%EF%BC%88%E5%A4%A7%E9%98%AA%E5%B8%82%EF%BC%89.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92%EF%BC%88%E5%A4%A7%E9%98%AA%E5%B8%82%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "QUBELEY WHITE",
       "license": "CC0",
@@ -2085,7 +2118,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2112,7 +2145,7 @@
     "public_pick": true,
     "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANakanoshima%2C_Osaka_City_Central_Public_Hall_-1_%28September_2009%29_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nakanoshima%2C_Osaka_City_Central_Public_Hall_-1_%28September_2009%29_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Nakanoshima%2C_Osaka_City_Central_Public_Hall_-1_%28September_2009%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "ttshr1970",
       "license": "CC BY 3.0",
@@ -2138,7 +2171,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2165,7 +2198,7 @@
     "public_pick": true,
     "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka---2025-02-15_058.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka---2025-02-15_058.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Osaka---2025-02-15_058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "RuinDig/Yuki Uchida",
       "license": "CC BY 4.0",
@@ -2219,7 +2252,7 @@
     "public_pick": true,
     "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A2020_%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2020_%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/2020_%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Zhizhou Deng",
       "license": "CC BY 2.0",
@@ -2245,7 +2278,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2272,7 +2305,7 @@
     "public_pick": true,
     "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAi13.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ai13.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Ai13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "投稿者がファイル作成",
       "license": "Public domain",
@@ -2298,7 +2331,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2325,7 +2358,7 @@
     "public_pick": true,
     "dining_hint": "可在北濱・中之島東一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_Museum_of_Oriental_Ceramics%2C_Osaka_Japan01-r.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Museum_of_Oriental_Ceramics%2C_Osaka_Japan01-r.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/The_Museum_of_Oriental_Ceramics%2C_Osaka_Japan01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Oilstreet",
       "license": "CC BY 2.5",
@@ -2351,7 +2384,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2378,7 +2411,7 @@
     "public_pick": true,
     "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANakanoshima_Museum_of_Art%2C_Osaka.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nakanoshima_Museum_of_Art%2C_Osaka.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Nakanoshima_Museum_of_Art%2C_Osaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sakai Yayoi",
       "license": "CC0",
@@ -2404,7 +2437,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2431,7 +2464,7 @@
     "public_pick": true,
     "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANMAO01s3200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NMAO01s3200.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/NMAO01s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -2457,7 +2490,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2485,7 +2518,7 @@
     "public_pick": true,
     "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%A7%91%E5%AD%A6%E9%A4%A8_%2822063453721%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%A7%91%E5%AD%A6%E9%A4%A8_%2822063453721%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/%E5%A4%A7%E9%98%AA%E5%B8%82%E7%AB%8B%E7%A7%91%E5%AD%A6%E9%A4%A8_%2822063453721%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "nobu3withfoxy from Iga,Mie, Japan",
       "license": "CC BY 2.0",
@@ -2511,7 +2544,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2539,7 +2572,7 @@
     "public_pick": true,
     "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AFukushima_-_panoramio_%2812%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fukushima_-_panoramio_%2812%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Fukushima_-_panoramio_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "DVMG",
       "license": "CC BY 3.0",
@@ -2565,7 +2598,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2592,7 +2625,7 @@
     "public_pick": true,
     "dining_hint": "可在中之島西・福島一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADOJIMA_RIVER_FORUM_Osaka_Japan01-r.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOJIMA_RIVER_FORUM_Osaka_Japan01-r.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/DOJIMA_RIVER_FORUM_Osaka_Japan01-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Oilstreet",
       "license": "CC BY 2.5",
@@ -2618,7 +2651,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2646,7 +2679,7 @@
     "public_pick": true,
     "dining_hint": "可在本町・靱公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AUtsbo_Park_Osaka_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Utsbo_Park_Osaka_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Utsbo_Park_Osaka_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "yuichiro anazawa",
       "license": "CC BY 3.0",
@@ -2701,7 +2734,7 @@
     "public_pick": true,
     "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AJRWest-Universal_City_Station.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JRWest-Universal_City_Station.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/JRWest-Universal_City_Station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Staka",
       "license": "CC BY 3.0",
@@ -2727,9 +2760,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR夢咲線環球城站 步 3 分｜直達大門",
+      "closed_best_time": "全年無休｜開門前 1 小時排隊",
+      "budget": "門票 ¥8,600–11,900+",
+      "booking_level": "must_book",
+      "booking_note": "提前 2 個月買門票與快通",
+      "must_do_tip": "想玩任天堂與咚奇剛沒買快通就要提早排開園抽整理券，先綁好官方App"
     }
   },
   {
@@ -2755,7 +2796,7 @@
     "public_pick": true,
     "dining_hint": "可在此花・USJ一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AUniversal_CityWalk_Osaka.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Universal_CityWalk_Osaka.JPG",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Universal_CityWalk_Osaka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Terence Ong",
       "license": "CC BY 2.5",
@@ -2781,7 +2822,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2809,7 +2850,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKaiyu_Culturel_Museum%2C_gaikan.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kaiyu_Culturel_Museum%2C_gaikan.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kaiyu_Culturel_Museum%2C_gaikan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Saigen Jiro",
       "license": "CC0",
@@ -2835,9 +2876,17 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "中央線大阪港站 1 號出口 步 5 分",
+      "closed_best_time": "1月休2天｜平日 10:00 或 17:00",
+      "budget": "浮動票 ¥2,700–3,500",
+      "booking_level": "recommended",
+      "booking_note": "官網先買指定時段免苦等",
+      "must_do_tip": "假日現場常要等2小時後場次；鯨鯊主水槽必看，傍晚點燈人少氣氛佳"
     }
   },
   {
@@ -2863,7 +2912,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AFerris_Wheel_%28223575457%29.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ferris_Wheel_%28223575457%29.jpeg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Ferris_Wheel_%28223575457%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Foooomio",
       "license": "CC BY 3.0",
@@ -2889,7 +2938,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2917,7 +2966,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AKentoshi-sen_Osaka_port_Japan01n.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kentoshi-sen_Osaka_port_Japan01n.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kentoshi-sen_Osaka_port_Japan01n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -2943,7 +2992,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -2971,21 +3020,21 @@
     "public_pick": true,
     "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AFormer_Sumitomo_Warehouse_Osaka_Japan01s3.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Former_Sumitomo_Warehouse_Osaka_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "663highland",
-      "license": "CC BY 2.5",
-      "license_url": "https://creativecommons.org/licenses/by/2.5/",
-      "original_width": 4050,
-      "original_height": 2700,
-      "subject": "GLION MUSEUM 大阪紅磚倉庫：Former Sumitomo Warehouse Osaka Japan01s3.jpg",
-      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:240803-ateez-nyc-9.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/240803-ateez-nyc-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "pinkllamanade",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original_width": 6230,
+      "original_height": 3113,
+      "subject": "GLION MUSEUM 大阪紅磚倉庫：240803-ateez-nyc-9.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/osaka-56.webp",
-      "bytes": 42666,
+      "bytes": 49560,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -2997,7 +3046,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3024,7 +3073,7 @@
     "public_pick": true,
     "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AOsaka_Sakishima_2026.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Osaka_Sakishima_2026.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Osaka_Sakishima_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sakai Yayoi",
       "license": "CC0",
@@ -3050,7 +3099,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3078,7 +3127,7 @@
     "public_pick": true,
     "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AATC_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ATC_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/ATC_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "kajikawa",
       "license": "CC BY 3.0",
@@ -3104,7 +3153,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3131,7 +3180,7 @@
     "public_pick": true,
     "dining_hint": "可在咲洲・大阪南港一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%A4%A7%E9%98%AA%E5%8D%97%E6%B8%AF%E9%87%8E%E9%B3%A5%E5%9C%92PB130370.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E5%8D%97%E6%B8%AF%E9%87%8E%E9%B3%A5%E5%9C%92PB130370.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/%E5%A4%A7%E9%98%AA%E5%8D%97%E6%B8%AF%E9%87%8E%E9%B3%A5%E5%9C%92PB130370.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Akiyoshi's Room",
       "license": "Public domain",
@@ -3157,7 +3206,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3185,7 +3234,7 @@
     "public_pick": true,
     "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ACaptainHarry_CaptainLine_Tenpozan_20040228.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:CaptainHarry_CaptainLine_Tenpozan_20040228.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/CaptainHarry_CaptainLine_Tenpozan_20040228.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Olegushka",
       "license": "CC0",
@@ -3211,7 +3260,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3239,7 +3288,7 @@
     "public_pick": true,
     "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A2_Minook%C5%8Den%2C_Minoo-shi%2C_%C5%8Csaka-fu_562-0002%2C_Japan_-_panoramio_%2815%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2_Minook%C5%8Den%2C_Minoo-shi%2C_%C5%8Csaka-fu_562-0002%2C_Japan_-_panoramio_%2815%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2_Minook%C5%8Den%2C_Minoo-shi%2C_%C5%8Csaka-fu_562-0002%2C_Japan_-_panoramio_%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "yokoyokoi",
       "license": "CC BY 3.0",
@@ -3265,7 +3314,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -3292,7 +3341,7 @@
     "public_pick": true,
     "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ARyuanji_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ryuanji_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ryuanji_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "hajime",
       "license": "CC BY 3.0",
@@ -3318,7 +3367,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -3345,7 +3394,7 @@
     "public_pick": true,
     "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ABridge_at_Katsuo-ji_Osaka_Japan_by_Don_Ramey_Logan.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bridge_at_Katsuo-ji_Osaka_Japan_by_Don_Ramey_Logan.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Bridge_at_Katsuo-ji_Osaka_Japan_by_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Don Ramey Logan",
       "license": "CC BY 4.0",
@@ -3371,7 +3420,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
     }
@@ -3399,7 +3448,7 @@
     "public_pick": true,
     "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan08s3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan08s3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan08s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -3453,7 +3502,7 @@
     "public_pick": true,
     "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan01s3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan01s3.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -3479,7 +3528,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3506,7 +3555,7 @@
     "public_pick": true,
     "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANational_Museum_of_Ethnology_20201109_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Ethnology_20201109_01.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/National_Museum_of_Ethnology_20201109_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "先従隗始",
       "license": "CC0",
@@ -3532,7 +3581,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3560,7 +3609,7 @@
     "public_pick": true,
     "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANifrel%2C_Expocity%2C_Suita%2C_Osaka_-_Apr_12%2C_2019.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nifrel%2C_Expocity%2C_Suita%2C_Osaka_-_Apr_12%2C_2019.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Nifrel%2C_Expocity%2C_Suita%2C_Osaka_-_Apr_12%2C_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Dick Thomas Johnson",
       "license": "CC BY 2.0",
@@ -3586,7 +3635,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3614,7 +3663,7 @@
     "public_pick": true,
     "dining_hint": "可在吹田・萬博公園一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AEXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:EXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/EXPOCITY_-_Osaka_Wheel_123m%21_%2833110502333%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "MIKI Yoshihito from Sapporo City, Hokkaido, Japan",
       "license": "CC BY 2.0",
@@ -3640,7 +3689,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3668,7 +3717,7 @@
     "public_pick": true,
     "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMomofuku_Ando_Instant_Ramen_Museum_%2811369666834%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Momofuku_Ando_Instant_Ramen_Museum_%2811369666834%29.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Momofuku_Ando_Instant_Ramen_Museum_%2811369666834%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "chee.hong",
       "license": "CC BY 2.0",
@@ -3721,7 +3770,7 @@
     "public_pick": true,
     "dining_hint": "可在池田一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AIkeda_Suigetsu_Park.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ikeda_Suigetsu_Park.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Ikeda_Suigetsu_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Fishytailstales",
       "license": "CC0",
@@ -3774,7 +3823,7 @@
     "public_pick": true,
     "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AA_festival_at_the_Sumiyoshi_Shrine.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_festival_at_the_Sumiyoshi_Shrine.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/A_festival_at_the_Sumiyoshi_Shrine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Unknown artistUnknown artist",
       "license": "Public domain",
@@ -3800,7 +3849,7 @@
     "practical": {
       "cash_only": true,
       "payment_note": "攤位／參拜多只收現金，請備妥零錢",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3828,7 +3877,7 @@
     "public_pick": true,
     "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_03.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_03.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -3854,7 +3903,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3882,7 +3931,7 @@
     "public_pick": true,
     "dining_hint": "可在住吉・長居一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ANagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_001.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_001.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
@@ -3908,7 +3957,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -3936,7 +3985,7 @@
     "public_pick": true,
     "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ADaisen-park-1-r.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Daisen-park-1-r.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Daisen-park-1-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Oilstreet",
       "license": "CC BY 2.5",
@@ -3990,7 +4039,7 @@
     "public_pick": true,
     "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AMozu_Mounded_Tombs_Visitor_Center%2C_Sakai_-_Jan_17%2C_2023.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mozu_Mounded_Tombs_Visitor_Center%2C_Sakai_-_Jan_17%2C_2023.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Mozu_Mounded_Tombs_Visitor_Center%2C_Sakai_-_Jan_17%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "xiquinhosilva",
       "license": "CC BY 2.0",
@@ -4016,7 +4065,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -4043,7 +4092,7 @@
     "public_pick": true,
     "dining_hint": "可在堺・百舌鳥一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ASakai_City_Hall_2024.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sakai_City_Hall_2024.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Sakai_City_Hall_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "Sakai Yayoi",
       "license": "CC0",
@@ -4069,7 +4118,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -4096,7 +4145,7 @@
     "public_pick": true,
     "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%B2%B8%E5%92%8C%E7%94%B0%E5%9F%8E_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%B2%B8%E5%92%8C%E7%94%B0%E5%9F%8E_-_panoramio.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/%E5%B2%B8%E5%92%8C%E7%94%B0%E5%9F%8E_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "田附宏秀",
       "license": "CC BY 3.0",
@@ -4122,7 +4171,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -4149,7 +4198,7 @@
     "public_pick": true,
     "dining_hint": "可在泉州一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ARinku_premium_outlets01s3200.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rinku_premium_outlets01s3200.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Rinku_premium_outlets01s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "663highland",
       "license": "CC BY 2.5",
@@ -4175,7 +4224,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }
@@ -4202,7 +4251,7 @@
     "public_pick": true,
     "dining_hint": "可在枚方一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AHirakata-koen-STA_West-Gate.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hirakata-koen-STA_West-Gate.jpg",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Hirakata-koen-STA_West-Gate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "credit": "MaedaAkihiko",
       "license": "CC0",
@@ -4256,21 +4305,21 @@
     "public_pick": true,
     "dining_hint": "可在東大阪一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AWestward_view_over_Higashiosaka_and_Osaka_from_the_Kintetsu-Nara_Line%2C_2016.jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Westward_view_over_Higashiosaka_and_Osaka_from_the_Kintetsu-Nara_Line%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "credit": "DimiTalen",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "original_width": 5942,
-      "original_height": 3530,
-      "subject": "司馬遼太郎紀念館：Westward view over Higashiosaka and Osaka from the Kintetsu-Nara Line, 2016.jpg",
-      "risk": "採館舍外觀、入口廣場或相鄰公共街景；避免角色、展品、商標特寫與可辨識人像。",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Higashi_Osaka_Hanazono_Rugby_Stadium_ground.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Higashi_Osaka_Hanazono_Rugby_Stadium_ground.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "credit": "Kst01",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_width": 5472,
+      "original_height": 3648,
+      "subject": "司馬遼太郎紀念館：Higashi Osaka Hanazono Rugby Stadium ground.jpg",
+      "risk": "已通過 P0 圖片健檢重抓，以地點建築、街景或美食氛圍為主。",
       "kind": "real",
       "url": "assets/locations/osaka-80.webp",
-      "bytes": 41676,
+      "bytes": 44822,
       "width": 640,
       "height": 360,
-      "downloaded_at": "2026-12-14",
+      "downloaded_at": "2026-12-22",
       "crop": "cover",
       "focus": [
         0.5,
@@ -4282,7 +4331,7 @@
     "practical": {
       "cash_only": false,
       "payment_note": "多數店家可刷卡／IC卡，小攤備少量現金",
-      "rainy_day": true,
+      "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
     }

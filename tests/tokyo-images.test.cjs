@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
 const places=require('../dist/tokyo-places.json');
-const fair=/^https:\/\/creativecommons\.org\/(?:licenses\/by\/(?:[1-4]\.0|2\.5)|publicdomain\/(?:zero|mark)\/1\.0)\/$/;
+const fair=/^https:\/\/creativecommons\.org\/(?:licenses\/by(?:-sa)?\/(?:[1-4]\.0|2\.5)|publicdomain\/(?:zero|mark)\/1\.0)\/$/;
 
 test('every public place has a matching audited local WebP real image with a safe license',()=>{
   const ledger=JSON.parse(fs.readFileSync(path.join(root,'data/tokyo-image-ledger.json'),'utf8'));

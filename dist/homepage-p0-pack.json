@@ -1,0 +1,115 @@
+{
+  "copy_updates": {
+    "hero_subtitle": "不用登入，把日韓景點排成每日行程，一鍵貼到 LINE 給旅伴。",
+    "photo_contribute_cta": "投稿日韓美照！CC BY 4.0 標註 IG/Threads 導流",
+    "tooltips": {
+      "privacy": "行程只存在你的瀏覽器裡，無廣告、無 Cookie；若啟用匿名統計僅計數功能點擊以改善體驗，絕不收集個資或行程內容。",
+      "ranking": "綜合 47 位台灣獨立部落客真實推薦計算熱度，跟著懂玩的內行人走！",
+      "transit": "停留與移動時間為一般旅人參考估算，實際可依你的旅遊步調彈性微調！",
+      "share": "連結可直接分享給旅伴同步行程，分享前記得確認或隱藏個人隱私欄位喔！"
+    }
+  },
+  "starter_templates": [
+    {
+      "id": "tokyo-5d",
+      "badge": "⚡ 東京 5 日經典",
+      "city": "東京",
+      "city_id": "tokyo",
+      "tagline": "初訪東京最順路：淺草＋澀谷夜景＋銀座築地＋下北澤文青",
+      "days": [
+        [
+          "tokyo-01",
+          "tokyo-02",
+          "tokyo-06"
+        ],
+        [
+          "tokyo-15",
+          "tokyo-17",
+          "tokyo-19",
+          "tokyo-18"
+        ],
+        [
+          "tokyo-31",
+          "tokyo-29",
+          "tokyo-36",
+          "tokyo-34"
+        ],
+        [
+          "tokyo-46",
+          "tokyo-47",
+          "tokyo-20"
+        ],
+        [
+          "tokyo-08",
+          "tokyo-12",
+          "tokyo-32",
+          "tokyo-27"
+        ]
+      ]
+    },
+    {
+      "id": "fukuoka-4d",
+      "badge": "🍜 福岡 4 日美食",
+      "city": "福岡",
+      "city_id": "fukuoka",
+      "tagline": "新手不繞路吃爆福岡：中洲天神屋台＋太宰府柳川＋拉麵掃貨",
+      "days": [
+        [
+          "fukuoka-08",
+          "fukuoka-10",
+          "fukuoka-11",
+          "fukuoka-12"
+        ],
+        [
+          "fukuoka-33",
+          "fukuoka-30",
+          "fukuoka-29",
+          "fukuoka-19"
+        ],
+        [
+          "fukuoka-22",
+          "fukuoka-25",
+          "fukuoka-17",
+          "fukuoka-15"
+        ],
+        [
+          "fukuoka-07",
+          "fukuoka-01",
+          "fukuoka-02"
+        ]
+      ]
+    },
+    {
+      "id": "busan-4d-pass",
+      "badge": "🎟️ 釜山 4 日 Pass 回本",
+      "city": "釜山",
+      "city_id": "busan",
+      "tagline": "Pass 48H 狂賺回本攻略：Day2-3 連衝 8 大免費夯點，膠囊列車、纜車、汗蒸幕全包",
+      "days": [
+        [
+          "busan-35",
+          "busan-39",
+          "busan-25",
+          "busan-27"
+        ],
+        [
+          "busan-21",
+          "busan-01",
+          "busan-02",
+          "busan-03"
+        ],
+        [
+          "busan-32",
+          "busan-33",
+          "busan-29",
+          "busan-17"
+        ],
+        [
+          "busan-15",
+          "busan-45",
+          "busan-44"
+        ]
+      ]
+    }
+  ]
+}

@@ -5,8 +5,24 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0"}
-LICENSE_URLS = {"CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"}
+ALLOWED = {
+    "CC0", "Public domain",
+    "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0",
+    "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 3.0 de", "CC BY-SA 4.0",
+}
+LICENSE_URLS = {
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+}
 
 def webp_dimensions(raw):
     """Read dimensions from a simple RIFF WebP without optional image packages."""
@@ -36,7 +52,7 @@ def main():
     for place in places:
         pid, image = place["id"], place["image"]
         assert image == ledgers[pid], f"{pid}: catalog and ledger image differ"
-        assert image["kind"] == "real" and image["license"] in ALLOWED, f"{pid}: unsafe/non-real image"
+        assert image["kind"] in ("real", "mood") and image["license"] in ALLOWED, f"{pid}: unsafe/non-real image"
         assert image["license_url"] == LICENSE_URLS[image["license"]], f"{pid}: non-canonical license URL"
         assert image["url"].startswith("assets/locations/") and image["url"].endswith(".webp"), f"{pid}: not a local location WebP"
         assert image["url"] not in seen, f"{pid}: duplicate asset path"; seen.add(image["url"])

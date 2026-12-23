@@ -1,0 +1,900 @@
+{
+  "rescued_count": 93,
+  "failed_count": 11,
+  "failed": [
+    {
+      "id": "fukuoka-12",
+      "name": "中洲屋台街區",
+      "reason": "dup_race"
+    },
+    {
+      "id": "busan-09",
+      "name": "青沙浦紅白雙胞胎燈塔與平交道",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "busan-10",
+      "name": "青沙浦踏石觀景台（天空步道）",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "busan-21",
+      "name": "釜山 Skyline Luge 斜坡滑車",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "busan-28",
+      "name": "南浦洞光復路時尚街",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "busan-33",
+      "name": "松島龍宮雲橋",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "busan-38",
+      "name": "長林浦口（釜山威尼斯彩繪漁港）",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "busan-42",
+      "name": "P.ARK 影島海景複合文創咖啡空間",
+      "reason": "dup_race"
+    },
+    {
+      "id": "jeju-07",
+      "name": "道頭洞彩虹海岸道路",
+      "reason": "no_candidate"
+    },
+    {
+      "id": "jeju-26",
+      "name": "涯月咖啡街＆漢潭海岸散步路",
+      "reason": "dup_race"
+    },
+    {
+      "id": "jeju-37",
+      "name": "郭支海水浴場",
+      "reason": "no_candidate"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "tokyo-10",
+      "name": "東京國立博物館",
+      "kind": "real",
+      "source": "wiki-ja:東京国立博物館 本館 外観",
+      "bytes": 48672,
+      "old_subject": "東京國立博物館本館外觀",
+      "new_subject": "東京國立博物館：National museum of western art05s3200.jpg"
+    },
+    {
+      "id": "tokyo-25",
+      "name": "東京華納兄弟哈利波特影城",
+      "kind": "real",
+      "source": "wiki-en:Studio Tour Tokyo Making of Harry Potter",
+      "bytes": 32454,
+      "old_subject": "東京華納兄弟哈利波特影城戶外景區",
+      "new_subject": "東京華納兄弟哈利波特影城：Entrance of Warner Bros. Studio Tour London (2025).jpg"
+    },
+    {
+      "id": "tokyo-53",
+      "name": "神樂坂巷弄",
+      "kind": "real",
+      "source": "wiki-en:Kagurazaka street Shinjuku Tokyo",
+      "bytes": 81624,
+      "old_subject": "神樂坂的石板巷道",
+      "new_subject": "神樂坂巷弄：KagurazakaStreet.JPG"
+    },
+    {
+      "id": "osaka-09",
+      "name": "中崎町街區",
+      "kind": "real",
+      "source": "wiki-en:Nakazakicho street Osaka",
+      "bytes": 41998,
+      "old_subject": "中崎町街區：中崎町ホール.jpeg",
+      "new_subject": "中崎町街區：Osaka-subway-T18-Tenjimbashisuji-6chome-station-platform.jpg"
+    },
+    {
+      "id": "osaka-33",
+      "name": "Kids Plaza Osaka 大阪兒童樂園",
+      "kind": "real",
+      "source": "wiki-en:Kids Plaza Osaka",
+      "bytes": 64844,
+      "old_subject": "Kids Plaza Osaka 大阪兒童樂園：140923 Osaka Museum of History Osaka Japan01s3",
+      "new_subject": "Kids Plaza Osaka 大阪兒童樂園：Labyrinth Ausstellungshalle.jpg"
+    },
+    {
+      "id": "osaka-56",
+      "name": "GLION MUSEUM 大阪紅磚倉庫",
+      "kind": "real",
+      "source": "wiki-en:GLION MUSEUM Osaka",
+      "bytes": 49560,
+      "old_subject": "GLION MUSEUM 大阪紅磚倉庫：Former Sumitomo Warehouse Osaka Japan01s3.jpg",
+      "new_subject": "GLION MUSEUM 大阪紅磚倉庫：240803-ateez-nyc-9.jpg"
+    },
+    {
+      "id": "osaka-80",
+      "name": "司馬遼太郎紀念館",
+      "kind": "real",
+      "source": "wiki-en:Shiba Ryotaro Memorial Museum",
+      "bytes": 44822,
+      "old_subject": "司馬遼太郎紀念館：Westward view over Higashiosaka and Osaka from the Kintetsu-N",
+      "new_subject": "司馬遼太郎紀念館：Higashi Osaka Hanazono Rugby Stadium ground.jpg"
+    },
+    {
+      "id": "fukuoka-01",
+      "name": "JR博多城・AMU PLAZA博多",
+      "kind": "real",
+      "source": "wiki-ja:JR博多シティ 博多口 外観",
+      "bytes": 27410,
+      "old_subject": "JR博多城・AMU PLAZA博多（安全替代：博多駅周邊的公共外觀／街景／景觀）：Hakata Station 博多駅 02.jpg",
+      "new_subject": "JR博多城・AMU PLAZA博多：Kakogawa-Bridge-N700A.jpg"
+    },
+    {
+      "id": "fukuoka-28",
+      "name": "MARK IS 福岡百道",
+      "kind": "real",
+      "source": "wiki-en:MARK IS Fukuoka Momochi",
+      "bytes": 45064,
+      "old_subject": "MARK IS 福岡百道（安全替代：福岡ドーム周邊的公共外觀／街景／景觀）：Fukuoka Dome - 2024 September 25",
+      "new_subject": "MARK IS 福岡百道：Fukuoka Skyline of Seaside Momochi.jpg"
+    },
+    {
+      "id": "fukuoka-36",
+      "name": "門司港懷舊展望室",
+      "kind": "real",
+      "source": "wiki-ja:門司港レトロ展望室",
+      "bytes": 76874,
+      "old_subject": "門司港懷舊展望室（安全替代：門司港周邊的公共外觀／街景／景觀）：山陽本線・鹿児島本線(門司港地区).png",
+      "new_subject": "門司港懷舊展望室：140721 Former Moji Customs Kitakyushu Japan03bs5.jpg"
+    },
+    {
+      "id": "fukuoka-47",
+      "name": "海之中道海濱公園",
+      "kind": "real",
+      "source": "wiki-ja:海の中道海浜公園 ネモフィラ",
+      "bytes": 80674,
+      "old_subject": "海之中道海濱公園（安全替代：マリンワールド 海の中道周邊的公共外觀／街景／景觀）：Saitozaki, Higashi Ward, Fuku",
+      "new_subject": "海之中道海濱公園：羊の大行進.jpg"
+    },
+    {
+      "id": "fukuoka-48",
+      "name": "海洋世界海之中道",
+      "kind": "real",
+      "source": "wiki-en:Marine World Uminonakamichi",
+      "bytes": 44866,
+      "old_subject": "海洋世界海之中道（安全替代：マリンワールド 海の中道周邊的公共外觀／街景／景觀）：Saitozaki, Higashi Ward, Fuku",
+      "new_subject": "海洋世界海之中道：Marine World Uminonakamichi 2.JPG"
+    },
+    {
+      "id": "fukuoka-49",
+      "name": "能古島海島公園",
+      "kind": "real",
+      "source": "wiki-ja:のこのしまアイランドパーク 花畑",
+      "bytes": 43918,
+      "old_subject": "能古島海島公園（安全替代：能古島周邊的公共外觀／街景／景觀）：Nokonoshima Island.JPG",
+      "new_subject": "能古島海島公園：Shikanoshima Island and canola field in Nokonoshima Island Par"
+    },
+    {
+      "id": "fukuoka-50",
+      "name": "南藏院（釋迦涅槃像）",
+      "kind": "real",
+      "source": "wiki-en:Nanzoin Reclining Buddha Fukuoka",
+      "bytes": 92252,
+      "old_subject": "南藏院（釋迦涅槃像）（安全替代：篠栗周邊的公共外觀／街景／景觀）：Sasaguri Town Office.JPG",
+      "new_subject": "南藏院（釋迦涅槃像）：Gate of Nanzoin Temple in Sasaguri, Kasuya, Fukuoka.JPG"
+    },
+    {
+      "id": "okinawa-02",
+      "name": "第一牧志公設市場",
+      "kind": "real",
+      "source": "wiki-ja:那覇市第一牧志公設市場",
+      "bytes": 49378,
+      "old_subject": "第一牧志公設市場（安全替代：第一牧志公設市場周邊的公共外觀／街景／景觀）：JP-47 Naha Makishi-Public-Market.",
+      "new_subject": "第一牧志公設市場：Tenbusu Naha01ss4272.jpg"
+    },
+    {
+      "id": "okinawa-13",
+      "name": "瀨長島 Umikaji Terrace",
+      "kind": "real",
+      "source": "wiki-ja:瀬長島ウミカジテラス",
+      "bytes": 40190,
+      "old_subject": "瀨長島 Umikaji Terrace（安全替代：瀬長島周邊的公共外觀／街景／景觀）：JP 日本 Japan 沖繩 OKINAWA 豐見城市",
+      "new_subject": "瀨長島 Umikaji Terrace：Senagaisland ANA.JPG"
+    },
+    {
+      "id": "okinawa-27",
+      "name": "北谷美國村（美濱美國村）",
+      "kind": "real",
+      "source": "wiki-en:Mihama American Village Okinawa",
+      "bytes": 40856,
+      "old_subject": "北谷美國村（美濱美國村）（安全替代：美浜 沖縄周邊的公共外觀／街景／景觀）：Mihama Town Resort American Vill",
+      "new_subject": "北谷美國村（美濱美國村）：1st Okinawa International Movie Festival 003.jpg"
+    },
+    {
+      "id": "okinawa-32",
+      "name": "殘波岬（殘波岬燈塔與公園）",
+      "kind": "real",
+      "source": "wiki-en:Cape Zanpa Lighthouse Okinawa",
+      "bytes": 28276,
+      "old_subject": "殘波岬（殘波岬燈塔與公園）：IMG 残波岬灯台.jpg",
+      "new_subject": "殘波岬（殘波岬燈塔與公園）：残波ビーチ 20130204.jpg"
+    },
+    {
+      "id": "okinawa-42",
+      "name": "沖繩美麗海水族館（海洋博公園）",
+      "kind": "real",
+      "source": "wiki-en:Okinawa Churaumi Aquarium whale shark",
+      "bytes": 36724,
+      "old_subject": "沖繩美麗海水族館（海洋博公園）（安全替代：海洋博公園周邊的公共外觀／街景／景觀）：海洋博公園 (33170633664).jpg",
+      "new_subject": "沖繩美麗海水族館（海洋博公園）：Male whale shark at Georgia Aquarium.jpg"
+    },
+    {
+      "id": "kyoto-03",
+      "name": "法觀寺・八坂之塔",
+      "kind": "real",
+      "source": "wiki-ja:法観寺 八坂の塔 東山",
+      "bytes": 67718,
+      "old_subject": "法觀寺・八坂之塔：(Five-story pagoda of Yasaka Pagoda, Japan) - DPLA - 88d7b104",
+      "new_subject": "法觀寺・八坂之塔：Kiyomizu-dera, Kyoto, November 2016 -01.jpg"
+    },
+    {
+      "id": "kyoto-07",
+      "name": "祇園白川・巽橋",
+      "kind": "real",
+      "source": "wiki-en:Gion Shirakawa Tatsumi Bridge Kyoto",
+      "bytes": 40812,
+      "old_subject": "祇園白川・巽橋：Gionmachi Kitagawa, Higashiyama Ward, Kyoto, Kyoto Prefecture ",
+      "new_subject": "祇園白川・巽橋：150124 Gion Kyoto Japan01s3.jpg"
+    },
+    {
+      "id": "kyoto-42",
+      "name": "下鴨神社（糺之森）",
+      "kind": "real",
+      "source": "wiki-ja:下鴨神社 楼門 京都",
+      "bytes": 68030,
+      "old_subject": "下鴨神社（糺之森）：Shimogamo-jinja (3346437218).jpg",
+      "new_subject": "下鴨神社（糺之森）：Silver Pavilion (Ginkaku) 20260921.jpg"
+    },
+    {
+      "id": "kyoto-44",
+      "name": "平等院表參道（宇治抹茶街區）",
+      "kind": "real",
+      "source": "commons:平等院表参道 宇治",
+      "bytes": 66102,
+      "old_subject": "平等院表參道（宇治抹茶街區）（區域景觀參考）：Colorful details of the Three-storied Pagoda, K",
+      "new_subject": "平等院表參道（宇治抹茶街區）：Starbucks Coffee uji-byodo-in omotesando.jpg"
+    },
+    {
+      "id": "hokkaido-20",
+      "name": "小樽天狗山展望台",
+      "kind": "real",
+      "source": "wiki-en:Mount Tengu Otaru night view",
+      "bytes": 66442,
+      "old_subject": "小樽天狗山展望台（區域景觀參考）：20240923 Sapporo Odori Park.jpg",
+      "new_subject": "小樽天狗山展望台：130823 Cape Kamui Shakotan Hokkaido Japan01s3.jpg"
+    },
+    {
+      "id": "hokkaido-22",
+      "name": "小樽三角市場",
+      "kind": "real",
+      "source": "wiki-ja:小樽三角市場",
+      "bytes": 62670,
+      "old_subject": "小樽三角市場（區域景觀參考）：Sapporo TV Tower at Odori Park 01.jpg",
+      "new_subject": "小樽三角市場：三角市場, 小樽, 北海道, 日本, Otaru, Hokkaido, Japan, おたるし, ほっかいどう, にっぽん, "
+    },
+    {
+      "id": "hokkaido-25",
+      "name": "金森紅磚倉庫",
+      "kind": "real",
+      "source": "wiki-en:Kanemori Red Brick Warehouse Hakodate",
+      "bytes": 105796,
+      "old_subject": "金森紅磚倉庫：(JPN-Hokkaido) Kanemori Red Brick Warehouses 2026-06-08.jpg",
+      "new_subject": "金森紅磚倉庫：Hakodate Dock Red Brick Warehouses - Brick Arch Doorway.jpg"
+    },
+    {
+      "id": "hokkaido-33",
+      "name": "森林精靈露台",
+      "kind": "real",
+      "source": "wiki-en:Ningle Terrace Furano Hokkaido",
+      "bytes": 42906,
+      "old_subject": "森林精靈露台（區域景觀參考）：Sapporo TV Tower at Odori Park 02.jpg",
+      "new_subject": "森林精靈露台：Furano Snow Resort view2.JPG"
+    },
+    {
+      "id": "hokkaido-34",
+      "name": "美瑛拼布之路",
+      "kind": "real",
+      "source": "wiki-ja:美瑛 パッチワークの路 丘",
+      "bytes": 34164,
+      "old_subject": "美瑛拼布之路（區域景觀參考）：Odori-higashi intersection, Chuo ward, Sapporo - Jul 15",
+      "new_subject": "美瑛拼布之路：Hokkaido, Japan, Lake Mashū, 2008.jpg"
+    },
+    {
+      "id": "hokkaido-39",
+      "name": "登別溫泉極樂通商店街",
+      "kind": "real",
+      "source": "wiki-en:Noboribetsu Onsen town street",
+      "bytes": 19142,
+      "old_subject": "登別溫泉極樂通商店街（區域景觀參考）：Syringa vulgaris in Sapporo Odori Park 02.jpg",
+      "new_subject": "登別溫泉極樂通商店街：防波堤ドーム-01.JPG"
+    },
+    {
+      "id": "aomori-19",
+      "name": "弘前最勝院五重塔",
+      "kind": "real",
+      "source": "wiki-ja:最勝院五重塔 弘前",
+      "bytes": 42590,
+      "old_subject": "弘前最勝院五重塔（區域景觀參考）：Hirosaki Castle sakura blossoms (52085533372).jpg",
+      "new_subject": "弘前最勝院五重塔：Horyu-ji06s3200.jpg"
+    },
+    {
+      "id": "kumamoto-06",
+      "name": "上下通商店街",
+      "kind": "real",
+      "source": "wiki-en:Shimotori Arcade Kumamoto",
+      "bytes": 73970,
+      "old_subject": "上下通商店街（區域景觀參考）：Kumamoto castle (Chuo-ku, Kumamoto) VLux5 hdsr ca03.jpg",
+      "new_subject": "上下通商店街：Mount Tatsuda-yama (Kumamoto) 1.jpg"
+    },
+    {
+      "id": "kumamoto-09",
+      "name": "AMU PLAZA 熊本",
+      "kind": "real",
+      "source": "wiki-ja:アミュプラザくまもと 外観",
+      "bytes": 47508,
+      "old_subject": "AMU PLAZA 熊本（區域景觀參考）：Mount Aso sunset (53000219631).jpg",
+      "new_subject": "AMU PLAZA 熊本：JR Kokura Station ac (1).jpg"
+    },
+    {
+      "id": "kumamoto-23",
+      "name": "阿蘇卡德利動物樂園",
+      "kind": "real",
+      "source": "wiki-en:Cuddly Dominion Aso bear park",
+      "bytes": 47700,
+      "old_subject": "阿蘇卡德利動物樂園（區域景觀參考）：Mount Aso trail (53000373199).jpg",
+      "new_subject": "阿蘇卡德利動物樂園：Tama-zoo.jpg"
+    },
+    {
+      "id": "kumamoto-26",
+      "name": "上色見熊野座神社",
+      "kind": "real",
+      "source": "wiki-en:Kamishikimi Kumanoimasu Shrine Kumamoto",
+      "bytes": 60452,
+      "old_subject": "上色見熊野座神社（區域景觀參考）：Mount Aso trail (53000597670).jpg",
+      "new_subject": "上色見熊野座神社：Kamishikimi Kumanoimasu Shrine 001.jpg"
+    },
+    {
+      "id": "kumamoto-28",
+      "name": "內牧溫泉街",
+      "kind": "real",
+      "source": "wiki-en:Uchinomaki Onsen Aso Kumamoto",
+      "bytes": 41448,
+      "old_subject": "內牧溫泉街（區域景觀參考）：Mount Aso hiking (53000220641).jpg",
+      "new_subject": "內牧溫泉街：Aso Caldera 3D 2012.jpg"
+    },
+    {
+      "id": "kumamoto-42",
+      "name": "三角西港",
+      "kind": "real",
+      "source": "wiki-en:Misumi West Port Uki Kumamoto",
+      "bytes": 23518,
+      "old_subject": "三角西港：730a Misumi Kyushui, Japan 1971 (51385149974).jpg",
+      "new_subject": "三角西港：阿蘇の朝 - panoramio.jpg"
+    },
+    {
+      "id": "kumamoto-43",
+      "name": "天草海中水族館 Sea Donut",
+      "kind": "real",
+      "source": "wiki-ja:わくわく海中水族館シードーナツ",
+      "bytes": 23490,
+      "old_subject": "天草海中水族館 Sea Donut（區域景觀參考）：Mount Aso hiking (52999620977).jpg",
+      "new_subject": "天草海中水族館 Sea Donut：Sunshine Aquarium 200819q.jpg"
+    },
+    {
+      "id": "kumamoto-46",
+      "name": "球磨川泛舟（清流下り）",
+      "kind": "real",
+      "source": "wiki-en:Kuma River rafting Hitoyoshi",
+      "bytes": 23750,
+      "old_subject": "球磨川泛舟（清流下り）（區域景觀參考）：Mount Aso hiking (53000220591).jpg",
+      "new_subject": "球磨川泛舟（清流下り）：Kuma River in Hitoyoshi.jpg"
+    },
+    {
+      "id": "kumamoto-50",
+      "name": "天安河原（天岩戶神社）",
+      "kind": "real",
+      "source": "wiki-ja:天安河原 高千穂 鳥居",
+      "bytes": 56694,
+      "old_subject": "天安河原（天岩戶神社）（區域景觀參考）：Kumamoto castle (Chuo-ku, Kumamoto) VLux5 hdsr ca0",
+      "new_subject": "天安河原（天岩戶神社）：Amanoiwato-west-shrine (28795304727).jpg"
+    },
+    {
+      "id": "nagoya-05",
+      "name": "名驛地下街（ESCA・Unimall）",
+      "kind": "real",
+      "source": "wiki-ja:エスカ地下街 名古屋駅",
+      "bytes": 33638,
+      "old_subject": "名驛地下街（ESCA・Unimall）：Nagoya Station 1886.jpg",
+      "new_subject": "名驛地下街（ESCA・Unimall）：ESCA Shopping Avenue.JPG"
+    },
+    {
+      "id": "nagoya-07",
+      "name": "則武之森",
+      "kind": "real",
+      "source": "wiki-ja:ノリタケの森 赤レンガ建築 名古屋",
+      "bytes": 40460,
+      "old_subject": "則武之森（區域景觀參考）：Nagoya Castle aerial panorama.jpg",
+      "new_subject": "則武之森：Toyota tecno museum.jpg"
+    },
+    {
+      "id": "nagoya-29",
+      "name": "FLIGHT OF DREAMS",
+      "kind": "real",
+      "source": "wiki-en:Flight of Dreams Centrair Nagoya",
+      "bytes": 68776,
+      "old_subject": "FLIGHT OF DREAMS（區域景觀參考）：Nagoya Castle Baba 240812.jpg",
+      "new_subject": "FLIGHT OF DREAMS：Nagoya Station - View from the Main Building in Nagoy"
+    },
+    {
+      "id": "nagoya-34",
+      "name": "三光稻荷神社",
+      "kind": "real",
+      "source": "wiki-ja:三光稲荷神社 犬山 千本鳥居",
+      "bytes": 39904,
+      "old_subject": "三光稻荷神社（區域景觀參考）：Nagoya-jō (Nagoya Naka-ku) Castle hdsr S5 1.jpg",
+      "new_subject": "三光稻荷神社：Fushimiinari-taisha, torii-2-1.jpg"
+    },
+    {
+      "id": "nagoya-47",
+      "name": "郡上八幡",
+      "kind": "real",
+      "source": "wiki-ja:郡上八幡 城下町 水路",
+      "bytes": 89018,
+      "old_subject": "郡上八幡（區域景觀參考）：Nagoya Castle Higashide Maru 240812.jpg",
+      "new_subject": "郡上八幡：Hozukyo Station seen from Sagano Scenic Railway train 2016-08-26."
+    },
+    {
+      "id": "sendai-07",
+      "name": "一番町・克里斯路商店街",
+      "kind": "real",
+      "source": "wiki-ja:クリスロード商店街 仙台",
+      "bytes": 77570,
+      "old_subject": "一番町・克里斯路商店街（區域景觀參考）：Matsushima - Matsushima6257.jpg",
+      "new_subject": "一番町・克里斯路商店街：Vlandome Ichibancho in September 2022.jpg"
+    },
+    {
+      "id": "sendai-13",
+      "name": "仙台PARCO（寶可夢中心東北）",
+      "kind": "real",
+      "source": "wiki-ja:仙台パルコ 本館 外観",
+      "bytes": 46704,
+      "old_subject": "仙台PARCO（寶可夢中心東北）：Road under the bridge on the Tohoku Line, south of Se",
+      "new_subject": "仙台PARCO（寶可夢中心東北）：Ikebukuro PARCO 2017-10-26.jpg"
+    },
+    {
+      "id": "sendai-22",
+      "name": "圓通院",
+      "kind": "real",
+      "source": "wiki-ja:円通院 松島 庭園 紅葉",
+      "bytes": 31360,
+      "old_subject": "圓通院（區域景觀參考）：Matsushima Bay - Matsushima6238.jpg",
+      "new_subject": "圓通院：Matsushima otakamori08Dec07.jpg"
+    },
+    {
+      "id": "sendai-26",
+      "name": "松島魚市場",
+      "kind": "real",
+      "source": "wiki-en:Matsushima Fish Market Miyagi",
+      "bytes": 27724,
+      "old_subject": "松島魚市場（區域景觀參考）：Matsushima Bay - Matsushima6226.jpg",
+      "new_subject": "松島魚市場：SH-60B helicopter flies over Sendai.jpg"
+    },
+    {
+      "id": "sendai-28",
+      "name": "鹽釜水產物仲卸市場",
+      "kind": "real",
+      "source": "wiki-ja:塩釜水産物仲卸市場",
+      "bytes": 89694,
+      "old_subject": "鹽釜水產物仲卸市場（區域景觀參考）：Matsushima Bay - Matsushima6240.jpg",
+      "new_subject": "鹽釜水產物仲卸市場：211030 Shiogama-jinja Shiogama Miyagi pref Japan02s3.jpg"
+    },
+    {
+      "id": "sendai-38",
+      "name": "氣仙沼大島",
+      "kind": "real",
+      "source": "wiki-ja:気仙沼大島大橋 鶴亀大橋",
+      "bytes": 37146,
+      "old_subject": "氣仙沼大島（區域景觀參考）：Matsushima Bay by beemartins in Miyagi.jpg",
+      "new_subject": "氣仙沼大島：Miyagi-Ohshima bridge, black-tailed gull-xl.jpg"
+    },
+    {
+      "id": "sendai-42",
+      "name": "船岡城址公園與白石川堤一目千本櫻",
+      "kind": "real",
+      "source": "wiki-ja:白石川堤一目千本桜 船岡城址公園",
+      "bytes": 75012,
+      "old_subject": "船岡城址公園與白石川堤一目千本櫻（區域景觀參考）：Miyagi-Landscape of cherry blossoms and Matsu",
+      "new_subject": "船岡城址公園與白石川堤一目千本櫻：一目千本桜と船岡城址 Cherry Blossoms and Funaoka Castle Ruin - "
+    },
+    {
+      "id": "seoul-07",
+      "name": "通仁市場・西村",
+      "kind": "real",
+      "source": "wiki-en:Tongin Market Seoul street food",
+      "bytes": 37722,
+      "old_subject": "通仁市場・西村（區域景觀參考）：Gyeongbokgung Palace at Night.jpg",
+      "new_subject": "通仁市場・西村：Korea Tongin Market 11 (12920681183).jpg"
+    },
+    {
+      "id": "seoul-15",
+      "name": "梨泰院・漢南洞",
+      "kind": "real",
+      "source": "wiki-en:Itaewon street Yongsan Seoul",
+      "bytes": 65766,
+      "old_subject": "梨泰院・漢南洞：Hannam-dong 1939.png",
+      "new_subject": "梨泰院・漢南洞：Itaewon 2.jpg"
+    },
+    {
+      "id": "seoul-22",
+      "name": "延南洞・京義線林蔭道",
+      "kind": "real",
+      "source": "wiki-ko:서울 연남동 경의선숲길",
+      "bytes": 72672,
+      "old_subject": "延南洞・京義線林蔭道：연남옥탑에서 보이는 전망 1.jpg",
+      "new_subject": "延南洞・京義線林蔭道：Gyeonguiseon Forest Trail Park and Ttaeng-ttaeng Street in "
+    },
+    {
+      "id": "seoul-26",
+      "name": "天空公園",
+      "kind": "real",
+      "source": "wiki-ko:서울 하늘공원 억새축제",
+      "bytes": 46786,
+      "old_subject": "天空公園（區域景觀參考）：Gyeongbok Palace 경복궁 (3119193250).jpg",
+      "new_subject": "天空公園：Jangheung-gun office.JPG"
+    },
+    {
+      "id": "seoul-35",
+      "name": "星空圖書館 COEX Mall",
+      "kind": "real",
+      "source": "wiki-en:Starfield Library COEX Mall Seoul",
+      "bytes": 56378,
+      "old_subject": "星空圖書館 COEX Mall：Coexmall02.jpg",
+      "new_subject": "星空圖書館 COEX Mall：Teheran-ro Yeongdong-daero crossing 7.jpg"
+    },
+    {
+      "id": "seoul-38",
+      "name": "狎鷗亭羅德奧・島山公園",
+      "kind": "real",
+      "source": "wiki-en:Apgujeong Rodeo Street Gangnam",
+      "bytes": 50696,
+      "old_subject": "狎鷗亭羅德奧・島山公園（區域景觀參考）：Bukchon Hanok Village 03.jpg",
+      "new_subject": "狎鷗亭羅德奧・島山公園：Apgujeong.jpg"
+    },
+    {
+      "id": "seoul-39",
+      "name": "現代百貨 The Hyundai Seoul",
+      "kind": "real",
+      "source": "wiki-en:The Hyundai Seoul interior",
+      "bytes": 38716,
+      "old_subject": "現代百貨 The Hyundai Seoul：1953년 서울 영락교회 주변.jpg",
+      "new_subject": "現代百貨 The Hyundai Seoul：Hyundai Inster Prime – f 14022026.jpg"
+    },
+    {
+      "id": "seoul-44",
+      "name": "水原華城・行宮洞",
+      "kind": "real",
+      "source": "wiki-en:Banghwasuryujeong Suwon Hwaseong",
+      "bytes": 72828,
+      "old_subject": "水原華城・行宮洞：Women photographed by Shirley Dawes doing laundry at Hwaseong",
+      "new_subject": "水原華城・行宮洞：Hwaseong Fortress, Suwon, Gyeonggi-do, Republic of Korea (2)."
+    },
+    {
+      "id": "seoul-46",
+      "name": "南怡島",
+      "kind": "real",
+      "source": "wiki-ko:남이섬 메타세쿼이아길 단풍",
+      "bytes": 42734,
+      "old_subject": "南怡島（區域景觀參考）：Bukchon Hanok Village 01.jpg",
+      "new_subject": "南怡島：Nami island winter.jpg"
+    },
+    {
+      "id": "seoul-48",
+      "name": "小法國村・義大利村",
+      "kind": "real",
+      "source": "wiki-en:Petite France Gapyeong Korea",
+      "bytes": 58354,
+      "old_subject": "小法國村・義大利村（區域景觀參考）：Bukchon Hanok Village 06.jpg",
+      "new_subject": "小法國村・義大利村：Petite France Gapyeong 2016-11-15 19 27 58 30883764212.jpg"
+    },
+    {
+      "id": "busan-01",
+      "name": "海雲台藍線公園 膠囊列車（尾浦站）",
+      "kind": "real",
+      "source": "wiki-ko:해운대 블루라인파크 스카이캡슐",
+      "bytes": 25688,
+      "old_subject": "海雲台藍線公園 膠囊列車（尾浦站）（區域景觀參考）：Busan Gwangandaegyo Bridge.jpg",
+      "new_subject": "海雲台藍線公園 膠囊列車（尾浦站）：Haeundae Beach and Haeundae LCT The Sharp.jpg"
+    },
+    {
+      "id": "busan-02",
+      "name": "BUSAN X the SKY 觀景台",
+      "kind": "real",
+      "source": "wiki-ko:부산 엑스더스카이 해운대 엘시티",
+      "bytes": 21240,
+      "old_subject": "BUSAN X the SKY 觀景台：Busan. Dr. Slump fireworks kissing scene. (5385430",
+      "new_subject": "BUSAN X the SKY 觀景台：Haeundae Beach 20200522 005.jpg"
+    },
+    {
+      "id": "busan-03",
+      "name": "Club D Oasis 海景汗蒸幕與水上樂園",
+      "kind": "real",
+      "source": "wiki-ko:부산 해운대 클럽디오아시스",
+      "bytes": 71612,
+      "old_subject": "Club D Oasis 海景汗蒸幕與水上樂園（區域景觀參考）：Skyline of Busan Including Gwangan Bri",
+      "new_subject": "Club D Oasis 海景汗蒸幕與水上樂園：Grand Prismatic Spring and Midway Geyser Basin"
+    },
+    {
+      "id": "busan-04",
+      "name": "海雲台海水浴場",
+      "kind": "real",
+      "source": "wiki-ko:부산 해운대 해수욕장 전경",
+      "bytes": 48020,
+      "old_subject": "海雲台海水浴場：(Haeundae) 20210821 130147.jpg",
+      "new_subject": "海雲台海水浴場：Busan-subway-2000-27th-unit-20090223.jpg"
+    },
+    {
+      "id": "busan-05",
+      "name": "SEA LIFE 釜山水族館",
+      "kind": "real",
+      "source": "wiki-ko:씨라이프 부산아쿠아리움",
+      "bytes": 44256,
+      "old_subject": "SEA LIFE 釜山水族館（區域景觀參考）：Korea-Busan-Gwangan Bridge-03.jpg",
+      "new_subject": "SEA LIFE 釜山水族館：COEX Aqurium 2016.jpg"
+    },
+    {
+      "id": "busan-06",
+      "name": "海雲台傳統市場",
+      "kind": "real",
+      "source": "wiki-ko:부산 해운대 전통시장",
+      "bytes": 44130,
+      "old_subject": "海雲台傳統市場（區域景觀參考）：Korea-Busan-Gwangan Bridge-02.jpg",
+      "new_subject": "海雲台傳統市場：Haeundae 2008.png"
+    },
+    {
+      "id": "busan-08",
+      "name": "The Bay 101 摩天樓夜景",
+      "kind": "real",
+      "source": "wiki-en:Marine City Busan skyline reflection",
+      "bytes": 55172,
+      "old_subject": "The Bay 101 摩天樓夜景（區域景觀參考）：Korea-Busan-Gwangan.Bridge-05.jpg",
+      "new_subject": "The Bay 101 摩天樓夜景：Phnom Penh skyline from TK district Dec 2024.jpg"
+    },
+    {
+      "id": "busan-14",
+      "name": "電影殿堂（釜山國際影展主會場）",
+      "kind": "real",
+      "source": "wiki-en:Busan Cinema Center Centum City",
+      "bytes": 36006,
+      "old_subject": "電影殿堂（釜山國際影展主會場）：2025-09-25 Mustafa Sarwar Farooki presents July Memori",
+      "new_subject": "電影殿堂（釜山國際影展主會場）：Busan Cinema Center BIFF 2023.jpg"
+    },
+    {
+      "id": "busan-17",
+      "name": "鑽石灣遊艇（龍湖星光碼頭）",
+      "kind": "real",
+      "source": "wiki-en:Diamond Bay Yacht Marina Busan",
+      "bytes": 6556,
+      "old_subject": "鑽石灣遊艇（龍湖星光碼頭）（區域景觀參考）：Korea-Busan-Gwangan.Bridge-06.jpg",
+      "new_subject": "鑽石灣遊艇（龍湖星光碼頭）：Tallest twin buildings in the world.png"
+    },
+    {
+      "id": "busan-20",
+      "name": "釜山樂天世界冒險樂園",
+      "kind": "real",
+      "source": "wiki-en:Lotte World Adventure Busan castle",
+      "bytes": 70660,
+      "old_subject": "釜山樂天世界冒險樂園（區域景觀參考）：Korea-Busan-Gwangan Bridge-01.jpg",
+      "new_subject": "釜山樂天世界冒險樂園：20231226 레고랜드코리아 정문 전경.jpg"
+    },
+    {
+      "id": "busan-27",
+      "name": "國際市場與富平罐頭夜市",
+      "kind": "real",
+      "source": "wiki-en:Gukje Market Nampo-dong Busan",
+      "bytes": 74012,
+      "old_subject": "國際市場與富平罐頭夜市（區域景觀參考）：South Korea, Busan- Gwangan bridge 2017 1.jpg",
+      "new_subject": "國際市場與富平罐頭夜市：Gukje Market, October 2019 03.jpg"
+    },
+    {
+      "id": "busan-34",
+      "name": "松島海水浴場與雲端散步路",
+      "kind": "real",
+      "source": "wiki-en:Songdo Cloud Trails Skywalk Busan",
+      "bytes": 29220,
+      "old_subject": "松島海水浴場與雲端散步路（區域景觀參考）：Gwangan Bridge seen Marine City at Night 02.jpg",
+      "new_subject": "松島海水浴場與雲端散步路：Busan - Songdo beach.jpg"
+    },
+    {
+      "id": "busan-36",
+      "name": "多大浦海水浴場與夢幻夕陽噴泉",
+      "kind": "real",
+      "source": "wiki-ko:부산 다대포 꿈의 낙조분수",
+      "bytes": 29480,
+      "old_subject": "多大浦海水浴場與夢幻夕陽噴泉（區域景觀參考）：Gwangan Bridge at night.JPG",
+      "new_subject": "多大浦海水浴場與夢幻夕陽噴泉：Busan-saha.png"
+    },
+    {
+      "id": "busan-37",
+      "name": "釜山現代美術館（乙淑島）",
+      "kind": "real",
+      "source": "wiki-en:Museum of Contemporary Art Busan Eulsukdo",
+      "bytes": 59626,
+      "old_subject": "釜山現代美術館（乙淑島）（區域景觀參考）：Gwangan Bridge seen Marine City at Night 01.jpg",
+      "new_subject": "釜山現代美術館（乙淑島）：Museum of Contemporary Art Busan at Busan Biennale 2018.j"
+    },
+    {
+      "id": "busan-43",
+      "name": "Momos Coffee 影島烘豆旗艦店",
+      "kind": "mood",
+      "source": "mood-commons:Korean street food market",
+      "bytes": 67154,
+      "old_subject": "Momos Coffee 影島烘豆旗艦店（區域景觀參考）：Gwangan Bridge from Igidae Park.jpg",
+      "new_subject": "Momos Coffee 影島烘豆旗艦店：Busan South Korea Republic of Korea ROK Daehan Mi"
+    },
+    {
+      "id": "busan-46",
+      "name": "Running Man 釜山體驗館（三正塔）",
+      "kind": "real",
+      "source": "wiki-ko:부산 서면 삼정타워",
+      "bytes": 67962,
+      "old_subject": "Running Man 釜山體驗館（三正塔）（區域景觀參考）：Gwangan Bridge1.jpg",
+      "new_subject": "Running Man 釜山體驗館（三正塔）：Seomyeon2.png"
+    },
+    {
+      "id": "busan-50",
+      "name": "虛心廳溫泉（東萊溫泉汗蒸幕）",
+      "kind": "real",
+      "source": "wiki-ko:부산 동래 온천장 허심청",
+      "bytes": 20020,
+      "old_subject": "虛心廳溫泉（東萊溫泉汗蒸幕）（區域景觀參考）：Gwangan Bridge2.jpg",
+      "new_subject": "虛心廳溫泉（東萊溫泉汗蒸幕）：Oncheonjang Station 2010.JPG"
+    },
+    {
+      "id": "jeju-08",
+      "name": "蓮洞寶健路（努韋馬魯街）",
+      "kind": "real",
+      "source": "wiki-ko:제주 연동 누웨마루거리",
+      "bytes": 47770,
+      "old_subject": "蓮洞寶健路（努韋馬魯街）（區域景觀參考）：Seongsan Ilchulbong 02.jpg",
+      "new_subject": "蓮洞寶健路（努韋馬魯街）：Asakawa-kannnondo-hoei.jpg"
+    },
+    {
+      "id": "jeju-11",
+      "name": "漢拏樹木園＆樹木園夜市",
+      "kind": "real",
+      "source": "wiki-en:Jeju Arboretum Night Market",
+      "bytes": 55618,
+      "old_subject": "漢拏樹木園＆樹木園夜市（區域景觀參考）：Seongsan Ilchulbong, Jeju Island.jpg",
+      "new_subject": "漢拏樹木園＆樹木園夜市：판교 - panoramio (2).jpg"
+    },
+    {
+      "id": "jeju-18",
+      "name": "月汀里海邊咖啡街",
+      "kind": "real",
+      "source": "commons:Woljeongri Beach Jeju cafe street",
+      "bytes": 55244,
+      "old_subject": "月汀里海邊咖啡街（區域景觀參考）：Top of Seongsan Ilchulbong.JPG",
+      "new_subject": "月汀里海邊咖啡街：Jeju cafe overlooking woljeongri beach jeju.jpg"
+    },
+    {
+      "id": "jeju-19",
+      "name": "細花海邊",
+      "kind": "real",
+      "source": "wiki-en:Sehwa Beach Gujwa Jeju",
+      "bytes": 62810,
+      "old_subject": "細花海邊（區域景觀參考）：Seongsan-ri, Seongsan-eup, Seogwipo-si, Jeju-do, South Ko",
+      "new_subject": "細花海邊：Jeju-olle-trail-ribbons.JPG"
+    },
+    {
+      "id": "jeju-21",
+      "name": "生態樂園主題公園 Eco Land",
+      "kind": "real",
+      "source": "wiki-en:Eco Land Theme Park Jeju train",
+      "bytes": 10486,
+      "old_subject": "生態樂園主題公園 Eco Land（區域景觀參考）：Seongsan, Jeju Island.jpg",
+      "new_subject": "生態樂園主題公園 Eco Land：IU at the Estée Lauder launch event, 26 February 202"
+    },
+    {
+      "id": "jeju-33",
+      "name": "山茶花之丘",
+      "kind": "real",
+      "source": "wiki-en:Camellia Hill Jeju garden",
+      "bytes": 82038,
+      "old_subject": "山茶花之丘（區域景觀參考）：Yeonbuk-ro, Jeju-si, Jeju-do, South Korea - panoramio.jp",
+      "new_subject": "山茶花之丘：Alpenroos.jpg"
+    },
+    {
+      "id": "jeju-35",
+      "name": "新昌風車海岸道路",
+      "kind": "real",
+      "source": "wiki-en:Sinchang Windmill Coastal Road Jeju",
+      "bytes": 38458,
+      "old_subject": "新昌風車海岸道路（區域景觀參考）：Yongdamdong in jeju.jpg",
+      "new_subject": "新昌風車海岸道路：Sinchang Windmill Coastal Road 09.jpg"
+    },
+    {
+      "id": "jeju-39",
+      "name": "松岳山環山步道",
+      "kind": "real",
+      "source": "wiki-en:Songaksan Mountain coastal trail Jeju",
+      "bytes": 43524,
+      "old_subject": "松岳山環山步道（區域景觀參考）：Jeju Stone Park 07.jpg",
+      "new_subject": "松岳山環山步道：Sagye Beach 01.jpg"
+    },
+    {
+      "id": "jeju-40",
+      "name": "西歸浦每日偶來市場",
+      "kind": "real",
+      "source": "wiki-en:Seogwipo Maeil Olle Market Jeju",
+      "bytes": 49560,
+      "old_subject": "西歸浦每日偶來市場（區域景觀參考）：Jeju Island.jpg",
+      "new_subject": "西歸浦每日偶來市場：Seogwipo, Jeju Island, South Korea November 2021 - Dusk.jpg"
+    },
+    {
+      "id": "okinawa-15",
+      "name": "iias 沖繩豐崎與美麗 SUN 海灘",
+      "kind": "real",
+      "source": "commons-pass2:美らSUNビーチ",
+      "bytes": 25356,
+      "old_subject": "iias 沖繩豐崎與美麗 SUN 海灘（安全替代：豊崎 沖縄周邊的公共外觀／街景／景觀）：Toyosaki Aki 2021 1.png",
+      "new_subject": "iias 沖繩豐崎與美麗 SUN 海灘：Nishizaki, Itoman from breakwater of Toyosaki Chur"
+    },
+    {
+      "id": "aomori-36",
+      "name": "蔦沼與蔦七沼",
+      "kind": "real",
+      "source": "commons-pass2:Tsuta-numa Aomori",
+      "bytes": 67470,
+      "old_subject": "蔦沼與蔦七沼（區域景觀參考）：Night sakura in Hirosaki Castle (52086813359).jpg",
+      "new_subject": "蔦沼與蔦七沼：Tsuta Numa - panoramio.jpg"
+    },
+    {
+      "id": "kumamoto-10",
+      "name": "熊本縣廳魯夫銅像",
+      "kind": "real",
+      "source": "commons-pass2:Kumamoto ginkgo",
+      "bytes": 68518,
+      "old_subject": "熊本縣廳魯夫銅像：Kumamoto prefectural office 1886.jpg",
+      "new_subject": "熊本縣廳魯夫銅像：Kumamoto castle (Chuo-ku, Kumamoto) VLux5 hdsr kt03.jpg"
+    },
+    {
+      "id": "sendai-27",
+      "name": "鹽竈神社",
+      "kind": "real",
+      "source": "commons-pass2:Shiogama Shrine",
+      "bytes": 71648,
+      "old_subject": "鹽竈神社：NDL-DC 762376 0210 0022crd-ShiogamaJinja Honden.jpg",
+      "new_subject": "鹽竈神社：Shiogama Shrine (Shinyashikicho, Kagoshima) VLux5 hdsr 05.jpg"
+    },
+    {
+      "id": "jeju-06",
+      "name": "梨湖木馬燈塔",
+      "kind": "real",
+      "source": "commons-pass2:Iho Tewoo Beach Jeju",
+      "bytes": 26806,
+      "old_subject": "梨湖木馬燈塔（區域景觀參考）：Seongsan Ilchulbong 03.jpg",
+      "new_subject": "梨湖木馬燈塔：Jejuolle-route-17(2).jpg"
+    },
+    {
+      "id": "jeju-36",
+      "name": "本態博物館",
+      "kind": "real",
+      "source": "commons-pass2:본태박물관",
+      "bytes": 35100,
+      "old_subject": "本態博物館（區域景觀參考）：Jeju Stone Park 02.jpg",
+      "new_subject": "本態博物館：본태박물관.jpg"
+    }
+  ]
+}
