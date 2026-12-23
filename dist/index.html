@@ -158,7 +158,7 @@
       </details>
       <div class="results-head"><h3 id="resultTitle">東京編輯精選</h3><span id="resultCount" role="status">載入中</span><button type="button" class="button quiet rank-lite-toggle" data-ranking-sort="popularity" aria-pressed="false" hidden>按部落客熱度排序 ↕</button></div>
       <p id="rankingAttribution" class="fine" hidden></p>
-      <details class="micro-tip"><summary>? 熱度、匯率與交通說明</summary><p id="rankingTooltip">綜合 47 位台灣獨立部落客公開文章去重統計熱度，無業配排序。</p><p id="transitTooltip">停留與移動時間為一般旅人參考估算，實際可依你的旅遊步調彈性微調；費用約 NT$ 依公開參考匯率估算。</p></details>
+      <details class="micro-tip"><summary>熱度、匯率與交通說明</summary><p id="rankingTooltip">綜合 47 位台灣獨立部落客公開文章去重統計熱度，無業配排序。</p><p id="transitTooltip">停留與移動時間為一般旅人參考估算，實際可依你的旅遊步調彈性微調；費用約 NT$ 依公開參考匯率估算。</p></details>
       <section id="cityMismatch" class="feedback" hidden></section><section id="addConflict" class="feedback" hidden></section>
       <div id="cards" class="cards"></div>
       <button type="button" class="button quiet show-more" id="showMore" aria-controls="cards" hidden>查看更多</button>
@@ -166,7 +166,7 @@
     <section class="planner section" id="planner" aria-labelledby="plan-title" tabindex="-1"><div class="wrap">
       <p class="eyebrow">05 / TRAVEL NOTEBOOK</p><h2 id="plan-title">我的行程</h2>
       <div id="tripSettingsMount"></div>
-      <details class="micro-tip"><summary>? 地圖與停留時間說明</summary><p id="plannerTransitTooltip">停留與移動時間為一般旅人參考估算，實際可依你的旅遊步調彈性微調！</p></details>
+      <details class="micro-tip"><summary>地圖與停留時間說明</summary><p id="plannerTransitTooltip">停留與移動時間為一般旅人參考估算，實際可依你的旅遊步調彈性微調！</p></details>
       <section class="panel saved-panel" id="savedPanel" aria-labelledby="savedTitle"><h3 id="savedTitle">我的收藏 <span id="savedCount">0</span></h3><ul id="savedList"></ul></section>
       <div class="panel share-banner" id="shareBanner" role="region" aria-label="匯入分享行程" hidden>
         <p id="shareBannerText"></p>
@@ -216,7 +216,7 @@
           <label class="share-privacy"><input type="checkbox" id="shareHotels"> 包含住宿資訊（名稱／地址／區域）</label>
           <label class="share-privacy"><input type="checkbox" id="shareNotes"> 包含自訂地點備註（例如訂位代號）</label>
           <p class="fine">任何持有連結的人都能開啟查看，無法撤回或設定到期；自訂地點名稱與地圖查詢會包含在連結內。旅伴打開連結後會存成自己的副本，非多人即時共同編輯。</p>
-          <details class="micro-tip"><summary>? 分享前提醒</summary><p id="shareTooltip">任何持有連結的人都能開啟查看，連結無法撤回也無到期時間。自訂地點名稱、區域與地圖查詢會包含在連結內；航班、住宿與自訂備註預設不附帶。旅伴開啟後會另存為自己的副本，非多人即時共同編輯。</p></details>
+          <details class="micro-tip"><summary>分享前提醒</summary><p id="shareTooltip">任何持有連結的人都能開啟查看，連結無法撤回也無到期時間。自訂地點名稱、區域與地圖查詢會包含在連結內；航班、住宿與自訂備註預設不附帶。旅伴開啟後會另存為自己的副本，非多人即時共同編輯。</p></details>
           <p id="sharePreview" class="fine" aria-live="polite"></p>
           <details class="share-advanced" id="shareAdvanced">
             <summary>進階：備份檔案與列印</summary>
@@ -228,35 +228,45 @@
               <button type="button" class="button quiet" id="printPlan">列印 / 存成 PDF</button>
             </div>
           </details>
-          <details class="micro-tip"><summary>? 本機儲存與跨裝置提醒</summary><p id="privacyTooltip">行程與收藏預設只存在這台瀏覽器（更換手機、清除瀏覽器資料，或在 LINE 內建瀏覽器與 Safari／Chrome 間切換不會互通）。無廣告、無 Cookie；僅以隱私友好的 Umami Cloud 記錄匿名頁面瀏覽與 5 個匿名按鈕次數，絕不收集行程地點、航班、住宿或個資。</p></details>
+          <details class="micro-tip"><summary>本機儲存與跨裝置提醒</summary><p id="privacyTooltip">行程與收藏預設只存在這台瀏覽器（更換手機、清除瀏覽器資料，或在 LINE 內建瀏覽器與 Safari／Chrome 間切換不會互通）。無廣告、無 Cookie；僅以隱私友好的 Umami Cloud 記錄匿名頁面瀏覽與 5 個匿名按鈕次數，絕不收集行程地點、航班、住宿或個資。</p></details>
           <p id="tipAfterShare" class="fine tip-after-share" hidden></p>
         </div>
         <p class="feedback" id="storageWarning" role="alert" hidden></p>
       </div>
     </div></section>
     <section class="wrap section seasonal-section" id="seasonal" aria-labelledby="seasonal-title">
-      <div class="results-head" style="margin-top:0">
-        <div><p class="eyebrow">SEASONAL &amp; CONCERT RADAR</p><h2 id="seasonal-title" style="margin-bottom:.15rem">當季花期・煙火・演唱會雷達</h2></div>
-        <a class="text-link" href="seasonal/">完整靜態總表 →</a>
-      </div>
-      <div id="seasonalTabs" class="filters seasonal-tabs" role="group" aria-label="情報分類"></div>
-      <div id="seasonalPanel" class="seasonal-panel"></div>
+      <details id="seasonalFold" class="section-fold">
+        <summary>
+          <span class="section-fold-head"><span class="eyebrow">SEASONAL &amp; CONCERT RADAR</span><strong id="seasonal-title">🍁 當季花期・煙火・演唱會雷達</strong></span>
+          <span class="section-fold-cue">展開查看 ▾</span>
+        </summary>
+        <div class="section-fold-body">
+          <div class="results-head" style="margin-top:0">
+            <span class="fine">依出發月份與所選城市自動整理</span>
+            <a class="text-link" href="seasonal/">完整靜態總表 →</a>
+          </div>
+          <div id="seasonalTabs" class="filters seasonal-tabs" role="group" aria-label="情報分類"></div>
+          <div id="seasonalPanel" class="seasonal-panel"></div>
+        </div>
+      </details>
     </section>
     <section class="wrap section toolbox-section" id="toolbox" aria-labelledby="toolbox-title">
-      <div class="results-head" style="margin-top:0">
-        <div>
-          <p class="eyebrow">06 / TRAVEL TOOLBOX</p>
-          <h2 id="toolbox-title" style="margin-bottom:.15rem">日韓旅途實用工具箱</h2>
+      <details id="toolboxFold" class="section-fold">
+        <summary>
+          <span class="section-fold-head"><span class="eyebrow">06 / TRAVEL TOOLBOX</span><strong id="toolbox-title">🧰 日韓旅途實用工具箱</strong></span>
+          <span class="section-fold-cue">退稅・必買・分帳 ▾</span>
+        </summary>
+        <div class="section-fold-body">
+          <p class="fine" style="margin:0 0 .55rem">免登入・資料僅存本機瀏覽器</p>
+          <div id="toolboxTabs" class="filters toolbox-tabs" role="group" aria-label="旅途工具切換">
+            <button type="button" class="button quiet" data-tool-tab="tax" aria-pressed="true">🧾 2026 日韓退稅計算</button>
+            <button type="button" class="button quiet" data-tool-tab="mustbuy" aria-pressed="false">🛍️ 日韓必買 60 樣（問店員卡）</button>
+            <button type="button" class="button quiet" data-tool-tab="split" aria-pressed="false">💰 免登入公費分帳機</button>
+            <button type="button" class="button quiet" data-tool-tab="busanpass" aria-pressed="false">🎟️ 釜山 Pass 回本試算</button>
+          </div>
+          <div id="toolboxPanel" class="panel toolbox-panel"></div>
         </div>
-        <span class="fine">免登入・資料僅存本機瀏覽器</span>
-      </div>
-      <div id="toolboxTabs" class="filters toolbox-tabs" role="group" aria-label="旅途工具切換">
-        <button type="button" class="button quiet" data-tool-tab="tax" aria-pressed="true">🧾 2026 日韓退稅計算</button>
-        <button type="button" class="button quiet" data-tool-tab="mustbuy" aria-pressed="false">🛍️ 日韓必買 60 樣（問店員卡）</button>
-        <button type="button" class="button quiet" data-tool-tab="split" aria-pressed="false">💰 免登入公費分帳機</button>
-        <button type="button" class="button quiet" data-tool-tab="busanpass" aria-pressed="false">🎟️ 釜山 Pass 回本試算</button>
-      </div>
-      <div id="toolboxPanel" class="panel toolbox-panel"></div>
+      </details>
     </section>
   </main>
   <section class="wrap section seo-home-extras" aria-labelledby="guide-links-title">
@@ -301,11 +311,11 @@
   </footer>
   </div>
   <nav class="plan-dock" aria-label="主要導覽"><div class="wrap dock-inner">
-    <a href="#explore" data-dock-tab="explore"><i aria-hidden="true">🔍</i><b>探索</b></a>
-    <a class="jump-plan" href="#planner" data-dock-tab="planner"><i aria-hidden="true">🗓️</i><b>行程</b><span id="navcount" class="dock-badge">0</span><span class="visually-hidden"> 個地點</span></a>
-    <a href="#savedPanel" data-dock-tab="savedPanel"><i aria-hidden="true">❤️</i><b>收藏</b><span id="savedDockCount" class="dock-badge">0</span></a>
-    <a href="#seasonal" data-dock-tab="seasonal"><i aria-hidden="true">🍁</i><b>雷達</b></a>
-    <a href="#toolbox" data-dock-tab="toolbox"><i aria-hidden="true">🧰</i><b>工具</b></a>
+    <a href="#explore" data-dock-tab="explore"><span class="dock-icon" aria-hidden="true">🔍</span><b>探索</b></a>
+    <a class="jump-plan" href="#planner" data-dock-tab="planner"><span class="dock-icon" aria-hidden="true">🗓️<span id="navcount" class="dock-badge" data-zero="true">0</span></span><b>行程</b><span class="visually-hidden">（含地點數）</span></a>
+    <a href="#savedPanel" data-dock-tab="savedPanel"><span class="dock-icon" aria-hidden="true">❤️<span id="savedDockCount" class="dock-badge" data-zero="true">0</span></span><b>收藏</b></a>
+    <a href="#seasonal" data-dock-tab="seasonal"><span class="dock-icon" aria-hidden="true">🍁</span><b>雷達</b></a>
+    <a href="#toolbox" data-dock-tab="toolbox"><span class="dock-icon" aria-hidden="true">🧰</span><b>工具</b></a>
   </div></nav>
   <dialog id="pretripModal" class="pretrip-modal" aria-labelledby="pretripModalTitle">
     <div class="pretrip-modal-head">

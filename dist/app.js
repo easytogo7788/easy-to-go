@@ -804,9 +804,12 @@
     const tr = state.trip;
     const items = state.days[state.day];
     const hadFocus = $('#days').contains(document.activeElement);
-    $('#navcount').textContent = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
+    const totalStops = state.days.reduce((n,day) => n + day.filter(item => !T.isMeal(item)).length,0);
+    $('#navcount').textContent = totalStops;
+    $('#navcount').dataset.zero = String(totalStops === 0);
     $('#savedCount').textContent=state.saved.length;
     $('#savedDockCount').textContent=state.saved.length;
+    $('#savedDockCount').dataset.zero = String(state.saved.length === 0);
     for (const btn of document.querySelectorAll('.favorite-toggle[data-save], .postcard-save[data-save], .radar-save[data-save]')) {
       const saved = state.saved.includes(btn.dataset.save);
       const place = byId.get(btn.dataset.save);
@@ -1283,7 +1286,12 @@
     const dockLinks = [...document.querySelectorAll('.plan-dock [data-dock-tab]')];
     const setDockActive = tab => dockLinks.forEach(a => a.classList.toggle('is-active', a.dataset.dockTab === tab));
     setDockActive('explore');
-    dockLinks.forEach(link => link.addEventListener('click', () => setDockActive(link.dataset.dockTab)));
+    dockLinks.forEach(link => link.addEventListener('click', () => {
+      const tab = link.dataset.dockTab;
+      setDockActive(tab);
+      if (tab === 'seasonal' && $('#seasonalFold')) $('#seasonalFold').open = true;
+      if (tab === 'toolbox' && $('#toolboxFold')) $('#toolboxFold').open = true;
+    }));
     $('#planningDay').addEventListener('change', e => selectDay(Number(e.target.value)));
     $('#addPlanningDay').addEventListener('click', () => addPlanningDay(browseCity));
     $('#addDay').addEventListener('click', () => addPlanningDay(currentCity()));
@@ -2375,7 +2383,14 @@
     syncFormFromState();
     bind(); bindToolbox(); bindPretrip(); bindBigCard(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
     if (openParam === 'pretrip') openPretripModal();
-    else if (['tax', 'split', 'busanpass', 'mustbuy'].includes(toolParam)) $('#toolbox')?.scrollIntoView({behavior:'smooth'});
+    else if (['tax', 'split', 'busanpass', 'mustbuy'].includes(toolParam) || location.hash === '#toolbox') {
+      if ($('#toolboxFold')) $('#toolboxFold').open = true;
+      $('#toolbox')?.scrollIntoView({behavior:'smooth'});
+    }
+    else if (location.hash === '#seasonal') {
+      if ($('#seasonalFold')) $('#seasonalFold').open = true;
+      $('#seasonal')?.scrollIntoView({behavior:'smooth'});
+    }
     else if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {
