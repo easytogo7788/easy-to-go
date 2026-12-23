@@ -48,9 +48,12 @@ test('only Google Maps URLs are preserved for custom stop links', () => {
   assert.equal(T.stopLink(safe, byId, '東京'), safe.map_query);
 });
 
-test('Cloudflare Pages security headers are present', () => {
+test('Cloudflare Pages security headers are present and CSP is enforced for Umami Cloud', () => {
   const headers = fs.readFileSync(require.resolve('../dist/_headers'), 'utf8');
-  for (const name of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy-Report-Only']) {
+  for (const name of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy:']) {
     assert.match(headers, new RegExp(name));
   }
+  assert.doesNotMatch(headers, /Content-Security-Policy-Report-Only/);
+  assert.match(headers, /script-src 'self' https:\/\/cloud\.umami\.is;/);
+  assert.match(headers, /connect-src 'self' https:\/\/cloud\.umami\.is https:\/\/api-gateway\.umami\.dev;/);
 });

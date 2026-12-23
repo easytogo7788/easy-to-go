@@ -1,27 +1,68 @@
 /* Start at one column; progressively use space when it is available. */
+@media (max-width: 47.99rem) {
+  .city-switcher { display:none; }
+  .mobile-city-bar { display:flex; }
+}
 @media (max-width: 33.99rem) {
-  .header-inner { min-height:3.1rem; }
-  .hero { padding-block:.65rem; }
-  .hero h1 { font-size:2rem; }
-  .hero .eyebrow { margin-bottom:.2rem; }
-  .hero p { margin-bottom:.45rem; }
-  .bp-pass { grid-template-columns:1fr; transform:none; }
-  .bp-main { border-right:0; border-bottom:2px dashed var(--line); }
+  .header-inner { min-height:3rem; gap:.35rem; }
+  .brand { font-size:.96rem; gap:.35rem; }
+  .brand-logo { width:26px; height:26px; }
+  .planning-status { display:none; }
+  .pretrip-chip { padding:.24rem .55rem; min-height:32px; }
+  .hero { padding-block:.55rem .35rem; gap:.65rem; }
+  .hero h1 { font-size:1.85rem; margin-bottom:.35rem; }
+  .hero .eyebrow { margin-bottom:.15rem; font-size:.72rem; }
+  .hero p { margin-bottom:.4rem; }
+  .hero-lead { font-size:.9rem; }
+  .hero-picker { padding:.55rem; gap:.4rem; }
+  .hero-dest { font-size:.84rem; padding:.24rem .52rem; min-height:32px; }
+  .hero-more-cities-btn { font-size:.78rem; padding:.24rem .5rem; min-height:32px; }
+  .hero-cta-row { margin-top:.55rem; gap:.4rem; }
+  .hero-cta-row .button { min-height:38px; padding:.35rem .68rem; font-size:.88rem; }
+  .pass-stage { padding:.15rem 0 .2rem; }
+  .pass-doodle { display:none; }
+  .bp-pass { grid-template-columns:1fr; transform:none; border-radius:.85rem; }
+  .bp-main { padding:.6rem .78rem .55rem; border-right:0; border-bottom:1.5px dashed var(--line); }
   .bp-main::before, .bp-main::after { display:none; }
-  .bp-stub { flex-direction:row; justify-content:center; padding:.8rem; }
-  .bp-polaroid { width:44%; }
-  .bp-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .section { padding-block:.65rem 1rem; }
-  .section h2 { font-size:1.45rem; margin-bottom:.35rem; }
-  .planning-tools { margin-block:.45rem; padding:.7rem; }
-  #filterHint,.filter-label { margin-bottom:.35rem; }
+  .bp-route { margin:.35rem 0 .45rem; }
+  .bp-apt .c { font-size:1.55rem; }
+  .bp-apt .n { margin-top:.12rem; font-size:.74rem; }
+  .bp-fields { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.3rem; padding-top:.42rem; }
+  .bp-f small { font-size:.56rem; }
+  .bp-f b { font-size:.74rem; white-space:normal; line-height:1.2; }
+  .bp-barcode { display:none; }
+  .bp-stub { flex-direction:row; justify-content:flex-start; padding:.45rem .78rem; gap:.6rem; }
+  .bp-polaroid { display:flex; align-items:center; gap:.55rem; width:auto; padding:0; box-shadow:none; transform:none; background:transparent; }
+  .bp-polaroid img, .bp-polaroid .blank { width:48px; height:48px; border-radius:.45rem; flex:0 0 auto; }
+  .bp-polaroid figcaption { position:static; text-align:left; font-size:.82rem; font-weight:750; color:var(--ink); padding:0; }
+  .bp-postmark { display:none; }
+  .postcard-section { padding-block:.15rem .55rem; }
+  .postcard-head h2 { font-size:1.05rem; }
+  .postcard-head p { font-size:.76rem; }
+  .postcard-rail { min-height:9.8rem; padding:.55rem .2rem .65rem; gap:.65rem; }
+  .postcard { flex:0 0 8.8rem; padding:.3rem .3rem .42rem; }
+  .postcard b { font-size:.84rem; margin-top:.3rem; }
+  .postcard small { font-size:.68rem; }
+  .starter-templates { margin:.05rem 0 .35rem; gap:.32rem; }
+  .starter-templates .button { min-height:32px; padding:.22rem .5rem; font-size:.78rem; }
+  .section { padding-block:.6rem .95rem; }
+  .section h2 { font-size:1.38rem; margin-bottom:.3rem; }
+  .planning-tools { margin-block:.35rem; padding:.55rem .65rem; }
+  .planning-controls { margin-bottom:0; gap:.35rem; }
+  #filterHint { font-size:.84rem; margin-bottom:.25rem; }
+  .filter-label { font-size:.84rem; margin-bottom:.25rem; }
   .filters { display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:.3rem; padding-bottom:.2rem; }
   .filters.seasonal-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow-x:visible; gap:.35rem; }
   .filters.seasonal-tabs button { white-space:normal; line-height:1.25; text-align:center; }
-  .filters button { flex:0 0 auto; min-height:36px; padding:.3rem .45rem; font-size:.86rem; white-space:nowrap; }
-  .filter-controls { margin-top:.4rem; }
-  .results-head { margin-top:.55rem; }
-  .route-cards { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-1rem; padding:0 1rem .35rem; }
+  .filters button { flex:0 0 auto; min-height:34px; padding:.26rem .46rem; font-size:.83rem; white-space:nowrap; }
+  .filter-controls { margin-top:.3rem; margin-bottom:.25rem; }
+  .more-filters { margin-top:.15rem; }
+  .more-filters summary { min-height:34px; font-size:.88rem; }
+  .results-head { margin-top:.4rem; }
+  .micro-tip { margin:.2rem 0 .4rem; }
+  .card { padding:.78rem; gap:.26rem; }
+  .card-decision { padding:.42rem .48rem; font-size:.82rem; }
+  .route-cards { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-.75rem; padding:0 .75rem .3rem; }
   .route-card { flex:0 0 min(82vw,20rem); scroll-snap-align:start; grid-template-columns:5.4rem 1fr; column-gap:.55rem; padding:.7rem; }
   .route-card .card-photo { grid-row:1 / span 4; border-radius:.55rem; }
   .route-card h4 { font-size:1rem; }

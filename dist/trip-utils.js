@@ -431,12 +431,123 @@
     const trip = state?.trip || {};
     return Object.entries(trip).some(([k, v]) => !['tokyoDays','osakaDays','cityOrder','cityPlan','hotels'].includes(k) && Boolean(v) && !(k === 'people' && v === '2 位旅人'));
   }
+  const KR_CITIES = new Set(['首爾', '釜山', '濟州']);
+  function tripRegionCode(state, byId) {
+    const cities = new Set();
+    for (const row of cityPlan(state?.trip || {})) {
+      if (row?.city) cities.add(row.city);
+    }
+    for (const day of state?.days || []) {
+      for (const item of Array.isArray(day) ? day : []) {
+        if (isMeal(item) || isCustom(item)) continue;
+        const p = byId?.get(item?.id);
+        if (p?.city) cities.add(p.city);
+      }
+    }
+    let hasKr = false, hasJp = false;
+    for (const city of cities) {
+      if (KR_CITIES.has(city)) hasKr = true;
+      else hasJp = true;
+    }
+    if (hasKr && hasJp) return 'jpkr';
+    if (hasKr) return 'korea';
+    return 'japan';
+  }
+  function validateBackupPayload(raw, places) {
+    if (!isPlainObject(raw)) {
+      return {ok:false, error:'備份檔結構無效（必須為 JSON 物件），已取消匯入。', warnings:[]};
+    }
+    if (raw.v !== undefined && raw.v !== 1) {
+      return {ok:false, error:`不支援的備份檔版本（v:${String(raw.v)}），已取消匯入。`, warnings:[]};
+    }
+    if (raw.trip === undefined && raw.days === undefined && raw.saved === undefined) {
+      return {ok:false, error:'這個檔案不是有效的 Easy to Go 行程備份，已取消匯入。', warnings:[]};
+    }
+    if (raw.trip !== undefined && !isPlainObject(raw.trip)) {
+      return {ok:false, error:'備份檔的 trip 欄位格式錯誤，已取消匯入。', warnings:[]};
+    }
+    if (raw.days !== undefined && (!Array.isArray(raw.days) || raw.days.some(day => !Array.isArray(day)))) {
+      return {ok:false, error:'備份檔的 days 欄位格式錯誤，已取消匯入。', warnings:[]};
+    }
+    if (raw.saved !== undefined && !Array.isArray(raw.saved)) {
+      return {ok:false, error:'備份檔的 saved 欄位格式錯誤，已取消匯入。', warnings:[]};
+    }
+    const valid = new Map((places || []).map(p => [p.id, p]));
+    const warnings = [];
+    const rawDays = Array.isArray(raw.days) ? raw.days : [];
+    if (rawDays.length > MAX_DAYS) {
+      warnings.push(`備份原含 ${rawDays.length} 天，已依上限截為 ${MAX_DAYS} 天。`);
+    }
+    let droppedStops = 0;
+    rawDays.slice(0, MAX_DAYS).forEach((day, dayIdx) => {
+      const seen = new Set();
+      const meals = new Set();
+      let validCount = 0;
+      let customSeq = 1;
+      for (const item of day) {
+        if (isMeal(item)) {
+          if (meals.has(item.meal)) { droppedStops++; continue; }
+          meals.add(item.meal); validCount++; continue;
+        }
+        if (item?.custom === true) {
+          const custom = sanitizeCustomStop(item, customSeq++);
+          if (!custom || seen.has(custom.id)) { droppedStops++; continue; }
+          seen.add(custom.id); validCount++; continue;
+        }
+        if (item?.id === 't3' && item.custom !== true) {
+          if (seen.has('custom-legacy-t3')) { droppedStops++; continue; }
+          seen.add('custom-legacy-t3'); validCount++; continue;
+        }
+        const p = valid.get(item?.id) || valid.get(LEGACY_IDS[item?.id]);
+        if (!p || seen.has(p.id)) { droppedStops++; continue; }
+        seen.add(p.id); validCount++;
+      }
+      if (validCount > MAX_STOPS_PER_DAY) {
+        warnings.push(`第 ${dayIdx + 1} 天原有 ${validCount} 個項目，已依單日上限保留前 ${MAX_STOPS_PER_DAY} 個。`);
+      }
+    });
+    const state = restoreState(raw, places || []);
+    const restoredStopTotal = state.days.reduce((n, d) => n + d.length, 0);
+    const expectedKept = rawDays.slice(0, MAX_DAYS).reduce((n, day) => {
+      const seen = new Set(), meals = new Set();
+      let kept = 0, customSeq = 1;
+      for (const item of day) {
+        if (isMeal(item)) { if (!meals.has(item.meal)) { meals.add(item.meal); kept++; } continue; }
+        if (item?.custom === true) { const c = sanitizeCustomStop(item, customSeq++); if (c && !seen.has(c.id)) { seen.add(c.id); kept++; } continue; }
+        if (item?.id === 't3' && item.custom !== true) { if (!seen.has('custom-legacy-t3')) { seen.add('custom-legacy-t3'); kept++; } continue; }
+        const p = valid.get(item?.id) || valid.get(LEGACY_IDS[item?.id]);
+        if (p && !seen.has(p.id)) { seen.add(p.id); kept++; }
+      }
+      return n + Math.min(kept, MAX_STOPS_PER_DAY);
+    }, 0);
+    const cityMismatchDropped = Math.max(0, expectedKept - restoredStopTotal);
+    const totalDropped = droppedStops + cityMismatchDropped;
+    if (totalDropped > 0) {
+      warnings.push(`略過 ${totalDropped} 筆無效、重複或與當日城市不符的項目。`);
+    }
+    if (Array.isArray(raw.saved)) {
+      const uniqueValidSaved = [...new Set(raw.saved.filter(id => typeof id === 'string' && valid.has(id)))];
+      if (uniqueValidSaved.length > MAX_SAVED) {
+        warnings.push(`收藏原有 ${uniqueValidSaved.length} 筆，已依上限保留前 ${MAX_SAVED} 筆。`);
+      }
+      const droppedSaved = raw.saved.length - uniqueValidSaved.length;
+      if (droppedSaved > 0) {
+        warnings.push(`略過 ${droppedSaved} 筆無效或重複的收藏項目。`);
+      }
+    }
+    if (!hasUserData(state) && state.saved.length === 0) {
+      return {ok:false, error:'備份檔沒有可匯入的行程或收藏資料，已取消匯入（原行程未受影響）。', warnings};
+    }
+    return {ok:true, state, warnings};
+  }
   function formatItineraryText(state, byId, options = {}) {
     const includeFlights = Boolean(options.includeFlights || options.includeFlightInfo);
     const includeHotels = Boolean(options.includeHotels || options.includeHotelInfo);
     const includeNotes = Boolean(options.includeNotes || options.includeCustomNotes);
     const tr = state?.trip || {};
-    const lines = ['【Easy to Go｜日本自由行行程】'];
+    const region = tripRegionCode(state, byId);
+    const regionTitle = region === 'korea' ? '韓國自由行行程' : region === 'jpkr' ? '日韓自由行行程' : '日本自由行行程';
+    const lines = [`【Easy to Go｜${regionTitle}】`];
     const count = dateCount(tr.start, tr.end);
     if (count) lines.push(`日期：${tr.start} ～ ${tr.end}（${count} 天） · ${tr.people || '2 位旅人'}`);
     else lines.push(`天數：共 ${state.days.length} 天 · ${tr.people || '2 位旅人'}`);
@@ -476,5 +587,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

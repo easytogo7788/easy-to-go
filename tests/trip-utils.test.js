@@ -150,6 +150,27 @@
   const late = T.lateReturn(restored.days[1], byId, restored.trip, false);
   assert(late && late.url.includes('SHIBUYA+SKY'), 'lateReturn works for night stop');
 
+  // 6. Strict backup validation (reject empty shell, wrong types, unknown version; warn on >30 stops truncation)
+  assert(T.validateBackupPayload({ trip: {} }, samplePlaces).ok === false, 'rejects empty {"trip":{}} backup');
+  assert(T.validateBackupPayload({ trip: 'bad' }, samplePlaces).ok === false, 'rejects non-object trip field');
+  assert(T.validateBackupPayload({ v: 999, days: [[{ id: 'tokyo-01', mins: 45 }]] }, samplePlaces).ok === false, 'rejects unknown backup version v:999');
+  assert(T.validateBackupPayload({ days: 'not-array' }, samplePlaces).ok === false, 'rejects non-array days');
+  const thirtyOneStops = Array.from({ length: 31 }, (_, i) => ({ custom: true, id: `custom-${i}`, name: `Stop ${i}`, mins: 30 }));
+  const truncRes = T.validateBackupPayload({ v: 1, trip: { cityPlan: [{ city: '東京', days: 1 }] }, days: [thirtyOneStops] }, samplePlaces);
+  assert(truncRes.ok === true && truncRes.state.days[0].length === 30, 'accepts 31 stops capped to 30');
+  assert(truncRes.warnings.some(w => w.includes('31') && w.includes('30')), 'reports explicit truncation warning for 31->30 stops');
+
+  // 7. Dynamic Japan / Korea / JP+KR itinerary export titles and region codes
+  const krPlaces = [...samplePlaces, { id: 'seoul-01', city: '首爾', name_zh_hant: '景福宮', area: '鐘路區', planning_area: '鐘路・明洞', tags: ['經典景點'], stay_minutes: 90, reason: '朝鮮正宮', map_query: '경복궁' }];
+  const krById = new Map(krPlaces.map(p => [p.id, p]));
+  const seoulState = T.restoreState({ trip: { cityPlan: [{ city: '首爾', days: 1 }] }, days: [[{ id: 'seoul-01', mins: 90 }]] }, krPlaces);
+  assert(T.tripRegionCode(seoulState, krById) === 'korea', 'Seoul-only trip has korea region code');
+  const seoulText = T.formatItineraryText(seoulState, krById);
+  assert(seoulText.includes('【Easy to Go｜韓國自由行行程】') && !seoulText.includes('日本自由行行程'), 'Seoul export uses 韓國自由行行程 title');
+  const mixedState = T.restoreState({ trip: { cityPlan: [{ city: '東京', days: 1 }, { city: '首爾', days: 1 }] }, days: [[{ id: 'tokyo-01', mins: 45 }], [{ id: 'seoul-01', mins: 90 }]] }, krPlaces);
+  assert(T.tripRegionCode(mixedState, krById) === 'jpkr', 'Mixed JP+KR trip has jpkr region code');
+  assert(T.formatItineraryText(mixedState, krById).includes('【Easy to Go｜日韓自由行行程】'), 'Mixed JP+KR export uses 日韓自由行行程 title');
+
   const msg = `All ${passed} assertions passed!`;
   if (typeof print === 'function') print(msg);
   else console.log(msg);
