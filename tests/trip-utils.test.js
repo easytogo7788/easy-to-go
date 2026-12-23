@@ -171,6 +171,20 @@
   assert(T.tripRegionCode(mixedState, krById) === 'jpkr', 'Mixed JP+KR trip has jpkr region code');
   assert(T.formatItineraryText(mixedState, krById).includes('【Easy to Go｜日韓自由行行程】'), 'Mixed JP+KR export uses 日韓自由行行程 title');
 
+  // 8. Direct single-day removal (empty day or occupied day, adjusts cityPlan & dates cleanly)
+  const fiveDay = T.restoreState({
+    trip: { start: '2026-12-10', end: '2026-12-12', cityPlan: [{ city: '東京', days: 2 }, { city: '首爾', days: 1 }] },
+    days: [[], [{ id: 'tokyo-01', mins: 45 }], [{ id: 'seoul-01', mins: 90 }]],
+    day: 1
+  }, krPlaces);
+  const delEmpty = T.removeDay(fiveDay, 0);
+  assert(delEmpty && delEmpty.state.days.length === 2 && delEmpty.state.trip.cityPlan[0].days === 1 && delEmpty.state.trip.end === '2026-12-11', 'removeDay deletes Day 1 empty day and updates cityPlan & end date');
+  assert(delEmpty.state.day === 0 && delEmpty.displacedIds.length === 0, 'removeDay shifts active day index cleanly');
+  const delSeoul = T.removeDay(delEmpty.state, 1);
+  assert(delSeoul && delSeoul.state.days.length === 1 && delSeoul.state.trip.cityPlan.length === 1 && delSeoul.state.trip.cityPlan[0].city === '東京', 'removeDay removes empty city segment');
+  assert(delSeoul.displacedIds.join(',') === 'seoul-01', 'removeDay reports displaced curated stops to save');
+  assert(T.removeDay(delSeoul.state, 0) === null, 'removeDay refuses to delete the last remaining day');
+
   const msg = `All ${passed} assertions passed!`;
   if (typeof print === 'function') print(msg);
   else console.log(msg);

@@ -323,16 +323,28 @@
       : `已顯示 ${visible} / ${found.length} 個地點`;
     const list = $('#cards');
     const start = append ? list.childElementCount : 0;
-    const renderPracticalHtml = p => {
+    const renderCompactBadges = p => {
+      const chips = [];
+      const rank = bloggerRanking[p.id];
+      const total = Number(rank?.total_bloggers || rank?.unique_bloggers || 0);
+      const recent = Number(rank?.recent_bloggers || 0);
+      if (recent > 0) chips.push(`<span class="chip-pill is-hot">🔥 ${recent} 位部落客</span>`);
+      else if (total >= 3) chips.push(`<span class="chip-pill">📌 ${total} 位部落客</span>`);
+      for (const tag of (p.tags || []).slice(0, 2)) chips.push(`<span class="tag">${esc(tag)}</span>`);
       const pr = p.practical || {};
-      const badges = [];
-      if (pr.cash_only) badges.push('<span class="practical-badge is-cash">⚠️ 建議備現金</span>');
-      if (pr.busan_pass === 'free') badges.push(`<span class="practical-badge is-pass">🎟️ 釜山 Pass 免費${pr.busan_pass_value_krw ? `（原價 ₩${Number(pr.busan_pass_value_krw).toLocaleString('en-US')}）` : ''}</span>`);
-      if (pr.rainy_day) badges.push('<span class="practical-badge is-rainy">☔ 雨天備案</span>');
-      const phoneBtn = pr.jeju_phone
-        ? `<div class="jeju-phone-row"><button type="button" class="button quiet jeju-phone-btn" data-copy-text="${esc(pr.jeju_phone)}" data-copy-label="已複製濟州導航電話：${esc(pr.jeju_phone)}">📞 複製導航電話 ${esc(pr.jeju_phone)}</button></div>`
-        : '';
-      return `${badges.length ? `<div class="practical-badges">${badges.join('')}</div>` : ''}${phoneBtn}`;
+      if (pr.rainy_day) chips.push('<span class="practical-badge is-rainy">☔ 雨天備案</span>');
+      if (pr.cash_only) chips.push('<span class="practical-badge is-cash">⚠️ 現金</span>');
+      if (pr.busan_pass === 'free') chips.push('<span class="practical-badge is-pass">🎟️ Pass 免費</span>');
+      const micro = p.micro;
+      if (micro) {
+        const booking = {free:'🟢 免預約',recommended:'🟡 建議預約',must_book:'🔴 須提前預約'}[micro.booking_level] || '';
+        if (booking) chips.push(`<span class="chip-pill booking-badge ${esc(micro.booking_level)}">${booking}</span>`);
+        if (micro.budget) chips.push(`<span class="chip-pill" title="參考匯率更新：${esc(exchangeRates.updated_at)}">💴 ${esc(formatBudgetWithTwd(micro.budget))}</span>`);
+      }
+      if (cityInfo(p.city).show_access_badge && p.access_mode) {
+        chips.push(`<span class="chip-pill">${p.access_mode === 'driving' ? '🚗 建議自駕' : '🚝 不自駕可達'}</span>`);
+      }
+      return chips.length ? `<div class="card-meta-strip">${chips.join('')}</div>` : '';
     };
     const renderMicroHtml = p => {
       const micro = p.micro;
@@ -343,23 +355,40 @@
     };
     const photoLink = p => (p.image?.kind === 'mood' || (p.tags || []).includes('美食街區'))
       ? external(T.search(p.map_query || `${p.name_zh_hant} ${p.city}`, mapProvider(p.city)), '📸 看實拍', 'button quiet photo-proof-link') : '';
-    const cards = found.slice(start,visible).map(p => `<article class="card" data-place="${p.id}">
-      <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='mood' ? '氛圍示意' : '地點實景'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle${state.saved.includes(p.id) ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
-      ${p.image?.pending_reason ? '<p class="fine">待補真實圖</p>' : ''}
-      <div class="card-body"><p class="card-place">${esc(p.area)}</p><h4 tabindex="-1">${esc(p.name_zh_hant)}</h4><p>${esc(p.reason)}</p>
-      <div class="tags">${(p.tags || []).map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div></div>
-      ${popularityBadge(p)}
-      ${renderPracticalHtml(p)}
-      ${renderMicroHtml(p)}
+    const cards = found.slice(start,visible).map(p => {
+      const pr = p.practical || {};
+      const phoneBtn = pr.jeju_phone
+        ? `<button type="button" class="button quiet jeju-phone-btn" data-copy-text="${esc(pr.jeju_phone)}" data-copy-label="已複製濟州導航電話：${esc(pr.jeju_phone)}">📞 ${esc(pr.jeju_phone)}</button>`
+        : '';
+      const accessDetail = cityInfo(p.city).show_access_badge && p.access_mode
+        ? (() => { const note = p.access_mode==='driving' ? (p.access_note || '').replace(/^建議自駕(?:前往)?[，、\s]*/, '') : (p.access_note || ''); return `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${note ? ` · ${esc(note)}` : ''}</p>`; })()
+        : '';
+      return `<article class="card" data-place="${p.id}">
+      <div class="card-main">
+        <div class="card-photo${p.image ? '' : ' card-placeholder'}">${p.image ? `<img src="${esc(p.image.url)}" width="640" height="360" loading="lazy" decoding="async" alt=""><span>${p.image.kind==='mood' ? '氛圍示意' : '地點實景'}</span>` : `<span class="placeholder-city">${esc(p.city || '')}</span>`}<button type="button" class="favorite-toggle${state.saved.includes(p.id) ? ' is-saved' : ''}" data-save="${esc(p.id)}" aria-label="${state.saved.includes(p.id) ? '取消收藏' : '收藏'}：${esc(p.name_zh_hant)}" aria-pressed="${state.saved.includes(p.id)}">${state.saved.includes(p.id) ? '♥' : '♡'}</button></div>
+        <div class="card-body">
+          <p class="card-place">${esc(p.area)} · 停留 ${p.stay_minutes} 分</p>
+          <h4 tabindex="-1">${esc(p.name_zh_hant)}</h4>
+          <p class="card-reason">${esc(p.reason)}</p>
+          ${renderCompactBadges(p)}
+        </div>
+      </div>
       ${p.seasonal_note ? `<p class="seasonal-badge">${esc(p.seasonal_note)}</p>` : ''}
-      <p class="fine">建議停留 ${p.stay_minutes} 分鐘</p>
-      ${cityInfo(p.city).show_access_badge && p.access_mode ? (()=>{ const note = p.access_mode==='driving' ? (p.access_note || '').replace(/^建議自駕(?:前往)?[，、\s]*/, '') : (p.access_note || ''); return `<p class="access-badge ${esc(p.access_mode)}">${p.access_mode==='driving' ? '🚗 建議自駕' : esc(cityInfo(p.city).transit_access_label || '🚝 大眾運輸可達')}${note ? ` · ${esc(note)}` : ''}</p>`; })() : ''}
-      <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${p.practical?.payment_note ? `<br>付款：${esc(p.practical.payment_note)}` : ''}${p.practical?.weather_note ? `<br>天候：${esc(p.practical.weather_note)}` : ''}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}${(p.practical?.payment_note || p.practical?.accessible !== undefined) ? `<br><span class="fine">核驗日期：2026-12 · ${external(p.official_url || (cityInfo(p.city).country_code === 'KR' ? 'https://english.visitkorea.or.kr/' : 'https://www.japan.travel/en/plan/'), '官方旅遊／場館資訊 ↗', 'text-link')}</span>` : ''}</p>
-      ${photoLink(p)}
-      <details class="sources" name="place-details"><summary>${p.official_url ? '參觀資訊與攻略來源' : '攻略來源'}</summary>
-        <div class="source-links">${mapProvider(p.city)==='naver' ? external(T.search(p.map_query,'naver'),'在 Naver Map 查看') : ''}${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}${feedbackUrl(p.id) ? external(feedbackUrl(p.id), '💬 資料有誤／哪裡不好用？', 'text-link') : ''}</div></details>
-      <div class="card-add"><button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入行程</button></div>
-      </article>`).join('');
+      <div class="card-footer">
+        <details class="sources" name="place-details"><summary>詳情・預約・來源</summary>
+          <div class="card-detail-drawer">
+            ${popularityBadge(p)}
+            ${renderMicroHtml(p)}
+            ${accessDetail}
+            <p class="card-decision">${p.reservation_note ? `預約：${esc(p.reservation_note)}` : typeof p.requires_reservation === 'boolean' ? (p.requires_reservation ? '一般入場須預約' : '一般入場無須預約') : '預約資訊請見官方公告'}${pr.payment_note ? `<br>付款：${esc(pr.payment_note)}` : ''}${pr.weather_note ? `<br>天候：${esc(pr.weather_note)}` : ''}${p.planning_note ? `<br>建議：${esc(p.planning_note)}` : ''}${(pr.payment_note || pr.accessible !== undefined) ? `<br><span class="fine">核驗日期：2026-12 · ${external(p.official_url || (cityInfo(p.city).country_code === 'KR' ? 'https://english.visitkorea.or.kr/' : 'https://www.japan.travel/en/plan/'), '官方旅遊／場館資訊 ↗', 'text-link')}</span>` : ''}</p>
+            ${photoLink(p)}
+            <div class="source-links">${mapProvider(p.city)==='naver' ? external(T.search(p.map_query,'naver'),'在 Naver Map 查看') : ''}${p.official_url ? external(p.official_url,'官方資訊') : ''}${(p.source_urls || []).map((url,i) => external(url,`來源 ${i+1} · ${new URL(url).hostname.replace(/^www\./,'')}`)).join('')}${bloggerSources(p)}${p.image ? external(p.image.source_url, `圖片 · ${p.image.credit}`,'image-credit')+' '+external(p.image.license_url,`${p.image.license || '圖片授權'}${p.image.kind==='real' && /^CC BY/i.test(p.image.license || '') ? '（裁切）' : ''}`) : ''}${feedbackUrl(p.id) ? external(feedbackUrl(p.id), '💬 資料有誤／哪裡不好用？', 'text-link') : ''}</div>
+          </div>
+        </details>
+        <div class="card-add">${phoneBtn}<button type="button" class="button primary" data-add="${p.id}" aria-label="加入行程：${esc(p.name_zh_hant)}">＋ 加入</button></div>
+      </div>
+      </article>`;
+    }).join('');
     const diningHtml = !append && dining.length ? `<section class="nearby-dining"><h4>附近用餐建議</h4><p class="fine">這些是景點附近的用餐提示，不是餐廳清單。</p>${dining.slice(0,BATCH).map(p=>`<p><strong>${esc(p.name_zh_hant)}</strong>：${esc(p.dining_hint || '')}</p>`).join('')}</section>` : '';
     const cityHint = !append && searchQuery && other.length && (found.length < other.length || !found.length) ? `<p class="city-search-hint">${esc(otherCity)}有 ${other.length} 個相關地點 <button type="button" class="button quiet" data-switch-city="${otherCity}">切換查看</button></p>` : '';
     if (append) list.insertAdjacentHTML('beforeend', cards);
@@ -540,9 +569,54 @@
   }
   function renderStarterTemplates() {
     const box = $('#starterTemplates');
-    const templates = homepageP0?.starter_templates || [];
     if (!box) return;
-    box.innerHTML = templates.length ? `<span class="starter-label">⚡ 新手 1 秒載入範本</span>${templates.map(t => `<button type="button" class="button quiet" data-starter-template="${esc(t.id)}" title="${esc(t.tagline || '')}">${esc(t.badge)}</button>`).join('')}` : '';
+    const city = browseCity || heroChosenCity || '';
+    const templates = homepageP0?.starter_templates || [];
+    if (!city) {
+      box.innerHTML = '';
+      return;
+    }
+    const matched = templates.filter(t => t.city === city);
+    if (matched.length) {
+      box.innerHTML = `<span class="starter-label">⚡ ${esc(city)}新手範本</span>${matched.map(t => `<button type="button" class="button quiet" data-starter-template="${esc(t.id)}" title="${esc(t.tagline || '')}">一鍵載入：${esc(t.badge)}</button>`).join('')}`;
+      return;
+    }
+    const cityRoutes = routes.filter(r => r.city === city);
+    const dayCount = Math.min(3, Math.max(1, cityRoutes.length));
+    box.innerHTML = `<span class="starter-label">⚡ ${esc(city)}新手範本</span><button type="button" class="button quiet" data-starter-city="${esc(city)}">一鍵建立 ${esc(city)} ${dayCount} 日經典行程</button>`;
+  }
+  async function applyCityStarterTemplate(cityName) {
+    const city = cityByName.get(cityName);
+    if (!city) return;
+    await loadCity(city.id);
+    const cityRoutes = routes.filter(r => r.city === city.name_zh_hant);
+    const used = new Set();
+    let days = cityRoutes.slice(0, 3).map(route => route.stop_ids.filter(id => byId.has(id) && !used.has(id)).map(id => {
+      used.add(id);
+      return {id, mins: byId.get(id).stay_minutes};
+    })).filter(day => day.length);
+    if (!days.length) {
+      const picks = (city.featured_ids || []).filter(id => byId.has(id)).slice(0, 6);
+      if (picks.length) days = [picks.slice(0, 3), picks.slice(3, 6)].filter(d => d.length).map(d => d.map(id => ({id, mins: byId.get(id).stay_minutes})));
+    }
+    if (!days.length) return toast('此城市範本資料尚未載入完成，請稍後再試。');
+    state.trip = {...state.trip, start:'', end:'', cityPlan:[{city:city.name_zh_hant, days:days.length}]};
+    state.days = days;
+    state.day = 0;
+    heroChosenCity = city.name_zh_hant;
+    browseCity = city.name_zh_hant;
+    shownCity = city.name_zh_hant;
+    areaFilter = ''; secondaryTag = ''; searchQuery = ''; practicalFilter = '';
+    syncFormFromState();
+    markTripEdited(); trackEvent('trip_start_template');
+    commit(`已建立 ${city.name_zh_hant} ${days.length} 日經典行程！`);
+    renderBoardingPass(city.name_zh_hant, true);
+    renderHeroPostcards(city.name_zh_hant);
+    renderStarterTemplates();
+    renderPlan();
+    renderSeasonalRadar();
+    filterChanged();
+    $('#planner')?.scrollIntoView({behavior:'smooth', block:'start'});
   }
   async function applyStarterTemplate(templateId) {
     const template = (homepageP0?.starter_templates || []).find(item => item.id === templateId);
@@ -599,9 +673,14 @@
     if (note && state) {
       const mismatch = Boolean(browseCity) && !isCityUnpicked() && browseCity !== currentCity();
       note.hidden = !mismatch;
-      note.textContent = mismatch
-        ? `目前正在逛「${browseCity}」，但排程目標為第 ${state.day+1} 天・${currentCity()}；可直接點「＋ 新增 1 天${browseCity}」或「收藏」。`
-        : '';
+      if (mismatch) {
+        const matchDayIdx = state.days.findIndex((_, i) => T.dayCity(state.trip, i) === browseCity);
+        note.innerHTML = matchDayIdx >= 0
+          ? `目前排程在第 ${state.day+1} 天・${esc(currentCity())} <button type="button" class="button quiet note-quick-btn" data-jump-day="${matchDayIdx}">切到第 ${matchDayIdx+1} 天・${esc(browseCity)}</button>`
+          : `目前排程在第 ${state.day+1} 天・${esc(currentCity())}，可點下方「＋ 新增 1 天${esc(browseCity)}」或先收藏。`;
+      } else {
+        note.textContent = '';
+      }
     }
     const addPlanBtn = $('#addPlanningDay');
     if (addPlanBtn && browseCity) addPlanBtn.textContent = `＋ 新增 1 天${browseCity}`;
@@ -624,6 +703,7 @@
       renderBoardingPass(heroChosenCity, changedHero);
       renderHeroPostcards(heroChosenCity);
     }
+    renderStarterTemplates();
     if (options.selectHero && wasEmptyTrip) renderPlan();
     else syncBrowseCityUI();
     renderSeasonalRadar();
@@ -748,8 +828,13 @@
       const day = i < (tripCount() || 0) ? T.dateAt(tr.start,i) : '';
       const placesCount = items.filter(item => !T.isMeal(item)).length;
       const dayLabelCity = isCityUnpicked() ? '尚未選目的地' : T.dayCity(tr,i);
-      return `<button type="button" data-day="${i}" data-city="${esc(dayLabelCity)}" aria-pressed="${state.day===i}">第 ${i+1} 天 · ${esc(dayLabelCity)}${day ? ' · '+day : ''}（${placesCount} 個地點）</button>`;
+      const delBtn = state.days.length > 1
+        ? `<button type="button" class="day-del" data-delete-day="${i}" aria-label="刪除第 ${i+1} 天" title="刪除第 ${i+1} 天">✕</button>`
+        : '';
+      return `<span class="day-chip"><button type="button" data-day="${i}" data-city="${esc(dayLabelCity)}" aria-pressed="${state.day===i}">第 ${i+1} 天 · ${esc(dayLabelCity)}${day ? ' · '+day : ''}（${placesCount}）</button>${delBtn}</span>`;
     }).join('');
+    const delCurBtn = $('#deleteCurrentDay');
+    if (delCurBtn) delCurBtn.hidden = state.days.length <= 1;
     if (hadFocus) $(`#days [data-day="${state.day}"]`).focus({preventScroll:true});
     for (const button of document.querySelectorAll('[data-add-meal]')) {
       const meal = button.dataset.addMeal;
@@ -1145,8 +1230,30 @@
     });
     $('#starterTemplates')?.addEventListener('click', e => {
       const id = e.target.closest('[data-starter-template]')?.dataset.starterTemplate;
-      if (id) applyStarterTemplate(id);
+      if (id) return applyStarterTemplate(id);
+      const city = e.target.closest('[data-starter-city]')?.dataset.starterCity;
+      if (city) applyCityStarterTemplate(city);
     });
+    $('#browseCityNote')?.addEventListener('click', e => {
+      const dayIdx = Number(e.target.closest('[data-jump-day]')?.dataset.jumpDay);
+      if (Number.isInteger(dayIdx)) selectDay(dayIdx);
+    });
+    const deleteDayAt = dayIndex => {
+      if (state.days.length <= 1) return toast('至少需保留 1 天行程。');
+      const items = state.days[dayIndex] || [];
+      const stopCount = items.filter(item => !T.isMeal(item)).length;
+      const cityLabel = T.dayCity(state.trip, dayIndex);
+      if (stopCount > 0 && !confirm(`確定刪除第 ${dayIndex + 1} 天・${cityLabel}（內含 ${stopCount} 個地點）？刪除後景點會保留在「我的收藏」中。`)) return;
+      const res = T.removeDay(state, dayIndex);
+      if (!res) return;
+      state = res.state;
+      if (res.displacedIds.length) state.saved = [...new Set([...state.saved, ...res.displacedIds])];
+      syncFormFromState();
+      markTripEdited();
+      commit(res.displacedIds.length ? `已刪除第 ${dayIndex + 1} 天，原景點已保留在我的收藏。` : `已刪除第 ${dayIndex + 1} 天。`);
+      renderPlan();
+      updateTripPreview();
+    };
     $('#savedList').addEventListener('click',e=>{ const id=e.target.closest('[data-unsave]')?.dataset.unsave || e.target.closest('[data-saved-add]')?.dataset.savedAdd; if(!id)return; if(e.target.closest('[data-unsave]')){state.saved=state.saved.filter(x=>x!==id);commit('已移出收藏。');renderPlan();} else requestPlaceAdd(byId.get(id)); });
     $('#routeCards').addEventListener('click', e => { const id=e.target.closest('[data-route-save]')?.dataset.routeSave || e.target.closest('[data-route-add]')?.dataset.routeAdd; const route=routes.find(item=>item.id===id); if(!route)return; if(e.target.closest('[data-route-save]')) savePlaces(route.stop_ids); else if(route.city===currentCity()) addRoute(route,state.day); else showRouteMismatch(route); });
     $('#cityMismatch').addEventListener('click',e=>{ const routeId=e.target.closest('[data-city-route-add]')?.dataset.cityRouteAdd || e.target.closest('[data-city-route-new-day]')?.dataset.cityRouteNewDay || e.target.closest('[data-city-route-save]')?.dataset.cityRouteSave; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-city-route-save]')) {$('#cityMismatch').hidden=true; return savePlaces(route.stop_ids);} let day=Number(e.target.closest('[data-city-route-add]')?.dataset.cityDay); if(e.target.closest('[data-city-route-new-day]')) day=addCityDay(route.city); if(day>=0){$('#cityMismatch').hidden=true; state.day=day; browseCity=currentCity(); addRoute(route,day);} return;} const newDayId=e.target.closest('[data-city-new-day]')?.dataset.cityNewDay; if(newDayId){const p=byId.get(newDayId); const idx=addCityDay(p?.city || browseCity); if(idx>=0){$('#cityMismatch').hidden=true; state.day=idx; browseCity=currentCity(); addPlace(p,idx,true);} return;} const id=e.target.closest('[data-city-add]')?.dataset.cityAdd, day=Number(e.target.closest('[data-city-add]')?.dataset.cityDay); if(id) {$('#cityMismatch').hidden=true;addPlace(byId.get(id),day,true);} if(e.target.closest('[data-city-save]')) {const saved=e.target.closest('[data-city-save]').dataset.citySave; $('#cityMismatch').hidden=true; savePlaces([saved],'已加入收藏。');} if(e.target.closest('[data-open-settings]')) { $('#cityMismatch').hidden=true; $('#tripSettings').open=true; $('#tripSettings').scrollIntoView({behavior:'smooth',block:'start'}); }});
@@ -1166,10 +1273,17 @@
     });
     $('#addConflict').addEventListener('click',e=>{const routeId=e.target.closest('[data-conflict-route-save]')?.dataset.conflictRouteSave || e.target.closest('[data-conflict-route-other]')?.dataset.conflictRouteOther || e.target.closest('[data-conflict-route-add]')?.dataset.conflictRouteAdd; if(routeId){const route=routes.find(item=>item.id===routeId); if(!route)return; if(e.target.closest('[data-conflict-route-save]')) savePlaces(route.stop_ids); else if(e.target.closest('[data-conflict-route-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.dayCity(state.trip,i)===route.city); if(day>=0)addRoute(route,day,true); else savePlaces(route.stop_ids,'尚未有其他同城市天數，已收藏整條路線。');} else addRoute(route,Number(e.target.closest('[data-conflict-route-add]').dataset.conflictDay),true); $('#addConflict').hidden=true; return;} const id=e.target.closest('[data-conflict-save]')?.dataset.conflictSave || e.target.closest('[data-conflict-other]')?.dataset.conflictOther || e.target.closest('[data-conflict-add]')?.dataset.conflictAdd; if(!id)return; if(e.target.closest('[data-conflict-save]')){savePlaces([id],'已加入收藏。');} else if(e.target.closest('[data-conflict-other]')) {const day=state.days.findIndex((_,i)=>i!==state.day&&T.canPlaceOnDay(byId.get(id),state.trip,i)); if(day>=0)addPlace(byId.get(id),day,true); else savePlaces([id],'尚未有其他同城市天數，已保留在收藏。');} else addPlace(byId.get(id),Number(e.target.closest('[data-conflict-add]').dataset.conflictDay),true); $('#addConflict').hidden=true; return;});
     $('#days').addEventListener('click', event => {
+      const del = event.target.closest('[data-delete-day]');
+      if (del) return deleteDayAt(Number(del.dataset.deleteDay));
       const button = event.target.closest('[data-day]');
       if (!button) return;
       selectDay(Number(button.dataset.day));
     });
+    $('#deleteCurrentDay')?.addEventListener('click', () => deleteDayAt(state.day));
+    const dockLinks = [...document.querySelectorAll('.plan-dock [data-dock-tab]')];
+    const setDockActive = tab => dockLinks.forEach(a => a.classList.toggle('is-active', a.dataset.dockTab === tab));
+    setDockActive('explore');
+    dockLinks.forEach(link => link.addEventListener('click', () => setDockActive(link.dataset.dockTab)));
     $('#planningDay').addEventListener('change', e => selectDay(Number(e.target.value)));
     $('#addPlanningDay').addEventListener('click', () => addPlanningDay(browseCity));
     $('#addDay').addEventListener('click', () => addPlanningDay(currentCity()));

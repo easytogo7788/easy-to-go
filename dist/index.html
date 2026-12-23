@@ -205,7 +205,7 @@
           </form>
         </details>
         <div id="stops"></div>
-        <div class="plan-actions"><button type="button" class="button quiet" id="addDay" hidden>＋ 新增一天</button><button type="button" class="button quiet" id="clearPlan" disabled>清空地點與用餐</button></div>
+        <div class="plan-actions"><button type="button" class="button quiet" id="addDay" hidden>＋ 新增一天</button><button type="button" class="button quiet" id="deleteCurrentDay" hidden>🗑️ 刪除這一天</button><button type="button" class="button quiet" id="clearPlan" disabled>清空地點與用餐</button></div>
         <div class="share-box" role="group" aria-label="分享與備份行程">
           <p class="filter-label">分享給旅伴</p>
           <div class="plan-actions share-actions">
@@ -300,7 +300,13 @@
     <div id="footerLinks" class="footer-links"></div>
   </footer>
   </div>
-  <div class="plan-dock"><div class="wrap dock-inner"><a href="#explore">探索</a><a class="jump-plan" href="#planner">行程 <span id="navcount">0</span><span class="visually-hidden"> 個地點</span></a><a href="#savedPanel">收藏 <span id="savedDockCount">0</span></a><a href="#seasonal">雷達</a><a href="#toolbox">工具</a></div></div>
+  <nav class="plan-dock" aria-label="主要導覽"><div class="wrap dock-inner">
+    <a href="#explore" data-dock-tab="explore"><i aria-hidden="true">🔍</i><b>探索</b></a>
+    <a class="jump-plan" href="#planner" data-dock-tab="planner"><i aria-hidden="true">🗓️</i><b>行程</b><span id="navcount" class="dock-badge">0</span><span class="visually-hidden"> 個地點</span></a>
+    <a href="#savedPanel" data-dock-tab="savedPanel"><i aria-hidden="true">❤️</i><b>收藏</b><span id="savedDockCount" class="dock-badge">0</span></a>
+    <a href="#seasonal" data-dock-tab="seasonal"><i aria-hidden="true">🍁</i><b>雷達</b></a>
+    <a href="#toolbox" data-dock-tab="toolbox"><i aria-hidden="true">🧰</i><b>工具</b></a>
+  </div></nav>
   <dialog id="pretripModal" class="pretrip-modal" aria-labelledby="pretripModalTitle">
     <div class="pretrip-modal-head">
       <div>

@@ -431,6 +431,44 @@
     const trip = state?.trip || {};
     return Object.entries(trip).some(([k, v]) => !['tokyoDays','osakaDays','cityOrder','cityPlan','hotels'].includes(k) && Boolean(v) && !(k === 'people' && v === '2 位旅人'));
   }
+  function removeDay(state, dayIndex) {
+    const days = Array.isArray(state?.days) ? state.days : [];
+    if (days.length <= 1 || !Number.isInteger(dayIndex) || dayIndex < 0 || dayIndex >= days.length) return null;
+    const removed = days[dayIndex] || [];
+    const nextDays = days.filter((_, i) => i !== dayIndex);
+    const plan = cityPlan(state.trip || {}).map(row => ({...row}));
+    const nextPlan = [];
+    let cursor = 0;
+    for (const row of plan) {
+      const end = cursor + row.days;
+      const kept = (dayIndex >= cursor && dayIndex < end) ? row.days - 1 : row.days;
+      cursor = end;
+      if (kept <= 0) continue;
+      if (nextPlan.length && nextPlan[nextPlan.length - 1].city === row.city) {
+        nextPlan[nextPlan.length - 1].days += kept;
+      } else {
+        nextPlan.push({city: row.city, days: kept});
+      }
+    }
+    const totalPlanDays = nextPlan.reduce((n, r) => n + r.days, 0);
+    if (!nextPlan.length || totalPlanDays !== nextDays.length) {
+      const fallbackCity = dayCity(state.trip || {}, Math.min(dayIndex, nextDays.length - 1));
+      nextPlan.length = 0;
+      nextPlan.push({city: fallbackCity, days: nextDays.length});
+    }
+    const nextTrip = {...(state.trip || {}), cityPlan: nextPlan};
+    const count = dateCount(nextTrip.start, nextTrip.end);
+    if (count && count >= 2 && nextTrip.start) {
+      nextTrip.end = dateAt(nextTrip.start, nextDays.length - 1);
+    }
+    const displacedIds = removed.filter(item => !isMeal(item) && !isCustom(item) && item?.id).map(item => item.id);
+    const nextDay = Math.max(0, Math.min(nextDays.length - 1, state.day > dayIndex ? state.day - 1 : state.day));
+    return {
+      state: {...state, trip: nextTrip, days: nextDays, day: nextDay},
+      removed,
+      displacedIds
+    };
+  }
   const KR_CITIES = new Set(['首爾', '釜山', '濟州']);
   function tripRegionCode(state, byId) {
     const cities = new Set();
@@ -587,5 +625,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);
