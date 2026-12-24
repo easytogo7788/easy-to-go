@@ -1,0 +1,1085 @@
+{
+  "count": 120,
+  "items": [
+    {
+      "id": "tokyo-06",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "東京晴空塔",
+      "area": "墨田・押上",
+      "score": 14.61,
+      "total_bloggers": 24
+    },
+    {
+      "id": "osaka-12",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "心齋橋筋商店街",
+      "area": "大阪市中央區・心齋橋筋",
+      "score": 14.58,
+      "total_bloggers": 20
+    },
+    {
+      "id": "tokyo-17",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "表參道（林蔭大道）",
+      "area": "澀谷／港區・神宮前至青山",
+      "score": 12.47,
+      "total_bloggers": 20
+    },
+    {
+      "id": "okinawa-01",
+      "city_id": "okinawa",
+      "city": "沖繩",
+      "name_zh_hant": "國際通",
+      "area": "沖繩縣那霸市・國際通",
+      "score": 9.94,
+      "total_bloggers": 19
+    },
+    {
+      "id": "osaka-22",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "HARUKAS 300 展望台",
+      "area": "大阪市阿倍野區・阿倍野筋",
+      "score": 9.91,
+      "total_bloggers": 19
+    },
+    {
+      "id": "tokyo-25",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "東京華納兄弟哈利波特影城",
+      "area": "練馬・豐島園",
+      "score": 10.62,
+      "total_bloggers": 15
+    },
+    {
+      "id": "tokyo-34",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "東京鐵塔",
+      "area": "港區・芝公園／赤羽橋",
+      "score": 8.59,
+      "total_bloggers": 15
+    },
+    {
+      "id": "tokyo-15",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "明治神宮",
+      "area": "澀谷・原宿",
+      "score": 8.52,
+      "total_bloggers": 14
+    },
+    {
+      "id": "tokyo-32",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "秋葉原電器街",
+      "area": "千代田・外神田",
+      "score": 7.83,
+      "total_bloggers": 14
+    },
+    {
+      "id": "tokyo-47",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "目黑川（中目黑段）",
+      "area": "目黑・中目黑",
+      "score": 8.86,
+      "total_bloggers": 13
+    },
+    {
+      "id": "osaka-13",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "黑門市場",
+      "area": "大阪市中央區・日本橋",
+      "score": 8.43,
+      "total_bloggers": 13
+    },
+    {
+      "id": "fukuoka-11",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "博多運河城（拉麵競技場）",
+      "area": "福岡市博多區・住吉",
+      "score": 7.92,
+      "total_bloggers": 13
+    },
+    {
+      "id": "hokkaido-02",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "札幌電視塔",
+      "area": "北海道札幌市中央區・大通",
+      "score": 7.26,
+      "total_bloggers": 12
+    },
+    {
+      "id": "fukuoka-25",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "福岡塔",
+      "area": "福岡市早良區・百道濱",
+      "score": 7.09,
+      "total_bloggers": 12
+    },
+    {
+      "id": "fukuoka-29",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "太宰府天滿宮",
+      "area": "福岡縣太宰府市・宰府",
+      "score": 7.55,
+      "total_bloggers": 11
+    },
+    {
+      "id": "tokyo-22",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "新宿御苑",
+      "area": "新宿・新宿御苑前",
+      "score": 6.26,
+      "total_bloggers": 11
+    },
+    {
+      "id": "tokyo-42",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "teamLab Planets TOKYO",
+      "area": "江東・新豐洲",
+      "score": 6.01,
+      "total_bloggers": 10
+    },
+    {
+      "id": "tokyo-21",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "代代木公園",
+      "area": "澀谷・原宿西側",
+      "score": 5.86,
+      "total_bloggers": 10
+    },
+    {
+      "id": "hokkaido-35",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "白鬚瀑布",
+      "area": "北海道上川郡美瑛町・白金溫泉",
+      "score": 5.76,
+      "total_bloggers": 10
+    },
+    {
+      "id": "hokkaido-27",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "函館朝市",
+      "area": "北海道函館市・若松町",
+      "score": 4.96,
+      "total_bloggers": 10
+    },
+    {
+      "id": "hokkaido-33",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "森林精靈露台",
+      "area": "北海道富良野市・中御料",
+      "score": 4.72,
+      "total_bloggers": 10
+    },
+    {
+      "id": "fukuoka-15",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "天神地下街",
+      "area": "福岡市中央區・天神",
+      "score": 4.63,
+      "total_bloggers": 10
+    },
+    {
+      "id": "tokyo-85",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "吉祥寺口琴橫丁",
+      "area": "武藏野・吉祥寺本町／吉祥寺站北口",
+      "score": 6.99,
+      "total_bloggers": 9
+    },
+    {
+      "id": "tokyo-36",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "麻布台之丘",
+      "area": "港區・神谷町",
+      "score": 6.91,
+      "total_bloggers": 9
+    },
+    {
+      "id": "tokyo-49",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "三鷹之森吉卜力美術館",
+      "area": "三鷹・井之頭公園西園",
+      "score": 6.26,
+      "total_bloggers": 9
+    },
+    {
+      "id": "hokkaido-03",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "狸小路商店街",
+      "area": "北海道札幌市中央區・大通・薄野",
+      "score": 5.6,
+      "total_bloggers": 9
+    },
+    {
+      "id": "osaka-31",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "大阪城公園外苑",
+      "area": "大阪市中央區・大阪城",
+      "score": 3.78,
+      "total_bloggers": 9
+    },
+    {
+      "id": "nagoya-38",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "名花之里",
+      "area": "桑名",
+      "score": 3.31,
+      "total_bloggers": 9
+    },
+    {
+      "id": "okinawa-32",
+      "city_id": "okinawa",
+      "city": "沖繩",
+      "name_zh_hant": "殘波岬（殘波岬燈塔與公園）",
+      "area": "沖繩縣讀谷村・宇座",
+      "score": 2.77,
+      "total_bloggers": 9
+    },
+    {
+      "id": "busan-32",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "松島海上纜車（釜山 Air Cruise）",
+      "area": "松島",
+      "score": 4.53,
+      "total_bloggers": 8
+    },
+    {
+      "id": "hokkaido-38",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "登別地獄谷",
+      "area": "北海道登別市・登別溫泉町",
+      "score": 4.5,
+      "total_bloggers": 8
+    },
+    {
+      "id": "hokkaido-06",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "北海道神宮",
+      "area": "北海道札幌市中央區・圓山",
+      "score": 4.38,
+      "total_bloggers": 8
+    },
+    {
+      "id": "osaka-23",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "天王寺動物園",
+      "area": "大阪市天王寺區・茶臼山町",
+      "score": 4.26,
+      "total_bloggers": 8
+    },
+    {
+      "id": "tokyo-02",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "仲見世通",
+      "area": "台東・淺草",
+      "score": 4.12,
+      "total_bloggers": 8
+    },
+    {
+      "id": "tokyo-08",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "上野恩賜公園",
+      "area": "台東・上野",
+      "score": 4.1,
+      "total_bloggers": 8
+    },
+    {
+      "id": "seoul-08",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "廣藏市場",
+      "area": "鐘路",
+      "score": 3.36,
+      "total_bloggers": 8
+    },
+    {
+      "id": "tokyo-82",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "高尾山（高尾山口至山頂）",
+      "area": "八王子・高尾町",
+      "score": 5.78,
+      "total_bloggers": 7
+    },
+    {
+      "id": "tokyo-50",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "國營昭和紀念公園",
+      "area": "立川／昭島",
+      "score": 5.46,
+      "total_bloggers": 7
+    },
+    {
+      "id": "fukuoka-22",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "大濠公園",
+      "area": "福岡市中央區・大濠公園",
+      "score": 5.21,
+      "total_bloggers": 7
+    },
+    {
+      "id": "tokyo-48",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "井之頭恩賜公園",
+      "area": "武藏野／三鷹・吉祥寺側",
+      "score": 5.02,
+      "total_bloggers": 7
+    },
+    {
+      "id": "osaka-02",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "HEP FIVE 摩天輪",
+      "area": "大阪市北區・角田町",
+      "score": 4.51,
+      "total_bloggers": 7
+    },
+    {
+      "id": "tokyo-56",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "代官山蔦屋書店",
+      "area": "澀谷・代官山",
+      "score": 4.45,
+      "total_bloggers": 7
+    },
+    {
+      "id": "fukuoka-30",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "太宰府天滿宮表參道",
+      "area": "福岡縣太宰府市・宰府",
+      "score": 4.0,
+      "total_bloggers": 7
+    },
+    {
+      "id": "kyoto-05",
+      "city_id": "kyoto",
+      "city": "京都",
+      "name_zh_hant": "八坂神社",
+      "area": "京都市東山區・祇園",
+      "score": 3.77,
+      "total_bloggers": 7
+    },
+    {
+      "id": "kyoto-21",
+      "city_id": "kyoto",
+      "city": "京都",
+      "name_zh_hant": "東福寺",
+      "area": "京都市東山區・本町",
+      "score": 3.63,
+      "total_bloggers": 7
+    },
+    {
+      "id": "sendai-05",
+      "city_id": "sendai",
+      "city": "仙台",
+      "name_zh_hant": "仙台朝市",
+      "area": "青葉區",
+      "score": 3.56,
+      "total_bloggers": 7
+    },
+    {
+      "id": "hokkaido-09",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "白色戀人公園",
+      "area": "北海道札幌市西區・宮之澤",
+      "score": 3.26,
+      "total_bloggers": 7
+    },
+    {
+      "id": "seoul-09",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "明洞商圈",
+      "area": "明洞",
+      "score": 3.23,
+      "total_bloggers": 7
+    },
+    {
+      "id": "osaka-39",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "大阪生活今昔館",
+      "area": "大阪市北區・天神橋六丁目",
+      "score": 3.12,
+      "total_bloggers": 7
+    },
+    {
+      "id": "aomori-02",
+      "city_id": "aomori",
+      "city": "青森",
+      "name_zh_hant": "A-FACTORY",
+      "area": "青森車站周邊",
+      "score": 2.75,
+      "total_bloggers": 7
+    },
+    {
+      "id": "seoul-03",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "三清洞",
+      "area": "鐘路",
+      "score": 2.33,
+      "total_bloggers": 7
+    },
+    {
+      "id": "okinawa-18",
+      "city_id": "okinawa",
+      "city": "沖繩",
+      "name_zh_hant": "沖繩世界（玉泉洞・王國村）",
+      "area": "沖繩縣南城市・玉城",
+      "score": 1.92,
+      "total_bloggers": 7
+    },
+    {
+      "id": "aomori-31",
+      "city_id": "aomori",
+      "city": "青森",
+      "name_zh_hant": "十和田市現代美術館",
+      "area": "十和田市區",
+      "score": 0.99,
+      "total_bloggers": 7
+    },
+    {
+      "id": "osaka-63",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "勝尾寺",
+      "area": "箕面市・粟生間谷",
+      "score": 6.34,
+      "total_bloggers": 6
+    },
+    {
+      "id": "okinawa-26",
+      "city_id": "okinawa",
+      "city": "沖繩",
+      "name_zh_hant": "永旺夢樂城沖繩來客夢（AEON MALL Okinawa Rycom）",
+      "area": "沖繩縣北中城村・來客夢",
+      "score": 4.1,
+      "total_bloggers": 6
+    },
+    {
+      "id": "hokkaido-25",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "金森紅磚倉庫",
+      "area": "北海道函館市・末廣町",
+      "score": 3.83,
+      "total_bloggers": 6
+    },
+    {
+      "id": "busan-26",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "札嘎其市場（海鮮大樓與烤魚街）",
+      "area": "南浦洞",
+      "score": 3.56,
+      "total_bloggers": 6
+    },
+    {
+      "id": "osaka-54",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "天保山大摩天輪",
+      "area": "大阪市港區・海岸通",
+      "score": 3.33,
+      "total_bloggers": 6
+    },
+    {
+      "id": "tokyo-12",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "阿美橫丁",
+      "area": "台東・上野／御徒町",
+      "score": 3.01,
+      "total_bloggers": 6
+    },
+    {
+      "id": "seoul-43",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "愛寶樂園",
+      "area": "龍仁",
+      "score": 2.87,
+      "total_bloggers": 6
+    },
+    {
+      "id": "nagoya-16",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "綠洲 21",
+      "area": "榮",
+      "score": 2.82,
+      "total_bloggers": 6
+    },
+    {
+      "id": "seoul-46",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "南怡島",
+      "area": "加平",
+      "score": 2.79,
+      "total_bloggers": 6
+    },
+    {
+      "id": "busan-25",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "BIFF 廣場",
+      "area": "南浦洞",
+      "score": 2.73,
+      "total_bloggers": 6
+    },
+    {
+      "id": "kumamoto-26",
+      "city_id": "kumamoto",
+      "city": "熊本",
+      "name_zh_hant": "上色見熊野座神社",
+      "area": "高森町",
+      "score": 2.73,
+      "total_bloggers": 6
+    },
+    {
+      "id": "busan-19",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "海東龍宮寺",
+      "area": "機張",
+      "score": 2.63,
+      "total_bloggers": 6
+    },
+    {
+      "id": "okinawa-35",
+      "city_id": "okinawa",
+      "city": "沖繩",
+      "name_zh_hant": "琉球村",
+      "area": "沖繩縣恩納村・山田",
+      "score": 2.62,
+      "total_bloggers": 6
+    },
+    {
+      "id": "tokyo-68",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "森美術館",
+      "area": "港區・六本木",
+      "score": 2.6,
+      "total_bloggers": 6
+    },
+    {
+      "id": "aomori-39",
+      "city_id": "aomori",
+      "city": "青森",
+      "name_zh_hant": "館鼻岸壁朝市",
+      "area": "八戶港",
+      "score": 2.41,
+      "total_bloggers": 6
+    },
+    {
+      "id": "kyoto-49",
+      "city_id": "kyoto",
+      "city": "京都",
+      "name_zh_hant": "天橋立",
+      "area": "京都府宮津市・天橋立",
+      "score": 2.37,
+      "total_bloggers": 6
+    },
+    {
+      "id": "osaka-27",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "四天王寺",
+      "area": "大阪市天王寺區・四天王寺",
+      "score": 2.33,
+      "total_bloggers": 6
+    },
+    {
+      "id": "nagoya-42",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "飛驒高山老街",
+      "area": "高山",
+      "score": 1.44,
+      "total_bloggers": 6
+    },
+    {
+      "id": "tokyo-19",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "澀谷十字路口",
+      "area": "澀谷・站前",
+      "score": 3.63,
+      "total_bloggers": 5
+    },
+    {
+      "id": "nagoya-29",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "FLIGHT OF DREAMS",
+      "area": "中部機場",
+      "score": 3.54,
+      "total_bloggers": 5
+    },
+    {
+      "id": "osaka-57",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "咲洲宇宙塔展望台",
+      "area": "大阪市住之江區・南港北",
+      "score": 3.31,
+      "total_bloggers": 5
+    },
+    {
+      "id": "nagoya-25",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "名古屋港水族館",
+      "area": "名古屋港",
+      "score": 2.92,
+      "total_bloggers": 5
+    },
+    {
+      "id": "osaka-14",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "法善寺與法善寺橫丁",
+      "area": "大阪市中央區・難波",
+      "score": 2.87,
+      "total_bloggers": 5
+    },
+    {
+      "id": "tokyo-43",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "豐洲千客萬來",
+      "area": "江東・市場前",
+      "score": 2.87,
+      "total_bloggers": 5
+    },
+    {
+      "id": "osaka-46",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "國立國際美術館",
+      "area": "大阪市北區・中之島",
+      "score": 2.86,
+      "total_bloggers": 5
+    },
+    {
+      "id": "okinawa-40",
+      "city_id": "okinawa",
+      "city": "沖繩",
+      "name_zh_hant": "名護鳳梨園",
+      "area": "沖繩縣名護市・為又",
+      "score": 2.84,
+      "total_bloggers": 5
+    },
+    {
+      "id": "busan-23",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "機張市場（松葉蟹海鮮街）",
+      "area": "機張",
+      "score": 2.68,
+      "total_bloggers": 5
+    },
+    {
+      "id": "fukuoka-35",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "門司港懷舊區（JR門司港站・藍翼門司）",
+      "area": "福岡縣北九州市門司區・港町",
+      "score": 2.68,
+      "total_bloggers": 5
+    },
+    {
+      "id": "tokyo-09",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "上野動物園",
+      "area": "台東・上野",
+      "score": 2.65,
+      "total_bloggers": 5
+    },
+    {
+      "id": "fukuoka-33",
+      "city_id": "fukuoka",
+      "city": "福岡",
+      "name_zh_hant": "柳川遊船（水鄉泛舟）",
+      "area": "福岡縣柳川市・水鄉區域",
+      "score": 2.52,
+      "total_bloggers": 5
+    },
+    {
+      "id": "sendai-40",
+      "city_id": "sendai",
+      "city": "仙台",
+      "name_zh_hant": "藏王御釜",
+      "area": "藏王町",
+      "score": 2.23,
+      "total_bloggers": 5
+    },
+    {
+      "id": "osaka-38",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "天神橋筋商店街",
+      "area": "大阪市北區・天神橋",
+      "score": 2.22,
+      "total_bloggers": 5
+    },
+    {
+      "id": "sendai-49",
+      "city_id": "sendai",
+      "city": "仙台",
+      "name_zh_hant": "霞城公園",
+      "area": "山形市",
+      "score": 2.14,
+      "total_bloggers": 5
+    },
+    {
+      "id": "kumamoto-27",
+      "city_id": "kumamoto",
+      "city": "熊本",
+      "name_zh_hant": "白川水源",
+      "area": "南阿蘇村",
+      "score": 1.95,
+      "total_bloggers": 5
+    },
+    {
+      "id": "busan-04",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "海雲台海水浴場",
+      "area": "海雲台",
+      "score": 1.87,
+      "total_bloggers": 5
+    },
+    {
+      "id": "nagoya-13",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "大須觀音",
+      "area": "大須",
+      "score": 1.46,
+      "total_bloggers": 5
+    },
+    {
+      "id": "aomori-16",
+      "city_id": "aomori",
+      "city": "青森",
+      "name_zh_hant": "津輕藩睡魔村",
+      "area": "弘前市區",
+      "score": 1.39,
+      "total_bloggers": 5
+    },
+    {
+      "id": "nagoya-45",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "新穗高纜車",
+      "area": "奧飛驒",
+      "score": 1.23,
+      "total_bloggers": 5
+    },
+    {
+      "id": "nagoya-48",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "馬籠宿",
+      "area": "中津川",
+      "score": 0.96,
+      "total_bloggers": 5
+    },
+    {
+      "id": "tokyo-16",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "竹下通",
+      "area": "澀谷・原宿",
+      "score": 3.68,
+      "total_bloggers": 4
+    },
+    {
+      "id": "hokkaido-22",
+      "city_id": "hokkaido",
+      "city": "北海道",
+      "name_zh_hant": "小樽三角市場",
+      "area": "北海道小樽市・稻穗",
+      "score": 3.32,
+      "total_bloggers": 4
+    },
+    {
+      "id": "tokyo-52",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "神保町古書街",
+      "area": "千代田・神田神保町",
+      "score": 3.17,
+      "total_bloggers": 4
+    },
+    {
+      "id": "tokyo-07",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "墨田水族館",
+      "area": "墨田・押上",
+      "score": 3.08,
+      "total_bloggers": 4
+    },
+    {
+      "id": "tokyo-53",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "神樂坂巷弄",
+      "area": "新宿・神樂坂／飯田橋",
+      "score": 3.04,
+      "total_bloggers": 4
+    },
+    {
+      "id": "osaka-15",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "難波八阪神社",
+      "area": "大阪市浪速區・元町",
+      "score": 2.96,
+      "total_bloggers": 4
+    },
+    {
+      "id": "kyoto-39",
+      "city_id": "kyoto",
+      "city": "京都",
+      "name_zh_hant": "永觀堂（禪林寺）",
+      "area": "京都市左京區・永觀堂",
+      "score": 2.92,
+      "total_bloggers": 4
+    },
+    {
+      "id": "busan-06",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "海雲台傳統市場",
+      "area": "海雲台",
+      "score": 2.57,
+      "total_bloggers": 4
+    },
+    {
+      "id": "tokyo-26",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "陽光水族館",
+      "area": "豐島・東池袋",
+      "score": 2.51,
+      "total_bloggers": 4
+    },
+    {
+      "id": "nagoya-26",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "日本樂高樂園",
+      "area": "金城埠頭",
+      "score": 2.39,
+      "total_bloggers": 4
+    },
+    {
+      "id": "kumamoto-05",
+      "city_id": "kumamoto",
+      "city": "熊本",
+      "name_zh_hant": "水前寺成趣園",
+      "area": "中央區",
+      "score": 2.38,
+      "total_bloggers": 4
+    },
+    {
+      "id": "nagoya-17",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "久屋大通公園",
+      "area": "榮",
+      "score": 2.36,
+      "total_bloggers": 4
+    },
+    {
+      "id": "osaka-34",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "大阪歷史博物館",
+      "area": "大阪市中央區・大手前",
+      "score": 2.32,
+      "total_bloggers": 4
+    },
+    {
+      "id": "osaka-73",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "大阪市立自然史博物館",
+      "area": "大阪市東住吉區・長居公園",
+      "score": 2.32,
+      "total_bloggers": 4
+    },
+    {
+      "id": "tokyo-30",
+      "city_id": "tokyo",
+      "city": "東京",
+      "name_zh_hant": "歌舞伎座",
+      "area": "中央・東銀座",
+      "score": 2.25,
+      "total_bloggers": 4
+    },
+    {
+      "id": "nagoya-33",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "犬山城下町",
+      "area": "犬山",
+      "score": 2.23,
+      "total_bloggers": 4
+    },
+    {
+      "id": "kyoto-28",
+      "city_id": "kyoto",
+      "city": "京都",
+      "name_zh_hant": "天龍寺",
+      "area": "京都市右京區・嵯峨天龍寺",
+      "score": 2.2,
+      "total_bloggers": 4
+    },
+    {
+      "id": "kumamoto-21",
+      "city_id": "kumamoto",
+      "city": "熊本",
+      "name_zh_hant": "大觀峰",
+      "area": "阿蘇市",
+      "score": 2.12,
+      "total_bloggers": 4
+    },
+    {
+      "id": "kumamoto-02",
+      "city_id": "kumamoto",
+      "city": "熊本",
+      "name_zh_hant": "櫻之馬場 城彩苑",
+      "area": "中央區",
+      "score": 2.03,
+      "total_bloggers": 4
+    },
+    {
+      "id": "aomori-05",
+      "city_id": "aomori",
+      "city": "青森",
+      "name_zh_hant": "青森縣觀光物產館 ASPAM",
+      "area": "青森港灣區",
+      "score": 2.01,
+      "total_bloggers": 4
+    },
+    {
+      "id": "busan-05",
+      "city_id": "busan",
+      "city": "釜山",
+      "name_zh_hant": "SEA LIFE 釜山水族館",
+      "area": "海雲台",
+      "score": 1.9,
+      "total_bloggers": 4
+    },
+    {
+      "id": "seoul-12",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "東大門設計廣場 DDP",
+      "area": "東大門",
+      "score": 1.71,
+      "total_bloggers": 4
+    },
+    {
+      "id": "sendai-17",
+      "city_id": "sendai",
+      "city": "仙台",
+      "name_zh_hant": "仙台海洋森林水族館",
+      "area": "宮城野區",
+      "score": 1.61,
+      "total_bloggers": 4
+    },
+    {
+      "id": "aomori-34",
+      "city_id": "aomori",
+      "city": "青森",
+      "name_zh_hant": "城倉大橋",
+      "area": "八甲田",
+      "score": 1.3,
+      "total_bloggers": 4
+    },
+    {
+      "id": "seoul-34",
+      "city_id": "seoul",
+      "city": "首爾",
+      "name_zh_hant": "石村湖",
+      "area": "蠶室",
+      "score": 1.16,
+      "total_bloggers": 4
+    },
+    {
+      "id": "nagoya-49",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "妻籠宿",
+      "area": "南木曾",
+      "score": 0.95,
+      "total_bloggers": 4
+    },
+    {
+      "id": "osaka-07",
+      "city_id": "osaka",
+      "city": "大阪",
+      "name_zh_hant": "LUCUA Osaka",
+      "area": "大阪市北區・梅田",
+      "score": 0.88,
+      "total_bloggers": 4
+    },
+    {
+      "id": "nagoya-47",
+      "city_id": "nagoya",
+      "city": "名古屋",
+      "name_zh_hant": "郡上八幡",
+      "area": "郡上",
+      "score": 0.48,
+      "total_bloggers": 4
+    }
+  ]
+}

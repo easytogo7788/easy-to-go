@@ -185,6 +185,13 @@
   assert(delSeoul.displacedIds.join(',') === 'seoul-01', 'removeDay reports displaced curated stops to save');
   assert(T.removeDay(delSeoul.state, 0) === null, 'removeDay refuses to delete the last remaining day');
 
+  // 9. One-click full-day multi-stop route builder (Japan Google Maps & Korea Naver Map)
+  assert(T.buildDayRouteAction([{ id: 'tokyo-01', mins: 45 }], krById, '東京', 'google') === null, 'buildDayRouteAction returns null for < 2 stops');
+  const jpDayRoute = T.buildDayRouteAction([{ id: 'tokyo-01', mins: 45 }, { meal: 'lunch', mins: 60 }, { id: 'tokyo-18', mins: 90 }, { id: 'tokyo-31', mins: 75 }], krById, '東京', 'google');
+  assert(jpDayRoute && jpDayRoute.type === 'link' && jpDayRoute.count === 3 && jpDayRoute.url.includes('google.com/maps/dir/?api=1') && jpDayRoute.url.includes('waypoints='), 'Japan full-day route builds multi-stop Google Maps URL ignoring meals');
+  const krDayRoute = T.buildDayRouteAction([{ id: 'seoul-01', mins: 90 }, { custom: true, id: 'custom-k', name: '明洞夜市', map_query: '명동', mins: 60 }], krById, '首爾', 'naver');
+  assert(krDayRoute && krDayRoute.type === 'copy' && krDayRoute.count === 2 && krDayRoute.text.includes('경복궁') && krDayRoute.text.includes('명동'), 'Korea full-day route formats numbered Naver Map copy text');
+
   const msg = `All ${passed} assertions passed!`;
   if (typeof print === 'function') print(msg);
   else console.log(msg);

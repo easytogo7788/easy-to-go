@@ -18,12 +18,14 @@
   <meta name="twitter:description" content="免費免登入、零廣告的日韓自由行排程工具。收錄日本 10 城＋韓國 3 城共 13 城、710 個實景地點、52 條路線、15 座日韓巨蛋／Arena，附四季花期煙火演唱會雷達、日韓退稅、必買問店員卡與免登入公費分帳。">
   <link rel="icon" type="image/png" href="assets/logo-192.png">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mobile.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Easy to Go｜個人旅行筆記","url":"https://easytogo-jp.pages.dev/","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"免費免登入、零廣告的日韓自由行排程工具。收錄日本 10 城＋韓國 3 城共 13 城、710 個實景地點、52 條路線、15 座日韓巨蛋／Arena，附四季花期煙火演唱會雷達、日韓退稅、必買問店員卡與免登入公費分帳。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Easy to Go 收錄哪些城市、地點與路線？","acceptedAnswer":{"@type":"Answer","text":"目前收錄日本 10 城＋韓國 3 城共 13 城、710 個實景地點、52 條路線、15 座日韓巨蛋／Arena；城市包含東京、大阪、福岡、沖繩、京都、北海道、青森、熊本、名古屋、仙台、首爾、釜山、濟州。每座城市皆可直接瀏覽精選地點、半日路線並加入自己的行程。"}},{"@type":"Question","name":"使用 Easy to Go 規劃日韓自由行需要登入帳號嗎？","acceptedAnswer":{"@type":"Answer","text":"完全免費、免註冊、免登入，無廣告也無追蹤 Cookie。行程與收藏預設只存在這台瀏覽器（更換手機或切換 LINE 內建瀏覽器與 Safari／Chrome 時不會互通）。本站僅透過隱私友好的 Umami Cloud 統計匿名頁面瀏覽與 5 個匿名按鈕次數，絕不收集行程地點、航班或個人資料。"}},{"@type":"Question","name":"韓國地圖路線使用 Google Maps 還是 Naver Map？","acceptedAnswer":{"@type":"Answer","text":"首爾、釜山與濟州全線採用 Naver Map；日本城市使用 Google Maps，方便直接開啟地點搜尋與導航。"}},{"@type":"Question","name":"網站上的台灣部落客推薦與演唱會雷達如何查看？","acceptedAnswer":{"@type":"Answer","text":"主站可切換台灣部落客推薦排序並瀏覽四季與演唱會雷達；目前整理 15 座日韓巨蛋／Arena 的散場資訊。"}},{"@type":"Question","name":"排好行程後如何分享給旅伴？","acceptedAnswer":{"@type":"Answer","text":"可一鍵複製文字行程貼到 LINE 群組，或複製行程連結給旅伴；任何持有連結的人都可查看且無法撤回或到期，自訂地點名稱與地圖查詢會包含在連結中，航班、住宿與自訂備註預設不附帶。旅伴開啟後會另存為自己的副本，非多人即時共同編輯。"}}]}]}</script>
   <script defer src="site-config.js"></script>
   <script defer src="trip-utils.js"></script>
   <script defer src="travel-tools.js"></script>
+  <script defer src="itinerary-card.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,6 +38,7 @@
       <div class="planning-status" role="status"><strong id="planningStatus">正在規劃</strong> · <span id="planningCity">尚未選擇目的地</span></div>
     </div>
   </div></header>
+  <div id="offlineBanner" class="offline-banner" role="status" hidden>✈️ 目前為離線模式：已存行程、問店員大字卡與工具箱皆可正常使用。</div>
   <main>
     <section class="hero wrap" aria-labelledby="title">
       <div class="hero-copy">
@@ -204,6 +207,7 @@
             <button type="submit" class="button primary">加入目前這一天</button>
           </form>
         </details>
+        <div id="dayRouteAction" class="day-route-action" hidden></div>
         <div id="stops"></div>
         <div class="plan-actions"><button type="button" class="button quiet" id="addDay" hidden>＋ 新增一天</button><button type="button" class="button quiet" id="deleteCurrentDay" hidden>🗑️ 刪除這一天</button><button type="button" class="button quiet" id="clearPlan" disabled>清空地點與用餐</button></div>
         <div class="share-box" role="group" aria-label="分享與備份行程">
@@ -211,6 +215,7 @@
           <div class="plan-actions share-actions">
             <button type="button" class="button primary" id="copyText">📋 複製文字貼到 LINE</button>
             <button type="button" class="button quiet" id="shareLink">🔗 複製行程連結</button>
+            <button type="button" class="button quiet" id="downloadCardPng">🖼️ 存成行程圖片</button>
           </div>
           <label class="share-privacy"><input type="checkbox" id="shareFlights"> 包含航班資訊（航班號／時間／機場）</label>
           <label class="share-privacy"><input type="checkbox" id="shareHotels"> 包含住宿資訊（名稱／地址／區域）</label>

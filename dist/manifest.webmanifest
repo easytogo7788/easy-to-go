@@ -1,0 +1,19 @@
+{
+  "name": "Easy to Go｜個人旅行筆記",
+  "short_name": "Easy to Go",
+  "description": "免費免登入、零廣告的日韓自由行排程工具，支援離線檢視行程與旅途工具箱。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#faf8f3",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "assets/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -469,6 +469,37 @@
       displacedIds
     };
   }
+  function buildDayRouteAction(items, byId, city = '東京', provider = 'google') {
+    const stops = (Array.isArray(items) ? items : []).filter(item => !isMeal(item) && (isCustom(item) || byId?.get(item?.id)));
+    if (stops.length < 2) return null;
+    const queries = stops.map(item => stopQuery(item, byId, city)).filter(Boolean);
+    if (queries.length < 2) return null;
+    if (provider === 'naver') {
+      const lines = stops.map((item, idx) => {
+        const name = isCustom(item) ? item.name : (byId?.get(item.id)?.name_zh_hant || item.id);
+        const q = naverQuery(stopQuery(item, byId, city));
+        return `${idx + 1}. ${name}：${q}`;
+      });
+      return {
+        type: 'copy',
+        count: stops.length,
+        label: `📋 複製本日 ${stops.length} 站韓文（貼 Naver Map）`,
+        text: `【${city}本日路線｜Naver Map 搜尋】\n${lines.join('\n')}`
+      };
+    }
+    const capped = queries.slice(0, 9);
+    const origin = capped[0];
+    const destination = capped[capped.length - 1];
+    const waypoints = capped.slice(1, -1);
+    const params = new URLSearchParams({ api: '1', origin, destination, travelmode: 'transit' });
+    if (waypoints.length) params.set('waypoints', waypoints.join('|'));
+    return {
+      type: 'link',
+      count: capped.length,
+      label: `🗺️ Google Maps 整日路線（${capped.length} 站）`,
+      url: `https://www.google.com/maps/dir/?${params.toString()}`
+    };
+  }
   const KR_CITIES = new Set(['首爾', '釜山', '濟州']);
   function tripRegionCode(state, byId) {
     const cities = new Set();
@@ -625,5 +656,5 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

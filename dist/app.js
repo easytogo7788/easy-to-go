@@ -81,6 +81,7 @@
     }
   }
   function initUmami() {
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '[::1]') return;
     const cfg = globalThis.SiteConfig || {};
     if (!String(cfg.umamiWebsiteId || '').trim() || !T.isHttpUrl(String(cfg.umamiScriptUrl || ''))) return;
     if (document.querySelector('script[data-easy-to-go-umami]')) return;
@@ -105,10 +106,41 @@
     } catch { return base; }
   }
 
-  function toast(text) {
-    $('#toast').textContent = text;
+  let undoAction = null;
+  function toast(text, undoFn = null) {
+    const el = $('#toast');
+    if (!el) return;
+    undoAction = typeof undoFn === 'function' ? undoFn : null;
+    if (undoAction) {
+      el.innerHTML = `<span>${esc(text)}</span><button type="button" class="toast-undo" id="toastUndoBtn">復原</button>`;
+    } else {
+      el.textContent = text;
+    }
     clearTimeout(timer);
-    timer = setTimeout(() => { $('#toast').textContent = ''; }, 2800);
+    timer = setTimeout(() => { el.textContent = ''; undoAction = null; }, undoAction ? 5200 : 2800);
+  }
+  function snapshotState() {
+    return JSON.parse(JSON.stringify(state));
+  }
+  function restoreUndoSnapshot(snap, msg = '已復原上一步操作。') {
+    state = snap;
+    syncFormFromState();
+    commit(msg);
+    renderPlan();
+    updateTripPreview();
+  }
+  function initOfflinePwa() {
+    const syncOnline = () => {
+      const banner = $('#offlineBanner');
+      if (banner) banner.hidden = navigator.onLine !== false;
+    };
+    syncOnline();
+    window.addEventListener('online', syncOnline);
+    window.addEventListener('offline', syncOnline);
+    const okHost = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if ('serviceWorker' in navigator && okHost) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   }
   function storageWarning(text) {
     const warning = $('#storageWarning');
@@ -855,6 +887,18 @@
     const from = T.dayCity(tr,state.day-1), to=city;
     transfer.innerHTML = transfer.hidden ? '' : `<p><strong>城市移動日：${from} → ${to}</strong></p>${tr.transferArrival ? `<p>預計抵達${to}：${esc(tr.transferArrival)}</p>` : '<p class="feedback">交通待確認：未設定預計抵達時間。</p>'}${route ? external(route,`在 ${mLabel} 查詢${from}住宿 → ${to}住宿`,'text-link') : '<p class="fine">填寫兩城市的住宿名稱或地址，即可查詢路線。</p>'}`;
     renderTotals(items, flights);
+    const dayRouteBox = $('#dayRouteAction');
+    if (dayRouteBox) {
+      const action = T.buildDayRouteAction(items, byId, city, provider);
+      dayRouteBox.hidden = !action;
+      if (!action) {
+        dayRouteBox.innerHTML = '';
+      } else if (action.type === 'link') {
+        dayRouteBox.innerHTML = external(action.url, action.label, 'button quiet');
+      } else {
+        dayRouteBox.innerHTML = `<button type="button" class="button quiet" data-copy-text="${esc(action.text)}" data-copy-label="已複製本日 ${action.count} 站韓文，可貼到 Naver Map！">${esc(action.label)}</button>`;
+      }
+    }
     const max = wantDays();
     const options = dayOptions(state.day,max);
     const localOptions = dayOptions(state.day,max,city);
@@ -883,7 +927,8 @@
         : (custom ? customDetails : `<p class="fine">${esc(p.area)}</p>`);
       const stopAttr = meal ? `data-meal="${item.meal}"` : `data-stop="${esc(item.id)}"`;
       const mapHref = !meal ? T.stopLink(item, byId, city, provider) : '';
-      return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" ${stopAttr}><h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}${item.fixedTime ? `<span class="fixed-time-badge">固定 ${esc(item.fixedTime)}</span>` : ''}</h4>${details}
+      const dragHandle = items.length > 1 ? `<button type="button" class="stop-drag-handle" data-drag-handle="${i}" aria-label="拖曳調整「${name}」順序" title="按住拖曳調整順序">⋮⋮</button>` : '';
+      return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" data-stop-index="${i}" ${stopAttr}><div class="stop-head">${dragHandle}<h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}${item.fixedTime ? `<span class="fixed-time-badge">固定 ${esc(item.fixedTime)}</span>` : ''}</h4></div>${details}
         <label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>${!meal ? `<label class="stop-fixed">固定時間（選填）<input data-fixed-time="${i}" type="time" value="${esc(item.fixedTime || '')}"></label>` : ''}
         <div class="stop-actions"><button type="button" class="button quiet" data-up="${i}" aria-label="將${name}往上移" ${i===0?'disabled':''}>↑</button>
         <button type="button" class="button quiet" data-down="${i}" aria-label="將${name}往下移" ${i===items.length-1?'disabled':''}>↓</button>
@@ -1247,13 +1292,15 @@
       const stopCount = items.filter(item => !T.isMeal(item)).length;
       const cityLabel = T.dayCity(state.trip, dayIndex);
       if (stopCount > 0 && !confirm(`確定刪除第 ${dayIndex + 1} 天・${cityLabel}（內含 ${stopCount} 個地點）？刪除後景點會保留在「我的收藏」中。`)) return;
+      const prev = snapshotState();
       const res = T.removeDay(state, dayIndex);
       if (!res) return;
       state = res.state;
       if (res.displacedIds.length) state.saved = [...new Set([...state.saved, ...res.displacedIds])];
       syncFormFromState();
       markTripEdited();
-      commit(res.displacedIds.length ? `已刪除第 ${dayIndex + 1} 天，原景點已保留在我的收藏。` : `已刪除第 ${dayIndex + 1} 天。`);
+      commit();
+      toast(res.displacedIds.length ? `已刪除第 ${dayIndex + 1} 天（原景點已進收藏）。` : `已刪除第 ${dayIndex + 1} 天。`, () => restoreUndoSnapshot(prev, '已復原刪除的天數。'));
       renderPlan();
       updateTripPreview();
     };
@@ -1296,10 +1343,20 @@
     $('#addPlanningDay').addEventListener('click', () => addPlanningDay(browseCity));
     $('#addDay').addEventListener('click', () => addPlanningDay(currentCity()));
     for (const button of document.querySelectorAll('[data-add-meal]')) button.addEventListener('click', () => addMeal(button.dataset.addMeal));
+    $('#toast')?.addEventListener('click', event => {
+      if (event.target.closest('#toastUndoBtn') && undoAction) {
+        const fn = undoAction;
+        undoAction = null;
+        fn();
+      }
+    });
     $('#clearPlan').addEventListener('click', () => {
       if (!confirm('確定清空所有天數的地點與用餐？旅程日期、航班與住宿資料會保留。')) return;
+      const prev = snapshotState();
       state.days = state.days.map(() => []);
-      commit('已清空地點與用餐，保留旅程日期。'); renderPlan();
+      commit();
+      toast('已清空地點與用餐，保留旅程日期。', () => restoreUndoSnapshot(prev, '已復原清空前的行程。'));
+      renderPlan();
     });
     $('#customStopForm').addEventListener('submit', event => {
       event.preventDefault();
@@ -1338,6 +1395,38 @@
       trackEvent('share_line');
       copyText(T.formatItineraryText(state, byId,{includeFlights:$('#shareFlights').checked,includeHotels:$('#shareHotels').checked,includeNotes:$('#shareNotes').checked}), '已複製文字行程，可以直接貼到 LINE！');
       showTipAfterShare();
+    });
+    $('#downloadCardPng')?.addEventListener('click', () => {
+      if (!T.hasUserData(state)) return toast('目前還沒有行程內容可輸出圖片。');
+      if (!window.ItineraryCard?.renderItineraryCanvas) return toast('行程圖卡模組尚未載入，請重新整理再試。');
+      const { canvas, model } = window.ItineraryCard.renderItineraryCanvas(state, byId, {
+        includeFlights: $('#shareFlights').checked,
+        includeHotels: $('#shareHotels').checked,
+        includeNotes: $('#shareNotes').checked
+      });
+      const filename = `easy-to-go-${model.region}-${state.trip.start || 'itinerary'}.png`;
+      const triggerDownload = blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast('已存成行程圖卡 PNG，可直接傳進 LINE 群組或 IG 限動！');
+        showTipAfterShare();
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob(blob => { if (blob) triggerDownload(blob); }, 'image/png');
+      } else {
+        const link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = filename;
+        link.click();
+        toast('已存成行程圖卡 PNG！');
+        showTipAfterShare();
+      }
     });
     $('#exportJson').addEventListener('click', () => {
       const payload = JSON.stringify({v:1, exportedAt:new Date().toISOString(), ...state}, null, 2);
@@ -1452,9 +1541,12 @@
       const {up,down,remove,suggestMeal} = button.dataset;
       if (suggestMeal) return addMeal(suggestMeal,Number(button.closest('[data-schedule-slot]').dataset.scheduleSlot));
       if (remove !== undefined) {
+        const prev = snapshotState();
         const [item] = items.splice(+remove,1);
         markTripEdited();
-        commit(T.isMeal(item) ? '已移除用餐時段。' : '已移除地點。'); renderPlan();
+        commit();
+        toast(T.isMeal(item) ? '已移除用餐時段。' : '已移除地點。', () => restoreUndoSnapshot(prev, '已復原剛移除的項目。'));
+        renderPlan();
         ($(`#stops [data-remove="${Math.min(+remove, items.length-1)}"]`) || $(`#days [data-day="${state.day}"]`)).focus({preventScroll:true});
         return;
       }
@@ -1464,6 +1556,54 @@
       commit(); renderPlan();
       const selector = up !== undefined ? 'up' : 'down';
       ($(`#stops [data-${selector}="${j}"]:not(:disabled)`) || $(`#stops [data-${selector==='up'?'down':'up'}="${j}"]`))?.focus({preventScroll:true});
+    });
+    $('#stops').addEventListener('pointerdown', event => {
+      const handle = event.target.closest('[data-drag-handle]');
+      if (!handle) return;
+      const fromIdx = Number(handle.dataset.dragHandle);
+      const items = state.days[state.day];
+      if (!Number.isInteger(fromIdx) || items.length < 2) return;
+      event.preventDefault();
+      const sourceEl = handle.closest('.stop');
+      sourceEl?.classList.add('is-dragging');
+      let targetIdx = fromIdx;
+      const stopEls = () => [...document.querySelectorAll('#stops .stop[data-stop-index]')];
+      const clearTargets = () => stopEls().forEach(el => el.classList.remove('is-drop-target'));
+      const onMove = moveEv => {
+        const els = stopEls();
+        let nextTarget = fromIdx;
+        for (const el of els) {
+          const rect = el.getBoundingClientRect();
+          if (moveEv.clientY >= rect.top && moveEv.clientY <= rect.bottom) {
+            nextTarget = Number(el.dataset.stopIndex);
+            break;
+          }
+        }
+        if (nextTarget !== targetIdx) {
+          targetIdx = nextTarget;
+          clearTargets();
+          if (targetIdx !== fromIdx) {
+            document.querySelector(`#stops .stop[data-stop-index="${targetIdx}"]`)?.classList.add('is-drop-target');
+          }
+        }
+      };
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        sourceEl?.classList.remove('is-dragging');
+        clearTargets();
+        if (targetIdx !== fromIdx && items[fromIdx] && items[targetIdx]) {
+          const [moved] = items.splice(fromIdx, 1);
+          items.splice(targetIdx, 0, moved);
+          markTripEdited();
+          commit('已更新當日景點順序。');
+          renderPlan();
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
     });
     $('#stops').addEventListener('change', event => {
       const field = event.target;
@@ -2271,6 +2411,7 @@
   }
   async function init() {
     initUmami();
+    initOfflinePwa();
     const readCatalog = async file => {
       const response = await fetch(file);
       if (!response.ok) throw new Error(`Catalog ${file} HTTP ${response.status}`);
