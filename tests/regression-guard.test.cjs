@@ -157,23 +157,34 @@ test('TripUtils AI return-loop helpers parse single-city, multi-city, custom sto
   assert.match(card, /https:\/\/easytogo-jp\.com\/\?ai=tokyo:/);
 });
 
-test('Popular hotels dictionary, auto-area detection, map URL extraction, and AI hotel URL prefill all work', () => {
+test('Popular hotels dictionary, trilingual search, auto-area detection, map URL extraction, and AI hotel URL prefill all work', () => {
   const T = globalThis.TripUtils;
   const cities = JSON.parse(fs.readFileSync(path.join(DIST, 'cities.json'), 'utf8')).cities;
   const popDoc = JSON.parse(fs.readFileSync(path.join(DIST, 'popular-hotels.json'), 'utf8'));
+  let totalHotels = 0;
   for (const c of cities) {
     const list = popDoc.hotels_by_city[c.name_zh_hant];
-    assert.ok(Array.isArray(list) && list.length >= 6, `popular-hotels missing entries for ${c.name_zh_hant}`);
+    assert.ok(Array.isArray(list) && list.length >= 20, `popular-hotels needs >=20 entries for ${c.name_zh_hant}`);
+    totalHotels += list.length;
     for (const h of list) {
+      assert.ok(h.zh && h.en && h.local, `Missing zh/en/local on hotel in ${c.name_zh_hant}: ${JSON.stringify(h)}`);
       assert.ok(c.hotel_areas.includes(h.area), `Invalid hotel area "${h.area}" for ${c.name_zh_hant}`);
     }
   }
+  assert.ok(totalHotels >= 350, `Expected >=350 total hotels, got ${totalHotels}`);
+
+  const tokyoHotels = popDoc.hotels_by_city['東京'];
+  const seoulHotels = popDoc.hotels_by_city['首爾'];
+  assert.ok(T.searchPopularHotels('gracery', tokyoHotels).some(h => h.zh.includes('格拉斯麗')));
+  assert.ok(T.searchPopularHotels('グレイスリー', tokyoHotels).some(h => h.zh.includes('格拉斯麗')));
+  assert.ok(T.searchPopularHotels('명동', seoulHotels).some(h => h.area === '明洞・乙支路'));
+  assert.equal(T.searchPopularHotels('', tokyoHotels).length, 0);
 
   const tokyoAreas = cities.find(c => c.id === 'tokyo').hotel_areas;
   const seoulAreas = cities.find(c => c.id === 'seoul').hotel_areas;
-  assert.equal(T.guessHotelArea('格拉斯麗新宿飯店（哥吉拉飯店）', tokyoAreas, popDoc.hotels_by_city['東京']), '新宿');
-  assert.equal(T.guessHotelArea('APA Hotel 浅草站前', tokyoAreas, popDoc.hotels_by_city['東京']), '上野・淺草');
-  assert.equal(T.guessHotelArea('L7 Myeongdong by Lotte', seoulAreas, popDoc.hotels_by_city['首爾']), '明洞・乙支路');
+  assert.equal(T.guessHotelArea('新宿格拉斯麗飯店', tokyoAreas, tokyoHotels), '新宿');
+  assert.equal(T.guessHotelArea('APA Hotel 浅草站前', tokyoAreas, tokyoHotels), '上野・淺草');
+  assert.equal(T.guessHotelArea('L7 Myeongdong by Lotte', seoulAreas, seoulHotels), '明洞・乙支路');
 
   const gmapsUrl = 'https://www.google.com/maps/place/Hotel+Gracery+Shinjuku/@35.6953,139.7019,17z';
   assert.equal(T.extractMapPlaceQuery(gmapsUrl), 'Hotel Gracery Shinjuku');
@@ -181,8 +192,8 @@ test('Popular hotels dictionary, auto-area detection, map URL extraction, and AI
   assert.equal(T.hotelDirectMapUrl({hotelAddress: 'https://maps.app.goo.gl/abc123'}, 'google'), 'https://maps.app.goo.gl/abc123');
   assert.equal(T.hotelDirectMapUrl({hotelAddress: 'https://evil.example/x'}, 'google'), '');
 
-  const meta = T.parseAiTripMeta('?ai=tokyo:tokyo-01&h=格拉斯麗新宿飯店&ap=NRT', '東京', tokyoAreas, popDoc.hotels_by_city['東京']);
-  assert.equal(meta.hotelName, '格拉斯麗新宿飯店');
+  const meta = T.parseAiTripMeta('?ai=tokyo:tokyo-01&h=新宿格拉斯麗飯店&ap=NRT', '東京', tokyoAreas, tokyoHotels);
+  assert.equal(meta.hotelName, '新宿格拉斯麗飯店');
   assert.equal(meta.hotelArea, '新宿');
   assert.equal(meta.arrivalAirport, 'NRT');
 });

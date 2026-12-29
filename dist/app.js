@@ -216,13 +216,9 @@
     $('#hotelRows').innerHTML = plan.map(row => {
       const h = hotels[row.city] || T.cityHotel(state.trip,row.city);
       const info = cityInfo(row.city);
-      const listId = `hotel-list-${info.id || row.city}`;
-      const popList = popularHotelsByCity[row.city] || [];
-      const datalist = popList.length
-        ? `<datalist id="${esc(listId)}">${popList.map(item => `<option value="${esc(item.name)}">${esc(item.area)}</option>`).join('')}</datalist>`
-        : '';
       const mapHint = mapProvider(row.city) === 'naver' ? '可輸入地址，或直接貼 Naver Map／Google Maps 飯店連結' : '可輸入地址，或直接貼 Google Maps 飯店連結';
-      return `<div class="city-hotel-row" data-hotel-row="${esc(row.city)}"><p class="filter-label">${esc(row.city)}住宿（選填）</p><label>住宿名稱（可選熱門飯店或自填）<input data-hotel-name list="${esc(listId)}" maxlength="120" placeholder="輸入關鍵字聯想熱門飯店（例：東橫INN、格拉斯麗）" value="${esc(h.hotelName || '')}"></label>${datalist}<label>住宿地址或地圖連結<input data-hotel-address maxlength="240" placeholder="${esc(mapHint)}" value="${esc(h.hotelAddress || '')}"></label><label>住宿區域<select data-hotel-area><option value="">未選擇（填飯店名自動推測）</option>${(info.hotel_areas || []).map(area=>`<option ${h.hotelArea===area?'selected':''}>${esc(area)}</option>`).join('')}</select></label></div>`;
+      const localLang = mapProvider(row.city) === 'naver' ? '韓文' : '日文';
+      return `<div class="city-hotel-row" data-hotel-row="${esc(row.city)}"><p class="filter-label">${esc(row.city)}住宿（選填）</p><div class="hotel-ac-wrap"><label>住宿名稱（打繁中／英文／${localLang}自動聯想）<input data-hotel-name autocomplete="off" maxlength="120" placeholder="輸入關鍵字聯想熱門飯店（支援繁中、英文、${localLang}）" value="${esc(h.hotelName || '')}"></label><div class="hotel-ac-list" data-hotel-ac role="listbox" hidden></div></div><label>住宿地址或地圖連結<input data-hotel-address maxlength="240" placeholder="${esc(mapHint)}" value="${esc(h.hotelAddress || '')}"></label><label>住宿區域<select data-hotel-area><option value="">未選擇（填飯店名自動推測）</option>${(info.hotel_areas || []).map(area=>`<option ${h.hotelArea===area?'selected':''}>${esc(area)}</option>`).join('')}</select></label></div>`;
     }).join('');
   }
   function updateTripPreview() {
@@ -1023,18 +1019,52 @@
         renderPlan(); renderSeasonalRadar(); filterChanged();
       });
     }
+    const renderHotelAc = row => {
+      const city = row?.dataset.hotelRow;
+      const input = row?.querySelector('[data-hotel-name]');
+      const box = row?.querySelector('[data-hotel-ac]');
+      if (!city || !input || !box) return;
+      const q = input.value.trim();
+      const pop = popularHotelsByCity[city] || [];
+      if (!q || !pop.length) { box.hidden = true; box.innerHTML = ''; return; }
+      const hits = T.searchPopularHotels(q, pop, 6);
+      if (!hits.length || (hits.length === 1 && hits[0].zh === q)) { box.hidden = true; box.innerHTML = ''; return; }
+      box.innerHTML = hits.map(h => {
+        const sub = [h.en, h.local].filter(Boolean).join(' · ');
+        return `<button type="button" class="hotel-ac-item" role="option" data-pick-hotel="${esc(h.zh)}" data-pick-area="${esc(h.area)}"><span><strong>${esc(h.zh)}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</span><em>${esc(h.area)}</em></button>`;
+      }).join('');
+      box.hidden = false;
+    };
+    $('#hotelRows')?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-pick-hotel]');
+      if (!btn) return;
+      const row = btn.closest('[data-hotel-row]');
+      const nameInput = row?.querySelector('[data-hotel-name]');
+      const areaSel = row?.querySelector('[data-hotel-area]');
+      const box = row?.querySelector('[data-hotel-ac]');
+      if (nameInput) nameInput.value = btn.dataset.pickHotel || '';
+      if (areaSel && btn.dataset.pickArea) areaSel.value = btn.dataset.pickArea;
+      if (box) { box.hidden = true; box.innerHTML = ''; }
+      dismiss(); updateTotal(); updateTripPreview();
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.hotel-ac-wrap')) {
+        for (const box of document.querySelectorAll('[data-hotel-ac]')) box.hidden = true;
+      }
+    });
     const onTripInput = event => {
       const target = event.target;
       if (target && (target.matches?.('[data-hotel-name]') || target.matches?.('[data-hotel-address]'))) {
         const row = target.closest('[data-hotel-row]');
         const city = row?.dataset.hotelRow;
         const areaSel = row?.querySelector('[data-hotel-area]');
+        if (target.matches?.('[data-hotel-name]')) renderHotelAc(row);
         if (city && areaSel) {
           const nameVal = row.querySelector('[data-hotel-name]')?.value.trim() || '';
           const addrVal = row.querySelector('[data-hotel-address]')?.value.trim() || '';
           const extracted = T.extractMapPlaceQuery(addrVal) || T.extractMapPlaceQuery(nameVal);
           const pop = popularHotelsByCity[city] || [];
-          const exactPop = pop.find(h => h.name === nameVal);
+          const exactPop = pop.find(h => (h.zh || h.name) === nameVal);
           const guessed = exactPop?.area || T.guessHotelArea(`${nameVal} ${extracted || addrVal}`, cityInfo(city).hotel_areas || [], pop);
           if (guessed && (exactPop || !areaSel.value)) areaSel.value = guessed;
         }

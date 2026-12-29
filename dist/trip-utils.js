@@ -333,9 +333,13 @@
     if (!raw || !Array.isArray(hotelAreas) || !hotelAreas.length) return '';
     const norm = normalizeAiLookup(raw);
     for (const h of Array.isArray(popularHotels) ? popularHotels : []) {
-      if (!h?.name || !h?.area || !hotelAreas.includes(h.area)) continue;
-      const hn = normalizeAiLookup(h.name);
-      if (hn && (norm === hn || norm.includes(hn) || (norm.length >= 4 && hn.includes(norm)))) return h.area;
+      const hName = h?.zh || h?.name || '';
+      if (!hName || !h?.area || !hotelAreas.includes(h.area)) continue;
+      for (const field of [hName, h.en, h.local]) {
+        if (!field) continue;
+        const hn = normalizeAiLookup(field);
+        if (hn && (norm === hn || norm.includes(hn) || (norm.length >= 4 && hn.includes(norm)))) return h.area;
+      }
     }
     for (const area of hotelAreas) {
       if (area === '其他') continue;
@@ -350,6 +354,30 @@
       if (new RegExp(pattern, 'i').test(lower)) return targetArea;
     }
     return '';
+  }
+  function searchPopularHotels(query, popularHotels = [], limit = 6) {
+    const raw = String(query || '').trim();
+    if (!raw || !Array.isArray(popularHotels) || !popularHotels.length) return [];
+    const norm = normalizeAiLookup(raw);
+    const lower = raw.toLowerCase();
+    if (!norm) return [];
+    const scored = [];
+    for (const h of popularHotels) {
+      const zh = String(h?.zh || h?.name || '').trim();
+      const en = String(h?.en || '').trim();
+      const local = String(h?.local || '').trim();
+      const area = String(h?.area || '').trim();
+      if (!zh) continue;
+      const nZh = normalizeAiLookup(zh), nEn = normalizeAiLookup(en), nLocal = normalizeAiLookup(local), nArea = normalizeAiLookup(area);
+      let rank = 0;
+      if (nZh === norm || nEn === norm || nLocal === norm) rank = 100;
+      else if (nZh.startsWith(norm) || nEn.startsWith(norm) || nLocal.startsWith(norm)) rank = 80;
+      else if (nZh.includes(norm) || nEn.includes(norm) || nLocal.includes(norm) || en.toLowerCase().includes(lower) || local.toLowerCase().includes(lower)) rank = 60;
+      else if (nArea.includes(norm)) rank = 35;
+      if (rank > 0) scored.push({zh, en, local, area, _rank: rank});
+    }
+    scored.sort((a, b) => b._rank - a._rank);
+    return scored.slice(0, limit).map(({zh, en, local, area}) => ({zh, en, local, area}));
   }
   function parseAiTripMeta(searchOrUrl, primaryCityName, hotelAreas = [], popularHotels = []) {
     let params;
@@ -1107,5 +1135,5 @@
       '   （我要點這個連結直接回到 Easy to Go 看實景地圖、路線檢查與離線行程卡）'
     ].join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, extractMapPlaceQuery, hotelDirectMapUrl, guessHotelArea, parseAiTripMeta, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, extractMapPlaceQuery, hotelDirectMapUrl, guessHotelArea, searchPopularHotels, parseAiTripMeta, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);
