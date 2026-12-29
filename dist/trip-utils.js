@@ -844,16 +844,17 @@
     '涩':'澀','渋谷':'澀谷'
   });
   const AI_PLACE_ALIASES = Object.freeze({
-    '雷門':'tokyo-01','淺草寺':'tokyo-01','淺草雷門':'tokyo-01','仲見世通':'tokyo-02','晴空塔':'tokyo-06',
-    '東京晴空塔':'tokyo-06','上野公園':'tokyo-08','阿美橫丁':'tokyo-12','明治神宮':'tokyo-15','竹下通':'tokyo-16',
-    '表參道':'tokyo-17','shibuyasky':'tokyo-18','澀谷sky':'tokyo-18','澀谷十字路口':'tokyo-19','新宿御苑':'tokyo-22',
-    '哈利波特影城':'tokyo-25','銀座six':'tokyo-29','築地市場':'tokyo-31','築地場外市場':'tokyo-31','秋葉原':'tokyo-32',
+    '雷門':'tokyo-01','淺草':'tokyo-01','淺草寺':'tokyo-01','淺草雷門':'tokyo-01','仲見世通':'tokyo-02','晴空塔':'tokyo-06',
+    '東京晴空塔':'tokyo-06','上野':'tokyo-08','上野公園':'tokyo-08','阿美橫丁':'tokyo-12','明治神宮':'tokyo-15','原宿':'tokyo-16','竹下通':'tokyo-16',
+    '表參道':'tokyo-17','shibuyasky':'tokyo-18','澀谷sky':'tokyo-18','澀谷':'tokyo-19','澀谷十字路口':'tokyo-19','新宿御苑':'tokyo-22',
+    '哈利波特影城':'tokyo-25','銀座':'tokyo-29','銀座six':'tokyo-29','築地':'tokyo-31','築地市場':'tokyo-31','築地場外市場':'tokyo-31','秋葉原':'tokyo-32',
     '東京鐵塔':'tokyo-34','下北澤':'tokyo-46','中目黑':'tokyo-47','吉卜力美術館':'tokyo-49','代官山蔦屋書店':'tokyo-56',
-    '梅田藍天大廈':'osaka-01','道頓堀':'osaka-11','心齋橋':'osaka-12','黑門市場':'osaka-13','難波八阪神社':'osaka-15',
+    '梅田':'osaka-01','梅田藍天大廈':'osaka-01','難波':'osaka-11','道頓堀':'osaka-11','心齋橋':'osaka-12','黑門市場':'osaka-13','難波八阪神社':'osaka-15',
     '通天閣':'osaka-21','阿倍野':'osaka-22','大阪城':'osaka-32','大阪城天守閣':'osaka-32','環球影城':'osaka-51',
     '日本環球影城':'osaka-51','usj':'osaka-51','海遊館':'osaka-53',
-    '清水寺':'kyoto-01','伏見稻荷大社':'kyoto-02','伏見稻荷':'kyoto-02','八坂神社':'kyoto-05','金閣寺':'kyoto-08','嵐山':'kyoto-12',
-    '景福宮':'seoul-01','北村韓屋村':'seoul-02','廣藏市場':'seoul-08','明洞':'seoul-09','弘大':'seoul-15','聖水洞':'seoul-19','南山首爾塔':'seoul-10'
+    '清水寺':'kyoto-01','伏見稻荷大社':'kyoto-02','伏見稻荷':'kyoto-02','八坂神社':'kyoto-05','祇園':'kyoto-05','金閣寺':'kyoto-08','嵐山':'kyoto-12',
+    '景福宮':'seoul-01','北村韓屋村':'seoul-02','廣藏市場':'seoul-08','明洞':'seoul-09','弘大':'seoul-15','聖水洞':'seoul-19','南山首爾塔':'seoul-10',
+    '海雲台':'busan-01','廣安里':'busan-08','甘川洞':'busan-22','札嘎其':'busan-26'
   });
 
   function normalizeAiLookup(value) {
@@ -1286,6 +1287,7 @@
         if (req.solo && p.practical?.solo_friendly) s += 10;
         if (req.noDriving && p.access_mode === 'driving') s -= 35;
         if (req.driving && p.access_mode === 'driving') s += 12;
+        if (!req.driving && !mustIds.has(p.id) && p.access_mode === 'driving') s -= 15;
         const r = rankings?.[p.id];
         const bloggers = Number(r?.total_bloggers || 0);
         if (bloggers >= 3) s += Math.min(14, bloggers * 1.4);
@@ -1313,13 +1315,21 @@
         const seed = ranked.find(p => !used.has(p.id) && mustIds.has(p.id)) || ranked.find(p => !used.has(p.id));
         if (!seed) break;
 
-        // If a curated half-day route includes this seed and matches user constraints, adopt its順路 order first
+        // If a curated half-day route includes this seed, prioritize seed + any mustIds in that route first, then preserve route order!
         const matchingRoute = cityRoutes.find(rt => rt.stop_ids.includes(seed.id) && rt.stop_ids.some(id => !used.has(id)));
         if (matchingRoute && !req.rainy) {
-          for (const sid of matchingRoute.stop_ids) {
-            const rp = byIdLocal.get(sid);
-            if (rp && (!req.noDriving || rp.access_mode !== 'driving')) addStop(rp);
-          }
+          const routePlaces = matchingRoute.stop_ids
+            .map(sid => byIdLocal.get(sid))
+            .filter(rp => rp && !used.has(rp.id) && (!req.noDriving || rp.access_mode !== 'driving'));
+          const chosen = [];
+          const pickFromRoute = rp => {
+            if (!rp || chosen.some(x => x.id === rp.id) || chosen.length >= stopsPerDay) return;
+            chosen.push(rp);
+          };
+          for (const rp of routePlaces) { if (mustIds.has(rp.id) || rp.id === seed.id) pickFromRoute(rp); }
+          for (const rp of routePlaces) pickFromRoute(rp);
+          chosen.sort((a, b) => matchingRoute.stop_ids.indexOf(a.id) - matchingRoute.stop_ids.indexOf(b.id));
+          for (const rp of chosen) addStop(rp);
         } else {
           addStop(seed);
         }
