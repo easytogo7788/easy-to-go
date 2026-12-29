@@ -179,7 +179,10 @@
         </div>
       </div>
       <div class="panel itinerary">
-        <p class="fine" id="tripSummary"></p>
+        <div class="trip-summary-row">
+          <p class="fine" id="tripSummary"></p>
+          <button type="button" class="button quiet flight-hotel-shortcut" id="openFlightHotelBtn">✈️ 補填航班與住宿</button>
+        </div>
         <div class="days" id="days" role="group" aria-label="選擇行程天數"></div>
         <p class="feedback day-region" id="areaWarning" role="status" hidden></p>
         <aside id="cityTransfer" class="flight-card" hidden></aside>
@@ -228,12 +231,17 @@
             <button type="button" class="button quiet" id="shareLink">🔗 複製行程連結</button>
             <button type="button" class="button quiet" id="downloadCardPng">🖼️ 存成行程圖片</button>
           </div>
-          <label class="share-privacy"><input type="checkbox" id="shareFlights"> 包含航班資訊（航班號／時間／機場）</label>
-          <label class="share-privacy"><input type="checkbox" id="shareHotels"> 包含住宿資訊（名稱／地址／區域）</label>
-          <label class="share-privacy"><input type="checkbox" id="shareNotes"> 包含自訂地點備註（例如訂位代號）</label>
-          <p class="fine">任何持有連結的人都能開啟查看，無法撤回或設定到期；自訂地點名稱與地圖查詢會包含在連結內。旅伴打開連結後會存成自己的副本，非多人即時共同編輯。</p>
+          <details class="share-privacy-fold" id="sharePrivacyFold">
+            <summary>🔒 分享隱私選項（預設不含航班、住宿與備註）▾</summary>
+            <div class="share-privacy-body">
+              <label class="share-privacy"><input type="checkbox" id="shareFlights"> 包含航班資訊（航班號／時間／機場）</label>
+              <label class="share-privacy"><input type="checkbox" id="shareHotels"> 包含住宿資訊（名稱／地址／區域）</label>
+              <label class="share-privacy"><input type="checkbox" id="shareNotes"> 包含自訂地點備註（例如訂位代號）</label>
+              <p id="sharePreview" class="fine" aria-live="polite"></p>
+            </div>
+          </details>
+          <p class="fine">任何持有連結的人都能開啟查看，無法撤回或設定到期；旅伴開啟後會另存為自己的副本，非多人即時共同編輯。</p>
           <details class="micro-tip"><summary>分享前提醒</summary><p id="shareTooltip">任何持有連結的人都能開啟查看，連結無法撤回也無到期時間。自訂地點名稱、區域與地圖查詢會包含在連結內；航班、住宿與自訂備註預設不附帶。旅伴開啟後會另存為自己的副本，非多人即時共同編輯。</p></details>
-          <p id="sharePreview" class="fine" aria-live="polite"></p>
           <details class="share-advanced" id="shareAdvanced">
             <summary>進階：備份檔案與列印</summary>
             <div class="plan-actions">

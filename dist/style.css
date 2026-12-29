@@ -250,6 +250,13 @@ input[type="radio"] { -webkit-appearance:radio; }
 .trip-form-inner { display:block; }
 .share-privacy { display:block; margin:.35rem 0; font-weight:500; }
 .share-privacy input { width:auto; min-height:0; }
+.share-privacy-fold { margin:.65rem 0 .4rem; border:1px solid var(--line); border-radius:.65rem; background:#FAF8F3; padding:.45rem .7rem; }
+.share-privacy-fold summary { cursor:pointer; font-size:.86rem; font-weight:650; color:var(--ink); list-style:none; }
+.share-privacy-fold summary::-webkit-details-marker { display:none; }
+.share-privacy-body { padding-top:.45rem; border-top:1px dashed var(--line); margin-top:.45rem; }
+.trip-summary-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.45rem; }
+.trip-summary-row .fine { margin:0; }
+.flight-hotel-shortcut { padding:.32rem .72rem; min-height:36px; font-size:.84rem; }
 .planning-status { background:#F4EFE6; color:var(--green); border:1px solid var(--line); border-radius:999px; padding:.32rem .72rem; font-size:.88rem; white-space:nowrap; }
 .planning-tools { margin-block:.85rem; }
 .planning-controls,.filter-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; margin-bottom:.55rem; }

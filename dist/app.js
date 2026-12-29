@@ -855,6 +855,12 @@
     }
     $('#savedList').innerHTML=state.saved.length ? state.saved.map(id=>{ const place=byId.get(id); return `<li class="saved-item"><span>${esc(place?.name_zh_hant || id)}</span><span class="saved-city">[${esc(place?.city || '')}]</span><span class="saved-actions"><button type="button" class="button quiet" data-saved-add="${esc(id)}">＋ 加入行程</button><button type="button" class="button quiet" data-unsave="${esc(id)}">移除</button></span></li>`; }).join('') : '<li class="fine">還沒有收藏；先從上方探索城市，把想去的存起來。</li>';
     $('#tripSummary').textContent = `${hasDates() ? tr.start+' ～ '+tr.end : '未設定旅程日期'} · ${tr.people}`;
+    const fhBtn = $('#openFlightHotelBtn');
+    if (fhBtn) {
+      const hasFlight = Boolean(tr.flightOut || tr.landing || tr.flightBack || tr.departure);
+      const hasHotel = Boolean(tr.hotelName || tr.hotelAddress || tr.hotelArea || Object.keys(tr.hotels || {}).length);
+      fhBtn.textContent = (hasFlight || hasHotel) ? '✈️ 編輯航班與住宿' : '✈️ 補填航班與住宿';
+    }
     const pill = $('#tripSettingsPill');
     if (pill) {
       const planLabel = isCityUnpicked()
@@ -1529,6 +1535,14 @@
       filterChanged();
     });
     for (const id of ['shareFlights','shareHotels','shareNotes']) $('#'+id).addEventListener('change', updateSharePreview);
+    $('#openFlightHotelBtn')?.addEventListener('click', () => {
+      const settings = $('#tripSettings');
+      const flight = $('#flightFields');
+      if (settings) settings.open = true;
+      if (flight) flight.open = true;
+      (flight || settings)?.scrollIntoView({behavior:'smooth', block:'start'});
+      $('#arrivalAirport')?.focus({preventScroll:true});
+    });
     $('#restorePrevPlan').addEventListener('click', () => {
       const previous = readPreviousState();
       if (!previous) return toast('沒有可還原的上一次行程。');
