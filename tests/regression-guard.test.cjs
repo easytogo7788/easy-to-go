@@ -197,3 +197,40 @@ test('Popular hotels dictionary, trilingual search, auto-area detection, map URL
   assert.equal(meta.hotelArea, '新宿');
   assert.equal(meta.arrivalAirport, 'NRT');
 });
+
+test('Quick voice/one-sentence planner parses multi-city, must-go landmarks, pace, and hotel hints cleanly', () => {
+  const T = globalThis.TripUtils;
+  const cities = JSON.parse(fs.readFileSync(path.join(DIST, 'cities.json'), 'utf8')).cities;
+  const tokyo = JSON.parse(fs.readFileSync(path.join(DIST, 'tokyo-places.json'), 'utf8'));
+  const osaka = JSON.parse(fs.readFileSync(path.join(DIST, 'osaka-places.json'), 'utf8'));
+  const kyoto = JSON.parse(fs.readFileSync(path.join(DIST, 'kyoto-places.json'), 'utf8'));
+  const routes = JSON.parse(fs.readFileSync(path.join(DIST, 'halfday-routes.json'), 'utf8'));
+  const rankings = JSON.parse(fs.readFileSync(path.join(DIST, 'blogger-rankings.json'), 'utf8')).rankings;
+  const pop = JSON.parse(fs.readFileSync(path.join(DIST, 'popular-hotels.json'), 'utf8')).hotels_by_city;
+
+  const req1 = T.parseQuickPlanRequest('東京 3 天，帶媽媽想去淺草、晴空塔，住新宿，不想走太累', cities);
+  assert.deepEqual(req1.cityIds, ['tokyo']);
+  assert.equal(req1.totalDays, 3);
+  assert.equal(req1.pace, 'relaxed');
+  assert.equal(req1.accessible, true);
+  assert.equal(req1.hotelHint, '新宿');
+
+  const built1 = T.buildQuickPlanFromRequest(req1, tokyo, routes, rankings, cities, pop);
+  assert.ok(built1);
+  assert.equal(built1.days.length, 3);
+  assert.ok(built1.days.every(d => d.length === 3));
+  const flatIds1 = built1.days.flat().map(x => x.id);
+  assert.ok(flatIds1.includes('tokyo-01'), 'Must include 淺草寺');
+  assert.ok(flatIds1.includes('tokyo-06'), 'Must include 東京晴空塔');
+  assert.equal(built1.hotels['東京']?.hotelArea, '新宿');
+
+  const req2 = T.parseQuickPlanRequest('大阪跟京都玩 5 天，想去環球影城跟清水寺', cities);
+  assert.deepEqual(req2.cityIds, ['osaka', 'kyoto']);
+  assert.equal(req2.totalDays, 5);
+  const built2 = T.buildQuickPlanFromRequest(req2, [...osaka, ...kyoto], routes, rankings, cities, pop);
+  assert.ok(built2);
+  assert.deepEqual(built2.cityPlan, [{city: '大阪', days: 3}, {city: '京都', days: 2}]);
+  const flatIds2 = built2.days.flat().map(x => x.id);
+  assert.ok(flatIds2.includes('osaka-51'), 'Must include USJ');
+  assert.ok(flatIds2.includes('kyoto-01'), 'Must include 清水寺');
+});

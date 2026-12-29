@@ -45,6 +45,19 @@
         <p class="eyebrow">EASY TO GO · 個人旅行筆記</p>
         <h1 id="title">想去哪裡，<br><em>自己排・跟著走。</em></h1>
         <p class="hero-lead" id="heroSubtitle">不用登入，把日韓景點排成每日行程，一鍵貼到 LINE 給旅伴。</p>
+        <form id="quickPlanForm" class="quick-plan-bar" autocomplete="off">
+          <div class="quick-plan-row">
+            <button type="button" class="quick-mic-btn" id="quickPlanMic" aria-label="語音說出想去哪裡" title="按一下用說的排行程">🎤</button>
+            <input type="text" id="quickPlanInput" maxlength="200" placeholder="說一句就能排，例：東京 3 天帶媽媽逛淺草住新宿" aria-label="用一句話或語音快速排行程">
+            <button type="submit" class="button primary quick-go-btn" id="quickPlanGo">✨ 幫我排</button>
+          </div>
+          <p id="quickPlanStatus" class="quick-plan-status" role="status" hidden></p>
+          <div class="quick-plan-chips" role="group" aria-label="範例一句話排行程">
+            <button type="button" class="quick-chip" data-quick-sample="東京 3 天，帶媽媽想去淺草、晴空塔，住新宿，不想走太累">東京 3 天・帶長輩輕鬆逛</button>
+            <button type="button" class="quick-chip" data-quick-sample="首爾 4 天，想吃美食逛明洞跟聖水洞，住明洞">首爾 4 天・美食聖水洞</button>
+            <button type="button" class="quick-chip" data-quick-sample="大阪跟京都玩 5 天，想去環球影城跟清水寺，不走回頭路">大阪＋京都 5 天</button>
+          </div>
+        </form>
         <p class="hero-step"><i>1</i>這次想去哪裡？</p>
         <div id="heroStamps" class="hero-picker" role="group" aria-label="選擇目的地城市"></div>
         <div class="hero-cta-row">

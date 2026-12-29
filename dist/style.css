@@ -40,6 +40,19 @@ main { padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px)); }
 .hero h1 { font-size:clamp(2.1rem,6.5vw,3.55rem); letter-spacing:-.04em; line-height:1.1; }
 .hero em { color:var(--accent); font-style:normal; }
 .hero-lead { color:var(--muted); margin:0 0 .9rem; }
+.quick-plan-bar { margin:0 0 1.05rem; display:grid; gap:.45rem; }
+.quick-plan-row { display:flex; align-items:center; gap:.35rem; background:#fff; border:1.5px solid #D9CFC0; border-radius:14px; padding:.32rem .35rem .32rem .4rem; box-shadow:0 4px 16px rgba(28,24,20,.06); transition:border-color .15s, box-shadow .15s; }
+.quick-plan-row:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px rgba(181,68,58,.14); }
+.quick-plan-row input { flex:1 1 auto; min-width:0; border:0; background:transparent; padding:.35rem .25rem; font:inherit; font-size:.93rem; color:var(--ink); min-height:38px; outline:none; }
+.quick-mic-btn { flex:0 0 auto; width:38px; height:38px; border:0; border-radius:10px; background:#F6F1E7; color:var(--ink); font-size:1.05rem; display:inline-grid; place-items:center; cursor:pointer; transition:background .15s, transform .15s; }
+.quick-mic-btn:hover { background:#EDE5D6; }
+.quick-mic-btn.is-listening { background:var(--accent); color:#fff; animation:micPulse 1.1s infinite; }
+@keyframes micPulse { 0%,100% { box-shadow:0 0 0 0 rgba(181,68,58,.45); } 50% { box-shadow:0 0 0 8px rgba(181,68,58,0); } }
+.quick-go-btn { flex:0 0 auto; min-height:38px; padding:.4rem .82rem; font-size:.88rem; border-radius:10px; white-space:nowrap; }
+.quick-plan-status { margin:0; font-size:.82rem; color:var(--accent-ink); font-weight:600; }
+.quick-plan-chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+.quick-chip { border:1px solid var(--line); background:#FAF8F3; color:var(--muted); font:inherit; font-size:.78rem; padding:.22rem .58rem; border-radius:999px; cursor:pointer; transition:border-color .15s, color .15s, background .15s; }
+.quick-chip:hover { border-color:var(--accent); color:var(--accent-ink); background:#FFF7F5; }
 .hero-step { display:flex; align-items:center; gap:.45rem; margin:0 0 .45rem; font-size:.8rem; font-weight:800; letter-spacing:.06em; color:var(--muted); }
 .hero-step i { font-style:normal; display:grid; place-items:center; width:1.35rem; height:1.35rem; border-radius:50%; background:var(--ink); color:#fff; font-size:.72rem; flex:0 0 auto; }
 .hero-picker { padding:.75rem; border:1.5px dashed #D6CBB8; border-radius:1rem; background:rgba(255,255,255,.78); display:grid; gap:.55rem; }

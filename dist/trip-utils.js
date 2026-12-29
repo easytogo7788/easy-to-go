@@ -1135,5 +1135,252 @@
       '   （我要點這個連結直接回到 Easy to Go 看實景地圖、路線檢查與離線行程卡）'
     ].join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, extractMapPlaceQuery, hotelDirectMapUrl, guessHotelArea, searchPopularHotels, parseAiTripMeta, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  const QUICK_CITY_PATTERNS = Object.freeze([
+    ['tokyo', /(?:東京|东京|\btokyo\b)/i],
+    ['osaka', /(?:大阪|\bosaka\b)/i],
+    ['kyoto', /(?:京都|\bkyoto\b)/i],
+    ['fukuoka', /(?:福岡|福冈|博多|\bfukuoka\b)/i],
+    ['okinawa', /(?:沖繩|冲绳|那霸|那覇|\bokinawa\b)/i],
+    ['hokkaido', /(?:北海道|札幌|函館|函馆|小樽|\bhokkaido\b|\bsapporo\b)/i],
+    ['aomori', /(?:青森|弘前|\baomori\b)/i],
+    ['kumamoto', /(?:熊本|阿蘇|阿苏|\bkumamoto\b)/i],
+    ['nagoya', /(?:名古屋|\bnagoya\b)/i],
+    ['sendai', /(?:仙台|\bsendai\b)/i],
+    ['seoul', /(?:首爾|首尔|\bseoul\b)/i],
+    ['busan', /(?:釜山|\bbusan\b)/i],
+    ['jeju', /(?:濟州|济州|\bjeju\b)/i]
+  ]);
+  const QUICK_ZH_NUMS = Object.freeze({'一':1,'二':2,'兩':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'十一':11,'十二':12,'十三':13,'十四':14});
+  const QUICK_TAG_RULES = Object.freeze([
+    ['美食街區', /(?:美食|好吃|吃吃喝喝|拉麵|拉面|燒肉|烧肉|烤肉|咖啡|甜點|甜点|小吃|市場|市场|海鮮|海鲜|壽司|寿司)/i],
+    ['逛街購物', /(?:逛街|購物|购物|血拼|買東西|买东西|藥妝|药妆|百貨|百货|伴手禮|伴手礼|古著|古着|潮牌)/i],
+    ['夜景・展望台', /(?:夜景|展望台|看海|夕陽|夕阳|看景|高空)/i],
+    ['文青散步', /(?:文青|散步|漫步|小店|咖啡廳|咖啡厅|拍照|網美|网红|老街|聖水|圣水|下北澤|下北泽|中目黑|代官山)/i],
+    ['親子景點', /(?:親子|亲子|小孩|帶娃|带娃|小朋友|兒童|儿童|樂園|乐园|迪士尼|環球|环球|動物園|动物园|水族館|水族馆)/i],
+    ['動漫・遊戲', /(?:動漫|动漫|遊戲|游戏|二次元|秋葉原|秋叶原|寶可夢|宝可梦|吉卜力|哈利波特|任天堂)/i],
+    ['美術館・展覽', /(?:美術館|美术馆|展覽|展览|博物館|博物馆|藝術|艺术|建築|建筑|teamlab)/i],
+    ['經典景點', /(?:經典|经典|第一次|新手|必去|地標|地标|神社|寺廟|寺庙)/i]
+  ]);
+
+  function parseQuickDaysNumber(str) {
+    if (!str) return 0;
+    const digits = /^\d+$/.exec(str);
+    if (digits) return Math.max(1, Math.min(MAX_DAYS, Number(digits[0])));
+    return QUICK_ZH_NUMS[str] || 0;
+  }
+  function parseQuickPlanRequest(sentence, cities = [], fallbackCityId = 'tokyo') {
+    const raw = cleanAiText(String(sentence || ''), 280);
+    if (!raw) return null;
+    const cityById = new Map((Array.isArray(cities) ? cities : []).map(c => [c.id, c]));
+    const foundCities = [];
+    for (const [cid, re] of QUICK_CITY_PATTERNS) {
+      if (cityById.size && !cityById.has(cid)) continue;
+      const m = re.exec(raw);
+      if (m) foundCities.push({id: cid, index: m.index, matchLen: m[0].length});
+    }
+    foundCities.sort((a, b) => a.index - b.index);
+    const cityIds = foundCities.length ? foundCities.map(c => c.id) : [cityById.has(fallbackCityId) ? fallbackCityId : (cities[0]?.id || 'tokyo')];
+
+    // Check per-city explicit days like "大阪3天京都2天"
+    const explicitSplit = [];
+    if (foundCities.length >= 2) {
+      for (const item of foundCities) {
+        const after = raw.slice(item.index + item.matchLen, item.index + item.matchLen + 10);
+        const dm = /^[\s玩住待排約约]*(\d{1,2}|十[一二三四]?|[一二兩两三四五六七八九])\s*[天日]/.exec(after);
+        if (dm) explicitSplit.push({id: item.id, days: parseQuickDaysNumber(dm[1])});
+      }
+    }
+    let totalDays = 0;
+    const dayMatch = /(\d{1,2}|十[一二三四]?|[一二兩两三四五六七八九])\s*(?:天|日|days?)/i.exec(raw);
+    if (dayMatch) totalDays = parseQuickDaysNumber(dayMatch[1]);
+    else if (/(?:一週|一周|1週|1周|禮拜|礼拜)/i.test(raw)) totalDays = 7;
+    else if (/(?:週末|周末)/i.test(raw)) totalDays = 2;
+
+    let cityDays = [];
+    if (explicitSplit.length === cityIds.length) {
+      const sum = explicitSplit.reduce((n, r) => n + r.days, 0);
+      if (sum >= 1 && sum <= MAX_DAYS) cityDays = explicitSplit;
+    }
+    if (!cityDays.length) {
+      const days = Math.max(cityIds.length, Math.min(MAX_DAYS, totalDays || (cityIds.length >= 2 ? cityIds.length * 2 + 1 : 3)));
+      const base = Math.floor(days / cityIds.length);
+      let rem = days % cityIds.length;
+      cityDays = cityIds.map(id => {
+        const extra = rem > 0 ? 1 : 0;
+        if (rem > 0) rem -= 1;
+        return {id, days: base + extra};
+      });
+    }
+
+    const tags = [];
+    for (const [tag, re] of QUICK_TAG_RULES) {
+      if (re.test(raw)) tags.push(tag);
+    }
+    const accessible = /(?:長輩|长辈|爸媽|爸妈|媽媽|妈妈|爸爸|老人|推車|推车|嬰兒車|婴儿车|輪椅|轮椅|行動不便)/i.test(raw);
+    const rainy = /(?:雨天|下雨|室內|室内|避雨)/i.test(raw);
+    const solo = /(?:獨旅|独旅|一個人|一个人|自己去|單人|单人)/i.test(raw);
+    const kids = /(?:親子|亲子|小孩|帶娃|带娃|小朋友|兒童|儿童)/i.test(raw);
+    const noDriving = /(?:不自駕|不自驾|沒開車|没开车|搭地鐵|搭地铁|搭電車|搭电车|大眾運輸|大众运输)/i.test(raw);
+    const driving = !noDriving && /(?:自駕|自驾|開車|开车|租車|租车)/i.test(raw);
+    const relaxed = accessible || kids || /(?:輕鬆|轻松|慢遊|慢游|不要太趕|不要太赶|不想走太累|不累|悠閒|悠闲|懶人|懒人|少走)/i.test(raw);
+    const packed = !relaxed && /(?:排滿|排满|充實|充实|特種兵|特种兵|多跑|趕行程|赶行程)/i.test(raw);
+    const pace = relaxed ? 'relaxed' : (packed ? 'packed' : 'normal');
+    const people = solo ? '1 位旅人' : (kids ? '3 位旅人' : (/(?:4人|四人|全家|一家)/.test(raw) ? '4 位旅人' : '2 位旅人'));
+
+    let hotelHint = '';
+    const hotelMatch = /(?:住在|住於|住|飯店在|饭店在|酒店在)\s*([^\s，,。、！？；;]{2,18})/.exec(raw);
+    if (hotelMatch && hotelMatch[1]) {
+      hotelHint = hotelMatch[1].replace(/(?:附近|周邊|周边|一帶|一带|不想.*|想.*|去.*|玩.*)$/, '').trim();
+    }
+
+    return {raw, cityIds, cityDays, totalDays: cityDays.reduce((n, r) => n + r.days, 0), tags, pace, accessible, rainy, solo, kids, noDriving, driving, people, hotelHint};
+  }
+  function buildQuickPlanFromRequest(req, places = [], routes = [], rankings = {}, cities = [], popularHotelsByCity = {}) {
+    if (!req || !Array.isArray(req.cityDays) || !req.cityDays.length) return null;
+    const cityById = new Map((Array.isArray(cities) ? cities : []).map(c => [c.id, c]));
+    const normSentence = normalizeAiLookup(req.raw);
+    const stopsPerDay = req.pace === 'relaxed' ? 3 : (req.pace === 'packed' ? 5 : 4);
+    const cityPlan = [];
+    const days = [];
+    const mustGoNames = [];
+    const hotels = {};
+
+    for (const seg of req.cityDays) {
+      const cityMeta = cityById.get(seg.id);
+      if (!cityMeta) continue;
+      const cname = cityMeta.name_zh_hant;
+      const cityPlaces = places.filter(p => p && p.city === cname && p.public_pick !== false);
+      if (!cityPlaces.length) continue;
+      const featuredSet = new Set(cityMeta.featured_ids || []);
+
+      // Detect explicitly mentioned must-go places in this city
+      const mustIds = new Set();
+      for (const [alias, targetId] of Object.entries(AI_PLACE_ALIASES)) {
+        if (normSentence.includes(normalizeAiLookup(alias)) && cityPlaces.some(p => p.id === targetId)) {
+          mustIds.add(targetId);
+        }
+      }
+      for (const p of cityPlaces) {
+        const names = [p.name_zh_hant, String(p.name_zh_hant || '').replace(/\s*[（(][^）)]*[）)]/g, '').trim()];
+        const paren = /[（(]([^）)]+)[）)]/.exec(String(p.name_zh_hant || ''));
+        if (paren && paren[1].trim().length >= 3) names.push(paren[1].trim());
+        for (const nm of names) {
+          const nk = normalizeAiLookup(nm);
+          if (nk.length >= 2 && normSentence.includes(nk)) { mustIds.add(p.id); break; }
+        }
+      }
+      for (const id of mustIds) {
+        const found = cityPlaces.find(p => p.id === id);
+        if (found && !mustGoNames.includes(found.name_zh_hant)) mustGoNames.push(found.name_zh_hant);
+      }
+
+      // Score all places in this city
+      const scoreOf = p => {
+        let s = 0;
+        if (mustIds.has(p.id)) s += 120;
+        for (const t of req.tags) {
+          if (Array.isArray(p.tags) && p.tags.includes(t)) s += 20;
+        }
+        if (req.rainy && p.practical?.rainy_day) s += 16;
+        if (req.accessible && p.practical?.accessible) s += 16;
+        if (req.solo && p.practical?.solo_friendly) s += 10;
+        if (req.noDriving && p.access_mode === 'driving') s -= 35;
+        if (req.driving && p.access_mode === 'driving') s += 12;
+        const r = rankings?.[p.id];
+        const bloggers = Number(r?.total_bloggers || 0);
+        if (bloggers >= 3) s += Math.min(14, bloggers * 1.4);
+        if (featuredSet.has(p.id)) s += 6;
+        return s;
+      };
+
+      const ranked = cityPlaces.slice().sort((a, b) => scoreOf(b) - scoreOf(a) || a.id.localeCompare(b.id));
+      const used = new Set();
+      const cityRoutes = (Array.isArray(routes) ? routes : []).filter(rt => rt && rt.city === cname && Array.isArray(rt.stop_ids));
+      const byIdLocal = new Map(cityPlaces.map(p => [p.id, p]));
+
+      // Build each day tightly clustered by planning_area (or overlapping curated route)
+      const builtDays = [];
+      for (let d = 0; d < seg.days; d++) {
+        const dayPicks = [];
+        const addStop = p => {
+          if (!p || used.has(p.id) || dayPicks.length >= stopsPerDay) return false;
+          used.add(p.id);
+          dayPicks.push(p);
+          return true;
+        };
+
+        // Pick best unused seed (prioritize must-go, else highest score)
+        const seed = ranked.find(p => !used.has(p.id) && mustIds.has(p.id)) || ranked.find(p => !used.has(p.id));
+        if (!seed) break;
+
+        // If a curated half-day route includes this seed and matches user constraints, adopt its順路 order first
+        const matchingRoute = cityRoutes.find(rt => rt.stop_ids.includes(seed.id) && rt.stop_ids.some(id => !used.has(id)));
+        if (matchingRoute && !req.rainy) {
+          for (const sid of matchingRoute.stop_ids) {
+            const rp = byIdLocal.get(sid);
+            if (rp && (!req.noDriving || rp.access_mode !== 'driving')) addStop(rp);
+          }
+        } else {
+          addStop(seed);
+        }
+
+        // Fill remaining slots from SAME planning_area first (zero backtracking!)
+        const primaryArea = dayPicks[0]?.planning_area || seed.planning_area;
+        if (primaryArea) {
+          for (const p of ranked) {
+            if (dayPicks.length >= stopsPerDay) break;
+            if (!used.has(p.id) && p.planning_area === primaryArea) addStop(p);
+          }
+        }
+        // If still under target, pick a second compact area cluster
+        if (dayPicks.length < stopsPerDay) {
+          const nextSeed = ranked.find(p => !used.has(p.id) && mustIds.has(p.id)) || ranked.find(p => !used.has(p.id));
+          if (nextSeed) {
+            addStop(nextSeed);
+            const secondArea = nextSeed.planning_area;
+            for (const p of ranked) {
+              if (dayPicks.length >= stopsPerDay) break;
+              if (!used.has(p.id) && p.planning_area === secondArea) addStop(p);
+            }
+          }
+        }
+        // Order evening / night-view stops last so sunset/night view closes the day naturally
+        const isNight = p => Boolean(p.evening_activity || (Array.isArray(p.tags) && p.tags.includes('夜景・展望台')));
+        dayPicks.sort((a, b) => Number(isNight(a)) - Number(isNight(b)));
+        if (dayPicks.length) builtDays.push(dayPicks.map(p => ({id: p.id, mins: validMinutes(p.stay_minutes, 60)})));
+      }
+
+      if (builtDays.length) {
+        cityPlan.push({city: cname, days: builtDays.length});
+        days.push(...builtDays);
+        if (req.hotelHint) {
+          const pop = popularHotelsByCity?.[cname] || [];
+          const hitHotel = searchPopularHotels(req.hotelHint, pop, 1)[0];
+          const guessedArea = hitHotel?.area || guessHotelArea(req.hotelHint, cityMeta.hotel_areas || [], pop);
+          if (hitHotel || guessedArea) {
+            hotels[cname] = {
+              hotelName: hitHotel ? hitHotel.zh : (guessedArea && normalizeAiLookup(req.hotelHint) === normalizeAiLookup(guessedArea.split('・')[0]) ? '' : req.hotelHint),
+              hotelAddress: '',
+              hotelArea: guessedArea || ''
+            };
+          }
+        }
+      }
+    }
+
+    if (!days.length) return null;
+    return {
+      rawState: {trip: {people: req.people, cityPlan, hotels}, days, day: 0},
+      cityPlan,
+      days,
+      mustGoNames,
+      hotels,
+      pace: req.pace,
+      tags: req.tags,
+      accessible: req.accessible,
+      rainy: req.rainy,
+      solo: req.solo
+    };
+  }
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, extractMapPlaceQuery, hotelDirectMapUrl, guessHotelArea, searchPopularHotels, parseAiTripMeta, parseQuickPlanRequest, buildQuickPlanFromRequest, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

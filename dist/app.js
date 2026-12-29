@@ -2604,6 +2604,123 @@
       importAiPlanText($('#aiImportInput')?.value || '');
     });
   }
+  async function runQuickPlan(sentence, viaVoice = false) {
+    const text = String(sentence || '').trim();
+    if (!text) return toast('請先說或輸入想去哪裡與天數，例如：東京 3 天逛淺草。');
+    const fallbackId = cityByName.get(browseCity || heroChosenCity || '')?.id || 'tokyo';
+    const req = T.parseQuickPlanRequest(text, cities, fallbackId);
+    if (!req) return toast('請輸入想去的日韓城市與天數，例如：東京 3 天。');
+    const statusEl = $('#quickPlanStatus');
+    if (statusEl) { statusEl.textContent = '✨ 正在依你的需求整理同區順路實景行程…'; statusEl.hidden = false; }
+    await Promise.all(req.cityIds.map(loadCity));
+    const built = T.buildQuickPlanFromRequest(req, catalog, routes, bloggerRanking, cities, popularHotelsByCity);
+    if (statusEl) statusEl.hidden = true;
+    if (!built) return toast('找不到符合條件的地點，換個說法試試看！');
+    const imported = T.restoreState(built.rawState, catalog);
+    if (!T.hasUserData(imported)) return toast('暫時無法建立行程，請再試一次。');
+    const prev = snapshotState();
+    state = imported;
+    const firstCity = T.cityPlan(state.trip)[0]?.city;
+    if (firstCity && cityByName.has(firstCity)) { browseCity = firstCity; heroChosenCity = firstCity; }
+    syncFormFromState();
+    markTripEdited();
+    trackEvent(viaVoice ? 'quick_voice_plan' : 'quick_text_plan');
+    commit();
+    const planText = built.cityPlan.map(r => `${r.city} ${r.days} 天`).join('＋');
+    const notes = [];
+    if (built.pace === 'relaxed') notes.push('輕鬆步調');
+    else if (built.pace === 'packed') notes.push('充實排滿');
+    if (built.accessible) notes.push('長輩友善');
+    if (built.rainy) notes.push('雨天優先');
+    if (built.mustGoNames.length) notes.push(`含 ${built.mustGoNames.slice(0, 3).join('、')}`);
+    const hotelAreas = Object.values(built.hotels || {}).map(h => h.hotelArea || h.hotelName).filter(Boolean);
+    if (hotelAreas.length) notes.push(`住 ${hotelAreas[0]}`);
+    toast(`已為你排好 ${planText}${notes.length ? `（${notes.join(' · ')}）` : ''}！`, () => restoreUndoSnapshot(prev, '已復原排程前的行程。'));
+    renderBoardingPass(browseCity, true);
+    renderHeroPostcards(browseCity);
+    renderStarterTemplates();
+    renderPlan();
+    renderSeasonalRadar();
+    updateTripPreview();
+    filterChanged();
+    $('#planner')?.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function bindQuickPlan() {
+    const formEl = $('#quickPlanForm');
+    const inputEl = $('#quickPlanInput');
+    const micBtn = $('#quickPlanMic');
+    const statusEl = $('#quickPlanStatus');
+    if (!formEl || !inputEl) return;
+    let recognition = null;
+    let listening = false;
+    const setListening = active => {
+      listening = active;
+      micBtn?.classList.toggle('is-listening', active);
+      if (micBtn) micBtn.setAttribute('aria-label', active ? '停止語音輸入' : '語音說出想去哪裡');
+      if (statusEl) {
+        statusEl.textContent = active ? '🎤 正在聽你說…（說完自動幫你排行程）' : '';
+        statusEl.hidden = !active;
+      }
+    };
+    formEl.addEventListener('submit', event => {
+      event.preventDefault();
+      if (listening && recognition) try { recognition.stop(); } catch {}
+      runQuickPlan(inputEl.value, false);
+    });
+    formEl.addEventListener('click', event => {
+      const sample = event.target.closest('[data-quick-sample]')?.dataset.quickSample;
+      if (!sample) return;
+      inputEl.value = sample;
+      runQuickPlan(sample, false);
+    });
+    micBtn?.addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        toast('目前瀏覽器不支援語音辨識（建議改用 Safari／Chrome，或直接打字輸入）。');
+        inputEl.focus();
+        return;
+      }
+      if (listening && recognition) {
+        try { recognition.stop(); } catch {}
+        setListening(false);
+        return;
+      }
+      try {
+        recognition = new SR();
+        recognition.lang = 'zh-TW';
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        let finalText = '';
+        recognition.onstart = () => setListening(true);
+        recognition.onresult = ev => {
+          let interim = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const seg = ev.results[i][0]?.transcript || '';
+            if (ev.results[i].isFinal) finalText += seg;
+            else interim += seg;
+          }
+          inputEl.value = (finalText + interim).trim();
+        };
+        recognition.onerror = ev => {
+          setListening(false);
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            toast('麥克風權限未開啟，請允許存取或直接打字輸入。');
+          } else if (ev.error !== 'aborted' && ev.error !== 'no-speech') {
+            toast('語音辨識暫時無法使用，請直接打字輸入。');
+          }
+        };
+        recognition.onend = () => {
+          const spoken = (finalText || inputEl.value || '').trim();
+          setListening(false);
+          if (spoken) runQuickPlan(spoken, true);
+        };
+        recognition.start();
+      } catch {
+        setListening(false);
+        toast('無法啟動麥克風，請改用鍵盤輸入。');
+      }
+    });
+  }
   async function init() {
     initUmami();
     initOfflinePwa();
@@ -2747,7 +2864,7 @@
     renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); bindToolbox(); bindPretrip(); bindBigCard(); bindAiAssist(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
+    bind(); bindToolbox(); bindPretrip(); bindBigCard(); bindAiAssist(); bindQuickPlan(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
     if (openParam === 'pretrip') openPretripModal();
     else if (['tax', 'split', 'busanpass', 'mustbuy'].includes(toolParam) || location.hash === '#toolbox') {
       if ($('#toolboxFold')) $('#toolboxFold').open = true;
