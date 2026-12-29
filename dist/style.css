@@ -492,6 +492,14 @@ footer { padding-block:1rem 2rem; color:var(--muted); font-weight:650; }
 .bigcard-phrase { font-size:1.05rem; font-weight:750; color:var(--accent-ink); background:#FFF6F4; border:1px solid #F0CBC6; padding:.65rem .85rem; border-radius:12px; }
 .bigcard-main { font-size:clamp(1.7rem, 6vw, 2.5rem); font-weight:900; line-height:1.25; color:#111; word-break:break-word; padding:.5rem 0; }
 .bigcard-sub { font-size:.95rem; color:var(--muted); }
+.ai-assist-modal { width:min(640px, calc(100vw - 1.5rem)); }
+.ai-prompt-label { display:grid; gap:.35rem; font-size:.84rem; font-weight:700; color:var(--ink); }
+.ai-prompt-preview { width:100%; font:inherit; font-size:.82rem; line-height:1.5; padding:.65rem .75rem; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); resize:vertical; }
+.ai-launch-links { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding-top:.35rem; border-top:1px dashed var(--line); }
+.ai-launch-links .button { padding:.35rem .65rem; min-height:34px; font-size:.82rem; }
+.ai-import-form { display:grid; gap:.6rem; padding-top:.6rem; }
+.ai-import-form label { display:grid; gap:.3rem; font-size:.84rem; font-weight:700; }
+.ai-import-form textarea { width:100%; font:inherit; font-size:.85rem; padding:.55rem .7rem; border-radius:10px; border:1px solid var(--line); background:#fff; resize:vertical; }
 @media (max-width: 34rem) {
   .pretrip-chip span { font-size:.78rem; }
   .header-right { gap:.35rem; }

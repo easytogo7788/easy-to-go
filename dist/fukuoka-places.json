@@ -589,7 +589,7 @@
     "access_note": "地鐵櫛田神社前站步行 3 分，或中洲川端站步行 10 分",
     "evening_activity": true,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Canal_City_HAKATA_%2C_%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A_-_panoramio.jpg",
@@ -620,6 +620,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "福岡地下鐵七隈線櫛田神社前站 步 3 分｜空港線中洲川端站步 10 分",
+      "closed_best_time": "全年無休｜避開 12:00–13:30 午餐尖峰免久候",
+      "budget": "免費入場｜拉麵約 ¥900–1,500",
+      "booking_level": "free",
+      "booking_note": "免預約，各店門口用食券機點餐",
+      "must_do_tip": "五樓拉麵競技場提供迷你碗方便多吃幾家，順便在一樓看整點水舞秀。"
     }
   },
   {
@@ -817,7 +825,7 @@
     "access_note": "地鐵天神站、天神南站與西鐵福岡（天神）站直結",
     "evening_activity": true,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:20260501_130417_Tenjin_Chikagai_in_Tenjin_2-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka.png",
@@ -848,6 +856,14 @@
       "rainy_day": true,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "福岡地下鐵機場線天神站・七隈線天神南站・西鐵福岡站直結",
+      "closed_best_time": "元旦休｜10:00–12:00 最不擁擠，雨天逛街首選",
+      "budget": "免費入場｜甜點藥妝依個人預算",
+      "booking_level": "free",
+      "booking_note": "免預約，自由逛街",
+      "must_do_tip": "南北長近六百公尺且連通周邊百貨，看番地編號找店最不容易迷路。"
     }
   },
   {
@@ -1213,7 +1229,7 @@
     "access_note": "地鐵大濠公園站 3 或 6 號出口步行 5 分",
     "evening_activity": false,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:%C5%8Chori-k%C5%8Den_K%C5%8Dsaten_The_SE_view_from_the_NW_corner_Arato_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20250912.jpg",
@@ -1244,6 +1260,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "福岡地下鐵機場線大濠公園站3號或6號出口步行約5分",
+      "closed_best_time": "公園全年無休（日本庭園週一休）；建議清晨或16:30夕陽時",
+      "budget": "公園免費（日本庭園 ¥250、咖啡約 ¥600）",
+      "booking_level": "free",
+      "booking_note": "免預約，隨時可自由散步",
+      "must_do_tip": "推嬰兒車請走6號出口電梯，環湖步道單車與跑者多，過道留意安全。"
     }
   },
   {
@@ -1378,7 +1402,7 @@
     "access_note": "從博多或天神搭西鐵公車至福岡塔站約 20–25 分，或地鐵西新站步行 20 分",
     "evening_activity": true,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B2%A1%E3%82%BF%E3%83%AF%E3%83%BC_-_panoramio_%281%29.jpg",
@@ -1409,6 +1433,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "博多或天神搭西鐵巴士至福岡塔南口站步 2 分｜地下鐵西新站步 20 分",
+      "closed_best_time": "每年 6 月最後一週一、二休｜平日日落前 30 分鐘到最佳",
+      "budget": "展望台 ¥1,000",
+      "booking_level": "free",
+      "booking_note": "可現場購票，無須強制預約",
+      "must_do_tip": "展望層沒設洗手間須在一樓先上，壽星前後三天出示護照可免費入場。"
     }
   },
   {
@@ -1608,7 +1640,7 @@
     "access_note": "西鐵太宰府站步行 5 分，或由博多巴士總站搭直達巴士約 40 分",
     "evening_activity": false,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Dazaifu_tenmangu_shrin_%2C_%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE_-_panoramio_%281%29.jpg",
@@ -1639,6 +1671,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "西鐵太宰府線太宰府站 步 5 分｜博多巴士總站搭旅人巴士直達",
+      "closed_best_time": "全年無休｜09:00 前到表參道與本殿都好拍",
+      "budget": "參拜免費｜寶物殿 ¥500／梅枝餅約 ¥150",
+      "booking_level": "free",
+      "booking_note": "免預約，自由參拜",
+      "must_do_tip": "本殿已於 2026 秋整修完工恢復正面參拜，表參道梅枝餅趁熱吃最香。"
     }
   },
   {
@@ -1664,7 +1704,7 @@
     "access_note": "西鐵太宰府站出站即達",
     "evening_activity": false,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Dazaifu_tenmangu_shrin_%2C_%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE_-_panoramio.jpg",
@@ -1695,6 +1735,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "西鐵太宰府線太宰府站出站右轉即達（步行約1分）",
+      "closed_best_time": "全年無休（各店不定休）；建議09:00前趁團客未到",
+      "budget": "免費散步（梅枝餅約 ¥150、餐費約 ¥1,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，商店多於傍晚打烊",
+      "must_do_tip": "從博多車站可搭直達巴士旅人號省轉車，建議先參拜再回頭吃梅枝餅。"
     }
   },
   {

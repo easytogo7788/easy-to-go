@@ -207,6 +207,17 @@
             <button type="submit" class="button primary">加入目前這一天</button>
           </form>
         </details>
+        <details class="custom-stop-box ai-import-box" id="aiImportBox">
+          <summary>🤖 貼上 ChatGPT／Gemini 行程連結或代碼一鍵匯入</summary>
+          <div class="ai-import-form">
+            <p class="fine" style="margin:0">把 AI 回覆的 <code>https://easytogo-jp.com/?ai=...</code> 網址或整段文字貼進來，一秒轉成可導航、可離線的每日行程。</p>
+            <label>AI 行程網址或回覆文字<textarea id="aiImportInput" rows="3" placeholder="貼上 https://easytogo-jp.com/?ai=tokyo:tokyo-01,tokyo-02|tokyo-15,custom:阿夫利拉麵 或直接貼整段 AI 回答"></textarea></label>
+            <div class="plan-actions">
+              <button type="button" class="button primary" id="aiImportSubmit">一鍵匯入行程</button>
+              <button type="button" class="button quiet" id="aiOpenCardFromPlanner">🎫 還沒排？複製 AI 規劃卡</button>
+            </div>
+          </div>
+        </details>
         <div id="dayRouteAction" class="day-route-action" hidden></div>
         <div id="stops"></div>
         <div class="plan-actions"><button type="button" class="button quiet" id="addDay" hidden>＋ 新增一天</button><button type="button" class="button quiet" id="deleteCurrentDay" hidden>🗑️ 刪除這一天</button><button type="button" class="button quiet" id="clearPlan" disabled>清空地點與用餐</button></div>
@@ -345,6 +356,35 @@
       <button type="button" class="button quiet pretrip-close" id="closeBigCard" aria-label="關閉大字卡">✕</button>
     </div>
     <div id="bigCardBody" class="bigcard-body"></div>
+  </dialog>
+  <dialog id="aiAssistModal" class="pretrip-modal ai-assist-modal" aria-labelledby="aiAssistTitle">
+    <div class="pretrip-modal-head">
+      <div>
+        <p class="eyebrow" style="margin:0 0 .1rem">AI BOARDING PASS</p>
+        <h2 id="aiAssistTitle" style="margin:0;font-size:1.15rem">🤖 複製 AI 規劃卡（給 ChatGPT／Gemini 排）</h2>
+      </div>
+      <button type="button" class="button quiet pretrip-close" id="closeAiAssist" aria-label="關閉 AI 規劃卡">✕</button>
+    </div>
+    <div class="pretrip-modal-body">
+      <p class="fine" style="margin:0">讓 ChatGPT／Gemini 幫你聊天許願排行程，聊完點它文末附上的連結，<strong>1 秒回到 Easy to Go</strong> 變成實景地圖、路線檢查、LINE 文字與離線行程卡。</p>
+      <div class="form-grid ai-assist-controls">
+        <label>目的地城市<select id="aiCardCity"></select></label>
+        <label>預計天數<input type="number" id="aiCardDays" min="1" max="14" value="4"></label>
+        <label class="span-2">補充需求（選填）<input type="text" id="aiCardNote" maxlength="60" placeholder="例如：親子不走回頭路、想吃拉麵、避開人潮"></label>
+      </div>
+      <label class="ai-prompt-label">產生的 AI 提示詞（複製貼給 AI 即可）<textarea id="aiCardPreview" class="ai-prompt-preview" rows="9" readonly></textarea></label>
+      <div class="plan-actions">
+        <button type="button" class="button primary" id="copyAiCardBtn">📋 複製 AI 規劃卡</button>
+        <button type="button" class="button quiet" id="jumpAiImportBtn">已有連結？貼上匯入</button>
+      </div>
+      <div class="ai-launch-links">
+        <span class="fine">複製後直接開啟：</span>
+        <a class="button quiet" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+        <a class="button quiet" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini ↗</a>
+        <a class="button quiet" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude ↗</a>
+        <a class="button quiet" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity ↗</a>
+      </div>
+    </div>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>

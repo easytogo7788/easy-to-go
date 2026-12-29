@@ -101,6 +101,36 @@ def apply_batch_edit_guard(posts: list[dict]) -> list[dict]:
         result.append(post)
     return result
 
+NOISE_TITLE_RE = re.compile(
+    r"(?:折價券|優惠券|折扣碼|coupon|必買清單|伴手禮總整理|必買伴手禮|藥妝必買|點燈總整理|交通票券總整理|交通券總整理|周遊券總整理|網卡推薦|esim推薦|退稅攻略)",
+    re.IGNORECASE,
+)
+AFFILIATE_SIGNAL_RE = re.compile(r"(?:邀約|合作文|業配|聯盟行銷|聯盟連結|分潤)", re.IGNORECASE)
+AFFILIATE_LINK_RE = re.compile(
+    r"https?://(?:www\.)?(?:kkday\.com|klook\.com|agoda\.com|trip\.com)",
+    re.IGNORECASE,
+)
+AFFILIATE_PENALTY = 0.5
+AFFILIATE_LINK_THRESHOLD = 5
+CONSENSUS_MIN_BLOGGERS = 3
+
+
+def is_noise_article(title: str, place_in_title: bool) -> bool:
+    """Skip generic coupon/roundup articles when the place is not in the title."""
+    if place_in_title or not title:
+        return False
+    return bool(NOISE_TITLE_RE.search(title))
+
+
+def detect_affiliate_weight(title: str, body_html: str) -> float:
+    """Down-weight sponsored or heavy-affiliate posts by 0.5x."""
+    if AFFILIATE_SIGNAL_RE.search(title or "") or AFFILIATE_SIGNAL_RE.search(body_html or ""):
+        return AFFILIATE_PENALTY
+    if len(AFFILIATE_LINK_RE.findall(body_html or "")) >= AFFILIATE_LINK_THRESHOLD:
+        return AFFILIATE_PENALTY
+    return 1.0
+
+
 def match_place_ids(title: str, body: str, aliases: dict[str, list[str]], allowed_city: str | None = None, place_by_id: dict | None = None) -> tuple[set[str], set[str]]:
     title_key, body_key = normalize(title), normalize(body)
     all_ids, title_ids = set(), set()
@@ -108,18 +138,23 @@ def match_place_ids(title: str, body: str, aliases: dict[str, list[str]], allowe
         if alias not in body_key: continue
         for place_id in ids:
             if allowed_city and place_by_id and place_by_id[place_id]["city"] != allowed_city: continue
+            in_title = alias in title_key
+            if is_noise_article(title, in_title): continue
             all_ids.add(place_id)
-            if alias in title_key: title_ids.add(place_id)
+            if in_title: title_ids.add(place_id)
     return all_ids, title_ids
 
 def score_posts(matches: list[dict], today: dt.date | None = None) -> dict[str, dict]:
-    """Pure scoring: one vote/blogger/place, title=1.5, 365d half-life."""
+    """Pure scoring: noise-filtered, one vote/blogger/place, title=1.5, 365d half-life, affiliate down-weight."""
     today = today or dt.date.today()
     best: dict[tuple[str, str], dict] = {}
     for match in matches:
         updated = parse_day(match.get("updated_at"))
         if not updated: continue
-        score = (1.5 if match.get("title_match") else 1.0) * (0.5 ** (max(0, (today - updated).days) / 365.0))
+        title_match = bool(match.get("title_match"))
+        if is_noise_article(str(match.get("title") or ""), title_match): continue
+        aff_weight = float(match["affiliate_weight"]) if isinstance(match.get("affiliate_weight"), (int, float)) else 1.0
+        score = (1.5 if title_match else 1.0) * (0.5 ** (max(0, (today - updated).days) / 365.0)) * aff_weight
         item = {**match, "_score": score, "updated_at": updated.isoformat()}
         key = (item["place_id"], item["blog_id"])
         if key not in best or (item["_score"], item["updated_at"]) > (best[key]["_score"], best[key]["updated_at"]): best[key] = item
@@ -127,10 +162,13 @@ def score_posts(matches: list[dict], today: dt.date | None = None) -> dict[str, 
     for item in best.values(): grouped[item["place_id"]].append(item)
     output = {}
     for place_id, votes in grouped.items():
-        votes.sort(key=lambda x: x["updated_at"], reverse=True)
+        votes.sort(key=lambda x: (x["_score"], x["updated_at"]), reverse=True)
+        total_bloggers = len(votes)
         output[place_id] = {
             "recent_bloggers": sum((today - parse_day(v["updated_at"])).days <= 365 for v in votes),
-            "total_bloggers": len(votes), "score": round(sum(v["_score"] for v in votes), 2),
+            "total_bloggers": total_bloggers,
+            "consensus_tier": "consensus" if total_bloggers >= CONSENSUS_MIN_BLOGGERS else "editorial",
+            "score": round(sum(v["_score"] for v in votes), 2),
             "top_posts": [{k: v[k] for k in ("blog_name", "title", "url", "updated_at")} for v in votes[:4]],
         }
     return output
@@ -223,10 +261,12 @@ def main() -> int:
                 else:
                     norm_doc = normalize(title + " " + body)
                     contexts = list(dict.fromkeys(target_city for term, target_city in city_terms if normalize(term) in norm_doc))
+                clean_title = re.sub(r"<[^>]+>", "", html.unescape(title)).strip()
+                aff_weight = detect_affiliate_weight(clean_title, body)
                 for city in contexts:
                     ids, title_ids = match_place_ids(title, body, aliases, city, by_id)
                     for place_id in ids:
-                        raw.append({"place_id": place_id, "blog_id": source["id"], "blog_name": source["name"], "title": re.sub(r"<[^>]+>", "", html.unescape(title)).strip(), "url": post.get("link", ""), "updated_at": post["updated_at"], "title_match": place_id in title_ids})
+                        raw.append({"place_id": place_id, "blog_id": source["id"], "blog_name": source["name"], "title": clean_title, "url": post.get("link", ""), "updated_at": post["updated_at"], "title_match": place_id in title_ids, "affiliate_weight": aff_weight})
                 # The HTML is only an in-memory matching aid. Drop it as soon as
                 # the aliases are determined; `raw` above has metadata only.
                 post.pop("content", None)

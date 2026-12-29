@@ -113,7 +113,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "札幌地下鐵大通站 27 號出口直結｜JR 札幌站走地下步行空間步 15 分",
+      "closed_best_time": "不定休（設備檢修日與元旦休）｜平日黃昏前入場一次看日夜景",
+      "budget": "展望台 ¥1,200",
+      "booking_level": "free",
+      "booking_note": "可現場購票，雪祭期間建議先買",
+      "must_do_tip": "壽星前後三天持護照免費登塔，冬天走地下街直通不怕吹風淋雪。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-03",
@@ -168,7 +177,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "札幌市電狸小路站步 1 分｜地下鐵薄野站步 3 分・大通站步 5 分",
+      "closed_best_time": "全年無休（各店不同）｜11:00–17:00 較不擁擠，深夜仍有店開",
+      "budget": "免費逛街｜餐飲藥妝依個人預算",
+      "booking_level": "free",
+      "booking_note": "免預約，自由逛街",
+      "must_do_tip": "全段有遮雨棚不怕雨雪，採買逛 3–5 丁目，覓食往 6–7 丁目。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-04",
@@ -330,7 +348,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "札幌地下鐵東西線圓山公園站3號出口步行約12分",
+      "closed_best_time": "全年無休；建議08:00前趁開門清幽時參拜",
+      "budget": "參拜免費（茶屋判官餅等約 ¥200–¥1,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，依季節留意閉門時間",
+      "must_do_tip": "六花亭神宮茶屋現烤判官餅僅此處販售，建議參拜後順道品嚐。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-07",
@@ -494,7 +521,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "札幌地下鐵東西線宮之澤站步行約7分",
+      "closed_best_time": "1/1–1/2休館；建議平日10:00開園或15:00看點燈",
+      "budget": "中庭免費；付費區成人 ¥1,200、兒童 ¥600",
+      "booking_level": "recommended",
+      "booking_note": "甜點DIY課程須提前官網預約",
+      "must_do_tip": "付費區最後入場為16:30，僅逛中庭玫瑰園與伴手禮店免買門票。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-10",
@@ -1383,7 +1419,16 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "函館市電十字街站步行約5分（JR函館站步行約15分）",
+      "closed_best_time": "全年無休（偶有檢修休）；建議平日10:00或傍晚點燈",
+      "budget": "免費入場（甜點與伴手禮約 ¥1,000–¥3,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，商店多於晚上7點打烊",
+      "must_do_tip": "商店19:00打烊但餐廳開較晚，港邊海風強勁，冬季務必防風保暖。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-26",
@@ -1492,7 +1537,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR 函館站西口步 1 分｜函館市電函館駅前站步 2 分",
+      "closed_best_time": "全年無休（各店公休不同）｜07:00–09:00 最新鮮免久排",
+      "budget": "免費入場｜海鮮丼與釣烏賊約 ¥2,000–4,500",
+      "booking_level": "free",
+      "booking_note": "免預約，多數店家備現金較穩",
+      "must_do_tip": "下午兩點後多數攤位打烊，挑活蟹記得先確認秤重後的含稅總價。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-28",
@@ -1833,7 +1887,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR 富良野站搭巴士至新富良野王子飯店步 2 分｜自駕約 10 分",
+      "closed_best_time": "11 月多有全區檢修休（各店不定休）｜日落點燈後至 19:30 最夢幻",
+      "budget": "免費入場｜手作工藝品約 ¥1,000 起",
+      "booking_level": "free",
+      "booking_note": "免預約，出發前查冬季檢修休館",
+      "must_do_tip": "往市區末班公車很早收班，沒開車又想看點燈記得先安排計程車或住宿。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-34",
@@ -1941,7 +2004,16 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR 美瑛站搭道北巴士至白金溫泉站步 2 分｜自駕從美瑛站車程 20 分",
+      "closed_best_time": "全年開放｜冬季傍晚點燈前後及晴朗上午最藍",
+      "budget": "免費參觀（附免費停車場）",
+      "booking_level": "free",
+      "booking_note": "免預約，公車班次少須先查時刻",
+      "must_do_tip": "站在藍河橋上俯瞰最美，距青池僅五分鐘車程建議安排順遊並注意保暖。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-36",
@@ -2112,7 +2184,16 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR登別站轉道南巴士至登別溫泉站，步行約10分",
+      "closed_best_time": "全年無休；建議08:30前或日落點燈後造訪",
+      "budget": "免費參觀（停車 ¥500、巴士單程 ¥450）",
+      "booking_level": "free",
+      "booking_note": "免預約，自由步行入場",
+      "must_do_tip": "JR登別站須轉巴士上山，車上不收交通IC卡，務必先準備現金。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "hokkaido-39",

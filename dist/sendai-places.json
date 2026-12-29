@@ -274,7 +274,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR仙台站西口步行約5分",
+      "closed_best_time": "週日及國定假日公休；建議平日09:00–11:00",
+      "budget": "免費逛街（海鮮丼與可樂餅約 ¥500–¥2,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，上午食材最齊全",
+      "must_do_tip": "週日與國定假日幾乎全休，現場多數攤商僅收現金，請備妥日圓小鈔。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "sendai-06",

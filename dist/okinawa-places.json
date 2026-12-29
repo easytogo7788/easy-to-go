@@ -22,7 +22,7 @@
     "access_note": "單軌縣廳前站、美榮橋站或牧志站步行 1 至 5 分",
     "evening_activity": true,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9B%9C%E6%97%A5%E6%9C%9D%E3%81%AE%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A_Naha_city_%22International%22_Street_Sunday_morning_-_panoramio.jpg",
@@ -53,6 +53,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "沖繩單軌電車縣廳前站或牧志站 步 2 分直達兩端",
+      "closed_best_time": "全年無休｜10:00 前冷清，週日 12:00–18:00 徒步區",
+      "budget": "免費入場｜小吃餐費約 ¥1,500–3,000",
+      "booking_level": "free",
+      "booking_note": "免預約，人氣燒肉店需先訂位",
+      "must_do_tip": "週日下午封街最好逛，順彎進平和通與市場本通能買到較平價伴手禮。"
     }
   },
   {
@@ -973,7 +981,7 @@
     "access_note": "建議自駕，園區附設寬敞免費停車場",
     "evening_activity": false,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:%E3%81%8A%E3%81%8D%E3%81%AA%E3%82%8F%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89_-_panoramio.jpg",
@@ -1004,6 +1012,14 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "那霸巴士總站搭琉球巴士83號至玉泉洞前站步行約2分",
+      "closed_best_time": "全年無休；建議09:00開園入場避開團客",
+      "budget": "成人 ¥2,000、4–14歲 ¥1,000",
+      "booking_level": "recommended",
+      "booking_note": "事先買電子票常有折扣免排隊",
+      "must_do_tip": "鐘乳石洞內潮濕地面易滑須穿止滑鞋，公車班次偏少務必先記回程時間。"
     }
   },
   {
@@ -1415,7 +1431,7 @@
     "access_note": "建議自駕，附設四千格以上免費停車場（亦有路線公車自那霸直達）",
     "evening_activity": true,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:NakamuraHouse.jpg",
@@ -1446,6 +1462,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "那霸巴士總站搭152號高速巴士至來客夢站即達",
+      "closed_best_time": "全年無休；建議平日10:00開門入場避開停車壅塞",
+      "budget": "免費入場（餐飲約 ¥1,200起、購物依個人預算）",
+      "booking_level": "free",
+      "booking_note": "免預約，熱門餐廳可先抽號碼牌",
+      "must_do_tip": "先至服務台領外國旅客優惠券再消費，自駕週末午後入場常遇塞車。"
     }
   },
   {
@@ -1755,7 +1779,7 @@
     "access_note": "建議自駕，園區附免費停車場",
     "evening_activity": true,
     "public_pick": true,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-29",
     "source_urls": [],
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:%E6%AE%8B%E6%B3%A2%E3%83%93%E3%83%BC%E3%83%81_20130204.jpg",
@@ -1786,6 +1810,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "那霸機場自駕約 70 分｜那霸巴士總站搭 28・29 號至讀谷總站轉計程車 5 分",
+      "closed_best_time": "公園全年開放（燈塔 09:30–16:30，夏季假日延至 17:30）｜日落前一小時最美",
+      "budget": "公園免費｜登燈塔 ¥300（免費停車）",
+      "booking_level": "free",
+      "booking_note": "免預約，自由參觀",
+      "must_do_tip": "沖繩本島最後看見夕陽的絕壁名所，礁岩凹凸且海風強勁記得穿止滑鞋。"
     }
   },
   {

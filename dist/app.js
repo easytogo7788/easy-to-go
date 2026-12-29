@@ -39,7 +39,7 @@
   let toolboxState = null;
   let mustBuyData = null, mustBuyCountry = 'JP', mustBuyCat = '', mustBuyQuery = '';
   let pretripData = null, pretripTab = 'checklist', pretripCountry = 'ALL', pretripSeason = 'winter', pretripChecked = new Set(), pbMah = 20000, pbVolt = 3.7;
-  let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
+  let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, pendingShareSource = 'share', timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
   let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set(), homepageP0 = null;
   let exchangeRates = { updated_at: '2026-12-23', JPY_TWD: 0.212, KRW_TWD: 0.0232, source: '公開參考匯率' };
   const PRIMARY_HERO_CITY_IDS = new Set(['tokyo', 'osaka', 'kyoto', 'fukuoka', 'okinawa', 'seoul', 'busan']);
@@ -281,7 +281,7 @@
     const recent = Number(rank?.recent_bloggers || 0);
     const date = String(rankingMeta.synced_at || '').slice(0,10);
     const suffix = date ? `（同步 ${esc(date)}）` : '';
-    if (recent > 0 && recent !== total) return `<p class="popularity-badge hot">🔥 近一年 ${recent} 位台灣部落客推薦（累計 ${total} 位）${suffix}</p>`;
+    if (total >= 3 && recent > 0 && recent !== total) return `<p class="popularity-badge hot">🔥 近一年 ${recent} 位台灣部落客推薦（累計 ${total} 位）${suffix}</p>`;
     if (total >= 3) return `<p class="popularity-badge">📌 ${total} 位台灣部落客收錄推薦${suffix}</p>`;
     return '<p class="popularity-badge niche">✨ 小眾口袋推薦</p>';
   }
@@ -608,14 +608,15 @@
       box.innerHTML = '';
       return;
     }
+    const aiBtn = `<button type="button" class="button quiet ai-card-btn" data-open-ai-card="${esc(city)}">🤖 複製 AI 規劃卡</button>`;
     const matched = templates.filter(t => t.city === city);
     if (matched.length) {
-      box.innerHTML = `<span class="starter-label">⚡ ${esc(city)}新手範本</span>${matched.map(t => `<button type="button" class="button quiet" data-starter-template="${esc(t.id)}" title="${esc(t.tagline || '')}">一鍵載入：${esc(t.badge)}</button>`).join('')}`;
+      box.innerHTML = `<span class="starter-label">⚡ ${esc(city)}新手範本</span>${matched.map(t => `<button type="button" class="button quiet" data-starter-template="${esc(t.id)}" title="${esc(t.tagline || '')}">一鍵載入：${esc(t.badge)}</button>`).join('')}${aiBtn}`;
       return;
     }
     const cityRoutes = routes.filter(r => r.city === city);
     const dayCount = Math.min(3, Math.max(1, cityRoutes.length));
-    box.innerHTML = `<span class="starter-label">⚡ ${esc(city)}新手範本</span><button type="button" class="button quiet" data-starter-city="${esc(city)}">一鍵建立 ${esc(city)} ${dayCount} 日經典行程</button>`;
+    box.innerHTML = `<span class="starter-label">⚡ ${esc(city)}新手範本</span><button type="button" class="button quiet" data-starter-city="${esc(city)}">一鍵建立 ${esc(city)} ${dayCount} 日經典行程</button>${aiBtn}`;
   }
   async function applyCityStarterTemplate(cityName) {
     const city = cityByName.get(cityName);
@@ -793,11 +794,13 @@
     area.remove();
     toast(ok ? successMessage : '瀏覽器未允許自動複製，請手動匯出或選取複製。');
   }
-  function showShareBanner(sharedState) {
+  function showShareBanner(sharedState, source = 'share') {
     pendingShare = sharedState;
+    pendingShareSource = source;
     const summary = T.summarizeState(sharedState);
     const customNote = summary.customStops ? `，含 ${summary.customStops} 個自訂地點` : '';
-    $('#shareBannerText').textContent = `偵測到分享的行程（共 ${summary.dayCount} 天 · ${summary.stops} 個地點${customNote}）。要匯入並取代目前瀏覽器內的行程嗎？`;
+    const prefix = source === 'ai' ? '偵測到 AI 規劃的行程' : '偵測到分享的行程';
+    $('#shareBannerText').textContent = `${prefix}（共 ${summary.dayCount} 天 · ${summary.stops} 個地點${customNote}）。要匯入並取代目前瀏覽器內的行程嗎？`;
     $('#shareBanner').hidden = false;
   }
   function updateSharePreview() {
@@ -1277,6 +1280,8 @@
       }
     });
     $('#starterTemplates')?.addEventListener('click', e => {
+      const aiCity = e.target.closest('[data-open-ai-card]')?.dataset.openAiCard;
+      if (aiCity) return openAiAssistModal(aiCity);
       const id = e.target.closest('[data-starter-template]')?.dataset.starterTemplate;
       if (id) return applyStarterTemplate(id);
       const city = e.target.closest('[data-starter-city]')?.dataset.starterCity;
@@ -1495,13 +1500,22 @@
     $('#acceptShare').addEventListener('click', () => {
       if (!pendingShare) return;
       if (!savePreviousState()) return;
+      const source = pendingShareSource;
       state = pendingShare;
       pendingShare = null;
+      pendingShareSource = 'share';
       $('#shareBanner').hidden = true;
+      const firstCity = T.cityPlan(state.trip)[0]?.city;
+      if (firstCity && cityByName.has(firstCity)) { browseCity = firstCity; heroChosenCity = firstCity; }
       syncFormFromState();
-      commit('已匯入分享的行程！');
+      if (source === 'ai') trackEvent('ai_plan_import');
+      commit(source === 'ai' ? '已匯入 AI 規劃行程！' : '已匯入分享的行程！');
+      renderBoardingPass(browseCity, false);
+      renderHeroPostcards(browseCity);
+      renderStarterTemplates();
       renderPlan();
       updateTripPreview();
+      filterChanged();
     });
     for (const id of ['shareFlights','shareHotels','shareNotes']) $('#'+id).addEventListener('change', updateSharePreview);
     $('#restorePrevPlan').addEventListener('click', () => {
@@ -2409,6 +2423,86 @@
       }
     });
   }
+  function renderAiAssistPrompt() {
+    const citySel = $('#aiCardCity'), daysEl = $('#aiCardDays'), noteEl = $('#aiCardNote'), preview = $('#aiCardPreview');
+    if (!citySel || !preview) return;
+    const city = cityById.get(citySel.value) || cities[0] || {id:'tokyo', name_zh_hant:'東京'};
+    const daysCount = Math.max(1, Math.min(T.MAX_DAYS, Number(daysEl?.value) || 4));
+    const note = (noteEl?.value || '').trim();
+    preview.value = T.buildAiPromptCard(city, daysCount, {
+      companions: state?.trip?.people || '2 位旅人',
+      interests: note || '美食、散步、拍照、逛街'
+    });
+  }
+  function openAiAssistModal(preferredCityName = '') {
+    const modal = $('#aiAssistModal');
+    const citySel = $('#aiCardCity');
+    const daysEl = $('#aiCardDays');
+    if (!modal || !citySel) return;
+    citySel.innerHTML = cities.map(c => `<option value="${esc(c.id)}">${c.country_code === 'KR' ? '🇰🇷 ' : '🇯🇵 '}${esc(c.name_zh_hant)}</option>`).join('');
+    const targetCity = cityByName.get(preferredCityName || browseCity || heroChosenCity || '') || cities[0];
+    if (targetCity) citySel.value = targetCity.id;
+    if (daysEl) daysEl.value = String(Math.max(1, Math.min(T.MAX_DAYS, state?.days?.length >= 2 ? state.days.length : 4)));
+    renderAiAssistPrompt();
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+  }
+  async function importAiPlanText(rawText) {
+    const extracted = T.extractAiPlanFromText(rawText) || String(rawText || '').trim();
+    if (!extracted) return toast('請先貼上 AI 產生的行程網址或代碼。');
+    const needed = T.detectAiCityIds(extracted, cities);
+    if (needed.length) await Promise.all(needed.map(loadCity));
+    const parsed = T.parseAiPlanParam(extracted, catalog, cities);
+    if (!parsed) return toast('找不到可匯入的景點代碼，請確認是否貼上包含 ?ai= 的連結或地點 ID。');
+    const imported = T.restoreState({trip: {cityPlan: parsed.cityPlan}, days: parsed.days, day: 0}, catalog);
+    if (!T.hasUserData(imported)) return toast('解析後沒有可匯入的行程項目。');
+    const prev = snapshotState();
+    state = imported;
+    const firstCity = T.cityPlan(state.trip)[0]?.city;
+    if (firstCity && cityByName.has(firstCity)) { browseCity = firstCity; heroChosenCity = firstCity; }
+    syncFormFromState();
+    markTripEdited();
+    trackEvent('ai_plan_import');
+    commit();
+    const customNote = parsed.customCount ? ` ＋ ${parsed.customCount} 個自訂地點` : '';
+    toast(`已匯入 AI 行程（${parsed.days.length} 天 · ${parsed.matchedCount} 個實景地點${customNote}）！`, () => restoreUndoSnapshot(prev, '已復原匯入前的行程。'));
+    renderBoardingPass(browseCity, true);
+    renderHeroPostcards(browseCity);
+    renderStarterTemplates();
+    renderPlan();
+    renderSeasonalRadar();
+    updateTripPreview();
+    filterChanged();
+    if ($('#aiImportInput')) $('#aiImportInput').value = '';
+    if ($('#aiImportBox')) $('#aiImportBox').open = false;
+    $('#planner')?.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function bindAiAssist() {
+    const modal = $('#aiAssistModal');
+    const closeBtn = $('#closeAiAssist');
+    closeBtn?.addEventListener('click', () => modal?.close());
+    modal?.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+    for (const id of ['aiCardCity', 'aiCardDays', 'aiCardNote']) {
+      $('#' + id)?.addEventListener('input', renderAiAssistPrompt);
+      $('#' + id)?.addEventListener('change', renderAiAssistPrompt);
+    }
+    $('#copyAiCardBtn')?.addEventListener('click', () => {
+      const text = $('#aiCardPreview')?.value || '';
+      if (!text) return;
+      trackEvent('ai_card_copy');
+      copy(text, '已複製 AI 規劃卡！貼給 ChatGPT／Gemini，回覆後點文末連結 1 秒回本站。');
+    });
+    $('#jumpAiImportBtn')?.addEventListener('click', () => {
+      modal?.close();
+      if ($('#aiImportBox')) $('#aiImportBox').open = true;
+      $('#aiImportBox')?.scrollIntoView({behavior:'smooth', block:'center'});
+      $('#aiImportInput')?.focus();
+    });
+    $('#aiOpenCardFromPlanner')?.addEventListener('click', () => openAiAssistModal(currentCity() || browseCity));
+    $('#aiImportSubmit')?.addEventListener('click', () => {
+      importAiPlanText($('#aiImportInput')?.value || '');
+    });
+  }
   async function init() {
     initUmami();
     initOfflinePwa();
@@ -2457,8 +2551,12 @@
     const incomingToken = hashToken || queryToken;
     const decodedShare = incomingToken ? T.decodeShare(incomingToken) : null;
     const references = raw => [ ...(raw?.saved || []), ...((raw?.days || []).flat().map(item=>item?.id).filter(Boolean)) ];
+    const hashAi = location.hash.startsWith('#ai=') ? location.hash.slice(4) : '';
+    const queryAi = (new URLSearchParams(location.search).get('ai') || '').trim();
+    const incomingAi = queryAi || hashAi;
+    const aiCityIds = incomingAi ? T.detectAiCityIds(incomingAi, cities) : [];
     const cityForId = id => cities.find(city=>id.startsWith(`${city.id}-`))?.id;
-    const required = new Set([cities[0]?.id, ...[...references(saved),...references(decodedShare)].map(cityForId).filter(Boolean)].filter(Boolean));
+    const required = new Set([cities[0]?.id, ...aiCityIds, ...[...references(saved),...references(decodedShare)].map(cityForId).filter(Boolean)].filter(Boolean));
     await Promise.all([...required].map(loadCity));
     state = T.restoreState(saved,catalog);
     const cityParam = (new URLSearchParams(location.search).get('city') || '').trim().toLowerCase();
@@ -2471,6 +2569,7 @@
     browseCity = matchedCity?.name_zh_hant || (T.hasUserData(state) ? (T.cityPlan(state.trip)[0]?.city || defaultCity?.name_zh_hant || '') : (defaultCity?.name_zh_hant || ''));
     heroChosenCity = browseCity;
     const sharedState = decodedShare ? T.restoreState(decodedShare, catalog) : null;
+    let importedAiNow = false;
     if (incomingToken) {
       const clean = new URL(location.href);
       if (hashToken) clean.hash = '';
@@ -2481,10 +2580,32 @@
           state = sharedState;
           commit('已載入分享的行程！');
         } else {
-          showShareBanner(sharedState);
+          showShareBanner(sharedState, 'share');
         }
       } else {
         toast('分享連結無效或沒有包含行程資料。');
+      }
+    } else if (incomingAi) {
+      const clean = new URL(location.href);
+      if (hashAi) clean.hash = '';
+      clean.searchParams.delete('ai');
+      history.replaceState(null, '', `${clean.pathname}${clean.search}${clean.hash}`);
+      const aiParsed = T.parseAiPlanParam(incomingAi, catalog, cities);
+      const aiState = aiParsed ? T.restoreState({trip: {cityPlan: aiParsed.cityPlan}, days: aiParsed.days, day: 0}, catalog) : null;
+      if (aiState && T.hasUserData(aiState)) {
+        const firstAiCity = T.cityPlan(aiState.trip)[0]?.city;
+        if (!T.hasUserData(state)) {
+          state = aiState;
+          if (firstAiCity && cityByName.has(firstAiCity)) { browseCity = firstAiCity; heroChosenCity = firstAiCity; }
+          trackEvent('ai_plan_import');
+          const customNote = aiParsed.customCount ? ` ＋ ${aiParsed.customCount} 個自訂地點` : '';
+          commit(`已匯入 AI 規劃行程（${aiParsed.days.length} 天 · ${aiParsed.matchedCount} 個實景地點${customNote}）！`);
+          importedAiNow = true;
+        } else {
+          showShareBanner(aiState, 'ai');
+        }
+      } else {
+        toast('AI 行程連結格式無效或沒有包含有效地點。');
       }
     }
     $('#citySwitcher').innerHTML = cities.map(city=>{
@@ -2522,7 +2643,7 @@
     renderHeroPostcards(heroChosenCity);
     for (const id of ['arrivalAirport','departureAirport']) $('#'+id).innerHTML='<option value="">請選擇</option>'+Object.entries(airportMeta).map(([code,a])=>`<option value="${code}">${esc(a.label)}</option>`).join('');
     syncFormFromState();
-    bind(); bindToolbox(); bindPretrip(); bindBigCard(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
+    bind(); bindToolbox(); bindPretrip(); bindBigCard(); bindAiAssist(); updateTripPreview(); renderFilters(); renderPlan(); renderRankingAttribution(); renderFooterLinks(); renderSeasonalRadar(); renderToolbox(); updatePretripBadge(); renderCards();
     if (openParam === 'pretrip') openPretripModal();
     else if (['tax', 'split', 'busanpass', 'mustbuy'].includes(toolParam) || location.hash === '#toolbox') {
       if ($('#toolboxFold')) $('#toolboxFold').open = true;
@@ -2532,7 +2653,7 @@
       if ($('#seasonalFold')) $('#seasonalFold').open = true;
       $('#seasonal')?.scrollIntoView({behavior:'smooth'});
     }
-    else if (pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
+    else if (importedAiNow || pendingShare || (sharedState && T.hasUserData(sharedState))) $('#planner').scrollIntoView({behavior:'smooth'});
   }
   init().catch(error => {
     $('#resultCount').textContent = '載入失敗';

@@ -1,8 +1,8 @@
 {
   "total_cities": 13,
   "total_places": 710,
-  "micro_filled": 78,
-  "micro_missing": 632,
+  "micro_filled": 138,
+  "micro_missing": 572,
   "total_routes": 52,
   "route_issues_count": 0,
   "copy_flags_count": 0,

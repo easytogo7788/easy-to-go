@@ -81,7 +81,7 @@
     "source_urls": [
       "https://bobbytravel.tw/hep-five"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在梅田／大阪站一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -114,6 +114,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "阪急大阪梅田站步行約3分（JR大阪站御堂筋口約4分）",
+      "closed_best_time": "不定休及12/31–1/1休；建議平日11:00–14:00",
+      "budget": "6歲以上 ¥1,000（5歲以下免費）",
+      "booking_level": "recommended",
+      "booking_note": "可先購電子票或搭配周遊卡",
+      "must_do_tip": "搭車處位於商場7樓，傍晚至夜間排隊較久，建議避開日落尖峰。"
     }
   },
   {
@@ -624,7 +632,7 @@
     "source_urls": [
       "https://gototravel.tw/shinsaibashi-shopping-street/"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -657,6 +665,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "大阪地下鐵御堂筋線心齋橋站 5・6 號出口步 1 分｜電梯走心齋橋 PARCO",
+      "closed_best_time": "全年無休（各店不同）｜11:00 前或平日午後較好逛",
+      "budget": "免費入場｜餐飲購物依個人預算",
+      "booking_level": "free",
+      "booking_note": "免預約，自由進出",
+      "must_do_tip": "全長有遮雨棚不怕日曬雨淋，熱門藥妝晚間結帳排隊久建議早點買。"
     }
   },
   {
@@ -677,7 +693,7 @@
     "source_urls": [
       "https://bobbytravel.tw/kuromon-market"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在難波／心齋橋一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -710,6 +726,14 @@
       "rainy_day": true,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "大阪地下鐵堺筋線・千日前線日本橋站 10 號出口步 3 分",
+      "closed_best_time": "各店公休不同（元旦多休）｜09:30–11:00 食材齊全免人擠人",
+      "budget": "免費入場｜小吃餐費約 ¥2,000–4,000",
+      "booking_level": "free",
+      "booking_note": "免預約，建議備現金",
+      "must_do_tip": "觀光價位偏高且忌邊走邊吃，下手前看清標價並在店內座位享用。"
     }
   },
   {
@@ -1169,7 +1193,7 @@
     "source_urls": [
       "https://zanzan.tw/archives/73868"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -1202,6 +1226,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "近鐵大阪阿部野橋站西剪票口直結｜JR・地下鐵天王寺站 10 號出口步 2 分",
+      "closed_best_time": "全年無休｜平日 10:00 前或 20:00 後較空",
+      "budget": "當日 ¥2,200／線上預售 ¥1,980",
+      "booking_level": "recommended",
+      "booking_note": "前一天線上買享九折，免換票",
+      "must_do_tip": "先上 16 樓入場，58 樓露天中庭吹風看夕陽比 60 樓更愜意。"
     }
   },
   {
@@ -1223,7 +1255,7 @@
     "source_urls": [
       "https://twobunnytravel.tw/tennojizoo"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在天王寺／新世界一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -1256,6 +1288,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "Osaka Metro動物園前站1號出口步行約5分",
+      "closed_best_time": "週一及年末休園；建議平日09:30開園入場",
+      "budget": "成人 ¥800、國中小 ¥200（學齡前免費）",
+      "booking_level": "recommended",
+      "booking_note": "假日建議先買電子票省排隊",
+      "must_do_tip": "15:00後部分動物會回室內休息，建議安排上午入園動線較完整。"
     }
   },
   {
@@ -1650,7 +1690,7 @@
     "source_urls": [
       "https://twobunny.tw/osaka-castle"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在大阪城・森之宮一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -1683,6 +1723,14 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR 大阪城公園站步 1 分｜大阪地下鐵森之宮站 3-B 出口步 1 分（電梯 3-C）",
+      "closed_best_time": "全年開放｜09:00 前散步拍照避開團客",
+      "budget": "公園免費｜進天守閣另收 ¥1,200",
+      "booking_level": "free",
+      "booking_note": "公園免預約，進天守閣宜先買",
+      "must_do_tip": "園區極大走到天守閣約二十分鐘，推嬰兒車或長輩同行可善用遊園小火車。"
     }
   },
   {
@@ -2088,7 +2136,7 @@
     "source_urls": [
       "https://gototravel.tw/osaka-museum-housing-living"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在天滿・扇町一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -2121,6 +2169,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "Osaka Metro天神橋筋六丁目站3號出口直結",
+      "closed_best_time": "週二及年末休館（整修至2027/1/5）；建議10:00開館",
+      "budget": "成人 ¥600、高中大學生 ¥300（國中以下免費）",
+      "booking_level": "recommended",
+      "booking_note": "可預購電子票，出發前查休館",
+      "must_do_tip": "大型行李禁入展廳且寄放另收費，逛完可順遊樓下天神橋筋商店街。"
     }
   },
   {
@@ -2908,7 +2964,7 @@
     "source_urls": [
       "https://bobbytravel.tw/tempozan-ferris-wheel"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在大阪港・天保山一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -2941,6 +2997,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "Osaka Metro中央線大阪港站1號出口步行約5分",
+      "closed_best_time": "依海遊館休館日不定休；建議平日10:00–15:00",
+      "budget": "3歲以上 ¥1,000（未滿3歲免費）",
+      "booking_level": "recommended",
+      "booking_note": "先買電子票或用周遊卡免排隊",
+      "must_do_tip": "透明車廂僅有8台且與一般車廂同價，排隊較久建議預留充裕時間。"
     }
   },
   {
@@ -3390,7 +3454,7 @@
     "source_urls": [
       "https://alinalife.tw/katsuo"
     ],
-    "checked_at": "2026-12-10",
+    "checked_at": "2026-12-29",
     "public_pick": true,
     "dining_hint": "可在箕面一帶找定食、小吃或商場餐飲；依下一站方向挑選，不指定店家。",
     "image": {
@@ -3423,6 +3487,14 @@
       "rainy_day": false,
       "accessible": false,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "北大阪急行箕面萱野站轉阪急巴士30號約22分直達",
+      "closed_best_time": "全年無休；建議平日08:00開門入場避開巴士人潮",
+      "budget": "成人 ¥500、國中小 ¥400（巴士單程 ¥800）",
+      "booking_level": "recommended",
+      "booking_note": "電子票免排隊，楓季停車須預約",
+      "must_do_tip": "上山巴士已改全面無現金收費須刷IC卡，且已無千里中央去程班次。"
     }
   },
   {

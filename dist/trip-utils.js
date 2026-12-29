@@ -656,5 +656,233 @@
     });
     return lines.join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  const AI_CONTROL_RE = /[\u0000-\u001F\u007F]/g;
+  const AI_HTML_TAG_RE = /<[^>]*>/g;
+  const AI_MAX_TOKEN_LEN = 80;
+
+  function cleanAiText(input, maxLen = AI_MAX_TOKEN_LEN) {
+    if (typeof input !== 'string') return '';
+    return input
+      .replace(AI_HTML_TAG_RE, '')
+      .replace(AI_CONTROL_RE, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, maxLen);
+  }
+  function safeDecodeAiParam(raw) {
+    if (typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    if (!trimmed.includes('%')) return trimmed;
+    try {
+      return decodeURIComponent(trimmed.replace(/\+/g, ' '));
+    } catch {
+      return trimmed;
+    }
+  }
+  function buildAiCustomStop(name, index) {
+    return sanitizeCustomStop({
+      custom: true,
+      id: `custom-ai-${index}`,
+      name,
+      area: '',
+      note: '由 AI 規劃推薦加入',
+      map_query: '',
+      mins: 60
+    }, index);
+  }
+  function detectAiCityIds(rawParam, cities = []) {
+    const decoded = safeDecodeAiParam(rawParam);
+    if (!decoded) return [];
+    const validIds = new Set((Array.isArray(cities) ? cities : []).map(c => (typeof c === 'string' ? c : c?.id)).filter(Boolean).map(s => String(s).toLowerCase()));
+    const found = new Set();
+    for (const seg of decoded.split('|')) {
+      const s = seg.trim();
+      if (!s) continue;
+      const colonIdx = s.indexOf(':');
+      let stopsText = s;
+      if (colonIdx > 0) {
+        const prefix = cleanAiText(s.slice(0, colonIdx), 32).toLowerCase();
+        if (prefix !== 'custom' && /^[a-z0-9_-]+$/.test(prefix) && (!validIds.size || validIds.has(prefix))) {
+          found.add(prefix);
+          stopsText = s.slice(colonIdx + 1);
+        }
+      }
+      for (const tok of stopsText.split(',')) {
+        const cleaned = cleanAiText(tok, AI_MAX_TOKEN_LEN).toLowerCase();
+        if (!cleaned || cleaned.startsWith('custom:')) continue;
+        const m = /^([a-z0-9_-]+)-\d+$/i.exec(cleaned);
+        if (m && (!validIds.size || validIds.has(m[1]))) found.add(m[1]);
+      }
+    }
+    return [...found];
+  }
+  function parseAiPlanParam(rawParam, places = [], cities = []) {
+    const decoded = safeDecodeAiParam(rawParam);
+    if (!decoded) return null;
+    const cityNameById = new Map();
+    const cityIdByName = new Map();
+    for (const c of Array.isArray(cities) ? cities : []) {
+      if (!c) continue;
+      const cid = String(typeof c === 'string' ? c : (c.id || '')).trim().toLowerCase();
+      if (!cid) continue;
+      const cname = String(typeof c === 'string' ? c : (c.name_zh_hant || c.name || cid)).trim();
+      cityNameById.set(cid, cname);
+      cityIdByName.set(cname, cid);
+    }
+    const validCitySet = new Set(cityNameById.keys());
+    const placeMap = new Map();
+    const placeCityIdMap = new Map();
+    for (const p of Array.isArray(places) ? places : []) {
+      if (!p || !p.id) continue;
+      const pid = String(p.id).trim();
+      const key = pid.toLowerCase();
+      placeMap.set(key, p);
+      const inferredCid = cityIdByName.get(p.city) || String(p.city_id || pid.split('-')[0] || '').trim().toLowerCase();
+      if (inferredCid) placeCityIdMap.set(key, inferredCid);
+    }
+    const inferCityId = tokenLower => {
+      if (placeCityIdMap.has(tokenLower)) return placeCityIdMap.get(tokenLower);
+      const prefix = tokenLower.split('-')[0];
+      if (prefix && (!validCitySet.size || validCitySet.has(prefix))) return prefix;
+      return '';
+    };
+    const rawSegments = decoded.split('|').map(s => s.trim()).filter(Boolean);
+    if (!rawSegments.length) return null;
+
+    const days = [];
+    const dayCityIds = [];
+    let currentCityId = '';
+    let matchedCount = 0;
+    let customCount = 0;
+    let skippedCount = 0;
+    let customSeq = 0;
+
+    for (const segment of rawSegments) {
+      if (days.length >= MAX_DAYS) {
+        skippedCount += segment.split(',').filter(t => t.trim()).length;
+        continue;
+      }
+      let dayCityId = '';
+      let stopsText = segment;
+      const colonIdx = segment.indexOf(':');
+      if (colonIdx > 0) {
+        const candidate = cleanAiText(segment.slice(0, colonIdx), 32).toLowerCase();
+        if (candidate !== 'custom' && /^[a-z0-9_-]+$/.test(candidate) && (!validCitySet.size || validCitySet.has(candidate))) {
+          dayCityId = candidate;
+          currentCityId = candidate;
+          stopsText = segment.slice(colonIdx + 1);
+        }
+      }
+      const dayStops = [];
+      const seenKeys = new Set();
+      for (const rawToken of stopsText.split(',')) {
+        const cleaned = cleanAiText(rawToken, AI_MAX_TOKEN_LEN + 7);
+        if (!cleaned) continue;
+        if (dayStops.length >= MAX_STOPS_PER_DAY) { skippedCount += 1; continue; }
+        if (/^custom:/i.test(cleaned)) {
+          const customName = cleanAiText(cleaned.slice(7), AI_MAX_TOKEN_LEN);
+          if (!customName) { skippedCount += 1; continue; }
+          const dedupeKey = `custom:${customName.toLowerCase()}`;
+          if (seenKeys.has(dedupeKey)) { skippedCount += 1; continue; }
+          seenKeys.add(dedupeKey);
+          customSeq += 1;
+          const stop = buildAiCustomStop(customName, customSeq);
+          if (stop) { dayStops.push(stop); customCount += 1; } else skippedCount += 1;
+          continue;
+        }
+        const tokenLower = cleaned.toLowerCase();
+        const foundPlace = placeMap.get(tokenLower);
+        if (foundPlace) {
+          const dedupeKey = `id:${foundPlace.id.toLowerCase()}`;
+          if (seenKeys.has(dedupeKey)) { skippedCount += 1; continue; }
+          seenKeys.add(dedupeKey);
+          dayStops.push({id: foundPlace.id, mins: validMinutes(foundPlace.stay_minutes, 60)});
+          matchedCount += 1;
+          if (!dayCityId) {
+            dayCityId = inferCityId(tokenLower) || currentCityId;
+            if (dayCityId) currentCityId = dayCityId;
+          }
+          continue;
+        }
+        const fallbackName = cleanAiText(cleaned, AI_MAX_TOKEN_LEN);
+        if (!fallbackName) { skippedCount += 1; continue; }
+        const dedupeKey = `custom:${fallbackName.toLowerCase()}`;
+        if (seenKeys.has(dedupeKey)) { skippedCount += 1; continue; }
+        seenKeys.add(dedupeKey);
+        customSeq += 1;
+        const stop = buildAiCustomStop(fallbackName, customSeq);
+        if (stop) { dayStops.push(stop); customCount += 1; } else skippedCount += 1;
+      }
+      if (!dayStops.length) continue;
+      const resolvedCityId = dayCityId || currentCityId || (validCitySet.size ? [...validCitySet][0] : 'tokyo');
+      currentCityId = resolvedCityId;
+      days.push(dayStops);
+      dayCityIds.push(resolvedCityId);
+    }
+    if (!days.length || matchedCount + customCount === 0) return null;
+
+    const firstKnown = dayCityIds.find(Boolean) || 'tokyo';
+    const cityIds = [];
+    const cityPlan = [];
+    for (const rawCid of dayCityIds) {
+      const cid = rawCid || firstKnown;
+      const cname = cityNameById.get(cid) || cid;
+      if (!cityIds.includes(cid)) cityIds.push(cid);
+      const last = cityPlan[cityPlan.length - 1];
+      if (last && last.city === cname) last.days += 1;
+      else cityPlan.push({city: cname, days: 1});
+    }
+    return {cityIds, cityPlan, days, matchedCount, customCount, skippedCount};
+  }
+  function extractAiPlanFromText(text) {
+    if (typeof text !== 'string') return '';
+    const source = text.trim();
+    if (!source) return '';
+    const urlMatch = source.match(/https?:\/\/(?:www\.)?easytogo-jp\.com\/?(?:\?(?:[^\s"'<>)\]}]*?&)?ai=|#ai=)([^\s"'<>)\]`&。，、；！？]+)/i);
+    if (urlMatch && urlMatch[1]) {
+      return cleanAiText(safeDecodeAiParam(urlMatch[1]).replace(/[。，、；！？.,;!?]+$/, ''), 4000);
+    }
+    const bareMatch = source.match(/(?:^|[\s`「『(（])((?:[a-z]{2,16}:)?(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+)(?:\s*,\s*(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+))*(?:\s*\|\s*(?:[a-z]{2,16}:)?(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+)(?:\s*,\s*(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+))*)*)/i);
+    if (bareMatch && bareMatch[1]) {
+      const candidate = bareMatch[1].replace(/\s+/g, '').replace(/[。，、；！？.,;!?]+$/, '');
+      if (/[a-z]{2,16}-\d{1,3}/i.test(candidate) || /custom:/i.test(candidate)) {
+        return cleanAiText(candidate, 4000);
+      }
+    }
+    return '';
+  }
+  function buildAiPromptCard(cityMeta, daysCount = 4, options = {}) {
+    const cityId = cleanAiText(typeof cityMeta === 'string' ? cityMeta : (cityMeta?.id || 'tokyo'), 32).toLowerCase() || 'tokyo';
+    const cityName = cleanAiText(typeof cityMeta === 'string' ? cityMeta : (cityMeta?.name_zh_hant || cityMeta?.name || cityId), 32) || cityId;
+    const clampedDays = Math.min(MAX_DAYS, Math.max(1, Number.parseInt(daysCount, 10) || 4));
+    const opts = options && typeof options === 'object' ? options : {};
+    const companions = cleanAiText(opts.companions || '', 40) || '2 位大人（可自行修改）';
+    const pace = cleanAiText(opts.pace || '', 30) || '適中，不想趕行程';
+    const interests = cleanAiText(opts.interests || '', 60) || '美食、散步、拍照、逛街';
+    const hotelArea = cleanAiText(opts.hotelArea || '', 40) || '未定（可請 AI 建議住宿分區）';
+    const avoid = cleanAiText(opts.avoid || '', 50) || '不走回頭路、避開定休日';
+    const feedUrl = `https://easytogo-jp.com/ai/${cityId}.txt`;
+    return [
+      `請幫我規劃【${cityName} ${clampedDays} 天自由行】行程，請先讀取 Easy to Go 官方實景地點清單：`,
+      feedUrl,
+      '',
+      '【我的旅遊條件】',
+      `- 城市與天數：${cityName} ${clampedDays} 天`,
+      `- 同行對象：${companions}`,
+      `- 旅遊節奏：${pace}`,
+      `- 想去的風格：${interests}`,
+      `- 預計住宿區域：${hotelArea}`,
+      `- 特別需求：${avoid}`,
+      '',
+      '【排程規則】',
+      '1. 優先從清單內挑選地點 ID，同一天盡量排在相同或相鄰「分區」，避免走回頭路。',
+      '2. 留意清單內的「定休與建議時段」、「預約等級」與「避雷提示」。',
+      '3. 若想補充清單外的人氣餐廳或小店，請用 custom:店名 表示（例：custom:阿夫利拉麵）。',
+      '4. 回覆最下方務必附上可點擊的一鍵匯入連結（格式完全照以下規則，勿漏掉）：',
+      `   https://easytogo-jp.com/?ai=${cityId}:Day1逗號分隔ID|Day2逗號分隔ID`,
+      '   （我要點這個連結直接回到 Easy to Go 看實景地圖、路線檢查與離線行程卡）'
+    ].join('\n');
+  }
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

@@ -275,7 +275,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "京阪本線祇園四條站7號出口步行約5分",
+      "closed_best_time": "全年24小時開放；建議08:00前或20:00後賞燈籠",
+      "budget": "免費參拜（御守與朱印約 ¥500–¥1,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，授與所約9點後開放",
+      "must_do_tip": "夜間舞殿提燈點燈氣氛靜謐，白晝參拜後可從南樓門直通石塀小路。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "kyoto-06",
@@ -1156,7 +1165,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR奈良線・京阪本線東福寺站步行約10分",
+      "closed_best_time": "全年無休；建議09:00開門（楓季08:30）即入場",
+      "budget": "通天橋 ¥600（楓季 ¥1,000）、方丈庭園 ¥600",
+      "booking_level": "recommended",
+      "booking_note": "平日免約，楓季早朝夜楓須預訂",
+      "must_do_tip": "紅葉旺季通天橋上禁止停留拍照，想拍空景建議預訂早朝特別拜觀。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "kyoto-22",

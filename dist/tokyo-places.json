@@ -75,7 +75,7 @@
     "source_urls": [
       "https://boo2k.com/tokyo-asakusa/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "浅草 仲見世商店街 雷門",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Nakamise-D%C5%8Dri,_Asakusa_(9409495501).jpg",
@@ -113,6 +113,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "東京Metro銀座線淺草站1號出口步行約2分",
+      "closed_best_time": "街道全年無休（各店不定休）；建議09:30前或18:00後",
+      "budget": "免費逛街（小吃與伴手禮約 ¥500–¥2,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，多數店家傍晚打烊",
+      "must_do_tip": "參道禁止邊走邊吃，買完點心須在店旁定點吃完再繼續移動。"
     }
   },
   {
@@ -238,7 +246,7 @@
     "source_urls": [
       "https://alinalife.tw/tokyo-skytree/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "東京スカイツリー",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_above_Sumida.jpg",
@@ -276,6 +284,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "半藏門線・淺草線押上站 B3 出口直結（有電梯）｜東武晴空塔站正面口步 6 分",
+      "closed_best_time": "全年無休｜10:00 前或 20:00 後較少排隊",
+      "budget": "天望甲板 ¥1,800–3,200／套票 ¥3,000–4,400（浮動票價）",
+      "booking_level": "recommended",
+      "booking_note": "線上買免換票，QR 直接進場",
+      "must_do_tip": "夕陽時段最熱門，想看日夜交替建議提前預訂日落前一小時場次。"
     }
   },
   {
@@ -348,7 +364,7 @@
       "https://bobbytravel.tw/ueno/",
       "https://www.gotokyo.org/tc/story/walks-and-tours/ueno/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "上野恩賜公園",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Shinobazu_pond_@_Ueno_Park_(14089131317).jpg",
@@ -386,6 +402,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR上野站公園口步行約2分",
+      "closed_best_time": "全年無休（館舍多週一休）；建議平日09:00前散步",
+      "budget": "免費入園（周邊美術館與動物園另計 ¥600起）",
+      "booking_level": "free",
+      "booking_note": "免預約，周邊特展另需購票",
+      "must_do_tip": "園區內多數美術館與動物園逢週一休館，安排順遊務必避開週一。"
     }
   },
   {
@@ -564,7 +588,7 @@
     "source_urls": [
       "https://bobbytravel.tw/ameya-yokocho/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "アメ横商店街",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Ueno_20241210_133139.jpg",
@@ -602,6 +626,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR上野站不忍口或JR御徒町站北口步行約2分",
+      "closed_best_time": "街區全年無休（各店不定休）；建議平日11:00–15:00",
+      "budget": "免費逛街（小吃、藥妝與餐飲約 ¥1,000–¥3,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，上午10點後陸續開店",
+      "must_do_tip": "許多乾貨與水果攤僅收現金，年末最後一週人潮極為擁擠建議避開。"
     }
   },
   {
@@ -725,7 +757,7 @@
     "source_urls": [
       "https://bobbytravel.tw/tokyo-attractions/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "明治神宮 南参道 鳥居",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:September_2024_Meiji_Jingu_2.jpg",
@@ -763,6 +795,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR 山手線原宿站西口步 1 分｜千代田線明治神宮前站 2 號出口步 2 分（有電梯）",
+      "closed_best_time": "全年無休（日出開、日落關）｜08:00 前森林最靜謐",
+      "budget": "參拜免費｜御苑 ¥500／博物館 ¥1,000",
+      "booking_level": "free",
+      "booking_note": "免預約，自由參拜",
+      "must_do_tip": "冬天約 16:00 就關門別排太晚，從代代木北參道進原宿出最順路。"
     }
   },
   {
@@ -833,7 +873,7 @@
       "https://alinalife.tw/tokyo-travel/",
       "https://www.gotokyo.org/tc/destinations/western-tokyo/aoyama-and-omotesando/index.html"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "表参道 東京 神宮前",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Omotesando_Avenue_at_sunset_from_pedestrian_bridge,_Jingumae,_Shibuya,_Tokyo.jpg",
@@ -871,6 +911,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "東京 Metro 表參道站 A2・A3 出口步 1 分｜電梯 A1・B3",
+      "closed_best_time": "全年開放（各店多 11:00 開）｜平日上午最悠閒",
+      "budget": "免費散步｜咖啡輕食約 ¥1,000–2,000",
+      "booking_level": "free",
+      "booking_note": "免預約，名店餐廳建議先訂位",
+      "must_do_tip": "主街精品建築好拍，轉進裏原宿與南青山巷弄更能挖到獨立選物與咖啡廳。"
     }
   },
   {
@@ -1070,7 +1118,7 @@
     "source_urls": [
       "https://www.gotokyo.org/book/wp-content/uploads/2025/03/2503_tg_low_TC.pdf#page=67"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "代々木公園 原宿門",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Yoyogi_Park_@_Tokyo_(13406878405).jpg",
@@ -1108,6 +1156,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR 原宿站西口步 3 分｜千代田線代代木公園站 4 號出口步 3 分",
+      "closed_best_time": "全年開放｜平日上午靜謐，週末常有異國市集與活動",
+      "budget": "免費入場｜周邊咖啡餐點約 ¥1,000–2,000",
+      "booking_level": "free",
+      "booking_note": "免預約，自由入園",
+      "must_do_tip": "西側富谷一帶人氣咖啡與麵包店林立，買外帶進草坪野餐最舒服。"
     }
   },
   {
@@ -1124,7 +1180,7 @@
     "source_urls": [
       "https://bobbytravel.tw/shinjuku-gyoen/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "新宿御苑 新宿門",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden,_Tokyo,_20240822_1447_5457.jpg",
@@ -1162,6 +1218,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "丸之內線新宿御苑前站 1 號出口步 5 分｜JR 新宿站南口步 10 分",
+      "closed_best_time": "週一休（遇假日順延、花季無休）｜09:00 開園進場最清幽",
+      "budget": "¥500（支援交通 IC 卡直接刷入）",
+      "booking_level": "free",
+      "booking_note": "平常免預約，櫻花季假日須預約",
+      "must_do_tip": "入園檢查包包且全面禁帶酒精飲料，秋季 16:00 停止入園別太晚到。"
     }
   },
   {
@@ -1283,7 +1347,7 @@
     "source_urls": [
       "https://alinalife.tw/wbstudiotour-tokyo/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "ワーナー ブラザース スタジオツアー東京",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Entrance_of_Warner_Bros._Studio_Tour_London_%282025%29.jpg",
@@ -1321,6 +1385,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "西武豐島線・都營大江戶線豐島園站 步 2 分",
+      "closed_best_time": "不定休｜首場 09:00 入場最能拍空景",
+      "budget": "¥6,300–7,300（浮動票價）｜館內餐費約 ¥2,000–3,500",
+      "booking_level": "must_book",
+      "booking_note": "全預約制，現場不售票需早買",
+      "must_do_tip": "可提早一小時進大廳先逛商店，全程步行量大建議預留四至五小時。"
     }
   },
   {
@@ -1666,7 +1738,7 @@
     "source_urls": [
       "https://bobbytravel.tw/akihabara/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "JR秋葉原駅 電気街口",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Akihabara_Electric_Town,_Tokyo,_20240823_1617_5580.jpg",
@@ -1707,6 +1779,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR 秋葉原站電器街口步 1 分｜日比谷線秋葉原站 3 號出口步 4 分",
+      "closed_best_time": "全年無休｜多數店家 11:00 後開門，週日下午有步行者天國",
+      "budget": "免費逛街｜餐費與購物約 ¥1,500 起",
+      "booking_level": "free",
+      "booking_note": "免預約，人氣主題店建議先訂",
+      "must_do_tip": "多數動漫店 11 點才開別太早來，大型家電持護照搭優惠券買較划算。"
     }
   },
   {
@@ -1779,7 +1859,7 @@
       "https://bobbytravel.tw/tokyo-attractions/",
       "https://www.gotokyo.org/tc/destinations/southern-tokyo/tokyo-tower-and-around/index.html"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "東京タワー",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
@@ -1820,6 +1900,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "都營大江戶線赤羽橋站 赤羽橋口步 5 分｜日比谷線神谷町站 1 號出口步 7 分",
+      "closed_best_time": "全年無休｜平日 10:00 前或 21:00 後較少人",
+      "budget": "主展望台 ¥1,500／頂層導覽 ¥3,300–3,500",
+      "booking_level": "recommended",
+      "booking_note": "頂層導覽須預約，主台可現場買",
+      "must_do_tip": "想拍完整紅白塔身建議從赤羽橋路口或芝公園取景，登塔黃昏最推薦。"
     }
   },
   {
@@ -1891,7 +1979,7 @@
       "https://alinalife.tw/tokyo-travel/",
       "https://nigi33.tw/tokyo4/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "麻布台ヒルズ",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Azabudai_Hills_Garden_Plaza_A_and_B_20241021.jpg",
@@ -1929,6 +2017,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "東京 Metro 日比谷線神谷町站 5 號出口直結｜南北線六本木一丁目站 4 號出口直結",
+      "closed_best_time": "元旦休（部分設施不定休）｜平日 11:00 剛開門或傍晚賞塔佳",
+      "budget": "園區免費｜34F 景觀咖啡低消飲品約 ¥800 起（活動期另收服務費）",
+      "booking_level": "recommended",
+      "booking_note": "園區免預約，看展或名店須先訂",
+      "must_do_tip": "免費展望已取消，想近看東京鐵塔需從 B1 上 34 樓咖啡廳消費。"
     }
   },
   {
@@ -2227,7 +2323,7 @@
       "https://may1215.tw/teamlab/",
       "https://art.team-lab.cn/zh-hant/faq/planets/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "チームラボプラネッツ TOKYO 豊洲",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Teamlab_toyosu.jpg",
@@ -2265,6 +2361,14 @@
       "rainy_day": true,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "百合海鷗號新豐洲站 步 1–3 分｜有樂町線豐洲站步 10 分",
+      "closed_best_time": "每月不定休 1–2 日｜09:00 首場或 19:30 後人較少",
+      "budget": "¥3,600 起（浮動票價）",
+      "booking_level": "must_book",
+      "booking_note": "熱門時段常售罄，務必提前購票",
+      "must_do_tip": "展區須赤腳涉水至小腿且有鏡面地板，建議穿好捲褲管的長褲或短褲。"
     }
   },
   {
@@ -2452,7 +2556,7 @@
       "https://cjscene.com/tokyo-hidden-gems.html",
       "https://www.gotokyo.org/tc/destinations/southern-tokyo/nakameguro/index.html"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "目黒川 桜並木 中目黒駅",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:River_in_Nakameguro_4.jpg",
@@ -2490,6 +2594,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "東急東橫線・日比谷線中目黑站 正面・西口 1 步 2 分",
+      "closed_best_time": "全年開放｜花季 08:30 前最好拍，平日午後適合喝咖啡",
+      "budget": "免費散步｜沿線咖啡廳約 ¥800–1,800",
+      "booking_level": "free",
+      "booking_note": "免預約，花季星巴克須抽整理券",
+      "must_do_tip": "櫻花季橋上禁停留拍照，往池尻大橋方向走人潮明顯比車站前少很多。"
     }
   },
   {
@@ -2507,7 +2619,7 @@
       "https://cjscene.com/tokyo-hidden-gems.html",
       "https://www.tokyo-park.or.jp/park/inokashira/index.html"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "井の頭恩賜公園 吉祥寺",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Inokashira_Park_@_Kichijoji_(9434338396).jpg",
@@ -2545,6 +2657,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR中央線・京王線吉祥寺站公園口步行約5分",
+      "closed_best_time": "全年無休；建議平日09:30前避開週末市集人潮",
+      "budget": "免費入園（踩天鵝船約 ¥800–¥1,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，天鵝船採現場排隊",
+      "must_do_tip": "可從吉祥寺站買麵包外帶野餐，順路往西側步行銜接吉卜力美術館。"
     }
   },
   {
@@ -2562,7 +2682,7 @@
     "source_urls": [
       "https://www.ghibli-museum.jp/en/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "三鷹の森ジブリ美術館",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_-_GhibliMuseum864.jpg",
@@ -2600,6 +2720,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR 三鷹站南口步 15 分｜南口 9 號搭社區巴士約 5 分（¥230）",
+      "closed_best_time": "週二休（另有年度檢修長休）｜10:00 首場進館最從容",
+      "budget": "¥1,000（另加系統費 ¥110）",
+      "booking_level": "must_book",
+      "booking_note": "每月10日預售下月，現場無票",
+      "must_do_tip": "指定時段遲到逾一小時即無法入場，館內全面禁止拍照且不可再入場。"
     }
   },
   {
@@ -2616,7 +2744,7 @@
     "source_urls": [
       "https://www.showakinen-koen.jp/access/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "昭和記念公園 西立川口",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Autumn_colors_in_Showa_memorial_park.jpg",
@@ -2654,6 +2782,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR青梅線西立川站公園口步行約2分",
+      "closed_best_time": "12/31–1/1與1月第3週平日休園；建議平日09:30開園",
+      "budget": "成人 ¥450、國中以下免費（租腳踏車另計）",
+      "booking_level": "free",
+      "booking_note": "免預約，可刷IC卡直接入園",
+      "must_do_tip": "園區廣達180公頃，建議租借腳踏車或搭遊園小火車較省腳力。"
     }
   },
   {
@@ -2948,7 +3084,7 @@
     "source_urls": [
       "https://kimiyo.tw/daikanyama"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "代官山 蔦屋書店",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Daikanyama_T-Site_(52501997300).jpg",
@@ -2987,6 +3123,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "東急東橫線代官山站正面口步行約5分",
+      "closed_best_time": "全年無休（元旦休）；建議平日09:00剛開門時段",
+      "budget": "免費入場（咖啡約 ¥600、共享空間60分 ¥1,870）",
+      "booking_level": "free",
+      "booking_note": "書店免預約，共享空間可訂位",
+      "must_do_tip": "店內書籍可帶至1樓星巴克翻閱，但拍照需注意館內攝影規範。"
     }
   },
   {
@@ -3281,7 +3425,7 @@
     "source_urls": [
       "https://bobbytravel.tw/kichijoji/"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "吉祥寺 ハーモニカ横丁 北口",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Kichijoji_Station_north_exit_-_2022_feb_19_various.jpeg",
@@ -3320,6 +3464,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "JR 中央線・京王井之頭線吉祥寺站北口過馬路步 1 分",
+      "closed_best_time": "各店公休不同｜17:30–19:00 搶居酒屋第一輪座位最剛好",
+      "budget": "免費逛巷｜立飲或小酌約 ¥1,500–3,500",
+      "booking_level": "free",
+      "booking_note": "免預約，小店多為現場候位",
+      "must_do_tip": "白天逛甜點雜貨、夜晚燈籠亮起最有昭和味，多數立飲小店僅收現金。"
     }
   },
   {
@@ -4380,7 +4532,7 @@
     "source_urls": [
       "https://shinblog.com.tw/takao"
     ],
-    "checked_at": "2026-12-01",
+    "checked_at": "2026-12-29",
     "map_query": "高尾山口駅",
     "image": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Panoramic_View_of_the_City_of_Tokyo_from_Mt._Takao_(15929241932).jpg",
@@ -4419,6 +4571,14 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
+    },
+    "micro": {
+      "station_exit": "京王線高尾山口站步行約5分至纜車清瀧站",
+      "closed_best_time": "全年無休（吊椅冬季有檢修停駛）；建議平日08:30前",
+      "budget": "登山免費；纜車或吊椅單程 ¥490、來回 ¥980",
+      "booking_level": "free",
+      "booking_note": "免預約，纜車可直接刷IC卡",
+      "must_do_tip": "1號路路面平坦好走，紅葉季午後下山纜車常久候，建議提早上山。"
     }
   }
 ]

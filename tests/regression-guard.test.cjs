@@ -89,3 +89,53 @@ test('Zero PII leakage across dist/, scripts/, and tests/', () => {
     }
   }
 });
+
+test('AI feeds exist for all 13 cities, stay ultra-light (<20KB), and llms.txt documents ?ai= return loop', () => {
+  const cities = JSON.parse(fs.readFileSync(path.join(DIST, 'cities.json'), 'utf8')).cities;
+  const indexTxt = fs.readFileSync(path.join(DIST, 'ai', 'index.txt'), 'utf8');
+  const llmsTxt = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
+  assert.match(indexTxt, /easytogo-jp\.com\/\?ai=/);
+  assert.match(llmsTxt, /https:\/\/easytogo-jp\.com\/ai\/index\.txt/);
+  assert.match(llmsTxt, /https:\/\/easytogo-jp\.com\/\?ai=/);
+  for (const c of cities) {
+    const feedPath = path.join(DIST, 'ai', `${c.id}.txt`);
+    assert.ok(fs.existsSync(feedPath), `Missing AI feed: dist/ai/${c.id}.txt`);
+    const size = fs.statSync(feedPath).size;
+    assert.ok(size > 2000 && size < 20480, `AI feed ${c.id}.txt size out of bounds: ${size} bytes`);
+    assert.ok(indexTxt.includes(`/ai/${c.id}.txt`), `index.txt missing ${c.id}.txt`);
+  }
+});
+
+test('TripUtils AI return-loop helpers parse single-city, multi-city, custom stops, and pasted AI text safely', () => {
+  const T = globalThis.TripUtils;
+  const cities = JSON.parse(fs.readFileSync(path.join(DIST, 'cities.json'), 'utf8')).cities;
+  const tokyo = JSON.parse(fs.readFileSync(path.join(DIST, 'tokyo-places.json'), 'utf8'));
+  const osaka = JSON.parse(fs.readFileSync(path.join(DIST, 'osaka-places.json'), 'utf8'));
+  const places = [...tokyo, ...osaka];
+
+  const raw = 'tokyo:tokyo-01,tokyo-02,tokyo-06|tokyo-15,custom:阿夫利拉麵,<b>敘敘苑</b>|osaka:osaka-11,osaka-12';
+  assert.deepEqual(T.detectAiCityIds(raw, cities), ['tokyo', 'osaka']);
+
+  const parsed = T.parseAiPlanParam(raw, places, cities);
+  assert.ok(parsed);
+  assert.deepEqual(parsed.cityIds, ['tokyo', 'osaka']);
+  assert.deepEqual(parsed.cityPlan, [{city: '東京', days: 2}, {city: '大阪', days: 1}]);
+  assert.equal(parsed.matchedCount, 6);
+  assert.equal(parsed.customCount, 2);
+  assert.equal(parsed.days[1][1].custom, true);
+  assert.equal(parsed.days[1][1].name, '阿夫利拉麵');
+  assert.equal(parsed.days[1][2].name, '敘敘苑');
+
+  const restored = T.restoreState({trip: {cityPlan: parsed.cityPlan}, days: parsed.days, day: 0}, places);
+  assert.equal(restored.days.length, 3);
+  assert.equal(restored.days[0].length, 3);
+  assert.equal(restored.days[1].length, 3);
+  assert.equal(restored.days[2].length, 2);
+
+  const pasted = '這是幫你排好的東京行程！點這裡匯入：https://easytogo-jp.com/?ai=tokyo:tokyo-01,tokyo-02|tokyo-15,custom:%E9%98%BF%E5%A4%AB%E5%88%A9%E6%8B%89%E9%BA%B5。祝旅途愉快！';
+  assert.equal(T.extractAiPlanFromText(pasted), 'tokyo:tokyo-01,tokyo-02|tokyo-15,custom:阿夫利拉麵');
+
+  const card = T.buildAiPromptCard({id: 'tokyo', name_zh_hant: '東京'}, 3, {interests: '拉麵與夜景'});
+  assert.match(card, /https:\/\/easytogo-jp\.com\/ai\/tokyo\.txt/);
+  assert.match(card, /https:\/\/easytogo-jp\.com\/\?ai=tokyo:/);
+});

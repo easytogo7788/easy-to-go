@@ -31,6 +31,37 @@ print(json.dumps({'guard':guard[0]['updated_at'], 'single':single, 'decay':decay
   assert.equal(result.all.total_bloggers, 2);
   assert.equal(result.all.recent_bloggers, 2);
   assert.equal(result.all.score, 2.5);
+  assert.equal(result.all.consensus_tier, 'editorial');
+});
+
+test('ranking fairness filters coupon noise and down-weights heavy affiliate or sponsored posts', () => {
+  const code = String.raw`
+import importlib.util, json
+s=importlib.util.spec_from_file_location('rank', 'scripts/sync-blogger-rankings.py')
+m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+noise_body_only = m.is_noise_article('2026唐吉訶德折價券總整理', False)
+noise_in_title = m.is_noise_article('表參道折價券與散步攻略', True)
+aff_sponsored = m.detect_affiliate_weight('淺草寺一日遊（合作文）', '<p>hello</p>')
+aff_links = m.detect_affiliate_weight('東京自由行', ' '.join(['https://www.klook.com/zh-TW/a'] * 5))
+aff_clean = m.detect_affiliate_weight('淺草寺散步日記', '<p>https://www.klook.com/zh-TW/a</p>')
+votes = [
+  {'place_id':'tokyo-17','blog_id':'a','blog_name':'A','title':'2026唐吉訶德折價券總整理','url':'https://a/1','updated_at':'2026-12-14','title_match':False,'affiliate_weight':1.0},
+  {'place_id':'tokyo-17','blog_id':'b','blog_name':'B','title':'表參道建築散步','url':'https://b/1','updated_at':'2026-12-14','title_match':True,'affiliate_weight':0.5},
+  {'place_id':'tokyo-17','blog_id':'c','blog_name':'C','title':'表參道咖啡','url':'https://c/1','updated_at':'2026-12-14','title_match':True,'affiliate_weight':1.0},
+  {'place_id':'tokyo-17','blog_id':'d','blog_name':'D','title':'表參道逛街','url':'https://d/1','updated_at':'2026-12-14','title_match':False,'affiliate_weight':1.0},
+]
+scored = m.score_posts(votes, m.dt.date(2026,12,14))['tokyo-17']
+print(json.dumps({'noise_body_only':noise_body_only,'noise_in_title':noise_in_title,'aff_sponsored':aff_sponsored,'aff_links':aff_links,'aff_clean':aff_clean,'scored':scored}))
+`;
+  const res = JSON.parse(execFileSync('/usr/bin/python3', ['-c', code], {cwd: root, encoding: 'utf8'}));
+  assert.equal(res.noise_body_only, true);
+  assert.equal(res.noise_in_title, false);
+  assert.equal(res.aff_sponsored, 0.5);
+  assert.equal(res.aff_links, 0.5);
+  assert.equal(res.aff_clean, 1.0);
+  assert.equal(res.scored.total_bloggers, 3);
+  assert.equal(res.scored.consensus_tier, 'consensus');
+  assert.equal(res.scored.score, 3.25);
 });
 
 test('generated rankings only contain allowed metadata for valid catalog places', () => {

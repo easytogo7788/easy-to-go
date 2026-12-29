@@ -115,7 +115,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR青森站東口步行約2分",
+      "closed_best_time": "不定休（元旦休）；建議平日10:00剛開門採買",
+      "budget": "免費入場（餐飲甜點與試飲約 ¥500–¥2,000）",
+      "booking_level": "free",
+      "booking_note": "免預約，2樓餐廳尖峰需候位",
+      "must_do_tip": "1樓結帳滿額可免稅，建議先到2樓投幣試飲蘋果酒再決定要買哪款。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "aomori-03",
@@ -1720,7 +1729,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "JR八戶站東口搭JR東北巴士至美術館站步行約1分",
+      "closed_best_time": "週一休（2027/4起整修休館一年）；建議平日09:00開館",
+      "budget": "成人 ¥1,800（換展期 ¥1,000）、高中以下免費",
+      "booking_level": "recommended",
+      "booking_note": "假日恐實施管制，建議先購票",
+      "must_do_tip": "館外藝術廣場免費開放拍照，館內將於2027年4月起休館整修一年。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "aomori-32",

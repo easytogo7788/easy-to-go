@@ -2095,7 +2095,16 @@
       "rainy_day": false,
       "accessible": true,
       "solo_friendly": true
-    }
+    },
+    "micro": {
+      "station_exit": "近鐵長島站轉直達公車約 10 分｜名古屋名鐵巴士中心搭直達車約 30 分",
+      "closed_best_time": "無固定公休（1・7 月有檢修休）｜平日 16:00 入園先賞花再等點燈",
+      "budget": "燈季 ¥2,700–3,200（含 ¥1,000 園內折抵券）｜聖誕特別日 ¥5,500",
+      "booking_level": "recommended",
+      "booking_note": "超商先買票免排，聖誕須預約",
+      "must_do_tip": "入園票附千元折抵券別忘了園內花掉，傍晚起風偏冷務必多帶保暖衣物。"
+    },
+    "checked_at": "2026-12-29"
   },
   {
     "id": "nagoya-39",
