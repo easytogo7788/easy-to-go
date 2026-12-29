@@ -221,8 +221,152 @@
     const from = dayCity(trip, Math.max(0, offset - 1)), to = dayCity(trip, offset);
     return from === to ? '' : directions(hotelDestination(cityHotel(trip,from)),hotelDestination(cityHotel(trip,to)),'transit',provider);
   }
+  function extractMapPlaceQuery(value) {
+    const raw = String(value || '').trim();
+    if (!isAllowedMapUrl(raw)) return '';
+    try {
+      const url = new URL(raw);
+      const q = url.searchParams.get('query') || url.searchParams.get('q') || url.searchParams.get('destination') || '';
+      if (q && q.trim()) return q.trim();
+      const placeMatch = /\/maps\/place\/([^/?#]+)/i.exec(url.pathname);
+      if (placeMatch && placeMatch[1]) {
+        return decodeURIComponent(placeMatch[1].replace(/\+/g, ' ')).trim();
+      }
+      const naverMatch = /\/p\/search\/([^/?#]+)/i.exec(url.pathname);
+      if (naverMatch && naverMatch[1]) {
+        return decodeURIComponent(naverMatch[1]).trim();
+      }
+    } catch { return ''; }
+    return '';
+  }
   function hotelDestination(trip) {
-    return trip.hotelAddress?.trim() || (trip.hotelName?.trim() ? `${trip.hotelName.trim()} ${trip.city || '東京'}` : '');
+    const addr = (trip?.hotelAddress || '').trim();
+    const name = (trip?.hotelName || '').trim();
+    const city = trip?.city || '東京';
+    if (addr) {
+      if (isAllowedMapUrl(addr)) {
+        const extracted = extractMapPlaceQuery(addr);
+        if (extracted) return extracted;
+        if (name) return `${name} ${city}`;
+        return '';
+      }
+      return addr;
+    }
+    if (name) {
+      if (isAllowedMapUrl(name)) return extractMapPlaceQuery(name);
+      return `${name} ${city}`;
+    }
+    return '';
+  }
+  function hotelDirectMapUrl(trip, provider = 'google') {
+    for (const raw of [trip?.hotelAddress, trip?.hotelName]) {
+      const v = String(raw || '').trim();
+      if (!v) continue;
+      if (provider === 'naver' ? isNaverMapUrl(v) : isAllowedMapUrl(v)) return v;
+    }
+    return '';
+  }
+  const HOTEL_AREA_HINTS = Object.freeze([
+    ['新宿|shinjuku|歌舞伎町', '新宿'],
+    ['上野|淺草|浅草|押上|藏前|御徒町|ueno|asakusa', '上野・淺草'],
+    ['澀谷|涩谷|渋谷|原宿|表參道|代官山|shibuya|harajuku', '澀谷・原宿'],
+    ['銀座|银座|東京站|东京站|丸之內|日本橋|大手町|ginza|tokyo station', '東京站・銀座'],
+    ['池袋|ikebukuro', '池袋'],
+    ['台場|舞濱|舞浜|迪士尼|豐洲|丰洲|odaiba|maihama', '台場・舞濱'],
+    ['梅田|大阪站|中之島西|umeda|osaka station', '梅田・大阪站'],
+    ['難波|难波|心齋橋|心斋桥|道頓堀|日本橋|namba|shinsaibashi', '難波・心齋橋'],
+    ['天王寺|新世界|阿倍野|tennoji|abeno', '天王寺・新世界'],
+    ['大阪城|京橋|中之島', '大阪城・中之島'],
+    ['環球|环球|usj|大阪灣|櫻島', 'USJ・大阪灣'],
+    ['博多|hakata', '博多站周邊'],
+    ['天神|大名|tenjin', '天神・大名'],
+    ['中洲|川端|nakasu', '中洲川端'],
+    ['大濠|百道|momochi', '大濠・百道'],
+    ['國際通|国际通|那霸|牧志|縣廳前|美榮橋|naha', '那霸國際通・單軌沿線'],
+    ['瀨長島|糸滿|系滿', '南部・瀨長島・糸滿'],
+    ['美國村|美国村|北谷|chatan', '中部・美國村・北谷'],
+    ['恩納|恩纳|瀨良垣|onna', '恩納村・海濱渡假區'],
+    ['名護|本部|美麗海|nago', '名護・本部・美麗海'],
+    ['京都站|京都車站|八條口|kyoto station', '京都車站周邊'],
+    ['四條|四条|河原町|烏丸|乌丸|三條|kawaramachi', '四條河原町・烏丸'],
+    ['祇園|祇园|東山|东山|清水|gion', '祇園・東山'],
+    ['嵐山|岚山|嵯峨野|arashiyama', '嵐山・嵯峨野'],
+    ['二條|二条|丸太町', '二條・丸太町'],
+    ['札幌站|札幌車站|大通|sapporo', '札幌車站・大通'],
+    ['薄野|狸小路|susukino', '薄野・狸小路'],
+    ['小樽|otaru', '小樽運河周邊'],
+    ['函館|函馆|元町|hakodate', '函館車站・元町'],
+    ['富良野|美瑛|furano', '富良野・美瑛'],
+    ['登別|洞爺湖|洞爷湖|noboribetsu|toya', '登別・洞爺湖溫泉'],
+    ['明洞|乙支路|忠武路|myeongdong', '明洞・乙支路'],
+    ['弘大|延南洞|合井|新村|hongdae', '弘大・延南洞'],
+    ['聖水|圣水|建大|seongsu', '聖水洞・建大'],
+    ['江南|新沙|蠶室|蚕室|三成|gangnam', '江南・新沙・蠶室'],
+    ['東大門|东大门|鐘路|钟路|安國|dongdaemun', '東大門・鐘路'],
+    ['首爾站|首尔站|龍山|龙山|seoul station', '首爾站・龍山'],
+    ['西面|seomyeon', '西面（交通樞紐）'],
+    ['海雲台|海云台|冬柏|haeundae', '海雲台・冬柏'],
+    ['廣安里|广安里|gwangalli', '廣安里海景'],
+    ['南浦|札嘎其|nampo', '南浦洞・札嘎其'],
+    ['釜山站|busan station', '釜山站周邊'],
+    ['蓮洞|莲洞|濟州市|济州市|老衡|濟州機場', '濟州市區・蓮洞・機場'],
+    ['涯月|挾才|aewol', '涯月・挾才（西濟州）'],
+    ['咸德|城山|表善|seongsan', '咸德・城山（東濟州）'],
+    ['中文|神話世界|jungmun', '中文觀光區（南濟州）'],
+    ['西歸浦|西归浦|seogwipo', '西歸浦市區'],
+    ['名驛|名古屋站|櫻通口|太閤通', '名古屋車站（名驛）'],
+    ['榮|久屋大通|sakae', '榮・久屋大通'],
+    ['大須|伏見|osu', '大須・伏見'],
+    ['西口|一番町|國分町', '仙台車站西口・一番町'],
+    ['東口', '仙台車站東口'],
+    ['松島|松岛', '松島海岸'],
+    ['青森站', '青森車站周邊'],
+    ['弘前', '弘前車站・公園周邊'],
+    ['奧入瀨|十和田', '奧入瀨・十和田湖'],
+    ['八戶|青森屋', '八戶車站・中心街'],
+    ['熊本站', '熊本車站周邊'],
+    ['上下通|新市街|辛島町|熊本城', '上下通・辛島町・熊本城'],
+    ['黑川溫泉|黑川温泉', '黑川溫泉']
+  ]);
+  function guessHotelArea(text, hotelAreas = [], popularHotels = []) {
+    const raw = String(text || '').trim();
+    if (!raw || !Array.isArray(hotelAreas) || !hotelAreas.length) return '';
+    const norm = normalizeAiLookup(raw);
+    for (const h of Array.isArray(popularHotels) ? popularHotels : []) {
+      if (!h?.name || !h?.area || !hotelAreas.includes(h.area)) continue;
+      const hn = normalizeAiLookup(h.name);
+      if (hn && (norm === hn || norm.includes(hn) || (norm.length >= 4 && hn.includes(norm)))) return h.area;
+    }
+    for (const area of hotelAreas) {
+      if (area === '其他') continue;
+      for (const token of area.split(/[・（()）]/)) {
+        const t = token.trim();
+        if (t.length >= 2 && norm.includes(normalizeAiLookup(t))) return area;
+      }
+    }
+    const lower = raw.toLowerCase();
+    for (const [pattern, targetArea] of HOTEL_AREA_HINTS) {
+      if (!hotelAreas.includes(targetArea)) continue;
+      if (new RegExp(pattern, 'i').test(lower)) return targetArea;
+    }
+    return '';
+  }
+  function parseAiTripMeta(searchOrUrl, primaryCityName, hotelAreas = [], popularHotels = []) {
+    let params;
+    try {
+      const s = String(searchOrUrl || '').trim();
+      if (!s) return null;
+      if (/^https?:\/\//i.test(s)) params = new URL(s).searchParams;
+      else params = new URLSearchParams(s.startsWith('?') ? s.slice(1) : s);
+    } catch { return null; }
+    const hotelName = cleanAiText(params.get('h') || params.get('hotel') || '', 80);
+    const rawArea = cleanAiText(params.get('ha') || params.get('area') || '', 40);
+    const hotelAddress = cleanAiText(params.get('haddr') || '', 160);
+    const apRaw = cleanAiText(params.get('ap') || params.get('airport') || '', 10).toUpperCase();
+    const arrivalAirport = /^[A-Z]{3}$/.test(apRaw) ? apRaw : '';
+    const hotelArea = (hotelAreas.includes(rawArea) ? rawArea : '') || guessHotelArea(`${rawArea} ${hotelName} ${hotelAddress}`, hotelAreas, popularHotels);
+    if (!hotelName && !hotelArea && !hotelAddress && !arrivalAirport) return null;
+    return {city: primaryCityName || '', hotelName, hotelAddress, hotelArea, arrivalAirport};
   }
   function lateReturn(items, byId, trip, hasNightSuggestion, provider = 'google', allowedAreas = null) {
     const areas = Array.isArray(allowedAreas) && allowedAreas.length ? allowedAreas : (trip.city==='大阪' ? OSAKA_HOTEL_AREAS : HOTEL_AREAS);
@@ -233,7 +377,11 @@
       return place && (place.evening_activity || place.tags?.includes('夜景・展望台'));
     });
     if (!hasNightSuggestion && !hasNight) return null;
-    return {area:trip.hotelArea, url:directions(stops.length ? stopQuery(stops.at(-1), byId, trip.city) : '', hotelDestination(trip), 'transit', provider)};
+    const dest = hotelDestination(trip);
+    const url = dest
+      ? directions(stops.length ? stopQuery(stops.at(-1), byId, trip.city) : '', dest, 'transit', provider)
+      : hotelDirectMapUrl(trip, provider);
+    return {area:trip.hotelArea, url};
   }
   function daySchedule(items, flights, options = {}) {
     const arrival = flights.find(f=>f.type==='arrival' && f.clearance);
@@ -954,10 +1102,10 @@
       '1. 優先從清單內挑選地點 ID，同一天盡量排在相同或相鄰「分區」，避免走回頭路。',
       '2. 留意清單內的「定休與建議時段」、「預約等級」與「避雷提示」。',
       '3. 若想補充清單外的人氣餐廳或小店，請用 custom:店名 表示（例：custom:阿夫利拉麵）。',
-      '4. 回覆最下方務必附上可點擊的一鍵匯入連結（用 ~ 分隔每天，不要用空格）：',
+      '4. 回覆最下方務必附上可點擊的一鍵匯入連結（用 ~ 分隔每天，不要用空格；若用戶有提供飯店或住宿區，可選加 &h=飯店名&ha=住宿區）：',
       `   https://easytogo-jp.com/?ai=${cityId}:Day1逗號分隔ID~Day2逗號分隔ID`,
       '   （我要點這個連結直接回到 Easy to Go 看實景地圖、路線檢查與離線行程卡）'
     ].join('\n');
   }
-  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
+  root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, extractMapPlaceQuery, hotelDirectMapUrl, guessHotelArea, parseAiTripMeta, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};
 })(globalThis);

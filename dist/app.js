@@ -40,7 +40,7 @@
   let mustBuyData = null, mustBuyCountry = 'JP', mustBuyCat = '', mustBuyQuery = '';
   let pretripData = null, pretripTab = 'checklist', pretripCountry = 'ALL', pretripSeason = 'winter', pretripChecked = new Set(), pbMah = 20000, pbVolt = 3.7;
   let places = [], catalog = [], routes = [], byId = new Map(), state, pendingShare = null, pendingShareSource = 'share', timer, bloggerRanking = {}, rankingMeta = {}, rankingSort = 'editorial';
-  let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set(), homepageP0 = null;
+  let cities = [], cityByName = new Map(), cityById = new Map(), airportMeta = {...T.AIRPORTS}, loadedCities = new Set(), homepageP0 = null, popularHotelsByCity = {};
   let exchangeRates = { updated_at: '2026-12-23', JPY_TWD: 0.212, KRW_TWD: 0.0232, source: '公開參考匯率' };
   const PRIMARY_HERO_CITY_IDS = new Set(['tokyo', 'osaka', 'kyoto', 'fukuoka', 'okinawa', 'seoul', 'busan']);
   let routesFoldUserToggled = false;
@@ -187,7 +187,13 @@
       return `<option value="${i}"${i === current ? ' selected' : ''}>第 ${i+1} 天 · ${city}${date ? ' · '+date : ''}</option>`;
     }).join('');
   }
-  function hotelLink(trip, city) { return T.directions(airportMeta[trip.arrivalAirport]?.query || '', T.hotelDestination(T.cityHotel(trip,city)), 'transit', mapProvider(city)); }
+  function hotelLink(trip, city) {
+    const hotel = T.cityHotel(trip, city);
+    const provider = mapProvider(city);
+    const dest = T.hotelDestination(hotel);
+    if (dest) return T.directions(airportMeta[trip.arrivalAirport]?.query || '', dest, 'transit', provider);
+    return T.hotelDirectMapUrl(hotel, provider);
+  }
   function readForm() {
     const trip = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,value.trim()]));
     trip.cityPlan = [...document.querySelectorAll('[data-city-plan-row]')].flatMap(row => {
@@ -210,7 +216,13 @@
     $('#hotelRows').innerHTML = plan.map(row => {
       const h = hotels[row.city] || T.cityHotel(state.trip,row.city);
       const info = cityInfo(row.city);
-      return `<div class="city-hotel-row" data-hotel-row="${esc(row.city)}"><p class="filter-label">${esc(row.city)}住宿（選填）</p><label>住宿名稱<input data-hotel-name maxlength="120" value="${esc(h.hotelName || '')}"></label><label>住宿地址<input data-hotel-address maxlength="200" value="${esc(h.hotelAddress || '')}"></label><label>住宿區域<select data-hotel-area><option value="">未選擇</option>${(info.hotel_areas || []).map(area=>`<option ${h.hotelArea===area?'selected':''}>${esc(area)}</option>`).join('')}</select></label></div>`;
+      const listId = `hotel-list-${info.id || row.city}`;
+      const popList = popularHotelsByCity[row.city] || [];
+      const datalist = popList.length
+        ? `<datalist id="${esc(listId)}">${popList.map(item => `<option value="${esc(item.name)}">${esc(item.area)}</option>`).join('')}</datalist>`
+        : '';
+      const mapHint = mapProvider(row.city) === 'naver' ? '可輸入地址，或直接貼 Naver Map／Google Maps 飯店連結' : '可輸入地址，或直接貼 Google Maps 飯店連結';
+      return `<div class="city-hotel-row" data-hotel-row="${esc(row.city)}"><p class="filter-label">${esc(row.city)}住宿（選填）</p><label>住宿名稱（可選熱門飯店或自填）<input data-hotel-name list="${esc(listId)}" maxlength="120" placeholder="輸入關鍵字聯想熱門飯店（例：東橫INN、格拉斯麗）" value="${esc(h.hotelName || '')}"></label>${datalist}<label>住宿地址或地圖連結<input data-hotel-address maxlength="240" placeholder="${esc(mapHint)}" value="${esc(h.hotelAddress || '')}"></label><label>住宿區域<select data-hotel-area><option value="">未選擇（填飯店名自動推測）</option>${(info.hotel_areas || []).map(area=>`<option ${h.hotelArea===area?'selected':''}>${esc(area)}</option>`).join('')}</select></label></div>`;
     }).join('');
   }
   function updateTripPreview() {
@@ -1012,6 +1024,21 @@
       });
     }
     const onTripInput = event => {
+      const target = event.target;
+      if (target && (target.matches?.('[data-hotel-name]') || target.matches?.('[data-hotel-address]'))) {
+        const row = target.closest('[data-hotel-row]');
+        const city = row?.dataset.hotelRow;
+        const areaSel = row?.querySelector('[data-hotel-area]');
+        if (city && areaSel) {
+          const nameVal = row.querySelector('[data-hotel-name]')?.value.trim() || '';
+          const addrVal = row.querySelector('[data-hotel-address]')?.value.trim() || '';
+          const extracted = T.extractMapPlaceQuery(addrVal) || T.extractMapPlaceQuery(nameVal);
+          const pop = popularHotelsByCity[city] || [];
+          const exactPop = pop.find(h => h.name === nameVal);
+          const guessed = exactPop?.area || T.guessHotelArea(`${nameVal} ${extracted || addrVal}`, cityInfo(city).hotel_areas || [], pop);
+          if (guessed && (exactPop || !areaSel.value)) areaSel.value = guessed;
+        }
+      }
       dismiss();
       updateTotal(); updateTripPreview();
     };
@@ -2477,6 +2504,19 @@
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
   }
+  function buildAiTripRaw(parsed, metaSource = '') {
+    const trip = {cityPlan: parsed.cityPlan};
+    const firstCity = parsed.cityPlan?.[0]?.city || '';
+    const info = cityInfo(firstCity);
+    const meta = metaSource ? T.parseAiTripMeta(metaSource, firstCity, info.hotel_areas || [], popularHotelsByCity[firstCity] || []) : null;
+    if (meta) {
+      if (meta.arrivalAirport) trip.arrivalAirport = meta.arrivalAirport;
+      if (meta.hotelName || meta.hotelAddress || meta.hotelArea) {
+        trip.hotels = {[firstCity]: {hotelName: meta.hotelName, hotelAddress: meta.hotelAddress, hotelArea: meta.hotelArea}};
+      }
+    }
+    return {trip, days: parsed.days, day: 0};
+  }
   async function importAiPlanText(rawText) {
     const extracted = T.extractAiPlanFromText(rawText) || String(rawText || '').trim();
     if (!extracted) return toast('請先貼上 AI 產生的行程網址或代碼。');
@@ -2484,7 +2524,8 @@
     if (needed.length) await Promise.all(needed.map(loadCity));
     const parsed = T.parseAiPlanParam(extracted, catalog, cities);
     if (!parsed) return toast('找不到可匯入的景點代碼，請確認是否貼上包含 ?ai= 的連結或地點 ID。');
-    const imported = T.restoreState({trip: {cityPlan: parsed.cityPlan}, days: parsed.days, day: 0}, catalog);
+    const urlMatch = String(rawText || '').match(/https?:\/\/(?:(?:www\.)?easytogo-jp\.com|(?:[a-z0-9-]+\.)?easytogo-jp\.pages\.dev)\/?\?[^\s"'<>)\]`。，、；！？]+/i);
+    const imported = T.restoreState(buildAiTripRaw(parsed, urlMatch ? urlMatch[0] : ''), catalog);
     if (!T.hasUserData(imported)) return toast('解析後沒有可匯入的行程項目。');
     const prev = snapshotState();
     state = imported;
@@ -2548,12 +2589,14 @@
     const readMustBuy = async () => { try { const response = await fetch('./shopping-mustbuys.json'); return response.ok ? response.json() : null; } catch { return null; } };
     const readHomepageP0 = async () => { try { const response = await fetch('./homepage-p0-pack.json'); return response.ok ? response.json() : null; } catch { return null; } };
     const readExchangeRates = async () => { try { const response = await fetch('./exchange-rates.json'); return response.ok ? response.json() : null; } catch { return null; } };
-    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson, pretripJson, mustBuyJson, homepageP0Json, exchangeRatesJson] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive(),readPretrip(),readMustBuy(),readHomepageP0(),readExchangeRates()]);
+    const readPopularHotels = async () => { try { const response = await fetch('./popular-hotels.json'); return response.ok ? response.json() : null; } catch { return null; } };
+    const [cityData, routeData, rankingData, seasonalJson, seasonalLiveJson, pretripJson, mustBuyJson, homepageP0Json, exchangeRatesJson, popularHotelsJson] = await Promise.all([readCatalog('./cities.json'),readCatalog('./halfday-routes.json'),readRanking(),readSeasonal(),readSeasonalLive(),readPretrip(),readMustBuy(),readHomepageP0(),readExchangeRates(),readPopularHotels()]);
     seasonalData = seasonalJson;
     seasonalLive = seasonalLiveJson;
     pretripData = pretripJson;
     mustBuyData = mustBuyJson;
     homepageP0 = homepageP0Json;
+    popularHotelsByCity = popularHotelsJson?.hotels_by_city && typeof popularHotelsJson.hotels_by_city === 'object' ? popularHotelsJson.hotels_by_city : {};
     if (exchangeRatesJson && Number(exchangeRatesJson.JPY_TWD) > 0 && Number(exchangeRatesJson.KRW_TWD) > 0) {
       exchangeRates = { ...exchangeRates, ...exchangeRatesJson };
     }
@@ -2616,12 +2659,13 @@
         toast('分享連結無效或沒有包含行程資料。');
       }
     } else if (incomingAi) {
+      const originalSearch = location.search;
       const clean = new URL(location.href);
       if (hashAi) clean.hash = '';
-      clean.searchParams.delete('ai');
+      for (const p of ['ai','h','hotel','ha','area','haddr','ap','airport']) clean.searchParams.delete(p);
       history.replaceState(null, '', `${clean.pathname}${clean.search}${clean.hash}`);
       const aiParsed = T.parseAiPlanParam(incomingAi, catalog, cities);
-      const aiState = aiParsed ? T.restoreState({trip: {cityPlan: aiParsed.cityPlan}, days: aiParsed.days, day: 0}, catalog) : null;
+      const aiState = aiParsed ? T.restoreState(buildAiTripRaw(aiParsed, originalSearch), catalog) : null;
       if (aiState && T.hasUserData(aiState)) {
         const firstAiCity = T.cityPlan(aiState.trip)[0]?.city;
         if (!T.hasUserData(state)) {

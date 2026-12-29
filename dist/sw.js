@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'etg-v382';
+const CACHE_VERSION = 'etg-v383';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './halfday-routes.json',
   './homepage-p0-pack.json',
   './exchange-rates.json',
+  './popular-hotels.json',
   './pretrip-check.json',
   './shopping-mustbuys.json',
   './assets/logo-192.png'

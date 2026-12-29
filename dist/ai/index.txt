@@ -7,6 +7,7 @@
 3. 回覆最下方務必附上可點擊的一鍵匯入連結（用 ~ 分隔每天，避免聊天視窗斷開連結）：
    - 單城：https://easytogo-jp.com/?ai={city_id}:{Day1逗號分隔ID}~{Day2逗號分隔ID}
    - 多城：https://easytogo-jp.com/?ai={city1}:{Day1ID}~{city2}:{Day2ID}
+   - 若用戶有提供住宿飯店或區域，可在網址後選加 &h=飯店名&ha=住宿區（例：&h=格拉斯麗新宿飯店&ha=新宿）自動幫用戶帶入。
    - 清單外的人氣餐廳或小店請用 custom:店名（例：custom:阿夫利拉麵）。
 
 ## 城市清單（id|中文名|國別|地圖引擎|地點數|feed網址）
