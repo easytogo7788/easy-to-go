@@ -141,6 +141,17 @@ test('TripUtils AI return-loop helpers parse single-city, multi-city, custom sto
   assert.deepEqual(parsedTilde.cityPlan, [{city: '東京', days: 1}, {city: '大阪', days: 1}]);
   assert.equal(parsedTilde.days[1][1].name, '一蘭拉麵');
 
+  const rawChinese = 'tokyo:浅草寺,晴空塔~custom:涩谷SKY,custom:阿夫利拉麵';
+  const parsedChinese = T.parseAiPlanParam(rawChinese, places, cities);
+  assert.ok(parsedChinese);
+  assert.equal(parsedChinese.matchedCount, 3);
+  assert.equal(parsedChinese.customCount, 1);
+  assert.equal(parsedChinese.days[0][0].id, 'tokyo-01');
+  assert.equal(parsedChinese.days[0][1].id, 'tokyo-06');
+  assert.equal(parsedChinese.days[1][0].id, 'tokyo-18');
+  assert.equal(parsedChinese.days[1][1].custom, true);
+  assert.equal(parsedChinese.days[1][1].name, '阿夫利拉麵');
+
   const card = T.buildAiPromptCard({id: 'tokyo', name_zh_hant: '東京'}, 3, {interests: '拉麵與夜景'});
   assert.match(card, /https:\/\/easytogo-jp\.com\/ai\/tokyo\.txt/);
   assert.match(card, /https:\/\/easytogo-jp\.com\/\?ai=tokyo:/);

@@ -907,7 +907,13 @@
     const localOptions = dayOptions(state.day,max,city);
     const canMoveLocally = Array.from({length:max},(_,i)=>i).some(i=>i!==state.day && T.dayCity(tr,i)===city);
     const slot = index => `<div data-schedule-slot="${index}"></div>`;
-    $('#stops').innerHTML = items.map((item,i) => {
+    const firstStopIndex = items.findIndex(item => !T.isMeal(item));
+    const hasArrivalFlight = flights.some(f => f.type === 'arrival' && f.clearance);
+    const dayStartVal = firstStopIndex >= 0 ? (items[firstStopIndex].fixedTime || '09:00') : '09:00';
+    const dayStartBar = firstStopIndex >= 0 && !hasArrivalFlight
+      ? `<div class="day-start-bar"><label>🕘 今日出發時間 <input type="time" data-day-start-time="${firstStopIndex}" value="${esc(dayStartVal)}"></label><span class="fine">（只設開頭一次，其餘站點自動順推）</span></div>`
+      : '';
+    $('#stops').innerHTML = dayStartBar + items.map((item,i) => {
       const meal = T.isMeal(item);
       const custom = T.isCustom(item);
       const p = !meal && !custom ? byId.get(item.id) : null;
@@ -923,16 +929,21 @@
         : '';
       const context = meal && T.mealContext(items,i,byId,city,cityInfo(city).nearby_food_suffix,provider);
       const customDetails = `${item.area ? `<p class="fine">${esc(item.area)}</p>` : ''}${item.note ? `<p class="fine">${esc(item.note)}</p>` : ''}`;
+      const microLine = p?.micro?.station_exit
+        ? `<p class="stop-micro-line">🚇 ${esc(p.micro.station_exit)}</p>`
+        : (p?.micro?.closed_best_time ? `<p class="stop-micro-line">🕒 ${esc(p.micro.closed_best_time)}</p>` : '');
       const details = meal
         ? (context
           ? `<div class="meal-context"><p><strong>${esc(context.area)}</strong></p><p class="fine">${esc(context.hint)}</p>${external(context.url,`在 ${mLabel} 找附近吃的`,'text-link nearby-food')}</div>`
           : '<p class="fine meal-context">前面還沒有地點。把用餐時段移到某個地點後，就能看附近的用餐提示。</p>')
-        : (custom ? customDetails : `<p class="fine">${esc(p.area)}</p>`);
+        : (custom ? customDetails : `<p class="fine">${esc(p.area)}</p>${microLine}`);
       const stopAttr = meal ? `data-meal="${item.meal}"` : `data-stop="${esc(item.id)}"`;
       const mapHref = !meal ? T.stopLink(item, byId, city, provider) : '';
       const dragHandle = items.length > 1 ? `<button type="button" class="stop-drag-handle" data-drag-handle="${i}" aria-label="拖曳調整「${name}」順序" title="按住拖曳調整順序">⋮⋮</button>` : '';
-      return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" data-stop-index="${i}" ${stopAttr}><div class="stop-head">${dragHandle}<h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}${item.fixedTime ? `<span class="fixed-time-badge">固定 ${esc(item.fixedTime)}</span>` : ''}</h4></div>${details}
-        <label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>${!meal ? `<label class="stop-fixed">固定時間（選填）<input data-fixed-time="${i}" type="time" value="${esc(item.fixedTime || '')}"></label>` : ''}
+      const thumb = p?.image?.url ? `<img class="stop-thumb" src="${esc(p.image.url)}" width="84" height="56" loading="lazy" decoding="async" alt="${name}">` : '';
+      const timeSummary = `${meal ? '用餐' : '停留'} ${item.mins} 分${!meal && item.fixedTime ? ` · ⏰ ${esc(item.fixedTime)}` : ''}`;
+      const timeEditor = `<details class="stop-time-edit"><summary>⏱ ${timeSummary} ▾</summary><div class="stop-time-fields"><label class="stop-minutes">${meal?'用餐':'停留'} <input data-min="${i}" aria-label="${name}分鐘" type="number" min="5" max="1440" step="1" value="${item.mins}"> 分鐘</label>${!meal ? `<label class="stop-fixed">預約／固定時間（選填）<input data-fixed-time="${i}" type="time" value="${esc(item.fixedTime || '')}"></label>` : ''}</div></details>`;
+      return `${slot(i)}<article class="stop${meal?' meal-stop':''}${custom?' custom-stop':''}" data-stop-index="${i}" ${stopAttr}><div class="stop-head">${dragHandle}${thumb}<div class="stop-main"><h4>${i+1}. ${name}${custom ? '<span class="custom-badge">自訂</span>' : ''}${item.fixedTime ? `<span class="fixed-time-badge">⏰ ${esc(item.fixedTime)}</span>` : ''}</h4>${details}${timeEditor}</div></div>
         <div class="stop-actions"><button type="button" class="button quiet" data-up="${i}" aria-label="將${name}往上移" ${i===0?'disabled':''}>↑</button>
         <button type="button" class="button quiet" data-down="${i}" aria-label="將${name}往下移" ${i===items.length-1?'disabled':''}>↓</button>
         <select data-move-day="${i}" aria-label="將${name}移至其他天" ${(meal || custom ? max===1 : !canMoveLocally)?'disabled':''}>${meal || custom ? options : localOptions}</select>
@@ -1631,6 +1642,11 @@
         const flights = T.flightForDay(state.trip,state.day);
         renderTotals(items,flights);
         renderSchedule(items,flights);
+      } else if (field.dataset.dayStartTime !== undefined) {
+        const item = items[+field.dataset.dayStartTime]; if (!item) return;
+        const val = /^([01]\d|2[0-3]):[0-5]\d$/.test(field.value) ? field.value : '';
+        item.fixedTime = val === '09:00' ? '' : val;
+        commit(); renderPlan();
       } else if (field.dataset.fixedTime !== undefined) {
         const item=items[+field.dataset.fixedTime]; if(!item) return;
         item.fixedTime=/^([01]\d|2[0-3]):[0-5]\d$/.test(field.value) ? field.value : '';

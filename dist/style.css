@@ -283,8 +283,20 @@ input[type="radio"] { -webkit-appearance:radio; }
 .stop { padding:.75rem 0; border-top:1px solid var(--line); transition:background .15s, opacity .15s; }
 .stop.is-dragging { opacity:.55; background:#F8F4EC; border-radius:.55rem; padding-inline:.45rem; }
 .stop.is-drop-target { box-shadow:inset 0 3px 0 var(--accent); background:#FFF9F7; }
-.stop-head { display:flex; align-items:flex-start; gap:.45rem; }
-.stop-head h4 { flex:1 1 auto; min-width:0; }
+.stop-head { display:flex; align-items:flex-start; gap:.55rem; margin-bottom:.45rem; }
+.stop-thumb { flex:0 0 84px; width:84px; height:56px; object-fit:cover; border-radius:.5rem; border:1px solid var(--line); background:#EFECE4; display:block; }
+.stop-main { flex:1 1 auto; min-width:0; }
+.stop-main h4 { margin:0 0 .18rem; }
+.stop-main .fine { margin:0 0 .18rem; }
+.stop-micro-line { margin:.12rem 0 .25rem; font-size:.8rem; color:var(--muted); line-height:1.35; }
+.day-start-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; padding:.5rem .7rem; margin:.35rem 0 .55rem; border-radius:.65rem; background:#FAF8F3; border:1px solid var(--line); font-size:.84rem; }
+.day-start-bar label { display:inline-flex; align-items:center; gap:.4rem; font-weight:700; color:var(--ink); }
+.day-start-bar input[type="time"] { width:auto; padding:.22rem .45rem; min-height:32px; font-size:.84rem; }
+.stop-time-edit { margin:.22rem 0 .15rem; }
+.stop-time-edit summary { display:inline-flex; align-items:center; gap:.25rem; font-size:.8rem; font-weight:650; color:var(--muted); background:#FAF8F3; border:1px solid var(--line); border-radius:999px; padding:.14rem .55rem; cursor:pointer; list-style:none; }
+.stop-time-edit summary::-webkit-details-marker { display:none; }
+.stop-time-edit[open] summary { color:var(--accent-ink); border-color:var(--accent); background:#FFF8F6; }
+.stop-time-fields { display:flex; flex-wrap:wrap; gap:.45rem .85rem; margin-top:.45rem; padding:.45rem .6rem; border-radius:.55rem; background:#FAF8F3; border:1px solid var(--line); }
 .stop-drag-handle { flex:0 0 auto; display:inline-grid; place-items:center; width:30px; height:30px; border:1px solid var(--line); border-radius:.45rem; background:#FAF8F3; color:var(--muted); font-size:.92rem; line-height:1; cursor:grab; touch-action:none; user-select:none; }
 .stop-drag-handle:active { cursor:grabbing; background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent); }
 .stop-actions { align-items:center; }

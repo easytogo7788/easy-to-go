@@ -659,7 +659,34 @@
   const AI_CONTROL_RE = /[\u0000-\u001F\u007F]/g;
   const AI_HTML_TAG_RE = /<[^>]*>/g;
   const AI_MAX_TOKEN_LEN = 80;
+  const AI_SIMP_MAP = Object.freeze({
+    '浅':'淺','涩':'澀','顿':'頓','斋':'齋','铁':'鐵','丰':'豐','筑':'築','场':'場','横':'橫','阁':'閣',
+    '游':'遊','园':'園','体':'體','万':'萬','广':'廣','乐':'樂','厅':'廳','国':'國','台':'臺','茑':'蔦',
+    '东':'東','门':'門','岛':'島','桥':'橋','馆':'館','湾':'灣','宫':'宮','绳':'繩','冈':'岡','尔':'爾',
+    '济':'濟','车':'車','风':'風','点':'點','买':'買','面':'麵','烧':'燒','药':'藥','妆':'妝','甜':'甜',
+    '环':'環','银':'銀','叶':'葉','树':'樹','参':'參','泽':'澤','宫':'宮','仓':'倉','滨':'濱','户':'戶',
+    '涩':'澀','渋谷':'澀谷'
+  });
+  const AI_PLACE_ALIASES = Object.freeze({
+    '雷門':'tokyo-01','淺草寺':'tokyo-01','淺草雷門':'tokyo-01','仲見世通':'tokyo-02','晴空塔':'tokyo-06',
+    '東京晴空塔':'tokyo-06','上野公園':'tokyo-08','阿美橫丁':'tokyo-12','明治神宮':'tokyo-15','竹下通':'tokyo-16',
+    '表參道':'tokyo-17','shibuyasky':'tokyo-18','澀谷sky':'tokyo-18','澀谷十字路口':'tokyo-19','新宿御苑':'tokyo-22',
+    '哈利波特影城':'tokyo-25','銀座six':'tokyo-29','築地市場':'tokyo-31','築地場外市場':'tokyo-31','秋葉原':'tokyo-32',
+    '東京鐵塔':'tokyo-34','下北澤':'tokyo-46','中目黑':'tokyo-47','吉卜力美術館':'tokyo-49','代官山蔦屋書店':'tokyo-56',
+    '梅田藍天大廈':'osaka-01','道頓堀':'osaka-11','心齋橋':'osaka-12','黑門市場':'osaka-13','難波八阪神社':'osaka-15',
+    '通天閣':'osaka-21','阿倍野':'osaka-22','大阪城':'osaka-32','大阪城天守閣':'osaka-32','環球影城':'osaka-51',
+    '日本環球影城':'osaka-51','usj':'osaka-51','海遊館':'osaka-53',
+    '清水寺':'kyoto-01','伏見稻荷大社':'kyoto-02','伏見稻荷':'kyoto-02','八坂神社':'kyoto-05','金閣寺':'kyoto-08','嵐山':'kyoto-12',
+    '景福宮':'seoul-01','北村韓屋村':'seoul-02','廣藏市場':'seoul-08','明洞':'seoul-09','弘大':'seoul-15','聖水洞':'seoul-19','南山首爾塔':'seoul-10'
+  });
 
+  function normalizeAiLookup(value) {
+    let text = String(value || '').normalize('NFKC').toLowerCase();
+    text = text.replace(/渋谷/g, '澀谷');
+    let out = '';
+    for (const ch of text) out += AI_SIMP_MAP[ch] || ch;
+    return out.replace(/[\s\-_/·・,.，。、()（）\[\]【】'\"：:]+/g, '');
+  }
   function cleanAiText(input, maxLen = AI_MAX_TOKEN_LEN) {
     if (typeof input !== 'string') return '';
     return input
@@ -733,6 +760,13 @@
     const validCitySet = new Set(cityNameById.keys());
     const placeMap = new Map();
     const placeCityIdMap = new Map();
+    const placeNameMap = new Map();
+    const registerName = (key, place) => {
+      if (!key || key.length < 2) return;
+      const list = placeNameMap.get(key) || [];
+      if (!list.some(x => x.id === place.id)) list.push(place);
+      placeNameMap.set(key, list);
+    };
     for (const p of Array.isArray(places) ? places : []) {
       if (!p || !p.id) continue;
       const pid = String(p.id).trim();
@@ -740,7 +774,34 @@
       placeMap.set(key, p);
       const inferredCid = cityIdByName.get(p.city) || String(p.city_id || pid.split('-')[0] || '').trim().toLowerCase();
       if (inferredCid) placeCityIdMap.set(key, inferredCid);
+      const rawName = String(p.name_zh_hant || '').trim();
+      if (rawName) {
+        registerName(normalizeAiLookup(rawName), p);
+        const stripped = rawName.replace(/\s*[（(][^）)]*[）)]/g, '').trim();
+        if (stripped) registerName(normalizeAiLookup(stripped), p);
+        const parenMatch = /[（(]([^）)]+)[）)]/.exec(rawName);
+        if (parenMatch && parenMatch[1].trim().length >= 3) registerName(normalizeAiLookup(parenMatch[1]), p);
+      }
+      if (p.map_query && String(p.map_query).trim().length >= 3) {
+        registerName(normalizeAiLookup(p.map_query), p);
+      }
     }
+    const resolvePlaceByName = (rawName, preferredCityId) => {
+      const key = normalizeAiLookup(rawName);
+      if (!key || key.length < 2) return null;
+      const aliasId = AI_PLACE_ALIASES[key];
+      if (aliasId && placeMap.has(aliasId)) {
+        const aliased = placeMap.get(aliasId);
+        if (!preferredCityId || placeCityIdMap.get(aliasId) === preferredCityId) return aliased;
+      }
+      const candidates = placeNameMap.get(key);
+      if (!candidates || !candidates.length) return null;
+      if (preferredCityId) {
+        const sameCity = candidates.find(c => placeCityIdMap.get(c.id.toLowerCase()) === preferredCityId);
+        if (sameCity) return sameCity;
+      }
+      return candidates[0];
+    };
     const inferCityId = tokenLower => {
       if (placeCityIdMap.has(tokenLower)) return placeCityIdMap.get(tokenLower);
       const prefix = tokenLower.split('-')[0];
@@ -783,6 +844,19 @@
         if (/^custom:/i.test(cleaned)) {
           const customName = cleanAiText(cleaned.slice(7), AI_MAX_TOKEN_LEN);
           if (!customName) { skippedCount += 1; continue; }
+          const matchedFromCustom = resolvePlaceByName(customName, dayCityId || currentCityId);
+          if (matchedFromCustom) {
+            const dedupeKey = `id:${matchedFromCustom.id.toLowerCase()}`;
+            if (seenKeys.has(dedupeKey)) { skippedCount += 1; continue; }
+            seenKeys.add(dedupeKey);
+            dayStops.push({id: matchedFromCustom.id, mins: validMinutes(matchedFromCustom.stay_minutes, 60)});
+            matchedCount += 1;
+            if (!dayCityId) {
+              dayCityId = inferCityId(matchedFromCustom.id.toLowerCase()) || currentCityId;
+              if (dayCityId) currentCityId = dayCityId;
+            }
+            continue;
+          }
           const dedupeKey = `custom:${customName.toLowerCase()}`;
           if (seenKeys.has(dedupeKey)) { skippedCount += 1; continue; }
           seenKeys.add(dedupeKey);
@@ -792,7 +866,7 @@
           continue;
         }
         const tokenLower = cleaned.toLowerCase();
-        const foundPlace = placeMap.get(tokenLower);
+        const foundPlace = placeMap.get(tokenLower) || resolvePlaceByName(cleaned, dayCityId || currentCityId);
         if (foundPlace) {
           const dedupeKey = `id:${foundPlace.id.toLowerCase()}`;
           if (seenKeys.has(dedupeKey)) { skippedCount += 1; continue; }
@@ -800,7 +874,7 @@
           dayStops.push({id: foundPlace.id, mins: validMinutes(foundPlace.stay_minutes, 60)});
           matchedCount += 1;
           if (!dayCityId) {
-            dayCityId = inferCityId(tokenLower) || currentCityId;
+            dayCityId = inferCityId(foundPlace.id.toLowerCase()) || currentCityId;
             if (dayCityId) currentCityId = dayCityId;
           }
           continue;
@@ -876,6 +950,7 @@
       `- 特別需求：${avoid}`,
       '',
       '【排程規則】',
+      '0. 若上方條件有缺（如還沒說必去景點、住宿區或班機落地/起飛大概時段），請先一次簡短追問 1 輪（可告知回「隨你排」即直接規劃），收齊後再排程。',
       '1. 優先從清單內挑選地點 ID，同一天盡量排在相同或相鄰「分區」，避免走回頭路。',
       '2. 留意清單內的「定休與建議時段」、「預約等級」與「避雷提示」。',
       '3. 若想補充清單外的人氣餐廳或小店，請用 custom:店名 表示（例：custom:阿夫利拉麵）。',
