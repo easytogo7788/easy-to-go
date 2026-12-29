@@ -19,7 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 PACK_PATH = ROOT / "data" / "seo-geo-pack.json"
-SITE_URL = "https://easytogo-jp.pages.dev"
+SITE_URL = "https://easytogo-jp.com"
 REPO_URL = "https://github.com/easytogo7788/easy-to-go"
 
 

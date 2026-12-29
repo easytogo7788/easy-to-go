@@ -242,7 +242,7 @@
     ctx.stroke();
     ctx.fillStyle = '#6D675E';
     ctx.font = `600 22px ${FONT}`;
-    ctx.fillText('Easy to Go · 個人旅行筆記｜easytogo-jp.pages.dev（免費・免登入・零廣告）', PAD, footY);
+    ctx.fillText('Easy to Go · 個人旅行筆記｜easytogo-jp.com（免費・免登入・零廣告）', PAD, footY);
 
     return { canvas, model };
   }

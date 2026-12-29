@@ -1,6 +1,6 @@
 # Easy to Go｜日韓自由行個人旅行筆記（日本 10 城・首爾・釜山・濟州）
 
-> 線上直接用：**https://easytogo-jp.pages.dev/**  
+> 線上直接用：**https://easytogo-jp.com/**  
 > 完整版本更新內容請見：[CHANGELOG.md](CHANGELOG.md)
 
 為台灣旅人設計的手機優先自由行筆記：**完全免費、零廣告、零業配、零返佣、免登入**。  

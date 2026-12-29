@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE_URL = 'https://easytogo-jp.pages.dev';
+const SITE_URL = 'https://easytogo-jp.com';
 
 test('SEO/GEO core files (robots.txt, sitemap.xml, llms.txt) exist and reference canonical URLs', () => {
   const cities = JSON.parse(fs.readFileSync(path.join(DIST, 'cities.json'), 'utf8')).cities;

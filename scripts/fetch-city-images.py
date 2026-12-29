@@ -31,7 +31,7 @@ ENWIKI_API = "https://en.wikipedia.org/w/api.php"
 KOWIKI_API = "https://ko.wikipedia.org/w/api.php"
 JAWIKI_API = "https://ja.wikipedia.org/w/api.php"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
-UA = "EasyToGoResearch/1.0 (https://easytogo-jp.pages.dev/; attributed location photos)"
+UA = "EasyToGoResearch/1.0 (https://easytogo-jp.com/; attributed location photos)"
 FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
 
 ALLOWED = {

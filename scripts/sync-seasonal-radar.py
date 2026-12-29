@@ -28,7 +28,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UA = "EasyToGoBot/1.0 (+https://easytogo-jp.pages.dev/; polite public schedule indexer)"
+UA = "EasyToGoBot/1.0 (+https://easytogo-jp.com/; polite public schedule indexer)"
 TIMEOUT = 12
 
 ACTIVE_MONTHS = {

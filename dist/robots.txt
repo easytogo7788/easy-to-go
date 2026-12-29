@@ -13,4 +13,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://easytogo-jp.pages.dev/sitemap.xml
+Sitemap: https://easytogo-jp.com/sitemap.xml
