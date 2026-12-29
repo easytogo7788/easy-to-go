@@ -135,6 +135,12 @@ test('TripUtils AI return-loop helpers parse single-city, multi-city, custom sto
   const pasted = '這是幫你排好的東京行程！點這裡匯入：https://easytogo-jp.com/?ai=tokyo:tokyo-01,tokyo-02|tokyo-15,custom:%E9%98%BF%E5%A4%AB%E5%88%A9%E6%8B%89%E9%BA%B5。祝旅途愉快！';
   assert.equal(T.extractAiPlanFromText(pasted), 'tokyo:tokyo-01,tokyo-02|tokyo-15,custom:阿夫利拉麵');
 
+  const rawTilde = 'tokyo:tokyo-01,tokyo-02~osaka:osaka-11,custom:一蘭拉麵';
+  const parsedTilde = T.parseAiPlanParam(rawTilde, places, cities);
+  assert.ok(parsedTilde);
+  assert.deepEqual(parsedTilde.cityPlan, [{city: '東京', days: 1}, {city: '大阪', days: 1}]);
+  assert.equal(parsedTilde.days[1][1].name, '一蘭拉麵');
+
   const card = T.buildAiPromptCard({id: 'tokyo', name_zh_hant: '東京'}, 3, {interests: '拉麵與夜景'});
   assert.match(card, /https:\/\/easytogo-jp\.com\/ai\/tokyo\.txt/);
   assert.match(card, /https:\/\/easytogo-jp\.com\/\?ai=tokyo:/);

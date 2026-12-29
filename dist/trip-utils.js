@@ -696,7 +696,7 @@
     if (!decoded) return [];
     const validIds = new Set((Array.isArray(cities) ? cities : []).map(c => (typeof c === 'string' ? c : c?.id)).filter(Boolean).map(s => String(s).toLowerCase()));
     const found = new Set();
-    for (const seg of decoded.split('|')) {
+    for (const seg of decoded.split(/[|~;]/)) {
       const s = seg.trim();
       if (!s) continue;
       const colonIdx = s.indexOf(':');
@@ -747,7 +747,7 @@
       if (prefix && (!validCitySet.size || validCitySet.has(prefix))) return prefix;
       return '';
     };
-    const rawSegments = decoded.split('|').map(s => s.trim()).filter(Boolean);
+    const rawSegments = decoded.split(/[|~;]/).map(s => s.trim()).filter(Boolean);
     if (!rawSegments.length) return null;
 
     const days = [];
@@ -839,11 +839,11 @@
     if (typeof text !== 'string') return '';
     const source = text.trim();
     if (!source) return '';
-    const urlMatch = source.match(/https?:\/\/(?:www\.)?easytogo-jp\.com\/?(?:\?(?:[^\s"'<>)\]}]*?&)?ai=|#ai=)([^\s"'<>)\]`&。，、；！？]+)/i);
+    const urlMatch = source.match(/https?:\/\/(?:(?:www\.)?easytogo-jp\.com|(?:[a-z0-9-]+\.)?easytogo-jp\.pages\.dev)\/?(?:\?(?:[^\s"'<>)\]}]*?&)?ai=|#ai=)([^\s"'<>)\]`&。，、；！？]+)/i);
     if (urlMatch && urlMatch[1]) {
       return cleanAiText(safeDecodeAiParam(urlMatch[1]).replace(/[。，、；！？.,;!?]+$/, ''), 4000);
     }
-    const bareMatch = source.match(/(?:^|[\s`「『(（])((?:[a-z]{2,16}:)?(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+)(?:\s*,\s*(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+))*(?:\s*\|\s*(?:[a-z]{2,16}:)?(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+)(?:\s*,\s*(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|"'()\]}]+))*)*)/i);
+    const bareMatch = source.match(/(?:^|[\s`「『(（])((?:[a-z]{2,16}:)?(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|~;"'()\]}]+)(?:\s*,\s*(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|~;"'()\]}]+))*(?:\s*[|~;]\s*(?:[a-z]{2,16}:)?(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|~;"'()\]}]+)(?:\s*,\s*(?:[a-z]{2,16}-\d{1,3}|custom:[^\s,|~;"'()\]}]+))*)*)/i);
     if (bareMatch && bareMatch[1]) {
       const candidate = bareMatch[1].replace(/\s+/g, '').replace(/[。，、；！？.,;!?]+$/, '');
       if (/[a-z]{2,16}-\d{1,3}/i.test(candidate) || /custom:/i.test(candidate)) {
@@ -879,8 +879,8 @@
       '1. 優先從清單內挑選地點 ID，同一天盡量排在相同或相鄰「分區」，避免走回頭路。',
       '2. 留意清單內的「定休與建議時段」、「預約等級」與「避雷提示」。',
       '3. 若想補充清單外的人氣餐廳或小店，請用 custom:店名 表示（例：custom:阿夫利拉麵）。',
-      '4. 回覆最下方務必附上可點擊的一鍵匯入連結（格式完全照以下規則，勿漏掉）：',
-      `   https://easytogo-jp.com/?ai=${cityId}:Day1逗號分隔ID|Day2逗號分隔ID`,
+      '4. 回覆最下方務必附上可點擊的一鍵匯入連結（用 ~ 分隔每天，不要用空格）：',
+      `   https://easytogo-jp.com/?ai=${cityId}:Day1逗號分隔ID~Day2逗號分隔ID`,
       '   （我要點這個連結直接回到 Easy to Go 看實景地圖、路線檢查與離線行程卡）'
     ].join('\n');
   }
