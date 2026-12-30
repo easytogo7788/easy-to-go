@@ -2604,21 +2604,46 @@
       importAiPlanText($('#aiImportInput')?.value || '');
     });
   }
-  async function runQuickPlan(sentence, viaVoice = false) {
-    const text = String(sentence || '').trim();
-    if (!text) return toast('請先說或輸入想去哪裡與天數，例如：東京 3 天逛淺草。');
-    const fallbackId = cityByName.get(browseCity || heroChosenCity || '')?.id || 'tokyo';
-    const req = T.parseQuickPlanRequest(text, cities, fallbackId);
-    if (!req) return toast('請輸入想去的日韓城市與天數，例如：東京 3 天。');
+  let lastQuickReq = null, lastQuickOpts = {variant: 0, pace: '', rainy: undefined};
+  function renderQuickResultBar(built) {
+    const bar = $('#quickPlanResultBar');
+    if (!bar) return;
+    if (!built || !lastQuickReq) { bar.hidden = true; bar.innerHTML = ''; return; }
+    const pills = [built.cityPlan.map(r => `📍 ${r.city} ${r.days} 天`).join('＋')];
+    if (built.pace === 'relaxed') pills.push('🐢 輕鬆步調');
+    else if (built.pace === 'packed') pills.push('⚡ 充實排滿');
+    if (built.accessible) pills.push('🛗 長輩／推車友善');
+    if (built.rainy) pills.push('☔ 雨天優先');
+    if (built.mustGoNames.length) pills.push(`⭐ 必去：${built.mustGoNames.slice(0, 3).join('、')}`);
+    if (built.customAddedNames?.length) pills.push(`🍜 已加入：${built.customAddedNames.slice(0, 2).join('、')}`);
+    if (built.excludedNames?.length) pills.push(`🚫 略過：${built.excludedNames.slice(0, 2).join('、')}`);
+    if (built.excludeTags?.length) pills.push(`🚫 不排：${built.excludeTags.slice(0, 2).join('、')}`);
+    const hotelArea = Object.values(built.hotels || {}).map(h => h.hotelArea || h.hotelName).filter(Boolean)[0];
+    if (hotelArea) pills.push(`🏨 住 ${hotelArea}`);
+    if (built.arrivalAirport) pills.push(`✈️ ${built.arrivalAirport}`);
+    const paceNext = built.pace === 'relaxed' ? 'normal' : 'relaxed';
+    const paceBtn = built.pace === 'relaxed' ? '⚡ 改標準節奏（4 站／天）' : '🐢 改輕鬆步調（3 站／天）';
+    bar.innerHTML = `
+      <div class="quick-result-tags">${pills.map(p => `<span class="quick-result-pill">${esc(p)}</span>`).join('')}</div>
+      <div class="quick-result-actions">
+        <button type="button" class="button quiet" data-quick-tweak="shuffle">🎲 換一組景點</button>
+        <button type="button" class="button quiet" data-quick-tweak="pace" data-pace="${paceNext}">${paceBtn}</button>
+        <button type="button" class="button quiet" data-quick-tweak="rainy">${built.rainy ? '☀️ 取消雨天限制' : '☔ 改雨天備案'}</button>
+      </div>`;
+    bar.hidden = false;
+  }
+  async function applyQuickPlan(req, opts = {}, viaVoice = false, scrollToPlan = true) {
     const statusEl = $('#quickPlanStatus');
     if (statusEl) { statusEl.textContent = '✨ 正在依你的需求整理同區順路實景行程…'; statusEl.hidden = false; }
     await Promise.all(req.cityIds.map(loadCity));
-    const built = T.buildQuickPlanFromRequest(req, catalog, routes, bloggerRanking, cities, popularHotelsByCity);
+    const built = T.buildQuickPlanFromRequest(req, catalog, routes, bloggerRanking, cities, popularHotelsByCity, opts);
     if (statusEl) statusEl.hidden = true;
     if (!built) return toast('找不到符合條件的地點，換個說法試試看！');
     const imported = T.restoreState(built.rawState, catalog);
     if (!T.hasUserData(imported)) return toast('暫時無法建立行程，請再試一次。');
     const prev = snapshotState();
+    lastQuickReq = req;
+    lastQuickOpts = {variant: opts.variant || 0, pace: built.pace, rainy: built.rainy};
     state = imported;
     const firstCity = T.cityPlan(state.trip)[0]?.city;
     if (firstCity && cityByName.has(firstCity)) { browseCity = firstCity; heroChosenCity = firstCity; }
@@ -2630,12 +2655,10 @@
     const notes = [];
     if (built.pace === 'relaxed') notes.push('輕鬆步調');
     else if (built.pace === 'packed') notes.push('充實排滿');
-    if (built.accessible) notes.push('長輩友善');
     if (built.rainy) notes.push('雨天優先');
     if (built.mustGoNames.length) notes.push(`含 ${built.mustGoNames.slice(0, 3).join('、')}`);
-    const hotelAreas = Object.values(built.hotels || {}).map(h => h.hotelArea || h.hotelName).filter(Boolean);
-    if (hotelAreas.length) notes.push(`住 ${hotelAreas[0]}`);
     toast(`已為你排好 ${planText}${notes.length ? `（${notes.join(' · ')}）` : ''}！`, () => restoreUndoSnapshot(prev, '已復原排程前的行程。'));
+    renderQuickResultBar(built);
     renderBoardingPass(browseCity, true);
     renderHeroPostcards(browseCity);
     renderStarterTemplates();
@@ -2643,9 +2666,27 @@
     renderSeasonalRadar();
     updateTripPreview();
     filterChanged();
-    $('#planner')?.scrollIntoView({behavior:'smooth', block:'start'});
+    if (scrollToPlan) $('#planner')?.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  async function runQuickPlan(sentence, viaVoice = false) {
+    const text = String(sentence || '').trim();
+    if (!text) return toast('請先說或輸入想去哪裡與天數，例如：東京 3 天逛淺草。');
+    const fallbackId = cityByName.get(browseCity || heroChosenCity || '')?.id || 'tokyo';
+    const req = T.parseQuickPlanRequest(text, cities, fallbackId);
+    if (!req) return toast('請輸入想去的日韓城市與天數，例如：東京 3 天。');
+    return applyQuickPlan(req, {variant: 0}, viaVoice, true);
   }
   function bindQuickPlan() {
+    $('#quickPlanResultBar')?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-quick-tweak]');
+      if (!btn || !lastQuickReq) return;
+      const mode = btn.dataset.quickTweak;
+      const nextOpts = {...lastQuickOpts};
+      if (mode === 'shuffle') nextOpts.variant = (nextOpts.variant || 0) + 1;
+      else if (mode === 'pace') nextOpts.pace = btn.dataset.pace || 'relaxed';
+      else if (mode === 'rainy') nextOpts.rainy = !nextOpts.rainy;
+      applyQuickPlan(lastQuickReq, nextOpts, false, false);
+    });
     const formEl = $('#quickPlanForm');
     const inputEl = $('#quickPlanInput');
     const micBtn = $('#quickPlanMic');

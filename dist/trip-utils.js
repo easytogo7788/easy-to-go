@@ -845,16 +845,23 @@
   });
   const AI_PLACE_ALIASES = Object.freeze({
     '雷門':'tokyo-01','淺草':'tokyo-01','淺草寺':'tokyo-01','淺草雷門':'tokyo-01','仲見世通':'tokyo-02','晴空塔':'tokyo-06',
-    '東京晴空塔':'tokyo-06','上野':'tokyo-08','上野公園':'tokyo-08','阿美橫丁':'tokyo-12','明治神宮':'tokyo-15','原宿':'tokyo-16','竹下通':'tokyo-16',
-    '表參道':'tokyo-17','shibuyasky':'tokyo-18','澀谷sky':'tokyo-18','澀谷':'tokyo-19','澀谷十字路口':'tokyo-19','新宿御苑':'tokyo-22',
-    '哈利波特影城':'tokyo-25','銀座':'tokyo-29','銀座six':'tokyo-29','築地':'tokyo-31','築地市場':'tokyo-31','築地場外市場':'tokyo-31','秋葉原':'tokyo-32',
-    '東京鐵塔':'tokyo-34','下北澤':'tokyo-46','中目黑':'tokyo-47','吉卜力美術館':'tokyo-49','代官山蔦屋書店':'tokyo-56',
-    '梅田':'osaka-01','梅田藍天大廈':'osaka-01','難波':'osaka-11','道頓堀':'osaka-11','心齋橋':'osaka-12','黑門市場':'osaka-13','難波八阪神社':'osaka-15',
-    '通天閣':'osaka-21','阿倍野':'osaka-22','大阪城':'osaka-32','大阪城天守閣':'osaka-32','環球影城':'osaka-51',
+    '東京晴空塔':'tokyo-06','上野':'tokyo-08','上野公園':'tokyo-08','阿美橫丁':'tokyo-12','阿美橫商店街':'tokyo-12','阿美橫':'tokyo-12',
+    '明治神宮':'tokyo-15','原宿':'tokyo-16','竹下通':'tokyo-16','表參道':'tokyo-17','shibuyasky':'tokyo-18','澀谷sky':'tokyo-18',
+    '澀谷':'tokyo-19','澀谷十字路口':'tokyo-19','新宿御苑':'tokyo-22','東京都廳':'tokyo-23','東京都廳舍':'tokyo-23','都廳展望台':'tokyo-23',
+    '哈利波特影城':'tokyo-25','東京車站':'tokyo-27','東京站':'tokyo-27','銀座':'tokyo-29','銀座six':'tokyo-29','築地':'tokyo-31',
+    '築地市場':'tokyo-31','築地場外市場':'tokyo-31','秋葉原':'tokyo-32','東京鐵塔':'tokyo-34','麻布台':'tokyo-36','麻布台之丘':'tokyo-36',
+    '下北澤':'tokyo-46','中目黑':'tokyo-47','吉卜力美術館':'tokyo-49','代官山蔦屋書店':'tokyo-56','迪士尼':'tokyo-44',
+    '梅田':'osaka-01','梅田藍天大廈':'osaka-01','難波':'osaka-11','道頓堀':'osaka-11','心齋橋':'osaka-12','黑門':'osaka-13','黑門市場':'osaka-13',
+    '難波八阪神社':'osaka-15','通天閣':'osaka-21','阿倍野':'osaka-22','大阪城':'osaka-32','大阪城天守閣':'osaka-32','環球影城':'osaka-51',
     '日本環球影城':'osaka-51','usj':'osaka-51','海遊館':'osaka-53',
-    '清水寺':'kyoto-01','伏見稻荷大社':'kyoto-02','伏見稻荷':'kyoto-02','八坂神社':'kyoto-05','祇園':'kyoto-05','金閣寺':'kyoto-08','嵐山':'kyoto-12',
-    '景福宮':'seoul-01','北村韓屋村':'seoul-02','廣藏市場':'seoul-08','明洞':'seoul-09','弘大':'seoul-15','聖水洞':'seoul-19','南山首爾塔':'seoul-10',
-    '海雲台':'busan-01','廣安里':'busan-08','甘川洞':'busan-22','札嘎其':'busan-26'
+    '清水寺':'kyoto-01','伏見稻荷大社':'kyoto-02','伏見稻荷':'kyoto-02','八坂神社':'kyoto-05','祇園':'kyoto-05','金閣寺':'kyoto-08','嵐山':'kyoto-12','錦市場':'kyoto-15',
+    '太宰府':'fukuoka-30','大濠公園':'fukuoka-22','博多運河城':'fukuoka-03','門司港':'fukuoka-35',
+    '美麗海水族館':'okinawa-01','美國村':'okinawa-05','國際通':'okinawa-02','玉泉洞':'okinawa-18','瀨長島':'okinawa-07',
+    '小樽運河':'hokkaido-12','白色戀人':'hokkaido-09','函館山':'hokkaido-23','登別地獄谷':'hokkaido-38','北海道神宮':'hokkaido-06',
+    '名古屋城':'nagoya-01','大須商店街':'nagoya-05','吉卜力公園':'nagoya-26','松島':'sendai-15','仙台朝市':'sendai-05',
+    '熊本城':'kumamoto-01','阿蘇火山':'kumamoto-20','奧入瀨溪流':'aomori-16','弘前城':'aomori-10',
+    '景福宮':'seoul-01','北村':'seoul-02','北村韓屋村':'seoul-02','廣藏市場':'seoul-08','明洞':'seoul-09','南山首爾塔':'seoul-10','弘大':'seoul-15','聖水洞':'seoul-19','愛寶樂園':'seoul-43',
+    '海雲台':'busan-01','廣安里':'busan-08','甘川洞':'busan-22','札嘎其':'busan-26','城山日出峰':'jeju-01','牛島':'jeju-05'
   });
 
   function normalizeAiLookup(value) {
@@ -972,12 +979,31 @@
         if (!preferredCityId || placeCityIdMap.get(aliasId) === preferredCityId) return aliased;
       }
       const candidates = placeNameMap.get(key);
-      if (!candidates || !candidates.length) return null;
-      if (preferredCityId) {
-        const sameCity = candidates.find(c => placeCityIdMap.get(c.id.toLowerCase()) === preferredCityId);
-        if (sameCity) return sameCity;
+      if (candidates && candidates.length) {
+        if (preferredCityId) {
+          const sameCity = candidates.find(c => placeCityIdMap.get(c.id.toLowerCase()) === preferredCityId);
+          if (sameCity) return sameCity;
+        }
+        return candidates[0];
       }
-      return candidates[0];
+      if (key.length >= 3) {
+        const strippedKey = key.replace(/(?:商店街|展望台|展望室|車站|市場|公園|大樓|大廈|神社|寺廟|美術館|博物館|樂園|園區)$/, '');
+        let best = null, bestScore = 0;
+        for (const [candKey, list] of placeNameMap.entries()) {
+          if (candKey.length < 3) continue;
+          const match = candKey.includes(key) || key.includes(candKey) || (strippedKey.length >= 3 && (candKey.includes(strippedKey) || strippedKey.includes(candKey)));
+          if (!match) continue;
+          for (const c of list) {
+            const sameCity = preferredCityId && placeCityIdMap.get(c.id.toLowerCase()) === preferredCityId;
+            if (preferredCityId && !sameCity) continue;
+            const overlap = Math.min(key.length, candKey.length) / Math.max(key.length, candKey.length);
+            const score = overlap + (sameCity ? 1 : 0);
+            if (score > bestScore) { bestScore = score; best = c; }
+          }
+        }
+        if (best && bestScore >= 1.45) return best;
+      }
+      return null;
     };
     const inferCityId = tokenLower => {
       if (placeCityIdMap.has(tokenLower)) return placeCityIdMap.get(tokenLower);
@@ -1163,6 +1189,35 @@
     ['經典景點', /(?:經典|经典|第一次|新手|必去|地標|地标|神社|寺廟|寺庙)/i]
   ]);
 
+  const QUICK_AIRPORT_RULES = Object.freeze([
+    ['NRT', /(?:成田|\bNRT\b)/i], ['HND', /(?:羽田|\bHND\b)/i],
+    ['KIX', /(?:關西機場|关西机场|關空|关空|\bKIX\b)/i], ['FUK', /(?:福岡機場|福冈机场|\bFUK\b)/i],
+    ['OKA', /(?:那霸機場|那霸机场|沖繩機場|冲绳机场|\bOKA\b)/i], ['CTS', /(?:新千歲|新千岁|札幌機場|\bCTS\b)/i],
+    ['NGO', /(?:中部機場|中部机场|名古屋機場|\bNGO\b)/i], ['SDJ', /(?:仙台機場|仙台机场|\bSDJ\b)/i],
+    ['KMJ', /(?:熊本機場|熊本机场|\bKMJ\b)/i], ['AOJ', /(?:青森機場|青森机场|\bAOJ\b)/i],
+    ['ICN', /(?:仁川|\bICN\b)/i], ['GMP', /(?:金浦|\bGMP\b)/i],
+    ['PUS', /(?:金海|釜山機場|釜山机场|\bPUS\b)/i], ['CJU', /(?:濟州機場|济州机场|\bCJU\b)/i]
+  ]);
+  const FAR_SUBURB_AREA_RE = /(?:郊區|近郊|高尾山|多摩中心|立川|泉州|枚方|箕面|池田)/;
+
+  function parseQuickDateRange(raw, refDate = null) {
+    const m = /(?:(\d{4})[\/年.-])?(\d{1,2})\s*[\/月.-]\s*(\d{1,2})[日號号]?\s*(?:到|至|~|～|-|—)\s*(?:(\d{4})[\/年.-])?(?:(\d{1,2})\s*[\/月.-]\s*)?(\d{1,2})[日號号]?/.exec(raw || '');
+    if (!m) return null;
+    const now = refDate instanceof Date ? refDate : new Date();
+    const baseYear = now.getFullYear();
+    const y1 = m[1] ? Number(m[1]) : baseYear;
+    const mo1 = Number(m[2]), d1 = Number(m[3]);
+    const mo2 = m[5] ? Number(m[5]) : mo1;
+    const d2 = Number(m[6]);
+    let y2 = m[4] ? Number(m[4]) : y1;
+    if (!m[4] && (mo2 < mo1 || (mo2 === mo1 && d2 < d1))) y2 = y1 + 1;
+    const fmtIso = (y, mo, d) => `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const start = fmtIso(y1, mo1, d1);
+    const end = fmtIso(y2, mo2, d2);
+    const cnt = dateCount(start, end);
+    if (!cnt || cnt < 1 || cnt > MAX_DAYS) return null;
+    return {start, end, days: cnt};
+  }
   function parseQuickDaysNumber(str) {
     if (!str) return 0;
     const digits = /^\d+$/.exec(str);
@@ -1173,29 +1228,41 @@
     const raw = cleanAiText(String(sentence || ''), 280);
     if (!raw) return null;
     const cityById = new Map((Array.isArray(cities) ? cities : []).map(c => [c.id, c]));
+
+    // Extract negative clauses first (e.g. "不要逛街", "不去淺草寺", "避開動物園") so they never boost positive tags!
+    const negativeClauses = [];
+    const positiveRaw = raw.replace(/(?:不要|不想去|不想逛|不想|不去|避開|避开|別排|别排|不愛|不爱|不喜歡|不喜欢)[^，,。、！？；;]{1,16}/g, match => {
+      if (/不要太趕|不要太赶|不想走太累|不想累|不想太趕|不想太赶|不走回頭路|不走回头路/.test(match)) return match;
+      negativeClauses.push(match);
+      return ' ';
+    });
+    const negativeText = negativeClauses.join(' ');
+
     const foundCities = [];
     for (const [cid, re] of QUICK_CITY_PATTERNS) {
       if (cityById.size && !cityById.has(cid)) continue;
-      const m = re.exec(raw);
+      const m = re.exec(positiveRaw);
       if (m) foundCities.push({id: cid, index: m.index, matchLen: m[0].length});
     }
     foundCities.sort((a, b) => a.index - b.index);
     const cityIds = foundCities.length ? foundCities.map(c => c.id) : [cityById.has(fallbackCityId) ? fallbackCityId : (cities[0]?.id || 'tokyo')];
 
-    // Check per-city explicit days like "大阪3天京都2天"
+    const dateRange = parseQuickDateRange(raw);
     const explicitSplit = [];
     if (foundCities.length >= 2) {
       for (const item of foundCities) {
-        const after = raw.slice(item.index + item.matchLen, item.index + item.matchLen + 10);
+        const after = positiveRaw.slice(item.index + item.matchLen, item.index + item.matchLen + 10);
         const dm = /^[\s玩住待排約约]*(\d{1,2}|十[一二三四]?|[一二兩两三四五六七八九])\s*[天日]/.exec(after);
         if (dm) explicitSplit.push({id: item.id, days: parseQuickDaysNumber(dm[1])});
       }
     }
-    let totalDays = 0;
-    const dayMatch = /(\d{1,2}|十[一二三四]?|[一二兩两三四五六七八九])\s*(?:天|日|days?)/i.exec(raw);
-    if (dayMatch) totalDays = parseQuickDaysNumber(dayMatch[1]);
-    else if (/(?:一週|一周|1週|1周|禮拜|礼拜)/i.test(raw)) totalDays = 7;
-    else if (/(?:週末|周末)/i.test(raw)) totalDays = 2;
+    let totalDays = dateRange?.days || 0;
+    if (!totalDays) {
+      const dayMatch = /(\d{1,2}|十[一二三四]?|[一二兩两三四五六七八九])\s*(?:天|日|days?)/i.exec(raw);
+      if (dayMatch) totalDays = parseQuickDaysNumber(dayMatch[1]);
+      else if (/(?:一週|一周|1週|1周|禮拜|礼拜)/i.test(raw)) totalDays = 7;
+      else if (/(?:週末|周末)/i.test(raw)) totalDays = 2;
+    }
 
     let cityDays = [];
     if (explicitSplit.length === cityIds.length) {
@@ -1213,38 +1280,93 @@
       });
     }
 
+    const excludeTags = [];
+    for (const [tag, re] of QUICK_TAG_RULES) {
+      if (negativeText && re.test(negativeText)) excludeTags.push(tag);
+    }
     const tags = [];
     for (const [tag, re] of QUICK_TAG_RULES) {
-      if (re.test(raw)) tags.push(tag);
+      if (!excludeTags.includes(tag) && re.test(positiveRaw)) tags.push(tag);
     }
     const accessible = /(?:長輩|长辈|爸媽|爸妈|媽媽|妈妈|爸爸|老人|推車|推车|嬰兒車|婴儿车|輪椅|轮椅|行動不便)/i.test(raw);
-    const rainy = /(?:雨天|下雨|室內|室内|避雨)/i.test(raw);
+    const rainy = /(?:雨天|下雨|室內|室内|避雨)/i.test(positiveRaw);
     const solo = /(?:獨旅|独旅|一個人|一个人|自己去|單人|单人)/i.test(raw);
     const kids = /(?:親子|亲子|小孩|帶娃|带娃|小朋友|兒童|儿童)/i.test(raw);
     const noDriving = /(?:不自駕|不自驾|沒開車|没开车|搭地鐵|搭地铁|搭電車|搭电车|大眾運輸|大众运输)/i.test(raw);
     const driving = !noDriving && /(?:自駕|自驾|開車|开车|租車|租车)/i.test(raw);
-    const relaxed = accessible || kids || /(?:輕鬆|轻松|慢遊|慢游|不要太趕|不要太赶|不想走太累|不累|悠閒|悠闲|懶人|懒人|少走)/i.test(raw);
+    const wantsSuburb = driving || /(?:郊區|郊区|近郊|溫泉|温泉|看山|賞楓|赏枫)/i.test(positiveRaw);
+    const relaxed = accessible || kids || /(?:輕鬆|轻松|慢遊|慢游|不要太趕|不要太赶|不想走太累|不想太趕|不想太赶|不累|悠閒|悠闲|懶人|懒人|少走)/i.test(raw);
     const packed = !relaxed && /(?:排滿|排满|充實|充实|特種兵|特种兵|多跑|趕行程|赶行程)/i.test(raw);
     const pace = relaxed ? 'relaxed' : (packed ? 'packed' : 'normal');
     const people = solo ? '1 位旅人' : (kids ? '3 位旅人' : (/(?:4人|四人|全家|一家)/.test(raw) ? '4 位旅人' : '2 位旅人'));
+    const lightFirstDay = /(?:晚班機|晚班机|下午落地|傍晚落地|晚上落地|晚上到|晚到)/i.test(raw);
+    const lightLastDay = /(?:早班機回|早班机回|早機回|早机回|中午起飛|中午起飞|上午起飛|上午起飞)/i.test(raw);
+
+    let arrivalAirport = '';
+    for (const [code, re] of QUICK_AIRPORT_RULES) {
+      if (re.test(raw)) { arrivalAirport = code; break; }
+    }
 
     let hotelHint = '';
-    const hotelMatch = /(?:住在|住於|住|飯店在|饭店在|酒店在)\s*([^\s，,。、！？；;]{2,18})/.exec(raw);
+    const hotelMatch = /(?:住在|住於|住|飯店在|饭店在|酒店在)\s*([^\s，,。、！？；;]{2,18})/.exec(positiveRaw);
     if (hotelMatch && hotelMatch[1]) {
       hotelHint = hotelMatch[1].replace(/(?:附近|周邊|周边|一帶|一带|不想.*|想.*|去.*|玩.*)$/, '').trim();
     }
 
-    return {raw, cityIds, cityDays, totalDays: cityDays.reduce((n, r) => n + r.days, 0), tags, pace, accessible, rainy, solo, kids, noDriving, driving, people, hotelHint};
+    const customWishes = [];
+    const foodRe = /(?:想吃|要吃|必吃|想去吃)\s*([^\s，,。、！？；;]{2,14})/g;
+    let fm;
+    while ((fm = foodRe.exec(positiveRaw)) !== null) {
+      const wish = fm[1].replace(/(?:跟.*|和.*|還有.*|还有.*|、.*)$/, '').trim();
+      if (wish.length >= 2 && !/^(?:美食|拉麵|拉面|燒肉|烧肉|烤肉|小吃|海鮮|海鲜|壽司|寿司|甜點|甜点|咖啡|早餐|午餐|晚餐)$/.test(wish)) {
+        if (!customWishes.includes(wish)) customWishes.push(wish);
+      }
+    }
+
+    return {
+      raw, positiveRaw, negativeText, cityIds, cityDays, totalDays: cityDays.reduce((n, r) => n + r.days, 0),
+      start: dateRange?.start || '', end: dateRange?.end || '', arrivalAirport,
+      tags, excludeTags, pace, accessible, rainy, solo, kids, noDriving, driving, wantsSuburb,
+      lightFirstDay, lightLastDay, people, hotelHint, customWishes
+    };
   }
-  function buildQuickPlanFromRequest(req, places = [], routes = [], rankings = {}, cities = [], popularHotelsByCity = {}) {
+  function buildQuickPlanFromRequest(req, places = [], routes = [], rankings = {}, cities = [], popularHotelsByCity = {}, options = {}) {
     if (!req || !Array.isArray(req.cityDays) || !req.cityDays.length) return null;
     const cityById = new Map((Array.isArray(cities) ? cities : []).map(c => [c.id, c]));
-    const normSentence = normalizeAiLookup(req.raw);
-    const stopsPerDay = req.pace === 'relaxed' ? 3 : (req.pace === 'packed' ? 5 : 4);
+    const normPos = normalizeAiLookup(req.positiveRaw || req.raw);
+    const normNeg = normalizeAiLookup(req.negativeText || '');
+    const pace = options.pace || req.pace;
+    const rainy = options.rainy !== undefined ? Boolean(options.rainy) : req.rainy;
+    const variant = Math.max(0, Number(options.variant) || 0);
+    const baseStopsPerDay = pace === 'relaxed' ? 3 : (pace === 'packed' ? 5 : 4);
     const cityPlan = [];
     const days = [];
     const mustGoNames = [];
+    const excludedNames = [];
+    const customAddedNames = [];
     const hotels = {};
+    let customSeq = 1;
+
+    const matchIdsInText = (normText, cityPlaces) => {
+      const hit = new Set();
+      if (!normText) return hit;
+      for (const [alias, targetId] of Object.entries(AI_PLACE_ALIASES)) {
+        if (normText.includes(normalizeAiLookup(alias)) && cityPlaces.some(p => p.id === targetId)) hit.add(targetId);
+      }
+      for (const p of cityPlaces) {
+        const names = [p.name_zh_hant, String(p.name_zh_hant || '').replace(/\s*[（(][^）)]*[）)]/g, '').trim()];
+        const paren = /[（(]([^）)]+)[）)]/.exec(String(p.name_zh_hant || ''));
+        if (paren && paren[1].trim().length >= 3) names.push(paren[1].trim());
+        for (const nm of names) {
+          const nk = normalizeAiLookup(nm);
+          if (nk.length >= 2 && normText.includes(nk)) { hit.add(p.id); break; }
+        }
+      }
+      return hit;
+    };
+
+    const totalGlobalDays = req.cityDays.reduce((n, s) => n + s.days, 0);
+    let globalDayCursor = 0;
 
     for (const seg of req.cityDays) {
       const cityMeta = cityById.get(seg.id);
@@ -1254,40 +1376,35 @@
       if (!cityPlaces.length) continue;
       const featuredSet = new Set(cityMeta.featured_ids || []);
 
-      // Detect explicitly mentioned must-go places in this city
-      const mustIds = new Set();
-      for (const [alias, targetId] of Object.entries(AI_PLACE_ALIASES)) {
-        if (normSentence.includes(normalizeAiLookup(alias)) && cityPlaces.some(p => p.id === targetId)) {
-          mustIds.add(targetId);
-        }
-      }
-      for (const p of cityPlaces) {
-        const names = [p.name_zh_hant, String(p.name_zh_hant || '').replace(/\s*[（(][^）)]*[）)]/g, '').trim()];
-        const paren = /[（(]([^）)]+)[）)]/.exec(String(p.name_zh_hant || ''));
-        if (paren && paren[1].trim().length >= 3) names.push(paren[1].trim());
-        for (const nm of names) {
-          const nk = normalizeAiLookup(nm);
-          if (nk.length >= 2 && normSentence.includes(nk)) { mustIds.add(p.id); break; }
-        }
-      }
+      const excludeIds = matchIdsInText(normNeg, cityPlaces);
+      const mustIds = new Set([...matchIdsInText(normPos, cityPlaces)].filter(id => !excludeIds.has(id)));
       for (const id of mustIds) {
         const found = cityPlaces.find(p => p.id === id);
         if (found && !mustGoNames.includes(found.name_zh_hant)) mustGoNames.push(found.name_zh_hant);
       }
+      for (const id of excludeIds) {
+        const found = cityPlaces.find(p => p.id === id);
+        if (found && !excludedNames.includes(found.name_zh_hant)) excludedNames.push(found.name_zh_hant);
+      }
 
-      // Score all places in this city
+      const eligiblePlaces = cityPlaces.filter(p => !excludeIds.has(p.id));
       const scoreOf = p => {
         let s = 0;
-        if (mustIds.has(p.id)) s += 120;
+        if (mustIds.has(p.id)) s += 130;
         for (const t of req.tags) {
           if (Array.isArray(p.tags) && p.tags.includes(t)) s += 20;
         }
-        if (req.rainy && p.practical?.rainy_day) s += 16;
+        for (const et of (req.excludeTags || [])) {
+          if (Array.isArray(p.tags) && p.tags.includes(et)) s -= 45;
+        }
+        if (rainy && p.practical?.rainy_day) s += 24;
+        if (rainy && !p.practical?.rainy_day && !mustIds.has(p.id)) s -= 10;
         if (req.accessible && p.practical?.accessible) s += 16;
         if (req.solo && p.practical?.solo_friendly) s += 10;
         if (req.noDriving && p.access_mode === 'driving') s -= 35;
         if (req.driving && p.access_mode === 'driving') s += 12;
-        if (!req.driving && !mustIds.has(p.id) && p.access_mode === 'driving') s -= 15;
+        if (!req.driving && !mustIds.has(p.id) && p.access_mode === 'driving') s -= 18;
+        if (!req.wantsSuburb && !mustIds.has(p.id) && FAR_SUBURB_AREA_RE.test(p.planning_area || '')) s -= 22;
         const r = rankings?.[p.id];
         const bloggers = Number(r?.total_bloggers || 0);
         if (bloggers >= 3) s += Math.min(14, bloggers * 1.4);
@@ -1295,14 +1412,19 @@
         return s;
       };
 
-      const ranked = cityPlaces.slice().sort((a, b) => scoreOf(b) - scoreOf(a) || a.id.localeCompare(b.id));
+      const ranked = eligiblePlaces.slice().sort((a, b) => scoreOf(b) - scoreOf(a) || a.id.localeCompare(b.id));
       const used = new Set();
       const cityRoutes = (Array.isArray(routes) ? routes : []).filter(rt => rt && rt.city === cname && Array.isArray(rt.stop_ids));
-      const byIdLocal = new Map(cityPlaces.map(p => [p.id, p]));
+      const byIdLocal = new Map(eligiblePlaces.map(p => [p.id, p]));
 
-      // Build each day tightly clustered by planning_area (or overlapping curated route)
       const builtDays = [];
       for (let d = 0; d < seg.days; d++) {
+        const isGlobalFirst = globalDayCursor === 0;
+        const isGlobalLast = globalDayCursor === totalGlobalDays - 1;
+        let stopsPerDay = baseStopsPerDay;
+        if ((isGlobalFirst && req.lightFirstDay) || (isGlobalLast && req.lightLastDay)) {
+          stopsPerDay = Math.min(2, baseStopsPerDay);
+        }
         const dayPicks = [];
         const addStop = p => {
           if (!p || used.has(p.id) || dayPicks.length >= stopsPerDay) return false;
@@ -1311,13 +1433,18 @@
           return true;
         };
 
-        // Pick best unused seed (prioritize must-go, else highest score)
-        const seed = ranked.find(p => !used.has(p.id) && mustIds.has(p.id)) || ranked.find(p => !used.has(p.id));
+        const mustSeed = ranked.find(p => !used.has(p.id) && mustIds.has(p.id));
+        let seed = mustSeed;
+        if (!seed) {
+          const pool = ranked.filter(p => !used.has(p.id));
+          if (!pool.length) break;
+          const skip = variant > 0 ? Math.min(pool.length - 1, (variant * 3 + d) % Math.min(pool.length, 10)) : 0;
+          seed = pool[skip] || pool[0];
+        }
         if (!seed) break;
 
-        // If a curated half-day route includes this seed, prioritize seed + any mustIds in that route first, then preserve route order!
-        const matchingRoute = cityRoutes.find(rt => rt.stop_ids.includes(seed.id) && rt.stop_ids.some(id => !used.has(id)));
-        if (matchingRoute && !req.rainy) {
+        const matchingRoute = cityRoutes.find(rt => rt.stop_ids.includes(seed.id) && rt.stop_ids.some(id => byIdLocal.has(id) && !used.has(id)));
+        if (matchingRoute && !rainy && variant === 0) {
           const routePlaces = matchingRoute.stop_ids
             .map(sid => byIdLocal.get(sid))
             .filter(rp => rp && !used.has(rp.id) && (!req.noDriving || rp.access_mode !== 'driving'));
@@ -1334,7 +1461,6 @@
           addStop(seed);
         }
 
-        // Fill remaining slots from SAME planning_area first (zero backtracking!)
         const primaryArea = dayPicks[0]?.planning_area || seed.planning_area;
         if (primaryArea) {
           for (const p of ranked) {
@@ -1342,7 +1468,6 @@
             if (!used.has(p.id) && p.planning_area === primaryArea) addStop(p);
           }
         }
-        // If still under target, pick a second compact area cluster
         if (dayPicks.length < stopsPerDay) {
           const nextSeed = ranked.find(p => !used.has(p.id) && mustIds.has(p.id)) || ranked.find(p => !used.has(p.id));
           if (nextSeed) {
@@ -1354,13 +1479,25 @@
             }
           }
         }
-        // Order evening / night-view stops last so sunset/night view closes the day naturally
         const isNight = p => Boolean(p.evening_activity || (Array.isArray(p.tags) && p.tags.includes('夜景・展望台')));
         dayPicks.sort((a, b) => Number(isNight(a)) - Number(isNight(b)));
         if (dayPicks.length) builtDays.push(dayPicks.map(p => ({id: p.id, mins: validMinutes(p.stay_minutes, 60)})));
+        globalDayCursor += 1;
       }
 
       if (builtDays.length) {
+        // Attach explicit unlisted food wishes (e.g. "想吃敘敘苑") cleanly to Day 1 of first city
+        if (cityPlan.length === 0 && Array.isArray(req.customWishes) && req.customWishes.length) {
+          for (const wish of req.customWishes) {
+            const alreadyCatalog = matchIdsInText(normalizeAiLookup(wish), cityPlaces).size > 0;
+            if (alreadyCatalog) continue;
+            const customStop = sanitizeCustomStop({custom: true, id: `custom-voice-${customSeq++}`, name: wish, area: '', note: '由語音／一句話必吃清單加入', map_query: '', mins: 75}, customSeq);
+            if (customStop) {
+              builtDays[0].push(customStop);
+              customAddedNames.push(wish);
+            }
+          }
+        }
         cityPlan.push({city: cname, days: builtDays.length});
         days.push(...builtDays);
         if (req.hotelHint) {
@@ -1379,17 +1516,31 @@
     }
 
     if (!days.length) return null;
+    const tripPayload = {people: req.people, cityPlan, hotels};
+    if (req.start && req.end && dateCount(req.start, req.end) === days.length) {
+      tripPayload.start = req.start;
+      tripPayload.end = req.end;
+    }
+    if (req.arrivalAirport) tripPayload.arrivalAirport = req.arrivalAirport;
+
     return {
-      rawState: {trip: {people: req.people, cityPlan, hotels}, days, day: 0},
+      rawState: {trip: tripPayload, days, day: 0},
       cityPlan,
       days,
       mustGoNames,
+      excludedNames,
+      customAddedNames,
       hotels,
-      pace: req.pace,
+      arrivalAirport: req.arrivalAirport,
+      start: tripPayload.start || '',
+      end: tripPayload.end || '',
+      pace,
       tags: req.tags,
+      excludeTags: req.excludeTags || [],
       accessible: req.accessible,
-      rainy: req.rainy,
-      solo: req.solo
+      rainy,
+      solo: req.solo,
+      variant
     };
   }
   root.TripUtils = {MAX_DAYS, MAX_SHARE_LEN, MAX_STOPS_PER_DAY, MAX_SAVED, AIRPORTS, MEALS, HOTEL_AREAS, OSAKA_HOTEL_AREAS, KR_CITIES, tripRegionCode, validateBackupPayload, removeDay, buildDayRouteAction, detectAiCityIds, parseAiPlanParam, extractAiPlanFromText, buildAiPromptCard, extractMapPlaceQuery, hotelDirectMapUrl, guessHotelArea, searchPopularHotels, parseAiTripMeta, parseQuickPlanRequest, buildQuickPlanFromRequest, validSplit, cityPlan, dayCity, canPlaceOnDay, changedOccupiedDays, cityHotel, transferLink, isMeal, isCustom, isHttpUrl, isGoogleMapsUrl, isNaverMapUrl, isAllowedMapUrl, naverQuery, stopQuery, stopLink, dateAt, dateCount, reconcileDays, resizeDays, addMinutes, flightForDay, dayWarnings, directions, search, normalizeSearch, placeMatches, rankPlaces, nearbyDiningMatches, durations, mealContext, countAreas, mergeRouteStops, hotelDestination, lateReturn, daySchedule, restoreState, compactState, encodeShare, decodeShare, summarizeState, hasUserData, formatItineraryText};

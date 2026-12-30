@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'etg-v386';
+const CACHE_VERSION = 'etg-v390';
 const CORE_ASSETS = [
   './',
   './index.html',

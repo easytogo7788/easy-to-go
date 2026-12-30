@@ -233,4 +233,27 @@ test('Quick voice/one-sentence planner parses multi-city, must-go landmarks, pac
   const flatIds2 = built2.days.flat().map(x => x.id);
   assert.ok(flatIds2.includes('osaka-51'), 'Must include USJ');
   assert.ok(flatIds2.includes('kyoto-01'), 'Must include 清水寺');
+  assert.ok(!flatIds2.includes('kyoto-49'), 'Should not auto-pick far-suburb 天橋立 on standard urban Kyoto trip');
+
+  // Negative preferences, dates, airport, light first day, custom food wish, and shuffle variant
+  const req3 = T.parseQuickPlanRequest('東京 7/1到7/3，不要逛街，不去淺草寺，想吃敘敘苑，成田落地，下午落地', cities);
+  assert.equal(req3.totalDays, 3);
+  assert.equal(req3.arrivalAirport, 'NRT');
+  assert.equal(req3.lightFirstDay, true);
+  assert.ok(req3.excludeTags.includes('逛街購物'));
+  assert.ok(!req3.tags.includes('逛街購物'));
+  const built3 = T.buildQuickPlanFromRequest(req3, tokyo, routes, rankings, cities, pop);
+  assert.ok(built3);
+  assert.equal(built3.rawState.trip.arrivalAirport, 'NRT');
+  assert.ok(!built3.days.flat().some(x => x.id === 'tokyo-01'), 'Excluded 淺草寺 must not appear');
+  assert.ok(built3.days[0].some(x => x.custom && x.name === '敘敘苑'), 'Custom food wish 敘敘苑 should be inserted');
+  const built3Alt = T.buildQuickPlanFromRequest(req3, tokyo, routes, rankings, cities, pop, {variant: 1});
+  assert.notDeepEqual(built3.days.map(d => d.map(x => x.id)), built3Alt.days.map(d => d.map(x => x.id)), 'Shuffle variant should produce alternative stops');
+
+  // Fuzzy Chinese matching in ?ai= URLs
+  const fuzzyAi = T.parseAiPlanParam('tokyo:custom:阿美橫商店街,custom:東京都廳舍,custom:東京車站', tokyo, cities);
+  assert.equal(fuzzyAi.matchedCount, 3);
+  assert.equal(fuzzyAi.days[0][0].id, 'tokyo-12');
+  assert.equal(fuzzyAi.days[0][1].id, 'tokyo-23');
+  assert.equal(fuzzyAi.days[0][2].id, 'tokyo-27');
 });
